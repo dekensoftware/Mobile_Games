@@ -194,6 +194,7 @@ button:disabled{opacity:.4}
 .spop.them b{color:#ff9a9a}
 .spop.pass b{color:#fff;font-size:46px;letter-spacing:.02em}
 .seat.pass{background:rgba(214,40,57,.9);color:#fff}
+.seat.scored{background:#ffd75e;color:#2a2206}
 .spop span{display:inline-block;margin-top:4px;font:600 14px Barlow,sans-serif;background:rgba(0,0,0,.55);padding:3px 10px;border-radius:999px}
 @keyframes spop{0%{opacity:0;transform:translate(-50%,-30%) scale(.5)}14%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}26%{transform:translate(-50%,-50%) scale(1)}78%{opacity:1;transform:translate(-50%,-60%)}100%{opacity:0;transform:translate(-50%,-110%)}}
 .fscr{position:fixed;left:0;right:0;top:var(--vt,0px);height:var(--vh,100dvh);z-index:32;background:#0d3a25;overflow:auto;-webkit-overflow-scrolling:touch}
@@ -1306,7 +1307,7 @@ function dShowDraw(){
 function dDeal(st){
   const n=dNm(st.mode),d=shuffle([...Array(28).keys()],st.seed!=null?prng(st.seed+st.round*7919):undefined);
   st.hands=[];for(let p=0;p<n;p++)st.hands.push(d.slice(p*7,p*7+7).sort(dSort));
-  st.bone=d.slice(n*7);st.pass=[];st.c=null;st.br={L:[],R:[],U:[],D:[]};st.spin=false;st.passes=0;st.pick=null;st.phase='play';st.must=null;st.lastId=-1;
+  st.bone=d.slice(n*7);st.pass=[];st.sc=[];st.c=null;st.br={L:[],R:[],U:[],D:[]};st.spin=false;st.passes=0;st.pick=null;st.phase='play';st.must=null;st.lastId=-1;
   if(st.lead<0){ // first round: the highest double (or highest tile) starts
     let best=null;for(let p=0;p<n;p++)for(const id of st.hands[p]){const [a,b]=DPAIR[id],v=(a==b?100:0)+a+b;if(!best||v>best.v)best={p,id,v}}
     st.turn=best.p;st.must=best.id;
@@ -1364,8 +1365,8 @@ function dBest(p,list){ // computer strategy (also your hints): All Fives points
 }
 function dPlace(p,id,dir){
   const h=S.hands[p];h.splice(h.indexOf(id),1);dAddS(S,id,dir);
-  S.must=null;S.pick=null;S.passes=0;S.lastId=id;S.lastP=p;if(S.pass)S.pass[p]=false;
-  if(dFive()){const sm=dSumS(S);if(sm&&sm%5==0){const t=dTeam(p);S.scores[t]+=sm;render();dPop(t,sm,`${dName(p)} · ${dEndVals(S).join(' + ')} = ${sm}`);if(S.scores[t]>=S.target)return dEndRound(p,'target')}}
+  S.must=null;S.pick=null;S.passes=0;S.lastId=id;S.lastP=p;if(S.pass)S.pass[p]=false;S.sc=S.sc||[];S.sc[p]=0;
+  if(dFive()){const sm=dSumS(S);if(sm&&sm%5==0){const t=dTeam(p);S.sc[p]=sm;S.scores[t]+=sm;render();dPop(t,sm,`${dName(p)} · ${dEndVals(S).join(' + ')} = ${sm}`);if(S.scores[t]>=S.target)return dEndRound(p,'target')}}
   if(!h.length)return dEndRound(p,'domino');
   S.turn=(p+1)%dN();render();save();dKick();
 }
@@ -1446,7 +1447,7 @@ function doRender(){
   const {BW,BH}=L,W=Math.min(BW,640),ox=(BW-W)/2,n=dN(),hand=S.hands[0];
   dEls.forEach(e=>{e.className='dom gone';e.dataset.dir=''});
   // other players along the top
-  const pill=p=>{const ps=S.pass&&S.pass[p]&&!(S.phase=='play'&&S.turn==p);return `<span class="seat${S.phase=='play'&&S.turn==p?' on':''}${ps?' pass':''}">${dName(p)} · ${S.hands[p].length}${ps?' · passed':''}</span>`};
+  const pill=p=>{const my=S.phase=='play'&&S.turn==p,ps=S.pass&&S.pass[p]&&!my,sc=!ps&&!my&&S.sc&&S.sc[p];return `<span class="seat${my?' on':''}${ps?' pass':''}${sc?' scored':''}">${dName(p)} · ${S.hands[p].length}${ps?' · passed':''}${sc?' · +'+sc:''}</span>`};
   L.top.innerHTML=n==4?pill(1)+pill(2)+pill(3):pill(1)+`<span class="seat">Boneyard ${S.bone.length}</span>`;
   // your hand along the bottom
   const hu=Math.max(20,Math.min(34,Math.floor((W-16)/Math.max(7,Math.min(hand.length,10))-6)));
