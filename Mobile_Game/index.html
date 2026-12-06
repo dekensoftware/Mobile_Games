@@ -267,7 +267,7 @@ button:disabled{opacity:.4}
 .wgkr{display:flex;gap:5px;justify-content:center}
 #wgk button{flex:1 1 0;min-width:0;min-height:48px;max-width:44px;padding:0;border-radius:7px;font:700 19px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;background:rgba(255,255,255,.24);box-shadow:none}
 #wgk button.wide{max-width:66px;flex-grow:1.5;font:600 14px Barlow,sans-serif;text-transform:none}
-#wgk button.c{background:#2a8a55}#wgk button.p{background:#c49a1a}#wgk button.a{background:rgba(0,0,0,.35);color:rgba(255,255,255,.55)}
+#wgk button.u{background:#f3efe2;color:#17402a}#wgk button.c{background:#2a8a55}#wgk button.p{background:#c49a1a}#wgk button.a{background:rgba(0,0,0,.35);color:rgba(255,255,255,.55)}
 #wgmsg{flex:none;height:22px;text-align:center;font:600 14px Barlow,sans-serif;opacity:.85}
 .wlhero{text-align:center;padding:6px 0 4px}
 .wlhero h2{font:800 44px/1 "Barlow Condensed",sans-serif;margin:6px 0 6px;letter-spacing:-.01em}
@@ -2219,7 +2219,7 @@ function wgKeys(){ // color the keyboard from what the guesses have shown
   const q4=S.ans&&S.ans.length==4?[0,1,2,3].map(i=>{const a=S.ans.filter((x,k)=>wgSolved()[k]<0)[i];if(!a)return{o:{},solved:true};const o={};S.guesses.forEach(g=>wgEval(g,a).forEach((v,j)=>{o[g[j]]=Math.max(o[g[j]]??-1,v)}));return{o,solved:false}}):null;
   const COL=['rgba(0,0,0,.35)','#c49a1a','#2a8a55'],POS=['0 0','100% 0','0 100%','100% 100%'];
   k.querySelectorAll('button[data-k]').forEach(e=>{
-    const ch=e.dataset.k,v=st[ch];e.classList.toggle('a',v===0);e.classList.toggle('p',v===1&&!q4);e.classList.toggle('c',v===2&&!q4);
+    const ch=e.dataset.k,v=st[ch];e.classList.toggle('u',v===-1&&!q4);e.classList.toggle('a',v===0);e.classList.toggle('p',v===1&&!q4);e.classList.toggle('c',v===2&&!q4);
     if(q4&&ch.length==1&&v===-1)e.style.background=q4.map((b,i)=>{const c=b.solved?'rgba(0,0,0,.15)':b.o[ch]==null?'rgba(255,255,255,.24)':COL[b.o[ch]];return `linear-gradient(${c},${c}) ${POS[i]}/50% 50% no-repeat`}).join(',');
     else e.style.background='';
   });
