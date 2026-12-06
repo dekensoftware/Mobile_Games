@@ -281,6 +281,8 @@ details.tall{margin-top:18px}details.tall summary{cursor:pointer;font:600 15px B
   <label class="sw"><span>Auto show hints</span><input type="checkbox" id="sHints"><i></i></label>
   <div class="row"><span>Show after</span><div class="seg dl" id="segDelay"><button data-d="3">3 s</button><button data-d="5">5 s</button><button data-d="10">10 s</button></div></div>
   <p class="note">In Solitaire, FreeCell and Spider, highlights every card with a move that makes progress. In Dominoes, highlights the tile the computer would play. Shows after you stop playing for that long.</p>
+  <h3>Daily playlist</h3>
+  <button class="wide" id="sPl">Edit daily playlist</button>
   <h3>Record</h3>
   <button class="wide" id="sList">Completed games</button>
   <button class="wide" id="sBack">Back up progress</button>
@@ -321,13 +323,13 @@ details.tall{margin-top:18px}details.tall summary{cursor:pointer;font:600 15px B
 const SU=['♠','♥','♦','♣'].map(s=>s+'︎'),RK=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 const red=s=>s==1||s==2,top=p=>p[p.length-1],$=id=>document.getElementById(id);
 const board=$('board'),els=[],P=[],KEY='solitaire2';
-const NAMES={k1:'Solitaire · Draw 1',k3:'Solitaire · Draw 3',fc:'FreeCell',sp1:'Spider · 1 suit',sp2:'Spider · 2 suits',sp4:'Spider · 4 suits',m1:'Minesweeper · Beginner',m2:'Minesweeper · Intermediate',m3:'Minesweeper · Expert',n5:'Nonogram · 5×5',n10:'Nonogram · 10×10',n15:'Nonogram · 15×15',hh:'Hearts',do2:'Dominoes · Draw',do5:'Dominoes · All Fives',dp2:'Dominoes · Partners Block',dp5:'Dominoes · Partners All Fives',w7:'Word wheel · 7 letters',w8:'Word wheel · 8 letters',w9:'Word wheel · 9 letters'};
+const NAMES={k1:'Solitaire · Draw 1',k3:'Solitaire · Draw 3',fc:'FreeCell',sp1:'Spider · 1 suit',sp2:'Spider · 2 suits',sp4:'Spider · 4 suits',m1:'Minesweeper · Beginner',m2:'Minesweeper · Intermediate',m3:'Minesweeper · Expert',n5:'Nonogram · 5×5',n10:'Nonogram · 10×10',n15:'Nonogram · 15×15',hh:'Hearts · To 100',h4:'Hearts · 4 hands',do2:'Dominoes · Draw',do5:'Dominoes · All Fives',dp2:'Dominoes · Partners Block',dp5:'Dominoes · Partners All Fives',w7:'Word wheel · 7 letters',w8:'Word wheel · 8 letters',w9:'Word wheel · 9 letters'};
 const LV={m1:{w:9,h:9,n:10},m2:{w:16,h:16,n:40},m3:{w:16,h:30,n:99}};
 const MODES=Object.keys(NAMES);
 const EARLIER=''; // FreeCell games completed elsewhere (none in the shared copy)
 let D={set:{mode:'k1',hints:false,delay:5},saves:{},wins:{},done:'',at:0};
 let done=new Set(),slots=[],S,S0,hist=[],moves=0,secs=0,won=false,timer=null,fin=null,drag=null,L={},hintT=null,touched=false;
-const isFC=()=>S.mode=='fc',isSP=()=>S.mode[0]=='s',isK=()=>S.mode[0]=='k',isMS=()=>S.mode[0]=='m',isNG=()=>S.mode[0]=='n',isHH=()=>S.mode=='hh',isDO=()=>S.mode[0]=='d',isWD=()=>S.mode[0]=='w',isSol=()=>isK()||isFC()||isSP();
+const isFC=()=>S.mode=='fc',isSP=()=>S.mode[0]=='s',isK=()=>S.mode[0]=='k',isMS=()=>S.mode[0]=='m',isNG=()=>S.mode[0]=='n',isHH=()=>S.mode[0]=='h',isDO=()=>S.mode[0]=='d',isWD=()=>S.mode[0]=='w',isSol=()=>isK()||isFC()||isSP();
 /* compact saved positions: one character per card, so the whole undo history fits in the save */
 const encC=c=>String.fromCharCode(256+((c.id*2+(c.up?1:0))*4+c.s)),decC=ch=>{const v=ch.charCodeAt(0)-256,id=v>>3;return{id,s:v&3,r:id%13+1,up:!!(v>>2&1)}};
 const encS=st=>JSON.stringify(st,(k,v)=>Array.isArray(v)&&(!v.length||(v[0]&&v[0].id!==undefined))?'~'+v.map(encC).join(''):v);
@@ -447,7 +449,7 @@ function ui0(){
   const B=(id,show,txt,pressed)=>{const b=$(id);b.hidden=!show;if(txt!=null)b.textContent=txt;if(pressed==null)b.removeAttribute('aria-pressed');else b.setAttribute('aria-pressed',!!pressed)};
   $('bUndo').hidden=isMS()||isHH()||isDO()||isWD();$('bFin').hidden=true;B('bAlt',false);B('bHint',true,'Hint');
   if(isDO()){$('ttl').textContent=NAMES[S.mode];$('stat').textContent=dN()==4?`Us ${S.scores[0]} · Them ${S.scores[1]}`:`You ${S.scores[0]} · Computer ${S.scores[1]}`;return}
-  if(isHH()){$('ttl').textContent='Hearts';$('stat').textContent=`Hand ${S.handNo+1} · ${fmt(secs)}`;return}
+  if(isHH()){$('ttl').textContent=NAMES[S.mode];$('stat').textContent=`Hand ${S.handNo+1}${S.mode=='h4'?' of 4':''} · ${fmt(secs)}`;return}
   if(isWD()){$('ttl').textContent=NAMES[S.mode]+(S.num?' #'+S.num:'');$('stat').textContent=S.targets?`${S.found.length} of ${S.targets.length} · ${fmt(secs)}`:'';B('bAlt',true,'Shuffle');return}
   if(isNG()){
     $('ttl').textContent=NAMES[S.mode];$('stat').textContent=`#${S.num} · ${fmt(secs)}`;$('bUndo').disabled=!hist.length||won;
@@ -695,7 +697,7 @@ function nextFC(n){for(let i=1;i<=32000;i++){const x=(n+i-1)%32000+1;if(!done.ha
 function newGame(mode,num,seq){
   mode=mode||S.mode;
   if(mode=='fc'&&!num&&S.mode=='fc'&&S.seq&&won){num=nextFC(S.num);seq=true}
-  start(mode=='fc'?dealFreeCell(num||pickFC()):mode[0]=='s'?dealSpider(mode):mode[0]=='m'?blankMS(mode):mode[0]=='n'?ngNew(mode,num):mode=='hh'?hhNew():mode[0]=='d'?dNew(mode):mode[0]=='w'?wNew(mode,num):dealKlondike(mode),true);
+  start(mode=='fc'?dealFreeCell(num||pickFC()):mode[0]=='s'?dealSpider(mode):mode[0]=='m'?blankMS(mode):mode[0]=='n'?ngNew(mode,num):mode[0]=='h'?hhNew(undefined,mode):mode[0]=='d'?dNew(mode):mode[0]=='w'?wNew(mode,num):dealKlondike(mode),true);
   if(seq){S.seq=true;S0=encS(S);save()}
 }
 function resume(mode,daily){
@@ -802,7 +804,7 @@ $('segDelay').onclick=e=>{const b=e.target.closest('button');if(!b)return;D.set.
 $('sList').onclick=()=>{
   $('fcCount').textContent=done.size.toLocaleString()+' of 32,000';
   const r=$('rng');r.textContent=done.size?ranges(done):'None yet. Win a FreeCell game and its number shows up here.';r.classList.toggle('empty',!done.size);
-  $('wins').innerHTML=MODES.filter(m=>m!='fc').map(m=>`<div class="stat"><span>${NAMES[m]}${/^[mnw]/.test(m)&&D.best&&D.best[m]?' · best '+fmt(D.best[m]):''}</span><b>${(m=='hh'||m[0]=='d')?(D.wins[m]||0)+' of '+((D.played&&D.played[m])||0):D.wins[m]||0}</b></div>`).join('');
+  $('wins').innerHTML=MODES.filter(m=>m!='fc').map(m=>`<div class="stat"><span>${NAMES[m]}${/^[mnw]/.test(m)&&D.best&&D.best[m]?' · best '+fmt(D.best[m]):''}</span><b>${(m[0]=='h'||m[0]=='d')?(D.wins[m]||0)+' of '+((D.played&&D.played[m])||0):D.wins[m]||0}</b></div>`).join('');
   $('ngList').innerHTML=[...Object.keys(ngDone),...Object.keys(wDone)].map(m=>{const st=(m[0]=='w'?wDone:ngDone)[m];return `<h3>${NAMES[m]} puzzles solved</h3><div class="nums${st.size?'':' empty'}">${st.size?ranges(st):'None yet.'}</div>`}).join('');
   $('list').hidden=false;
 };
@@ -845,7 +847,7 @@ function hhDeal(st){
   st.phase=st.handNo%4==3?'play':'pass';if(st.phase=='play')hhLead(st);
 }
 function hhLead(st){st.leader=st.turn=st.hands.findIndex(h=>h.some(c=>c.s==3&&c.r==2))}
-function hhNew(seed){const st={mode:'hh',handNo:0,scores:[0,0,0,0],seed};hhDeal(st);return st}
+function hhNew(seed,mode){const st={mode:mode||'hh',handNo:0,scores:[0,0,0,0],seed};hhDeal(st);return st}
 function hhLegal(p){
   const h=S.hands[p],t=S.trick;
   if(!t.length){
@@ -926,8 +928,8 @@ function hhCollect(){
 function hhEndHand(){
   const moon=S.taken.indexOf(26),add=moon>=0?S.taken.map((v,i)=>i==moon?0:26):S.taken.slice();
   S.last=add;S.moon=moon;S.scores=S.scores.map((v,i)=>v+add[i]);
-  const over=Math.max(...S.scores)>=100;S.phase=over?'over':'done';
-  if(over){won=true;stopTimer();D.played=D.played||{};D.played.hh=(D.played.hh||0)+1;if(S.scores[0]==Math.min(...S.scores))D.wins.hh=(D.wins.hh||0)+1}
+  const over=S.mode=='h4'?S.handNo>=3:Math.max(...S.scores)>=100;S.phase=over?'over':'done';
+  if(over){won=true;stopTimer();D.played=D.played||{};D.played[S.mode]=(D.played[S.mode]||0)+1;if(S.scores[0]==Math.min(...S.scores))D.wins[S.mode]=(D.wins[S.mode]||0)+1}
   render();save();
   if(over&&S.scores[0]==Math.min(...S.scores))celebrate('confetti',hhShowEnd);else hhLater(hhShowEnd,700);
 }
@@ -938,7 +940,7 @@ function hhShowEnd(){
   $('wttl').textContent=over?(S.scores[0]==lo?'You win!':SEAT[S.scores.indexOf(lo)]+' wins'):`Hand ${S.handNo+1} done`;
   $('wtxt').innerHTML=(S.moon>=0?`<p><b>${SEAT[S.moon]} shot the moon!</b> Everyone else takes 26.</p>`:'')+
     '<table class="sc"><tr><th></th><th>This hand</th><th>Total</th></tr>'+SEAT.map((n,i)=>`<tr${i==0?' class="me"':''}><td>${n}</td><td>${S.last[i]}</td><td>${S.scores[i]}</td></tr>`).join('')+'</table>'+
-    (over?`<p>Lowest score wins. Games won: ${D.wins.hh||0} of ${D.played.hh}.</p>`:'<p>The game ends when someone reaches 100.</p>');
+    (over?`<p>Lowest score wins. Games won: ${D.wins[S.mode]||0} of ${D.played[S.mode]}.</p>`:S.mode=='h4'?`<p>${3-S.handNo} hand${S.handNo==2?'':'s'} left. Lowest score after 4 hands wins.</p>`:'<p>The game ends when someone reaches 100.</p>');
   $('bAgain').textContent=over?'New game':'Next hand';$('bRetry').hidden=true;$('win').hidden=false;
 }
 function hhNextHand(){S.handNo++;hhDeal(S);$('win').hidden=true;paintFaces();render();save();hhKick()}
@@ -1533,7 +1535,7 @@ function msDaily(mode,rnd){ // fixed mines, and everyone starts from the same op
 function makeDaily(mode){
   const t=today(),seed=hstr(t+'|'+mode),rnd=prng(seed),dn=dayNum(t);
   const st=mode=='fc'?dealFreeCell(1+seed%32000):mode[0]=='k'?dealKlondike(mode,rnd):mode[0]=='s'?dealSpider(mode,rnd):mode[0]=='m'?msDaily(mode,rnd):
-    mode[0]=='n'?ngNew(mode,1000000+dn):mode[0]=='w'?wNew(mode,1000000+dn):mode=='hh'?hhNew(seed):dNew(mode,seed);
+    mode[0]=='n'?ngNew(mode,1000000+dn):mode[0]=='w'?wNew(mode,1000000+dn):mode[0]=='h'?hhNew(seed,mode):dNew(mode,seed);
   st.daily=t;return st;
 }
 function playDaily(mode){
@@ -1613,8 +1615,8 @@ function openToday(){
   const row=(m,i)=>`<div class="trow${res[m]?' done':''}">${i!=null?`<span class="tn">${i+1}</span>`:''}<div class="tt"><b>${NAMES[m]}</b><small>${st(m)}</small></div><button data-p="${m}">${res[m]?'Result':'Play'}</button></div>`;
   const next=pl.find(m=>!res[m]);
   let h=`<div class="fh"><h2>Today</h2><button class="sm" data-t="close">Close</button></div><p class="tdate">${dateLabel(today_)}</p><h3>Your daily playlist</h3>`;
-  if(!pl.length)h+=`<div class="pnow"><div>Pick the daily games you want to play each day, in order.</div><div class="pbtns"><button data-t="edit">Build playlist</button></div></div>`;
-  else h+=`<p class="tdate" style="margin:0 0 6px">${pl.filter(m=>res[m]).length} of ${pl.length} done${pl.length>3&&pl.some(m=>!res[m])?' · showing the next 3':''}</p><div class="tlist">${pl.map((m,i)=>[m,i]).filter(([m])=>!res[m]).slice(0,3).map(([m,i])=>row(m,i)).join('')}</div><div class="pbtns" style="margin-top:10px">${next?`<button data-p="${next}">Play next: ${NAMES[next]}</button>`:'<button data-t="sharepl">Share playlist results</button>'}<button data-t="edit">Edit playlist</button></div>`;
+  if(!pl.length)h+=`<div class="pnow"><div>Pick the daily games you want to play each day, in order, in Settings under Daily playlist.</div></div>`;
+  else h+=`<p class="tdate" style="margin:0 0 6px">${pl.filter(m=>res[m]).length} of ${pl.length} done${pl.length>3&&pl.some(m=>!res[m])?' · showing the next 3':''}</p><div class="tlist">${pl.map((m,i)=>[m,i]).filter(([m])=>!res[m]).slice(0,3).map(([m,i])=>row(m,i)).join('')}</div><div class="pbtns" style="margin-top:10px">${next?`<button data-p="${next}">Play next: ${NAMES[next]}</button>`:'<button data-t="sharepl">Share playlist results</button>'}</div>`;
   const ip=Object.keys(D.saves).filter(k=>NAMES[k]&&inProg(k)).sort((a,b)=>(D.saves[b].t||0)-(D.saves[a].t||0)).slice(0,3);
   if(ip.length)h+=`<h3>Pick up where you left off</h3><div class="tlist">${ip.map(k=>`<div class="trow"><div class="tt"><b>${NAMES[k]}${k=='fc'?' #'+D.saves[k].S.num:''}</b><small>In progress</small></div><button data-c="${k}">Continue</button></div>`).join('')}</div>`;
   h+=`<div class="pbtns" style="margin-top:16px"><button data-t="games">All games</button></div>`;
@@ -1634,7 +1636,7 @@ $('today').addEventListener('click',e=>{
   if(d.t=='close'){$('today').hidden=true;return scheduleHint()}
   if(d.t=='games'){$('today').hidden=true;return openPicker()}
   if(d.t=='edit')return openPlEdit();
-  if(d.t=='done'){save();return openToday()}
+  if(d.t=='done'){save();$('today').hidden=true;return $('bSet').onclick()}
   if(d.t=='sharepl')return shareText(dpText('pl'));
   if(d.p)return playDaily(d.p);
   if(d.c){$('today').hidden=true;touched=true;save(false);resume(d.c,false);return save()}
@@ -1657,6 +1659,7 @@ $('sRest').onclick=()=>{
   const x=$('bkX');x.value='';x.readOnly=false;$('bkGo').textContent='Restore';$('bk').hidden=false;
 };
 $('bkClose').onclick=()=>$('bk').hidden=true;
+$('sPl').onclick=()=>{$('sheet').hidden=true;openPlEdit();$('today').hidden=false;$('today').scrollTop=0};
 $('bkGo').onclick=()=>{
   if(bkMode=='back')return shareText($('bkX').value);
   const t=$('bkX').value.trim().replace(/^GAMES-BACKUP:/,'');
@@ -1697,7 +1700,7 @@ const FAM=[
   {cat:'Puzzles',name:'Minesweeper',icon:'ms',modes:[['m1','Beginner'],['m2','Intermediate'],['m3','Expert']]},
   {cat:'Puzzles',name:'Nonogram',icon:'ng',modes:[['n5','5×5'],['n10','10×10'],['n15','15×15']]},
   {cat:'Words',name:'Word wheel',icon:'ww',modes:[['w7','7 letters'],['w8','8 letters'],['w9','9 letters']]},
-  {cat:'Against the computer',name:'Hearts',icon:'hh',modes:[['hh','Play']]},
+  {cat:'Against the computer',name:'Hearts',icon:'hh',modes:[['hh','To 100'],['h4','4 hands']]},
   {cat:'Against the computer',name:'Dominoes',icon:'do',modes:[['do2','Draw'],['do5','All Fives'],['dp2','Partners Block'],['dp5','Partners All Fives']]}
 ];
 function inProg(m){
@@ -1705,7 +1708,7 @@ function inProg(m){
   if(m[0]=='m')return !!x.placed&&!x.over;
   if(m[0]=='n')return /[12]/.test(x.cur||'');
   if(m[0]=='w')return (x.found||[]).length>0;
-  if(m=='hh')return x.phase!='over'&&(x.handNo>0||x.trickNo>0);
+  if(m[0]=='h')return x.phase!='over'&&(x.handNo>0||x.trickNo>0);
   if(m[0]=='d')return x.phase!='over'&&(x.round>1||!!x.c);
   return (g.moves||0)>0;
 }
@@ -2101,6 +2104,8 @@ function onceResetWW(){D.once=D.once||{};if(D.once.wr)return;D.once.wr=1;resetWW
   if(D.daily&&D.daily.res)for(const k of Object.keys(D.daily.res))if(k[0]=='w')delete D.daily.res[k];
   for(const k of Object.keys(HM))if(k[0]=='w')delete HM[k];}
 onceClearOther();onceResetWW();
+// default daily playlist, set once (an emptied playlist stays empty)
+if(!D.once||!D.once.pl){D.once=D.once||{};D.once.pl=1;D.set.playlist=['fc','dp5','sp1','n5','h4','w7','k3','m1']}
 S=blank(D.set.mode);
 resumeCurrent();
 booting=false;
