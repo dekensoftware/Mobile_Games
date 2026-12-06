@@ -250,7 +250,10 @@ button:disabled{opacity:.4}
 #wg{flex:1;display:flex;flex-direction:column;min-height:0;touch-action:manipulation}
 #wg[hidden]{display:none}
 #wgb{flex:1;min-height:0;overflow:auto;padding:8px 8px 6px;touch-action:pan-y;display:grid;gap:var(--gg,10px);justify-content:center;align-content:start}
-.wgB{display:flex;flex-direction:column;gap:var(--tg,3px);padding:3px;border-radius:8px}
+.wgB{display:flex;flex-direction:column;gap:var(--tg,3px);padding:3px;border-radius:8px;position:relative}
+.wgDn{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,auto);justify-content:space-between;gap:9px var(--gg,10px);padding:5px 0 0 5px}
+#wgb{align-items:start}
+.wgN{position:absolute;top:-6px;left:-6px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#14301f;box-shadow:0 0 0 1.5px #2a8a55;font:700 11px/18px Barlow,sans-serif;text-align:center;z-index:1}
 .wgB.ok{background:rgba(42,138,85,.22)}.wgB.miss{background:rgba(168,50,58,.25)}
 .wgR{display:flex;gap:var(--tg,3px)}
 .wgR.bad{animation:sh .3s}
@@ -2170,11 +2173,11 @@ function wgBuild(){
     k.innerHTML=['qwertyuiop','asdfghjkl','+zxcvbnm-'].map(r=>`<div class="wgkr">${[...r].map(c=>c=='+'?'<button class="wide" data-k="enter">Enter</button>':c=='-'?'<button class="wide" data-k="back" aria-label="Delete">⌫</button>':`<button data-k="${c}">${c}</button>`).join('')}</div>`).join('');
   }
   if(!S.ans)return;
-  const b=$('wgb'),N=S.ans.length,cols=N==1?1:N==4?2:4,W=b.clientWidth-16,H=b.clientHeight-12;
-  const tg=N==16?2:3,gg=N==1?0:N==4?10:6;
+  const b=$('wgb'),N=S.ans.length,cols=N==1?1:2,W=b.clientWidth-16,H=b.clientHeight-12;
+  const tg=3,gg=N==1?0:10;
   let t=Math.floor((W-gg*(cols-1)-cols*(6+4*tg))/(5*cols));
   if(N==1)t=Math.min(t,Math.floor((H-6-5*tg)/6));
-  t=Math.max(14,Math.min(t,N==1?64:N==4?40:26));
+  t=Math.max(14,Math.min(t,N==1?64:40));
   b.style.setProperty('--t',t+'px');b.style.setProperty('--tg',tg+'px');b.style.setProperty('--gg',gg+'px');
   b.style.gridTemplateColumns=`repeat(${cols},auto)`;
 }
@@ -2183,7 +2186,10 @@ function wgRender(){
   if(!S.ans){b.innerHTML=`<div class="wmsg">${S.loadFail?'The word list couldn’t be loaded. Check your connection and open the game again.':'Loading words…'}</div>`;$('wgmsg').textContent='';wgKeys();return}
   const {max}=WGN[S.mode],sv=wgSolved(),G=S.guesses,over=won||S.over,N=S.ans.length;
   const tile=(ch,cls,d)=>`<div class="wgT ${cls}"${d!=null?` style="animation-delay:${d}ms"`:''}>${ch||''}</div>`;
-  b.innerHTML=S.ans.map((a,bi)=>{
+  // with several words, solved boards move to the top in the order they were solved, folded to the answer row
+  const order=S.ans.map((a,i)=>i);if(N>1)order.sort((x,y)=>(sv[x]<0?99:sv[x])-(sv[y]<0?99:sv[y])||x-y);
+  const fold=order.filter(bi=>N>1&&sv[bi]>=0);
+  b.innerHTML=(fold.length?`<div class="wgDn">${fold.map(bi=>{const fl=sv[bi]==wgAnim;return `<div class="wgB ok"><span class="wgN">${sv[bi]+1}</span><div class="wgR">${[...S.ans[bi]].map((ch,i)=>tile(ch,'c'+(fl?' flip':''),fl?i*90:null)).join('')}</div></div>`}).join('')}</div>`:'')+order.filter(bi=>!fold.includes(bi)).map(bi=>{const a=S.ans[bi];
     const end=sv[bi]>=0?sv[bi]+1:G.length;let h='';
     for(let r=0;r<end;r++){const ev=wgEval(G[r],a),fl=r==wgAnim;h+=`<div class="wgR">${[...G[r]].map((ch,i)=>tile(ch,['a','p','c'][ev[i]]+(fl?' flip':''),fl?i*90:null)).join('')}</div>`}
     if(sv[bi]<0){
@@ -2209,7 +2215,8 @@ function wgKeys(){ // color the keyboard from what the guesses have shown
     if(S.ans.length==1){S.guesses.forEach(g=>wgEval(g,S.ans[0]).forEach((v,i)=>{st[g[i]]=Math.max(st[g[i]]??-1,v)}))}
     else used.forEach(ch=>{st[ch]=open.some(a=>a.includes(ch))?-1:0;if(st[ch]==-1&&open.length==1){S.guesses.forEach(g=>wgEval(g,open[0]).forEach((v,i)=>{if(g[i]==ch)st[ch]=Math.max(st[ch],v)}))}});
   }
-  const q4=S.ans&&S.ans.length==4?S.ans.map((a,i)=>{const o={},solved=wgSolved()[i]>=0;S.guesses.forEach(g=>wgEval(g,a).forEach((v,j)=>{o[g[j]]=Math.max(o[g[j]]??-1,v)}));return{o,solved}}):null;
+  // key corners match the unsolved boards as laid out on screen (solved ones fold away to the top)
+  const q4=S.ans&&S.ans.length==4?[0,1,2,3].map(i=>{const a=S.ans.filter((x,k)=>wgSolved()[k]<0)[i];if(!a)return{o:{},solved:true};const o={};S.guesses.forEach(g=>wgEval(g,a).forEach((v,j)=>{o[g[j]]=Math.max(o[g[j]]??-1,v)}));return{o,solved:false}}):null;
   const COL=['rgba(0,0,0,.35)','#c49a1a','#2a8a55'],POS=['0 0','100% 0','0 100%','100% 100%'];
   k.querySelectorAll('button[data-k]').forEach(e=>{
     const ch=e.dataset.k,v=st[ch];e.classList.toggle('a',v===0);e.classList.toggle('p',v===1&&!q4);e.classList.toggle('c',v===2&&!q4);
