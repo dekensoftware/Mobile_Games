@@ -2081,7 +2081,7 @@ function wCheck(w){
     if(S.found.length>=S.targets.length)return wWin();
     save();return;
   }
-  // a real word that isn't on the list reveals a letter: same length first, then shorter, then any
+  // a real word that isn't on the list reveals a letter: same length first, then shorter (never a longer word)
   S.bonus.push(w);
   wSay('bonus',wReveal(w.length)?'Good word, not in this puzzle · free letter':'Good word, not in this puzzle');
   render();save();
@@ -2102,7 +2102,7 @@ function wSlots(){ // the puzzle's words grouped by length: the ones found, then
 }
 function wShown(w){const r=S.reveal[w];return Array.isArray(r)?r:[...Array(r||0).keys()]} // letter positions showing (older saves kept a count from the left)
 function wReveal(len){ // show one more letter, always leaving one hidden. A bonus word (len given) shows a random letter in a word of that length, else the next shorter; a hint fills in the shortest word from the left
-  const left=S.targets.filter(w=>!S.found.includes(w)&&wShown(w).length<w.length-1);
+  const left=S.targets.filter(w=>!S.found.includes(w)&&wShown(w).length<w.length-1&&(!len||w.length<=len)); // a bonus word only helps with words no longer than itself
   if(!left.length)return false;
   let w,i;
   if(len){
