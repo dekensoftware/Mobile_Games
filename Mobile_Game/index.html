@@ -287,6 +287,9 @@ details.tall{margin-top:18px}details.tall summary{cursor:pointer;font:600 15px B
   <button class="wide" id="sList">Completed games</button>
   <button class="wide" id="sBack">Back up progress</button>
   <button class="wide" id="sRest">Restore from a backup</button>
+  <h3>App</h3>
+  <button class="wide" id="sReload">Reload the game</button>
+  <p class="note">Gets the newest version and starts the page fresh. Your games and records are kept.</p>
 </div></div>
 
 <div id="list" class="sheet" hidden><div class="sh" role="dialog" aria-label="Completed games">
@@ -1669,13 +1672,20 @@ $('bkGo').onclick=()=>{
 };
 
 /* ---------- Home Screen app: works offline, and offers updates instead of switching mid-game ---------- */
+async function hardReload(){ // newest files from the server, keeping saved games (they live apart from these caches)
+  try{save(false)}catch(e){}
+  try{if(navigator.serviceWorker){const regs=await navigator.serviceWorker.getRegistrations();await Promise.all(regs.map(r=>r.update().catch(()=>{})));regs.forEach(r=>{if(r.waiting)r.waiting.postMessage('skip')})}}catch(e){}
+  try{if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
+  location.reload();
+}
+$('sReload').onclick=()=>{$('sReload').textContent='Reloading…';hardReload()};
 try{
   if('serviceWorker' in navigator&&location.protocol=='https:'&&window.top===window){
     navigator.serviceWorker.register('sw.js').then(reg=>{
       const show=()=>{$('upd').hidden=false};
       if(reg.waiting&&navigator.serviceWorker.controller)show();
       reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state=='installed'&&navigator.serviceWorker.controller)show()})});
-      $('upd').onclick=()=>{save(false);if(reg.waiting)reg.waiting.postMessage('skip');else location.reload()};
+      $('upd').onclick=()=>{save(false);$('upd').textContent='Updating…';if(reg.waiting)reg.waiting.postMessage('skip');setTimeout(hardReload,2500)};
       let reloading=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;save(false);location.reload()});
       setInterval(()=>reg.update().catch(()=>{}),30*60*1000);
     }).catch(()=>{});
