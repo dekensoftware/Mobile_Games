@@ -390,7 +390,7 @@ details.tall{margin-top:18px}details.tall summary{cursor:pointer;font:600 15px B
 const SU=['♠','♥','♦','♣'].map(s=>s+'︎'),RK=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 const red=s=>s==1||s==2,top=p=>p[p.length-1],$=id=>document.getElementById(id);
 const board=$('board'),els=[],P=[],KEY='solitaire2';
-const NAMES={k1:'Solitaire · Draw 1',k3:'Solitaire · Draw 3',fc:'FreeCell',sp1:'Spider · 1 suit',sp2:'Spider · 2 suits',sp4:'Spider · 4 suits',m1:'Minesweeper · Beginner',m2:'Minesweeper · Intermediate',m3:'Minesweeper · Expert',n5:'Nonogram · 5×5',n10:'Nonogram · 10×10',n15:'Nonogram · 15×15',hh:'Hearts · To 100',h4:'Hearts · 4 hands',do2:'Dominoes · Draw',do5:'Dominoes · All Fives',dp2:'Dominoes · Partners Block',dp5:'Dominoes · Partners All Fives',w7:'Word wheel · 7 letters',w8:'Word wheel · 8 letters',w9:'Word wheel · 9 letters',g1:'Word guess · 1 word',g4:'Word guess · 4 words',g16:'Word guess · 16 words'};
+const NAMES={k1:'Solitaire · Draw 1',k3:'Solitaire · Draw 3',fc:'FreeCell',sp1:'Spider · 1 suit',sp2:'Spider · 2 suits',sp4:'Spider · 4 suits',m1:'Minesweeper · Beginner',m2:'Minesweeper · Intermediate',m3:'Minesweeper · Expert',n5:'Nonogram · 5×5',n10:'Nonogram · 10×10',n15:'Nonogram · 15×15',hh:'Hearts · To 100',h4:'Hearts · 4 hands',do2:'Dominoes · Draw',do5:'Dominoes · All Fives',dp2:'Dominoes · Partners Block',dp5:'Dominoes · Partners All Fives',w7:'Word wheel · 7 letters',w8:'Word wheel · 8 letters',w9:'Word wheel · 9 letters',w7f:'Word wheel · 7 · any letters',w8f:'Word wheel · 8 · any letters',w9f:'Word wheel · 9 · any letters',g1:'Word guess · 1 word',g4:'Word guess · 4 words',g16:'Word guess · 16 words'};
 const LV={m1:{w:9,h:9,n:10},m2:{w:16,h:16,n:40},m3:{w:16,h:30,n:99}};
 const MODES=Object.keys(NAMES);
 const EARLIER=''; // FreeCell games completed elsewhere (none in the shared copy)
@@ -512,14 +512,14 @@ function render(){
   ui();scheduleHint();
 }
 function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
-function ui(){ui0();if(S&&S.daily){$('ttl').textContent='Daily · '+(isFC()?'FreeCell #'+S.num:isWG()?'Word guess':NAMES[S.mode]);$('bHint').hidden=true}}
+function ui(){ui0();if(S&&S.daily){$('ttl').textContent='Daily · '+(isFC()?'FreeCell #'+S.num:isWG()?'Word guess':isWD()?'Word wheel '+WLV[S.mode].L+(wFree(S.mode)?' · any':''):NAMES[S.mode]);$('bHint').hidden=true}}
 function ui0(){
   const B=(id,show,txt,pressed)=>{const b=$(id);b.hidden=!show;if(txt!=null)b.textContent=txt;if(pressed==null)b.removeAttribute('aria-pressed');else b.setAttribute('aria-pressed',!!pressed)};
   $('bUndo').hidden=isMS()||isHH()||isDO()||isWD()||isWG();$('bFin').hidden=true;B('bAlt',false);B('bHint',true,'Hint');
   if(isDO()){$('ttl').textContent=NAMES[S.mode];$('stat').textContent=dN()==4?`Us ${S.scores[0]} · Them ${S.scores[1]}`:`You ${S.scores[0]} · Computer ${S.scores[1]}`;return}
   if(isHH()){$('ttl').textContent=NAMES[S.mode];$('stat').textContent=`Hand ${S.handNo+1}${S.mode=='h4'?' of 4':''} · ${fmt(secs)}`;return}
   if(isWG()){$('ttl').textContent='Word guess'+(S.num&&!S.daily?' #'+S.num:'');B('bHint',false);if(S.ans){const n=S.ans.length,sv=wgSolved().filter(x=>x>=0).length;$('stat').textContent=`${n>1?`${sv}/${n} found · `:''}Guess ${Math.min(S.guesses.length+(won?0:1),WGN[S.mode].max)}/${WGN[S.mode].max}`}else $('stat').textContent='';return}
-  if(isWD()){$('ttl').textContent=NAMES[S.mode]+(S.num?' #'+S.num:'');$('stat').textContent=S.targets?`${S.found.length} of ${S.targets.length} · ${fmt(secs)}`:'';B('bAlt',true,'Shuffle');return}
+  if(isWD()){$('ttl').textContent=(wFree(S.mode)?'Word wheel '+WLV[S.mode].L+' · any':NAMES[S.mode])+(S.num?' #'+S.num:'');$('stat').textContent=S.targets?`${S.found.length} of ${S.targets.length} · ${fmt(secs)}`:'';B('bAlt',true,'Shuffle');return}
   if(isNG()){
     $('ttl').textContent=NAMES[S.mode];$('stat').textContent=`#${S.num} · ${fmt(secs)}`;$('bUndo').disabled=!hist.length||won;
     B('bAlt',true,['Mode: Fill','Mode: ✕','Mode: Pick'][ngMode()]);return;
@@ -1694,7 +1694,7 @@ function dailyScore(win){ // roughly 0-1000 for a typical result; faster and cle
     const o0=S.open0||0,safe=S.g.length-S.n-o0,open=S.g.filter(v=>(v&2)&&!(v&1)).length-o0;return Math.max(0,Math.round(500*open/Math.max(1,safe)));
   }
   if(isNG())return par({n5:45,n10:240,n15:720}[S.mode]);
-  if(isWD())return par({w7:240,w8:360,w9:480}[S.mode]);
+  if(isWD())return par({7:240,8:360,9:480}[WLV[S.mode].L]);
   if(isWG())return wgScore();
   if(isHH())return Math.max(0,Math.round(1000-8*S.scores[0]+(win?150:0)));
   return Math.max(0,Math.round(500+500*(S.scores[0]-S.scores[1])/S.target));
@@ -1860,7 +1860,7 @@ const FAM=[
   {cat:'Puzzles',name:'Minesweeper',icon:'ms',modes:[['m1','Beginner'],['m2','Intermediate'],['m3','Expert']]},
   {cat:'Puzzles',name:'Nonogram',icon:'ng',modes:[['n5','5×5'],['n10','10×10'],['n15','15×15']]},
   {cat:'Words',name:'Word guess',icon:'wg',modes:[['g1','1 word'],['g4','4 words'],['g16','16 words']]},
-  {cat:'Words',name:'Word wheel',icon:'ww',modes:[['w7','7 letters'],['w8','8 letters'],['w9','9 letters']]},
+  {cat:'Words',name:'Word wheel',icon:'ww',modes:[['w7','7 · gold letter'],['w8','8 · gold letter'],['w9','9 · gold letter'],['w7f','7 · any letters'],['w8f','8 · any letters'],['w9f','9 · any letters']]},
   {cat:'Against the computer',name:'Hearts',icon:'hh',modes:[['hh','To 100'],['h4','4 hands']]},
   {cat:'Against the computer',name:'Dominoes',icon:'do',modes:[['do2','Draw'],['do5','All Fives'],['dp2','Partners Block'],['dp5','Partners All Fives']]}
 ];
@@ -1949,7 +1949,9 @@ const WLV={ // most answers allowed per word length; other real words still earn
   w7:{L:7,min:3,lo:8,cap:{3:3,4:4,5:3,6:2,7:1}},
   w8:{L:8,min:4,lo:9,cap:{4:4,5:4,6:3,7:2,8:1}},
   w9:{L:9,min:4,lo:10,cap:{4:4,5:4,6:3,7:2,8:2,9:1}}};
-const wDone={w7:new Set(),w8:new Set(),w9:new Set(),g1:new Set(),g4:new Set(),g16:new Set()};
+WLV.w7f=WLV.w7;WLV.w8f=WLV.w8;WLV.w9f=WLV.w9;
+const wFree=m=>m[m.length-1]=='f'; // 'any letters' versions: the middle letter isn't required
+const wDone={w7:new Set(),w8:new Set(),w9:new Set(),w7f:new Set(),w8f:new Set(),w9f:new Set(),g1:new Set(),g4:new Set(),g16:new Set()};
 let WALL=null,WCOM=null,WTIER=new Map(),wLoading=null,wsel=[],wtap=false,wptr=null,wNewWord='',wFlash=null;
 function wLoad(){
   if(WALL)return Promise.resolve();if(wLoading)return wLoading;
@@ -1963,13 +1965,13 @@ function wLoad(){
 const wCnt=w=>{const c={};for(const ch of w)c[ch]=(c[ch]||0)+1;return c};
 const wFits=(w,c)=>{const d={};for(const ch of w){d[ch]=(d[ch]||0)+1;if(d[ch]>(c[ch]||0))return false}return true};
 function wGen(mode,num){ // puzzle #num is always the same: a long word, one of its letters in the middle
-  const lv=WLV[mode],R_=prng(num*104729+lv.L*7919),seeds=WCOM.filter(w=>w.length==lv.L);
+  const lv=WLV[mode],fr=wFree(mode),R_=prng(num*104729+lv.L*7919+(fr?31:0)),seeds=WCOM.filter(w=>w.length==lv.L);
   for(let t=0;t<800;t++){
     const seed=seeds[Math.floor(R_()*seeds.length)],c=wCnt(seed);
     const pool=WCOM.filter(w=>w.length>=lv.min&&w.length<=lv.L&&wFits(w,c));
     const ls=Object.keys(c);for(let i=ls.length-1;i>0;i--){const j=Math.floor(R_()*(i+1));[ls[i],ls[j]]=[ls[j],ls[i]]}
     for(const ctr of ls){
-      const tg=wPick(pool.filter(w=>w.includes(ctr)),lv,R_,[seed]);
+      const tg=wPick(fr?pool:pool.filter(w=>w.includes(ctr)),lv,R_,[seed]);
       if(tg.length>=lv.lo){
         const outer=seed.split('');outer.splice(outer.indexOf(ctr),1);
         for(let i=outer.length-1;i>0;i--){const j=Math.floor(R_()*(i+1));[outer[i],outer[j]]=[outer[j],outer[i]]}
@@ -1985,8 +1987,8 @@ function wUpgrade(){ // same letters, answers rebuilt from the current list; wor
   wLoad().then(()=>{
     if(S!==st||(st.wv||0)>=WVER)return;
     const lv=WLV[st.mode],c=wCnt([...st.outer,st.center].join(''));
-    const full=WCOM.filter(w=>w.length==lv.L&&w.includes(st.center)&&wFits(w,c));
-    const tg=new Set(wPick(WCOM.filter(w=>w.length>=lv.min&&w.length<=lv.L&&w.includes(st.center)&&wFits(w,c)),lv,prng(st.num*7+1),[...st.found,...full.slice(0,1)]));
+    const fr=wFree(st.mode),full=WCOM.filter(w=>w.length==lv.L&&(fr||w.includes(st.center))&&wFits(w,c));
+    const tg=new Set(wPick(WCOM.filter(w=>w.length>=lv.min&&w.length<=lv.L&&(fr||w.includes(st.center))&&wFits(w,c)),lv,prng(st.num*7+1),[...st.found,...full.slice(0,1)]));
     st.bonus=st.bonus.filter(w=>{if(tg.has(w)){if(!st.found.includes(w))st.found.push(w);return false}return true});
     st.targets=[...tg].sort((a,b)=>a.length-b.length||(a<b?-1:1));st.wv=WVER;
     render();save();
@@ -2021,7 +2023,7 @@ function wBuild(){
   S.outer.forEach((ch,i)=>{const a=-Math.PI/2+i*2*Math.PI/k;L.wpos.push([D_/2+R*Math.cos(a),D_/2+R*Math.sin(a)])});
   L.wpos.push([D_/2,D_/2]);L.wr=r;
   [...S.outer,S.center].forEach((ch,i)=>{
-    const e=document.createElement('div'),cr=i==k?r*1.15:r;e.className='wl'+(i==k?' c':'');e.dataset.i=i;e.textContent=ch;
+    const e=document.createElement('div'),cr=i==k?r*1.15:r;e.className='wl'+(i==k&&!wFree(S.mode)?' c':'');e.dataset.i=i;e.textContent=ch;
     e.style.cssText=`width:${2*cr}px;height:${2*cr}px;left:${L.wpos[i][0]-cr}px;top:${L.wpos[i][1]-cr}px;--r:${cr}px`;
     wh.appendChild(e);
   });
@@ -2041,7 +2043,7 @@ function wRender(){
       g.found.map(w=>`<div class="ww f${w==wNewWord?' new':''}">${[...w].map(ch=>`<span>${ch}</span>`).join('')}</div>`).join('')+
       g.open.map(w=>{const rv=S.gaveUp?w.length:S.reveal[w]||0;return `<div class="ww">${[...w].map((ch,i)=>i<rv?`<span class="h">${ch}</span>`:'<span></span>').join('')}</div>`}).join('')+'</div></div>';
   }).join('')+(S.bonus.length?`<div class="wgrp"><h4>Other words you found · ${S.bonus.length}</h4><div style="font-size:14px;opacity:.85">${S.bonus.join(', ')}</div></div>`:'')+
-    `<div class="wgrp" style="opacity:.7;font-size:13px">Every word uses the gold letter and at least ${lv.min} letters.</div>`;
+    `<div class="wgrp" style="opacity:.7;font-size:13px">${wFree(S.mode)?'Use any of the letters. Every word has':'Every word uses the gold letter and has'} at least ${lv.min} letters.</div>`;
   wNewWord='';
   wDrawSel();
 }
@@ -2070,7 +2072,7 @@ function wSubmit(){
 function wCheck(w){
   const lv=WLV[S.mode];
   if(w.length<lv.min)return wSay('bad',`${lv.min}+ letters`);
-  if(!w.includes(S.center))return wSay('bad','Use the gold letter');
+  if(!wFree(S.mode)&&!w.includes(S.center))return wSay('bad','Use the gold letter');
   if(S.found.includes(w)||S.bonus.includes(w))return wSay('dup','Already found');
   if(!S.targets.includes(w)&&!(WALL&&WALL.has(w)))return wSay('bad','Not in the word list');
   touched=true;startTimer();
