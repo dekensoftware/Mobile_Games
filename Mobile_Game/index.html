@@ -436,8 +436,8 @@ function paintFaces(){
   els.forEach((e,i)=>{e.classList.toggle('gone',!seen.has(i));e.classList.remove('dim','hint')});
 }
 function layout(){
+  const ms=isMS(),ng=isNG(),wd=isWD(),wg=isWG();$('ms').hidden=!ms;$('ng').hidden=!ng;$('wd').hidden=!wd;$('wg').hidden=!wg;board.hidden=ms||ng||wd||wg;
   dz.hidden=!isDO();if(isDO())return doLayout();
-  const ms=isMS(),ng=isNG(),wd=isWD(),wg=isWG();board.hidden=ms||ng||wd||wg;$('ms').hidden=!ms;$('ng').hidden=!ng;$('wd').hidden=!wd;$('wg').hidden=!wg;
   if(wg)return wgBuild();if(ms)return msBuild();if(ng)return ngBuild();if(wd)return wBuild();if(isHH())return hhLayout();
   const n=S.tab.length,BW=board.clientWidth,BH=board.clientHeight,W=Math.min(BW,n*92),g=Math.max(3,Math.round(W*.013));
   let cw=Math.floor((W-g*(n+1))/n);cw=Math.max(22,Math.min(cw,Math.floor(BH/(1.42*4.2))));
