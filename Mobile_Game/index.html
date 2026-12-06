@@ -17,6 +17,7 @@
 <meta property="og:image" content="https://dekensoftware.github.io/Mobile_Games/Mobile_Game/thumb.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script data-goatcounter="https://dekensoftware.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 
 <link rel="artifact-thumbnail" href="thumb.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -322,6 +323,7 @@ details.tall{margin-top:18px}details.tall summary{cursor:pointer;font:600 15px B
   <h3>Daily playlist</h3>
   <button class="wide" id="sPl">Edit daily playlist</button>
   <h3>Record</h3>
+  <button class="wide" id="sStats">Games finished</button>
   <button class="wide" id="sList">Completed games</button>
   <button class="wide" id="sBack">Back up progress</button>
   <button class="wide" id="sRest">Restore from a backup</button>
@@ -329,6 +331,11 @@ details.tall{margin-top:18px}details.tall summary{cursor:pointer;font:600 15px B
   <button class="wide" id="sWel">Show the welcome screen</button>
   <button class="wide" id="sReload">Reload the game</button>
   <p class="note">Gets the newest version and starts the page fresh. Your games and records are kept.</p>
+</div></div>
+
+<div id="stats" class="sheet" hidden><div class="sh" role="dialog" aria-label="Games finished">
+  <div class="shh"><h2>Games finished</h2><button class="sm" id="stBack">Back</button></div>
+  <div id="stBody"></div>
 </div></div>
 
 <div id="list" class="sheet" hidden><div class="sh" role="dialog" aria-label="Completed games">
@@ -664,6 +671,7 @@ let booting=true,cloud=null,cloudBase=null,cloudBusy=false,cloudDirty=false,clou
 const HM={},histDirty=new Set(),histKey=m=>KEY+'-h-'+m;
 function save(changed=true){
   if(!S)return;
+  if((won||(isMS()&&S.over))&&!S.fin&&(S.mode[0]!='m'||S.placed))gameFinished();
   const key=SK(S);D.set.mode=S.mode;D.set.daily=!!S.daily;
   D.saves[key]={S,S0,moves,secs,won,t:Date.now()};D.done=ranges(done);D.ngDone={};for(const m in ngDone)D.ngDone[m]=ranges(ngDone[m]);D.wDone={};for(const m in wDone)D.wDone[m]=ranges(wDone[m]);
   if(changed&&!isMS()&&!isHH()&&!isDO()&&!isWD()&&!isWG()){HM[key]={key:S0,moves,h:hist};try{localStorage.setItem(histKey(key),JSON.stringify(HM[key]))}catch(e){}}
@@ -862,6 +870,7 @@ $('addGo').onclick=()=>{
   const n=mergeDone(v);touched=true;save();$('addNums').value='';showList();toast(n?`Marked ${n} more game${n==1?'':'s'} completed`:'Those were already marked');
 };
 $('lBack').onclick=()=>$('list').hidden=true;
+$('sStats').onclick=()=>openStats();$('stBack').onclick=()=>$('stats').hidden=true;
 $('list').addEventListener('click',e=>{if(e.target.id=='list')$('list').hidden=true});
 let relT=0;const relayout=()=>{cancelAnimationFrame(relT);relT=requestAnimationFrame(()=>{if(S){layout();render()}})};
 addEventListener('resize',relayout);
@@ -1590,6 +1599,30 @@ function playDaily(mode){
   ensureDay();
   if(D.daily.res[mode]){dpQ=[['one',mode]];dpAfter='today';return showDp()}
   $('today').hidden=true;touched=true;save(false);resume(mode,true);save();
+}
+/* games finished: counted on this phone, and sent (with no personal details) to the shared counter when online */
+function gameFinished(){
+  S.fin=1;D.fin=D.fin||{};D.fin[S.mode]=(D.fin[S.mode]||0)+1;
+  try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'finish-'+S.mode,title:NAMES[S.mode]+(S.daily?' (daily)':''),event:true})}catch(e){}
+}
+const GC='https://dekensoftware.goatcounter.com/counter/';
+async function gcCount(path){try{const r=await fetch(GC+encodeURIComponent(path)+'.json');if(r.status==404)return 0;if(!r.ok)return null;const j=await r.json();return parseInt(String(j.count).replace(/\D/g,''),10)||0}catch(e){return null}}
+function openStats(){
+  const fin=D.fin||{},mine=MODES.reduce((t,m)=>t+(fin[m]||0),0);
+  const row=(m,you,all)=>`<div class="stat"><span>${NAMES[m]}</span><b>${you}${all!=null?` <small style="opacity:.7;font-weight:500"> · ${all.toLocaleString()} all</small>`:''}</b></div>`;
+  const draw=(all,people)=>{
+    $('stBody').innerHTML=`<div class="stat"><span>Games you’ve finished</span><b>${mine.toLocaleString()}</b></div>`+
+      (all?`<div class="stat"><span>Games finished by everyone</span><b>${MODES.reduce((t,m)=>t+(all[m]||0),0).toLocaleString()}</b></div>`:'')+
+      (people!=null?`<div class="stat"><span>People who’ve played</span><b>${people.toLocaleString()}</b></div>`:'')+
+      `<h3>By game${all?' · you · everyone':''}</h3>`+MODES.filter(m=>fin[m]||(all&&all[m])).map(m=>row(m,fin[m]||0,all?all[m]||0:null)).join('')+
+      (all===null?'<p class="note">Totals for everyone show in the version on the web, when you’re online.</p>':all?'<p class="note">Everyone’s totals update every few hours. A person finishing the same game several times in one sitting counts once.</p>':'<p class="note">Loading totals for everyone…</p>');
+  };
+  draw(undefined,null);$('stats').hidden=false;
+  if(!window.goatcounter){draw(null,null);return}
+  Promise.all([gcCount('TOTAL'),...MODES.map(m=>gcCount('finish-'+m))]).then(([tot,...a])=>{
+    if(tot==null&&a.every(x=>x==null))return draw(null,null);
+    const all={};MODES.forEach((m,i)=>all[m]=a[i]||0);draw(all,tot);
+  });
 }
 function canGiveUp(){ // puzzles with an answer to show, and every solo daily
   if(won||!S)return false;
