@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Games</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b4a2c">
@@ -249,7 +249,7 @@ button:disabled{opacity:.4}
 details.tall{margin-top:18px}details.tall summary{cursor:pointer;font:600 15px Barlow,sans-serif;min-height:44px;display:flex;align-items:center;opacity:.9}
 .dpre{white-space:pre-wrap;text-align:left;background:var(--soft);color:var(--ptx);border-radius:10px;padding:10px 12px;margin:4px 0 14px;font:500 14px/1.45 Barlow,sans-serif;user-select:text;-webkit-user-select:text;max-height:45dvh;overflow:auto}
 #dpop .panel h2{color:var(--ptx)}
-#bkX{width:100%;margin:10px 0 4px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ptx);font:13px/1.4 ui-monospace,Menlo,monospace;padding:10px;resize:vertical}
+#bkX{width:100%;margin:10px 0 4px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ptx);font:16px/1.4 ui-monospace,Menlo,monospace;padding:10px;resize:vertical}
 .updbar{position:fixed;left:50%;transform:translateX(-50%);top:calc(var(--vt,0px) + env(safe-area-inset-top) + 8px);z-index:60;width:auto;padding:0 18px;background:var(--gold);color:#2a2206;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .updbar[hidden]{display:none}
 #fx{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:40;transition:opacity .4s;cursor:pointer}
@@ -1670,6 +1670,10 @@ $('bkGo').onclick=()=>{
   if(!d||!d.set||!d.saves){toast('That doesn’t look like a backup');return}
   adopt(d);D.at=Date.now();save();$('bk').hidden=true;$('sheet').hidden=true;resumeCurrent();toast('Progress restored');
 };
+
+/* ---------- keep the whole page from zooming: the games do their own pinch-zoom where it helps ---------- */
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
 
 /* ---------- Home Screen app: works offline, and offers updates instead of switching mid-game ---------- */
 async function hardReload(){ // newest files from the server, keeping saved games (they live apart from these caches)
