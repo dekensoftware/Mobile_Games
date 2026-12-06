@@ -253,6 +253,9 @@ button:disabled{opacity:.4}
 .wgB{display:flex;flex-direction:column;gap:var(--tg,3px);padding:3px;border-radius:8px;position:relative}
 .wgDn{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,auto);justify-content:space-between;gap:9px var(--gg,10px);padding:5px 0 0 5px}
 #wgb{align-items:start}
+.wgd{margin:6px 0 2px;display:grid;gap:3px;text-align:left}.wgdr{display:flex;align-items:center;gap:6px;font:600 13px Barlow,sans-serif}.wgdr span{width:18px;text-align:right}.wgdr i{font-style:normal;background:rgba(0,0,0,.35);color:#fff;border-radius:3px;padding:1px 5px;text-align:right;box-sizing:border-box;min-width:22px}.wgdr.hl i{background:#2a8a55}
+#dpD .wgdr i{background:rgba(0,0,0,.35)}#dpD .wgdr.hl i{background:#2a8a55}
+#stBody .wgdr i{background:rgba(255,255,255,.18)}#stBody .wgdr.hl i{background:#2a8a55}
 .wgN{position:absolute;top:-6px;left:-6px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#14301f;box-shadow:0 0 0 1.5px #2a8a55;font:700 11px/18px Barlow,sans-serif;text-align:center;z-index:1}
 .wgB.ok{background:rgba(42,138,85,.22)}.wgB.miss{background:rgba(168,50,58,.25)}
 .wgR{display:flex;gap:var(--tg,3px)}
@@ -371,7 +374,7 @@ details.tall{margin-top:18px}details.tall summary{cursor:pointer;font:600 15px B
 <div id="today" class="fscr" hidden><div class="fin" id="tdy"></div></div>
 <div id="welcome" class="fscr" hidden style="z-index:33"><div class="fin" id="wlc"></div></div>
 <div id="ask" class="ov" hidden style="z-index:44"><div class="panel"><h2 id="askT"></h2><div id="askX" class="wt"></div><button class="go" id="askD">Play today’s daily</button><button class="alt" id="askR">Regular game</button></div></div>
-<div id="dpop" class="ov" hidden style="z-index:45"><div class="panel"><h2 id="dpT"></h2><pre id="dpX" class="dpre"></pre><button class="go" id="dpS">Share</button><button class="alt" id="dpC">Continue</button></div></div>
+<div id="dpop" class="ov" hidden style="z-index:45"><div class="panel"><h2 id="dpT"></h2><pre id="dpX" class="dpre"></pre><div id="dpD"></div><button class="go" id="dpS">Share</button><button class="alt" id="dpC">Continue</button></div></div>
 
 <div id="bk" class="sheet" hidden style="z-index:46"><div class="sh" role="dialog" aria-label="Backup">
   <div class="shh"><h2 id="bkT">Back up</h2><button class="sm" id="bkClose">Close</button></div>
@@ -750,7 +753,7 @@ async function connectCloud(){
 document.addEventListener('visibilitychange',()=>{if(document.hidden){save(false);clearTimeout(cloudT);pushCloud()}else if(D.daily&&D.daily.date!=today()){ensureDay();save(false);openToday()}});
 
 function start(state,animate){
-  hhTok++;stopTimer();stopFin();S=state;S0=isMS()?JSON.stringify(state):encS(state);secs=0;moves=0;hist=[];won=false;$('win').hidden=true;
+  hhTok++;stopTimer();stopFin();S=state;state.w0=D.wins[state.mode]||0;S0=isMS()?JSON.stringify(state):encS(state);secs=0;moves=0;hist=[];won=false;$('win').hidden=true;
   layout();
   if(animate&&isSol()){
     const sx=isSP()?colX(9):colX(0);
@@ -1618,25 +1621,28 @@ function playDaily(mode){
 /* games finished: counted on this phone, and sent (with no personal details) to the shared counter when online */
 function gameFinished(){
   S.fin=1;D.fin=D.fin||{};D.fin[S.mode]=(D.fin[S.mode]||0)+1;
-  try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'finish-'+S.mode,title:NAMES[S.mode]+(S.daily?' (daily)':''),event:true})}catch(e){}
+  const w=S.w0!=null&&(D.wins[S.mode]||0)>S.w0;
+  try{if(window.goatcounter&&goatcounter.count){goatcounter.count({path:'finish-'+S.mode,title:NAMES[S.mode]+(S.daily?' (daily)':''),event:true});if(w)goatcounter.count({path:'won-'+S.mode,title:NAMES[S.mode]+' won',event:true})}}catch(e){}
 }
 const GC='https://dekensoftware.goatcounter.com/counter/';
 async function gcCount(path){try{const r=await fetch(GC+encodeURIComponent(path)+'.json');if(r.status==404)return 0;if(!r.ok)return null;const j=await r.json();return parseInt(String(j.count).replace(/\D/g,''),10)||0}catch(e){return null}}
 function openStats(){
-  const fin=D.fin||{},mine=MODES.reduce((t,m)=>t+(fin[m]||0),0);
-  const row=(m,you,all)=>`<div class="stat"><span>${NAMES[m]}</span><b>${you}${all!=null?` <small style="opacity:.7;font-weight:500"> · ${all.toLocaleString()} all</small>`:''}</b></div>`;
+  const fin=D.fin||{},mine=MODES.reduce((t,m)=>t+(fin[m]||0),0),won=MODES.reduce((t,m)=>t+(D.wins[m]||0),0);
+  const n=x=>(x||0).toLocaleString(),list=all=>MODES.filter(m=>fin[m]||D.wins[m]||(all&&(all.f[m]||all.w[m])));
   const draw=(all,people)=>{
-    $('stBody').innerHTML=`<div class="stat"><span>Games you’ve finished</span><b>${mine.toLocaleString()}</b></div>`+
-      (all?`<div class="stat"><span>Games finished by everyone</span><b>${MODES.reduce((t,m)=>t+(all[m]||0),0).toLocaleString()}</b></div>`:'')+
-      (people!=null?`<div class="stat"><span>People who’ve played</span><b>${people.toLocaleString()}</b></div>`:'')+
-      `<h3>By game${all?' · you · everyone':''}</h3>`+MODES.filter(m=>fin[m]||(all&&all[m])).map(m=>row(m,fin[m]||0,all?all[m]||0:null)).join('')+
-      (all===null?'<p class="note">Totals for everyone show in the version on the web, when you’re online.</p>':all?'<p class="note">Everyone’s totals update every few hours. A person finishing the same game several times in one sitting counts once.</p>':'<p class="note">Loading totals for everyone…</p>');
+    let h=`<div class="stat"><span>Games you’ve won</span><b>${n(won)}</b></div><div class="stat"><span>Games you’ve finished</span><b>${n(mine)}</b></div>`;
+    if(all)h+=`<h3>Everyone</h3><div class="stat"><span>People who’ve played</span><b>${people==null?'–':n(people)}</b></div><div class="stat"><span>Games won</span><b>${n(MODES.reduce((t,m)=>t+(all.w[m]||0),0))}</b></div><div class="stat"><span>Games finished</span><b>${n(MODES.reduce((t,m)=>t+(all.f[m]||0),0))}</b></div>`;
+    h+=`<h3>By game · won of finished</h3>`+list(all).map(m=>`<div class="stat"><span>${NAMES[m]}</span><b>You ${n(D.wins[m])} of ${n(fin[m])}${all?`<br><small style="opacity:.7;font-weight:500">Everyone ${n(all.w[m])} of ${n(all.f[m])}</small>`:''}</b></div>`).join('');
+    const wg=['g1','g4','g16'].filter(m=>D.wgDist&&D.wgDist[m]);
+    if(wg.length)h+=wg.map(m=>`<h3>${NAMES[m]} · all your games by guesses</h3>${wgDistHTML(m)}`+(D.wgDistD&&D.wgDistD[m]?`<h3>${NAMES[m]} · dailies only</h3>${wgDistHTML(m,null,true)}`:'')).join('');
+    h+=all===null?'<p class="note">Totals for everyone show in the version on the web, when you’re online.</p>':all?'<p class="note">Everyone’s totals update every few hours, and count from Dec. 6, 2026. Your own wins include games from before then.</p>':'<p class="note">Loading totals for everyone…</p>';
+    $('stBody').innerHTML=h;
   };
   draw(undefined,null);$('stats').hidden=false;
   if(!window.goatcounter){draw(null,null);return}
-  Promise.all([gcCount('TOTAL'),...MODES.map(m=>gcCount('finish-'+m))]).then(([tot,...a])=>{
-    if(tot==null&&a.every(x=>x==null))return draw(null,null);
-    const all={};MODES.forEach((m,i)=>all[m]=a[i]||0);draw(all,tot);
+  Promise.all([gcCount('TOTAL'),...MODES.map(m=>gcCount('finish-'+m)),...MODES.map(m=>gcCount('won-'+m))]).then(([tot,...a])=>{
+    if(a.every(x=>x==null))return draw(null,null);
+    const all={f:{},w:{}};MODES.forEach((m,i)=>{all.f[m]=a[i]||0;all.w[m]=a[i+MODES.length]||0});draw(all,tot);
   });
 }
 function canGiveUp(){ // puzzles with an answer to show, and every solo daily
@@ -1730,7 +1736,9 @@ function dpText(kind,m){
 function showDp(){
   const [kind,m]=dpQ[0],r=D.daily.res[m];
   $('dpT').textContent=kind=='pl'?'Playlist complete!':kind=='all'?'Every daily done!':r&&r.won?'Daily complete':'Daily over';
-  $('dpX').textContent=dpText(kind,m);$('win').hidden=true;$('dpop').hidden=false;
+  $('dpX').textContent=dpText(kind,m);
+  $('dpD').innerHTML=kind=='one'&&m[0]=='g'&&D.wgDistD&&D.wgDistD[m]?`<div style="font-weight:600;margin-top:4px">Your dailies by number of guesses</div>`+wgDistHTML(m,S.mode==m&&S.daily?S.dk:null,true):'';
+  $('win').hidden=true;$('dpop').hidden=false;
 }
 function shareText(t){
   const copy=()=>{try{navigator.clipboard.writeText(t).then(()=>toast('Copied. Paste it into a text.'),()=>toast('Press and hold the results to copy them'))}catch(e){toast('Press and hold the results to copy them')}};
@@ -2249,7 +2257,7 @@ function wgSubmit(){
   const g=S.cur;
   if(g.length<5){wgShake=true;wgRender();return wgSay('Not enough letters')}
   if(!WG5){wgSay('Checking…');return wLoad().then(()=>{wgLists();wgSubmit()})}
-  if(!WG5.has(g)&&!S.ans.includes(g)){wgShake=true;wgRender();return wgSay('Not in the word list')}
+  if(!WG5.has(g)&&!S.ans.includes(g)){wgShake=true;wgRender();wgSay('Not a valid word');setTimeout(()=>{if(S.cur==g){S.cur='';wgRender();$('wgmsg').textContent='Not a valid word'}},450);return}
   if(S.guesses.includes(g)){wgShake=true;wgRender();return wgSay('Already guessed')}
   S.guesses.push(g);S.cur='';wgAnim=S.guesses.length-1;moves=S.guesses.length;
   const sv=wgSolved(),all=sv.every(x=>x>=0),out=S.guesses.length>=WGN[S.mode].max;
@@ -2262,7 +2270,7 @@ function wgSubmit(){
 function wgFound(bi,r0){ // "Found one!" and the word glides from its board up to the found row
   clearTimeout(wgSay.t);const m=$('wgmsg');m.textContent='Found one!';m.classList.remove('found');void m.offsetWidth;m.classList.add('found');
   wgSay.t=setTimeout(()=>{m.classList.remove('found');if(isWG()&&S.ans&&!won)wgRender()},1600);
-  const b=$('wgb'),to=b.querySelector(`.wgB[data-b="${bi}"] .wgR`);if(!to||!r0||!r0.width)return;
+  if(!r0||!r0.width)return;const b=$('wgb'),to=b.querySelector(`.wgB[data-b="${bi}"] .wgR`);if(!to)return;
   b.scrollTo({top:0,behavior:'smooth'});
   const fly=document.createElement('div');fly.className='wgfly';fly.style.setProperty('--t',b.style.getPropertyValue('--t'));fly.style.setProperty('--tg',b.style.getPropertyValue('--tg'));
   fly.innerHTML=to.innerHTML.replace(/ flip/g,'').replace(/animation-delay:[^"]*/g,'');fly.style.left=r0.left+'px';fly.style.top=r0.top+'px';
@@ -2270,16 +2278,24 @@ function wgFound(bi,r0){ // "Found one!" and the word glides from its board up t
   setTimeout(()=>{const r1=to.getBoundingClientRect();fly.style.transform=`translate(${r1.left-r0.left}px,${r1.top-r0.top}px)`},b.scrollTop>0?350:30);
   setTimeout(()=>{fly.remove();to.style.visibility=''},1250);
 }
+function wgDistHTML(m,hl,daily){ // bars: how many games finished in each number of guesses (all games, or dailies only)
+  const src=daily?D.wgDistD:D.wgDist,{n,max}=WGN[m],dd=(src&&src[m])||{},ks=[];for(let k=n;k<=max;k++)ks.push(k);ks.push('X');
+  const top=Math.max(1,...ks.map(k=>dd[k]||0));
+  return `<div class="wgd">${ks.map(k=>`<div class="wgdr${k==hl?' hl':''}"><span>${k=='X'?'✕':k}</span><i style="width:${Math.max(7,100*(dd[k]||0)/top)}%">${dd[k]||0}</i></div>`).join('')}</div>`;
+}
 function wgEnd(win){
   won=true;stopTimer();S.over=1;
   D.played=D.played||{};D.played[S.mode]=(D.played[S.mode]||0)+1;
   if(win){if(!S.daily)wDone[S.mode].add(S.num);D.wins[S.mode]=(D.wins[S.mode]||0)+1}
+  const dk=win?S.guesses.length:'X';S.dk=dk;
+  for(const key of S.daily?['wgDist','wgDistD']:['wgDist']){D[key]=D[key]||{};const dd=D[key][S.mode]=D[key][S.mode]||{};dd[dk]=(dd[dk]||0)+1}
   render();save();
-  const N=S.ans.length,g=S.guesses.length,ns=wgSolved().filter(x=>x>=0).length,rec=`Won ${D.wins[S.mode]||0} of ${D.played[S.mode]}.`;
+  const N=S.ans.length,g=S.guesses.length,ns=wgSolved().filter(x=>x>=0).length,rec=`Won ${D.wins[S.mode]||0} of ${Math.max(D.played[S.mode],D.wins[S.mode]||0)}.`;
   const show=()=>{
     if(S.daily)return dailyFinish(win);
     $('wttl').textContent=win?(N==1?['Genius!','Magnificent!','Impressive!','Splendid!','Great!','Phew!'][g-1]||'Solved!':'Solved!'):'Out of guesses';
     $('wtxt').textContent=win?`Puzzle #${S.num}: ${N==1?'got it':'all '+N+' words'} in ${g} guess${g==1?'':'es'}. ${rec}`:`Puzzle #${S.num}: ${N==1?'the word was '+S.ans[0].toUpperCase():ns+' of '+N+' words found. The rest are shown in gold'}. ${rec}`;
+    $('wtxt').innerHTML+=`<div style="margin-top:10px;font-weight:600">Your games by number of guesses</div>`+wgDistHTML(S.mode,win?g:'X');
     $('bAgain').textContent='Next: puzzle #'+wgNext(S.mode);$('bRetry').hidden=true;$('win').hidden=false;
   };
   if(win)setTimeout(()=>celebrate('confetti',show),600);else setTimeout(show,900);
