@@ -2041,7 +2041,7 @@ function wRender(){
     const g=groups[len];
     return `<div class="wgrp"><h4>${len} letters · ${g.found.length} of ${g.n}</h4><div class="wws">`+
       g.found.map(w=>`<div class="ww f${w==wNewWord?' new':''}">${[...w].map(ch=>`<span>${ch}</span>`).join('')}</div>`).join('')+
-      g.open.map(w=>{const rv=S.gaveUp?w.length:S.reveal[w]||0;return `<div class="ww">${[...w].map((ch,i)=>i<rv?`<span class="h">${ch}</span>`:'<span></span>').join('')}</div>`}).join('')+'</div></div>';
+      g.open.map(w=>{const rv=wShown(w);return `<div class="ww">${[...w].map((ch,i)=>S.gaveUp||rv.includes(i)?`<span class="h">${ch}</span>`:'<span></span>').join('')}</div>`}).join('')+'</div></div>';
   }).join('')+(S.bonus.length?`<div class="wgrp"><h4>Other words you found · ${S.bonus.length}</h4><div style="font-size:14px;opacity:.85">${S.bonus.join(', ')}</div></div>`:'')+
     `<div class="wgrp" style="opacity:.7;font-size:13px">${wFree(S.mode)?'Use any of the letters. Every word has':'Every word uses the gold letter and has'} at least ${lv.min} letters.</div>`;
   wNewWord='';
@@ -2100,12 +2100,18 @@ function wSlots(){ // the puzzle's words grouped by length: the ones found, then
   const g={};S.targets.forEach(w=>{const x=g[w.length]=g[w.length]||{n:0,found:[],open:[]};x.n++;(S.found.includes(w)?x.found:x.open).push(w)});
   return g;
 }
-function wReveal(len){ // reveal the next letter of an open word; with a length, prefer that length, then shorter ones
-  const left=S.targets.filter(w=>!S.found.includes(w)&&(S.reveal[w]||0)<w.length-1);
+function wShown(w){const r=S.reveal[w];return Array.isArray(r)?r:[...Array(r||0).keys()]} // letter positions showing (older saves kept a count from the left)
+function wReveal(len){ // show one more letter, always leaving one hidden. A bonus word (len given) shows a random letter in a word of that length, else the next shorter; a hint fills in the shortest word from the left
+  const left=S.targets.filter(w=>!S.found.includes(w)&&wShown(w).length<w.length-1);
   if(!left.length)return false;
-  const rank=w=>len?(w.length==len?0:w.length<len?len-w.length:100+w.length):w.length;
-  left.sort((a,b)=>rank(a)-rank(b)||(S.reveal[b]||0)-(S.reveal[a]||0));
-  const w=left[0];S.reveal[w]=(S.reveal[w]||0)+1;return true;
+  let w,i;
+  if(len){
+    const rank=w=>w.length==len?0:w.length<len?len-w.length:100+w.length,best=Math.min(...left.map(rank)),pool=left.filter(x=>rank(x)==best);
+    w=pool[Math.floor(Math.random()*pool.length)];const sh=wShown(w),hid=[...w].map((c,k)=>k).filter(k=>!sh.includes(k));i=hid[Math.floor(Math.random()*hid.length)];
+  }else{
+    left.sort((a,b)=>a.length-b.length||wShown(b).length-wShown(a).length);w=left[0];const sh=wShown(w);i=[...w].findIndex((c,k)=>!sh.includes(k));
+  }
+  S.reveal[w]=[...wShown(w),i];return true;
 }
 function wHint(){
   if(!S.targets||won)return;
