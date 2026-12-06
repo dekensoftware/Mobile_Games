@@ -25,7 +25,7 @@
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;background:radial-gradient(120% 80% at 50% 30%,var(--felt),var(--felt2));color:#fff;font:16px/1.4 Barlow,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;position:fixed;left:0;right:0;top:var(--vt,0px);height:var(--vh,100dvh);user-select:none;-webkit-user-select:none;touch-action:manipulation}
-header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) max(14px,env(safe-area-inset-right)) 6px max(14px,env(safe-area-inset-left))}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:calc(env(safe-area-inset-top) + var(--appTop,0px) + 8px) max(14px,env(safe-area-inset-right)) 6px max(14px,env(safe-area-inset-left))}
 h1{margin:0;font:700 22px/1 "Barlow Condensed",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #stat{font-size:15px;opacity:.85;font-variant-numeric:tabular-nums;white-space:nowrap}
 #board{flex:1;position:relative;touch-action:none;overflow:hidden;isolation:isolate;z-index:0}
@@ -191,7 +191,7 @@ button:disabled{opacity:.4}
 @keyframes spop{0%{opacity:0;transform:translate(-50%,-30%) scale(.5)}14%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}26%{transform:translate(-50%,-50%) scale(1)}78%{opacity:1;transform:translate(-50%,-60%)}100%{opacity:0;transform:translate(-50%,-110%)}}
 .fscr{position:fixed;left:0;right:0;top:var(--vt,0px);height:var(--vh,100dvh);z-index:32;background:#0d3a25;overflow:auto;-webkit-overflow-scrolling:touch}
 .fscr[hidden]{display:none}
-.fin{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 24px)}
+.fin{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + var(--appTop,0px) + 14px) 14px calc(env(safe-area-inset-bottom) + 24px)}
 .fh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .fh h2{margin:0;font:700 34px/1 "Barlow Condensed",sans-serif}
 .fh .sm,.pnow button{flex:none;padding:0 16px}
@@ -775,7 +775,7 @@ board.addEventListener('pointercancel',e=>endDrag(e,true));
 const inProgress=()=>isDO()?S.phase!='over'&&(S.round>1||!!S.c):isMS()?S.placed&&!S.over:isHH()?S.phase!='over'&&(S.handNo>0||S.trickNo>0||S.trick.length>0):isNG()?!won&&/[12]/.test(S.cur):moves>0&&!won;
 function restart(){touched=true;stopFin();if(isMS()&&!S.placed)return newGame();start(decS(S0),true)}
 $('bNew').onclick=()=>openPicker();
-$('bAgain').onclick=()=>{touched=true;if(isHH()&&S.phase=='done')return hhNextHand();if(isDO()&&S.phase=='draw'){S.phase='play';$('win').hidden=true;render();save();dKick();return}if(isDO()&&S.phase=='done')return dNextRound();newGame()};
+$('bAgain').onclick=()=>{touched=true;if(S.gaveUp&&!S.daily&&(isNG()||isWD())){const dn=isNG()?ngDone[S.mode]:wDone[S.mode];let n=S.num+1;while(dn.has(n))n++;return newGame(S.mode,n)}if(isHH()&&S.phase=='done')return hhNextHand();if(isDO()&&S.phase=='draw'){S.phase='play';$('win').hidden=true;render();save();dKick();return}if(isDO()&&S.phase=='done')return dNextRound();newGame()};
 $('bRetry').onclick=()=>restart();
 $('win').addEventListener('click',e=>{if(e.target.id=='win')$('win').hidden=true});
 $('bUndo').onclick=()=>{if(!hist.length||won||isMS()||isHH()||isDO())return;if(isNG())ngHidePop();stopFin();S=decS(hist.pop());moves++;touched=true;render();save()};
@@ -1546,7 +1546,41 @@ function playDaily(mode){
   if(D.daily.res[mode]){dpQ=[['one',mode]];dpAfter='today';return showDp()}
   $('today').hidden=true;touched=true;save(false);resume(mode,true);save();
 }
+function canGiveUp(){ // puzzles with an answer to show, and every solo daily
+  if(won||!S)return false;
+  if(isNG()||isWD())return !!(S.sol||S.targets);
+  if(isMS())return !S.over;
+  return !!S.daily&&isSol();
+}
+function giveUpScore(){ // partial credit for what was done before giving up
+  if(isK()||isFC())return Math.round(500*S.found.reduce((a,p)=>a+p.length,0)/52);
+  if(isSP())return Math.round(500*S.found.filter(p=>p.length).length/8);
+  if(isNG()){let right=0,wrong=0,tot=0;[...S.sol].forEach((v,i)=>{if(v=='1'){tot++;if(S.cur[i]=='1')right++}else if(S.cur[i]=='1')wrong++});return Math.max(0,Math.round(500*(right-wrong)/Math.max(1,tot)))}
+  if(isWD())return Math.round(600*S.found.length/S.targets.length);
+  return 0;
+}
+function giveUpDetail(){
+  if(isK()||isFC())return `${S.found.reduce((a,p)=>a+p.length,0)} of 52 cards home`;
+  if(isSP())return `${S.found.filter(p=>p.length).length} of 8 runs`;
+  if(isWD())return `${S.found.length} of ${S.targets.length} words`;
+  return '';
+}
+function giveUp(){
+  if(!canGiveUp())return;
+  const daily=!!S.daily;
+  if(daily){S.gaveUp=true;S.gaveScore=isMS()?null:giveUpScore();S.gaveDetail=giveUpDetail()}
+  stopTimer();stopFin();clearHints();
+  if(isNG()){S.cur=[...S.sol].map(v=>v=='1'?'1':'2').join('');S.gaveUp=true}
+  if(isWD()){S.gaveUp=true;S.shown=S.targets.filter(w=>!S.found.includes(w))}
+  if(isMS()){S.over=1;S.gaveUp=true}
+  won=true;render();save();
+  if(daily)return dailyFinish(false);
+  $('wttl').textContent='Here’s the answer';
+  $('wtxt').textContent=isWD()?`The words you didn’t find are shown in gold.`:isMS()?'All the mines are shown.':'The finished picture is shown.';
+  $('bAgain').textContent='Next puzzle';$('bRetry').hidden=true;setTimeout(()=>$('win').hidden=false,600);
+}
 function dailyScore(win){ // roughly 0-1000 for a typical result; faster and cleaner scores higher
+  if(S.gaveUp&&S.gaveScore!=null)return S.gaveScore;
   const t=secs,par=(p)=>Math.round(2000*p/(p+t));
   if(isK())return Math.max(0,Math.round(1250-t-2*moves));
   if(isFC())return Math.max(0,Math.round(1250-t-3*moves));
@@ -1563,6 +1597,7 @@ function dailyScore(win){ // roughly 0-1000 for a typical result; faster and cle
 }
 function dailyLine(win,sc){
   const nm=NAMES[S.mode],t=fmt(secs),p=` — ${sc.toLocaleString()} pts`;
+  if(S.gaveUp)return `${isFC()?'FreeCell #'+S.num:nm}${p} · gave up${S.gaveDetail?' · '+S.gaveDetail:''}`;
   if(isFC())return `FreeCell #${S.num}${p} · won in ${t}, ${moves} moves`;
   if(isK())return `${nm}${p} · won in ${t}, ${moves} moves`;
   if(isSP())return `${nm}${p} · won in ${t}, ${moves} moves`;
@@ -1671,6 +1706,9 @@ $('bkGo').onclick=()=>{
   adopt(d);D.at=Date.now();save();$('bk').hidden=true;$('sheet').hidden=true;resumeCurrent();toast('Progress restored');
 };
 
+/* ---------- running as a Home Screen app: leave room under the status bar ---------- */
+try{if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)document.documentElement.style.setProperty('--appTop','14px')}catch(e){}
+
 /* ---------- keep the whole page from zooming: the games do their own pinch-zoom where it helps ---------- */
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
@@ -1729,7 +1767,7 @@ function inProg(m){
 function nowName(){return NAMES[S.mode]+(isFC()||isNG()||(isWD()&&S.num)?' #'+S.num:'')}
 function openPicker(){
   save(false);const cur=S.mode;
-  $('pNow').innerHTML=`<div class="pbtns" style="margin-bottom:12px"><button data-a="today" class="tbtn">Today’s dailies</button></div><div class="pnow"><div><small>Now playing</small><b>${S.daily?'Daily · ':''}${nowName()}</b></div><div class="pbtns"><button data-a="go">Continue</button>${S.daily?'':'<button data-a="restart">Restart</button><button data-a="new">New game</button>'}</div></div>`;
+  $('pNow').innerHTML=`<div class="pbtns" style="margin-bottom:12px"><button data-a="today" class="tbtn">Today’s dailies</button></div><div class="pnow"><div><small>Now playing</small><b>${S.daily?'Daily · ':''}${nowName()}</b></div><div class="pbtns"><button data-a="go">Continue</button>${S.daily?'':'<button data-a="restart">Restart</button><button data-a="new">New game</button>'}${canGiveUp()?'<button data-a="giveup">Give up</button>':''}</div></div>`;
   $('pList').innerHTML=['Solitaire','Puzzles','Words','Against the computer'].map(c=>`<h3>${c}</h3><div class="pgrid">`+
     FAM.filter(f=>f.cat==c).map(f=>`<div class="ptile${f.modes.some(m=>m[0]==cur)?' cur':''}"><div class="phead">${SVGI[f.icon]}<b>${f.name}</b></div>`+
       `<div class="pchips">${f.modes.map(([m,l])=>`<button class="pchip${m==cur?' on':''}" data-m="${m}">${l}${m!=cur&&inProg(m)?'<i title="In progress"></i>':''}</button>`).join('')}</div>`+
@@ -1750,6 +1788,7 @@ $('pick').addEventListener('click',e=>{
   if(b.id=='pClose'||b.dataset.a=='go')return closePicker();
   if(b.dataset.a=='today'){closePicker();return openToday()}
   if(b.dataset.a=='restart'){closePicker();return restart()}
+  if(b.dataset.a=='giveup'){closePicker();return giveUp()}
   if(b.dataset.a=='new'){closePicker();touched=true;return newGame(S.mode)}
   if(b.id=='fcGo')return playFC();
   const m=b.dataset.m;if(!m)return;
@@ -1875,7 +1914,7 @@ function wRender(){
     const g=groups[len];
     return `<div class="wgrp"><h4>${len} letters · ${g.found.length} of ${g.n}</h4><div class="wws">`+
       g.found.map(w=>`<div class="ww f${w==wNewWord?' new':''}">${[...w].map(ch=>`<span>${ch}</span>`).join('')}</div>`).join('')+
-      g.open.map(w=>{const rv=S.reveal[w]||0;return `<div class="ww">${[...w].map((ch,i)=>i<rv?`<span class="h">${ch}</span>`:'<span></span>').join('')}</div>`}).join('')+'</div></div>';
+      g.open.map(w=>{const rv=S.gaveUp?w.length:S.reveal[w]||0;return `<div class="ww">${[...w].map((ch,i)=>i<rv?`<span class="h">${ch}</span>`:'<span></span>').join('')}</div>`}).join('')+'</div></div>';
   }).join('')+(S.bonus.length?`<div class="wgrp"><h4>Other words you found · ${S.bonus.length}</h4><div style="font-size:14px;opacity:.85">${S.bonus.join(', ')}</div></div>`:'')+
     `<div class="wgrp" style="opacity:.7;font-size:13px">Every word uses the gold letter and at least ${lv.min} letters.</div>`;
   wNewWord='';
