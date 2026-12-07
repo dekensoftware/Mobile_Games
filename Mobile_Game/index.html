@@ -230,16 +230,21 @@ button:disabled{opacity:.4}
 #wd[hidden]{display:none}
 #wslots{flex:1;min-height:0;overflow:auto;padding:6px 12px 4px;touch-action:pan-y}
 .wgrp{margin:0 0 8px}.wgrp h4{margin:0 0 4px;font:600 13px Barlow,sans-serif;opacity:.8}
-.wws{display:flex;flex-wrap:wrap;gap:6px 10px}
-.ww{display:flex;gap:2px}.ww span{width:var(--b);height:var(--b);border-radius:4px;background:rgba(255,255,255,.16);display:grid;place-items:center;font:700 calc(var(--b)*.68)/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.wws{display:flex;flex-wrap:wrap;gap:calc(var(--b)*.28) calc(var(--b)*.42);margin-bottom:10px}
+.winfo{font-size:13px;opacity:.7;margin-top:4px}.winfo b{opacity:1}
+.ww{display:flex;gap:2px}.ww span{flex:none;width:var(--b);height:var(--b);border-radius:4px;background:rgba(255,255,255,.16);display:grid;place-items:center;font:700 calc(var(--b)*.68)/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
 .ww.f span{background:#f4f1ea;color:#16181d}.ww span.h{color:var(--gold);background:rgba(255,255,255,.22)}
 .ww.new span{animation:wpop .5s ease-out}
 @keyframes wpop{40%{transform:scale(1.25);background:var(--gold)}}
-#wcur{height:54px;flex:none;display:flex;align-items:center;justify-content:center;gap:10px}
+#wcur{height:50px;flex:none;display:flex;align-items:center;justify-content:center;gap:10px}
 .wword{min-height:44px;padding:0 16px;border-radius:12px;display:flex;align-items:center;font:700 30px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;background:rgba(0,0,0,.22)}
 .wword.good{background:#2a8a55}.wword.bonus{background:#a07d14}.wword.bad{background:#a8323a;animation:sh .3s}.wword.dup{background:rgba(255,255,255,.25);animation:sh .3s}
 #wcur button{flex:none;min-width:46px;padding:0 12px}
-#wwheel{position:relative;flex:none;margin:0 auto 8px}
+#wwheel{position:relative;flex:none;margin:0 auto 6px}
+#wd.land{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);column-gap:8px}
+#wd.land #wslots{grid-row:1/3;grid-column:1;padding-top:8px}
+#wd.land #wcur{grid-column:2;grid-row:1}
+#wd.land #wwheel{grid-column:2;grid-row:2;margin:0 14px 6px;align-self:start}
 #wlines{position:absolute;inset:0;pointer-events:none;overflow:visible}
 .wl{position:absolute;border-radius:50%;display:grid;place-items:center;background:#f4f1ea;color:#16181d;font:700 calc(var(--r)*1.05)/1 "Barlow Condensed",sans-serif;text-transform:uppercase;box-shadow:0 2px 4px rgba(0,0,0,.35);transition:transform .25s}
 .wl.c{background:var(--gold);color:#2a2206}
@@ -279,6 +284,13 @@ button:disabled{opacity:.4}
 .wgfly .wgT{background:#2a8a55;box-shadow:none}
 #wgmsg.found{color:var(--gold);font-size:17px;animation:wpop .35s ease-out}
 #wgk button.u{background:#f3efe2;color:#17402a}#wgk button.c{background:#2a8a55}#wgk button.p{background:#c49a1a}#wgk button.a{background:rgba(0,0,0,.35);color:rgba(255,255,255,.55)}
+#wg.land{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) auto auto}
+#wg.land #wgb{grid-column:1;grid-row:1/4;align-content:safe center}
+#wg.land #wgmsg{grid-column:2;grid-row:2}
+#wg.land #wgk{grid-column:2;grid-row:3;width:auto;max-width:none;padding:0 8px 4px;gap:5px}
+#wg.land #wgk button{flex:none;width:36px;max-width:36px;min-height:40px;font-size:17px}
+#wg.land #wgk button.wide{width:56px;max-width:56px;font-size:13px}
+#wg.land #wgk #wgq button{width:auto;max-width:none}
 #wgmsg{flex:none;height:22px;text-align:center;font:600 14px Barlow,sans-serif;opacity:.85}
 .wlhero{text-align:center;padding:6px 0 4px}
 .wlhero h2{font:800 44px/1 "Barlow Condensed",sans-serif;margin:6px 0 6px;letter-spacing:-.01em}
@@ -2013,13 +2025,13 @@ function wFill(){ // the word list loads the first time a word game opens
   }).catch(()=>{if(S===st){st.loadFail=true;render()}});
 }
 function wBuild(){
-  const box=$('wd'),n=S.outer?S.outer.length+1:8;
-  const D_=Math.max(200,Math.min(box.clientWidth-40,320,Math.round(box.clientHeight*.52)));
+  const box=$('wd'),land=box.clientWidth>box.clientHeight*1.25;box.classList.toggle('land',land);
+  const D_=land?Math.max(160,Math.min(box.clientHeight-58,300,Math.round(box.clientWidth*.42))):Math.max(190,Math.min(box.clientWidth-24,290,Math.round(box.clientHeight*.42)));
   const wh=$('wwheel');wh.style.width=wh.style.height=D_+'px';
   wh.querySelectorAll('.wl,.wring').forEach(e=>e.remove());
   if(!S.outer)return;
   const ring=document.createElement('div');ring.className='wring';wh.prepend(ring);
-  const k=S.outer.length,R=D_*.36,r=Math.min(D_*.12,R*Math.sin(Math.PI/k)*.9);L.wpos=[];
+  const k=S.outer.length,R=D_*.365,r=Math.min(D_*.128,R*Math.sin(Math.PI/k)*.93);L.wpos=[];
   S.outer.forEach((ch,i)=>{const a=-Math.PI/2+i*2*Math.PI/k;L.wpos.push([D_/2+R*Math.cos(a),D_/2+R*Math.sin(a)])});
   L.wpos.push([D_/2,D_/2]);L.wr=r;
   [...S.outer,S.center].forEach((ch,i)=>{
@@ -2034,16 +2046,12 @@ function wRender(){
     sl.innerHTML=`<div class="wmsg">${S.loadFail?'The word list couldn’t be loaded. Check your connection and open the game again.':'Loading words…'}</div>`;
     $('wcur').innerHTML='';$('wlines').innerHTML='';return;
   }
-  const lv=WLV[S.mode],tg=S.targets,b=tg.length>22?16:tg.length>14?19:22;
-  const groups=wSlots();
-  sl.style.setProperty('--b',b+'px');
-  sl.innerHTML=Object.keys(groups).map(Number).sort((x,y)=>x-y).map(len=>{
-    const g=groups[len];
-    return `<div class="wgrp"><h4>${len} letters · ${g.found.length} of ${g.n}</h4><div class="wws">`+
-      g.found.map(w=>`<div class="ww f${w==wNewWord?' new':''}">${[...w].map(ch=>`<span>${ch}</span>`).join('')}</div>`).join('')+
-      g.open.map(w=>{const rv=wShown(w);return `<div class="ww">${[...w].map((ch,i)=>S.gaveUp||rv.includes(i)?`<span class="h">${ch}</span>`:'<span></span>').join('')}</div>`}).join('')+'</div></div>';
-  }).join('')+(S.bonus.length?`<div class="wgrp"><h4>Other words you found · ${S.bonus.length}</h4><div style="font-size:14px;opacity:.85">${S.bonus.join(', ')}</div></div>`:'')+
-    `<div class="wgrp" style="opacity:.7;font-size:13px">${wFree(S.mode)?'Use any of the letters. Every word has':'Every word uses the gold letter and has'} at least ${lv.min} letters.</div>`;
+  const lv=WLV[S.mode];
+  const words=S.targets.map(w=>S.found.includes(w)?`<div class="ww f${w==wNewWord?' new':''}">${[...w].map(ch=>`<span>${ch}</span>`).join('')}</div>`:
+    (rv=>`<div class="ww">${[...w].map((ch,i)=>S.gaveUp||rv.includes(i)?`<span class="h">${ch}</span>`:'<span></span>').join('')}</div>`)(wShown(w))).join('');
+  sl.innerHTML=`<div class="wws">${words}</div>`+(S.bonus.length?`<div class="winfo"><b>Other words you found:</b> ${S.bonus.join(', ')}</div>`:'')+
+    `<div class="winfo">${wFree(S.mode)?'Use any of the letters. Every word has':'Every word uses the gold letter and has'} at least ${lv.min} letters.</div>`;
+  for(let b=38;b>=14;b-=2){sl.style.setProperty('--b',b+'px');if(!(sl.scrollHeight>sl.clientHeight+1))break} // biggest tiles that fit without scrolling
   wNewWord='';
   wDrawSel();
 }
@@ -2200,6 +2208,7 @@ function wgBuild(){
   if(!k.childElementCount){
     k.innerHTML=['qwertyuiop','asdfghjkl','+zxcvbnm-'].map(r=>`<div class="wgkr">${[...r].map(c=>c=='+'?'<button class="wide" data-k="enter">Enter</button>':c=='-'?'<button class="wide" data-k="back" aria-label="Delete">⌫</button>':`<button data-k="${c}">${c}</button>`).join('')}</div>`).join('')+'<div id="wgq" hidden><button class="cl" data-k="clear">Clear</button><button class="go" data-k="enter">Submit</button></div>';
   }
+  const wg=$('wg');wg.classList.toggle('land',wg.clientWidth>wg.clientHeight*1.25);
   if(!S.ans)return;
   const b=$('wgb'),N=S.ans.length,cols=N==1?1:2,W=b.clientWidth-16,H=b.clientHeight-12;
   const tg=3,gg=N==1?0:10;
