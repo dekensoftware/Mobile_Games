@@ -68,6 +68,11 @@ footer button{padding:0 4px;min-width:0}
 #hpB ul{margin:4px 0 12px;padding-left:20px}#hpB li{margin:4px 0;line-height:1.4}#hpB .hgoal{font-size:17px;font-weight:600;margin:4px 0 10px}#hpB h3{margin:12px 0 2px}
 .trow .sm2{flex:none;margin-right:6px}
 #sfcCount,#fcCount{font-size:20px;white-space:nowrap}
+.itabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}.itabs button{min-height:44px;padding:0 4px;font:600 13px/1.1 Barlow,sans-serif;border-radius:10px}
+.itabs button[aria-pressed=true]{background:#1f6f47;color:#fff}
+.isteps{padding-left:22px;margin:8px 0 14px}.isteps li{margin:0 0 14px;line-height:1.4}.isteps .ill{display:block;width:100%;max-width:340px;height:auto;margin-top:8px;border-radius:16px}
+.ill .hl{animation:hlp 1.6s ease-in-out infinite}@keyframes hlp{50%{opacity:.35}}
+.inote{padding:10px 12px;border-radius:12px;background:rgba(224,168,0,.14);box-shadow:inset 0 0 0 1.5px var(--gold);margin:0 0 10px}.inote.ok{background:rgba(52,199,89,.14);box-shadow:inset 0 0 0 1.5px #34c759}
 .bjd{display:flex;flex-direction:column;align-items:center;gap:6px;margin:22px 0 6px;opacity:.85;font-size:13px}.bjd .bjdl{width:62px;height:64px;color:var(--ptx);display:block}
 #toast{position:fixed;left:50%;top:calc(var(--vt,0px) + var(--vh,100dvh) - env(safe-area-inset-bottom) - 120px);transform:translateX(-50%);background:rgba(0,0,0,.8);padding:8px 14px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;z-index:50}
 #toast.on{opacity:1}
@@ -371,14 +376,21 @@ details.tall{margin-top:18px}details.tall summary{cursor:pointer;font:600 15px B
   <button class="wide" id="sBack">Back up progress</button>
   <button class="wide" id="sRest">Restore from a backup</button>
   <h3>App</h3>
+  <button class="wide" id="sInst">Save the game to your phone</button>
   <button class="wide" id="sWel">Show the welcome screen</button>
   <button class="wide" id="sReload">Reload the game</button>
   <p class="note">Gets the newest version and starts the page fresh. Your games and records are kept.</p>
   <div class="bjd"><svg class="bjdl" viewBox="0 0 49.013 50" aria-label="bjd"><path fill="currentColor" fill-rule="evenodd" d="M38.08 23.59 37.27 23.79 36.57 24.26 36.29 24.59 36.01 25.12 35.86 25.81 35.89 26.36 36.01 26.80 36.42 27.50 37.06 28.02 37.57 28.24 38.08 28.33 38.89 28.24 39.41 28.02 39.77 27.77 40.29 27.13 40.51 26.62 40.60 26.11 40.57 25.55 40.45 25.12 40.04 24.42 39.41 23.89 38.89 23.68 38.38 23.59ZM10.63 23.59 9.82 23.79 9.12 24.26 8.84 24.59 8.56 25.12 8.41 25.81 8.44 26.36 8.56 26.80 8.97 27.50 9.61 28.02 10.12 28.24 10.63 28.33 11.44 28.24 11.96 28.02 12.32 27.77 12.85 27.13 13.06 26.62 13.15 26.11 13.12 25.55 13 25.12 12.59 24.42 11.96 23.89 11.44 23.68 10.93 23.59ZM24.64 21.02 24.25 21.04 23.93 21.14 23.45 21.50 23.17 22.02 23.13 22.61 27.98 40.98 28.19 42.27 28.20 43.38 28 44.41 27.69 45.08 27.14 45.70 26.34 46.20 25.45 46.49 24.33 46.65 23.95 46.19 23.60 45.97 23.28 45.87 22.64 45.89 22.06 46.19 21.72 46.58 21.52 47.21 21.60 47.83 21.86 48.28 22.25 48.62 22.51 48.74 23.13 48.81 23.76 48.62 24.14 48.29 25.48 48.40 26.47 48.35 27.35 48.18 28.30 47.83 28.86 47.50 29.64 46.85 30.38 45.86 30.84 44.76 31.08 43.48 31.06 41.90 30.82 40.39 25.87 22.12 25.69 21.68 25.41 21.35 25.08 21.14 24.64 21.03ZM22.62 13.94 21.96 14.11 21.45 14.45 21.14 14.79 20.96 15.11 20.79 15.77 20.81 16.23 20.90 16.58 21.30 17.24 21.64 17.55 21.96 17.72 22.62 17.89 23.09 17.87 23.43 17.78 24.02 17.45 24.40 17.04 24.57 16.73 24.74 16.06 24.72 15.60 24.64 15.26 24.24 14.59 23.89 14.29 23.58 14.11 22.92 13.94ZM38.09 1.20 37.85 1.30 37.65 1.51 37.55 1.79 37.57 2.06 38.52 3.71 39.55 5.70 40.38 7.50 41.19 9.51 41.90 11.52 42.60 13.83 43.15 15.95 43.64 18.28 42.63 17.66 41.32 17.09 40 16.74 38.65 16.58 37.18 16.63 35.71 16.91 34.46 17.36 33.19 18.04 32.02 18.92 31.02 19.95 30.18 21.12 29.61 22.23 29.17 23.50 28.90 24.90 28.85 26.38 29.04 27.87 29.24 28.65 29.65 29.77 30.22 30.86 30.66 31.51 31.16 32.14 32.18 33.14 32.83 33.64 33.76 34.21 35.05 34.80 36.41 35.17 37.82 35.34 39.19 35.30 40.66 35.03 41.93 34.59 43.31 33.86 44.42 33.01 44.43 35.98 44.54 36.44 44.83 36.93 45.16 37.23 45.52 37.42 45.98 37.53 46.59 37.47 47.23 37.13 47.60 36.69 47.83 35.98 47.82 24.09 47.67 22.15 47.17 19.18 46.67 17.25 45.78 14.60 44.78 12.18 43.49 9.53 41.70 6.27 38.83 1.51 38.49 1.22 38.14 1.20ZM38.14 19.54 39.01 19.59 39.96 19.78 40.95 20.14 41.87 20.68 42.54 21.20 43.26 21.97 43.68 22.57 44.13 23.45 44.41 24.24 44.43 27.58 44.25 28.17 43.84 29.08 43.35 29.82 42.85 30.41 42.32 30.90 41.62 31.41 40.88 31.80 40.09 32.10 39.34 32.28 38.56 32.37 37.91 32.37 37.12 32.28 36.37 32.10 35.74 31.87 35.01 31.51 34.28 31.01 33.72 30.52 33.20 29.95 32.73 29.27 32.35 28.52 32.08 27.78 31.90 27.01 31.81 26.09 31.84 25.36 31.99 24.46 32.20 23.78 32.80 22.54 33.24 21.92 33.92 21.21 34.99 20.42 35.76 20.03 36.40 19.81 37.37 19.60 38.13 19.55ZM10.92 1.20 10.53 1.22 10.18 1.51 7.32 6.27 5.52 9.53 4.24 12.18 3.23 14.60 2.60 16.41 2 18.51 1.46 21.26 1.26 22.96 1.19 24.43 1.19 35.98 1.41 36.69 1.79 37.13 2.42 37.47 3.03 37.53 3.74 37.30 4.29 36.80 4.47 36.44 4.58 35.98 4.59 33.02 5.74 33.88 6.77 34.45 8.06 34.94 9.37 35.24 10.37 35.34 11.39 35.33 12.20 35.24 13.28 35.01 14.66 34.51 15.75 33.93 16.53 33.38 17.48 32.54 18.11 31.83 19.09 30.34 19.59 29.22 19.88 28.30 20.14 26.71 20.15 25.34 19.95 23.94 19.57 22.65 18.99 21.40 18.10 20.07 17.09 19.01 16.15 18.26 14.79 17.47 13.42 16.94 11.92 16.64 10.39 16.58 9.17 16.71 7.72 17.08 6.44 17.63 5.37 18.28 5.87 15.95 6.41 13.83 7.11 11.52 7.82 9.51 8.57 7.64 9.46 5.70 10.50 3.71 11.44 2.06 11.46 1.79 11.37 1.51 11.17 1.30 10.93 1.21ZM10.69 19.54 11.56 19.59 12.51 19.78 13.50 20.14 14.31 20.60 15.09 21.20 15.81 21.97 16.23 22.57 16.69 23.45 16.96 24.23 17.14 25.09 17.20 26.08 17.10 27.07 16.84 28.06 16.39 29.08 15.91 29.82 15.40 30.41 14.77 30.98 14.07 31.47 13.34 31.84 12.64 32.10 11.89 32.28 11.11 32.37 10.30 32.36 9.68 32.28 8.93 32.10 8.29 31.87 7.56 31.51 6.92 31.08 6.19 30.44 5.76 29.95 5.28 29.27 4.90 28.52 4.58 27.58 4.60 24.24 4.90 23.40 5.35 22.54 5.80 21.92 6.47 21.21 7.54 20.42 8.31 20.03 8.96 19.81 9.92 19.60 10.68 19.55Z"/></svg><span>Made by Brad Deken</span></div>
 </div></div>
 
+<div id="inst" class="sheet" hidden style="z-index:46"><div class="sh" role="dialog" aria-label="Keep your progress">
+  <div class="shh"><h2>Keep your progress</h2><button class="sm" id="inBack">Done</button></div>
+  <div id="inB"></div>
+</div></div>
+
 <div id="help" class="sheet" hidden><div class="sh" role="dialog" aria-label="How to play">
   <div class="shh"><h2 id="hpT">How to play</h2><button class="sm" id="hpBack">Done</button></div>
+  <button class="wide" id="hpInst" style="margin:2px 0 10px">Progress disappearing? Save the game to your phone</button>
   <div id="hpB"></div>
 </div></div>
 
@@ -2459,11 +2471,69 @@ function wgEnd(win){
 $('wgk').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)wgKey(b.dataset.k)});
 document.addEventListener('keydown',e=>{
   if(!S||!isWG()||e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;
-  if(['pick','today','welcome','sheet','win','dpop','list','bk','ask','help'].some(id=>$(id)&&!$(id).hidden))return;
+  if(['pick','today','welcome','sheet','win','dpop','list','bk','ask','help','inst'].some(id=>$(id)&&!$(id).hidden))return;
   const k=e.key=='Enter'?'enter':e.key=='Backspace'?'back':e.key.length==1?e.key.toLowerCase():'';
   if(k&&(k=='enter'||k=='back'||/^[a-z]$/.test(k))){e.preventDefault();wgKey(k)}
 });
 
+/* ---------- Keep your progress: how to install the app on each kind of device ---------- */
+const ILL=(()=>{
+  const F=(c,h=150)=>`<svg class="ill" viewBox="0 0 280 ${h}" role="img"><rect x="1" y="1" width="278" height="${h-2}" rx="16" fill="#f2f2f5" stroke="#c7cad1"/>${c}</svg>`,
+    T=(x,y,t,o='')=>`<text x="${x}" y="${y}" font-family="system-ui,-apple-system,sans-serif" ${/font-size=/.test(o)?'':'font-size="13"'} ${/fill=/.test(o)?'':'fill="#1d1f24"'} ${o}>${t}</text>`,
+    HL=(x,y,w,h,r=10)=>`<rect class="hl" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="none" stroke="#e0a800" stroke-width="3.5"/>`,
+    share=(x,y)=>`<g transform="translate(${x} ${y})" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-6 -2h-3v13h18V-2h-3"/><path d="M0 -10v13M-4 -6l4-4 4 4"/></g>`,
+    plusSq=(x,y)=>`<g transform="translate(${x} ${y})" fill="none" stroke="#1d1f24" stroke-width="1.8"><rect x="-8" y="-8" width="16" height="16" rx="4"/><path d="M0 -4v8M-4 0h8"/></g>`,
+    icon=(x,y,s=46)=>`<g transform="translate(${x} ${y})"><rect width="${s}" height="${s}" rx="${s*.23}" fill="#0f5c36"/><rect x="${s*.28}" y="${s*.18}" width="${s*.44}" height="${s*.62}" rx="4" fill="#fff"/><text x="${s/2}" y="${s*.62}" font-size="${s*.36}" text-anchor="middle" fill="#16181d">♠︎</text></g>`,
+    url=(x,y,w)=>`<rect x="${x}" y="${y}" width="${w}" height="30" rx="15" fill="#fff" stroke="#d6d8de"/>`+T(x+14,y+20,'dekensoftware.github.io','fill="#555"');
+  return {
+  ios1:F(`<rect x="12" y="14" width="256" height="70" rx="8" fill="#e4e6ea"/>${T(24,54,'Games page','font-size="16" font-weight="700" fill="#888"')}<rect x="12" y="98" width="256" height="40" rx="20" fill="#fff" stroke="#d6d8de"/>${T(28,123,'‹','font-size="22" fill="#1a73e8"')}${T(54,123,'dekensoftware.github.io','fill="#555"')}${T(232,124,'⋯','font-size="22" font-weight="700"')}${HL(222,102,38,32,16)}`),
+  ios1b:F(`<rect x="12" y="14" width="256" height="70" rx="8" fill="#e4e6ea"/>${T(24,54,'Games page','font-size="16" font-weight="700" fill="#888"')}<rect x="12" y="98" width="256" height="40" fill="#f9f9fb"/>${T(30,124,'‹','font-size="22" fill="#1a73e8"')}${T(76,124,'›','font-size="22" fill="#bbb"')}${share(140,118)}${T(196,124,'▭','font-size="18" fill="#1a73e8"')}${T(238,124,'⧉','font-size="18" fill="#1a73e8"')}${HL(122,100,36,36)}`),
+  ios2:F(`<rect x="12" y="12" width="256" height="126" rx="12" fill="#fff"/>${T(26,36,'Copy')}${T(26,66,'Add to Reading List')}<line x1="26" x2="254" y1="78" y2="78" stroke="#e3e3e8"/>${T(26,104,'Add to Home Screen','font-weight="600"')}${plusSq(240,99)}${HL(16,84,248,32)}${T(26,130,'(scroll down if you don’t see it)','font-size="11" fill="#888"')}`),
+  ios3:F(`<rect x="12" y="12" width="256" height="126" rx="12" fill="#fff"/>${T(26,36,'Cancel','fill="#1a73e8"')}${T(140,36,'Add to Home Screen','font-size="11" font-weight="600" text-anchor="middle"')}${T(234,36,'Add','fill="#1a73e8" font-weight="700"')}${HL(224,18,42,26,8)}${icon(26,50,40)}${T(78,76,'Games','font-size="15"')}<line x1="26" x2="254" y1="100" y2="100" stroke="#e3e3e8"/>${T(26,124,'Open as Web App')}<rect x="214" y="109" width="40" height="22" rx="11" fill="#34c759"/><circle cx="243" cy="120" r="9" fill="#fff"/>`),
+  home:F(`<rect x="1" y="1" width="278" height="148" rx="16" fill="#2b3a55"/>${[0,1,2,3].map(i=>`<rect x="${32+i*58}" y="16" width="46" height="46" rx="11" fill="rgba(255,255,255,.18)"/>`).join('')}${icon(32,74)}${T(55,136,'Games','fill="#fff" font-size="11" text-anchor="middle"')}${[1,2,3].map(i=>`<rect x="${32+i*58}" y="74" width="46" height="46" rx="11" fill="rgba(255,255,255,.18)"/>`).join('')}${HL(26,68,58,74,14)}`),
+  and1:F(`${url(12,14,212)}${T(246,36,'⋮','font-size="22" font-weight="700"')}${HL(234,12,34,34,17)}<rect x="12" y="56" width="256" height="80" rx="8" fill="#e4e6ea"/>${T(24,100,'Games page','font-size="16" font-weight="700" fill="#888"')}`),
+  and2:F(`<rect x="70" y="10" width="198" height="130" rx="8" fill="#fff" stroke="#d6d8de"/>${T(86,36,'New tab')}${T(86,62,'Bookmarks')}${T(86,88,'Add to Home screen','font-weight="600"')}${HL(74,70,190,28,6)}${T(86,114,'Share…')}${T(86,134,'(may say “Install app”)','font-size="11" fill="#888"')}`),
+  and3:F(`<rect x="22" y="14" width="236" height="122" rx="18" fill="#fff" stroke="#d6d8de"/>${T(40,44,'Install app?','font-size="16" font-weight="700"')}${icon(40,58,36)}${T(86,82,'Games')}${T(150,122,'Cancel','fill="#1a73e8"')}${T(212,122,'Install','fill="#1a73e8" font-weight="700"')}${HL(202,104,52,26,8)}`),
+  sam1:F(`<rect x="12" y="14" width="256" height="70" rx="8" fill="#e4e6ea"/>${T(24,54,'Games page','font-size="16" font-weight="700" fill="#888"')}<rect x="12" y="98" width="256" height="40" fill="#fff" stroke="#d6d8de"/>${T(30,124,'‹','font-size="22"')}${T(76,124,'›','font-size="22" fill="#bbb"')}${T(122,124,'⌂','font-size="18"')}${T(176,124,'▭','font-size="16"')}${T(232,125,'☰','font-size="20"')}${HL(222,100,38,36)}`),
+  sam2:F(`<rect x="12" y="12" width="256" height="126" rx="12" fill="#fff"/>${T(26,40,'Add page to','font-weight="600"')}${HL(16,22,140,28,6)}${T(26,74,'→  Home screen','font-weight="600"')}${HL(16,56,160,28,6)}${T(26,106,'Bookmarks','fill="#888"')}${T(26,128,'Quick access','fill="#888"')}`),
+  pc1:F(`<rect x="12" y="14" width="256" height="34" rx="17" fill="#fff" stroke="#d6d8de"/>${T(28,36,'dekensoftware.github.io','fill="#555"')}<g transform="translate(228 31)" fill="none" stroke="#1d1f24" stroke-width="1.6"><rect x="-10" y="-8" width="20" height="13" rx="2"/><path d="M0 -6v7M-3 -2l3 3 3-3M-4 8h8"/></g>${HL(212,16,34,30,15)}<rect x="12" y="60" width="256" height="76" rx="8" fill="#e4e6ea"/>${T(24,102,'Games page','font-size="16" font-weight="700" fill="#888"')}`),
+  pc2:F(`<rect x="40" y="14" width="200" height="122" rx="12" fill="#fff" stroke="#d6d8de"/>${T(56,42,'Install app?','font-size="15" font-weight="700"')}${icon(56,56,32)}${T(98,78,'Games')}${T(136,120,'Cancel','fill="#555"')}<rect x="186" y="102" width="44" height="26" rx="13" fill="#1a73e8"/>${T(208,120,'Install','fill="#fff" font-size="11" text-anchor="middle"')}${HL(182,99,52,32,14)}`),
+  mac1:F(`<rect x="12" y="12" width="256" height="126" rx="10" fill="#fff" stroke="#d6d8de"/>${T(26,32,'File','font-weight="700"')}${T(26,60,'New Window')}${T(26,86,'Add to Dock…','font-weight="600"')}${HL(18,68,160,28,6)}${T(26,112,'Share')}${T(26,130,'(macOS Sonoma or newer)','font-size="11" fill="#888"')}`)
+  };
+})();
+const INST={
+ ios:{name:'iPhone / iPad',why:'Safari can clear a website’s saved data if you don’t visit it for a week. Games added to your Home Screen are kept like an app, and open full screen.',
+  steps:[['Open the game in <b>Safari</b>.','In another browser, Chrome for example, look for Share in its menu; the steps after that are the same.'],
+   ['Tap <b>⋯</b> next to the address, then <b>Share</b>.','ios1'],['On older iPhones, tap the Share button <b>□↑</b> at the bottom instead.','ios1b'],
+   ['Scroll down and tap <b>Add to Home Screen</b>.','ios2'],['Leave <b>Open as Web App</b> on and tap <b>Add</b>.','ios3'],['From now on, open the game from its new icon.','home']]},
+ and:{name:'Android',why:'Installing the game keeps your progress safe, gives it its own icon, and lets it work offline.',
+  steps:[['Open the game in <b>Chrome</b>.',''],['Tap <b>⋮</b> at the top right.','and1'],['Tap <b>Add to Home screen</b> (on some phones it says <b>Install app</b>).','and2'],['Tap <b>Install</b>.','and3'],['Open the game from its new icon. It also shows up in your app drawer.','home']]},
+ sam:{name:'Samsung Internet',why:'Adding the game to your home screen keeps your progress safe and opens it full screen.',
+  steps:[['Open the game in <b>Samsung Internet</b>.',''],['Tap <b>☰</b> in the bottom bar.','sam1'],['Tap <b>Add page to</b>, then <b>Home screen</b>, then <b>Add</b>.','sam2'],['Open the game from its new icon.','home']]},
+ pc:{name:'Computer',why:'Installing the game gives it its own window and keeps it from getting lost among your tabs.',
+  steps:[['<b>Chrome or Edge:</b> click the install icon at the right end of the address bar. You can also open the browser menu and choose <b>Install</b>; in Chrome it may be under <b>Cast, save and share</b>.','pc1'],['Click <b>Install</b>.','pc2'],['<b>Safari on a Mac:</b> choose <b>File → Add to Dock</b>.','mac1']]}
+};
+function instGuess(){
+  const u=navigator.userAgent;
+  if(/iPhone|iPad|iPod/.test(u)||/Macintosh/.test(u)&&navigator.maxTouchPoints>1)return 'ios';
+  if(/SamsungBrowser/.test(u))return 'sam';
+  if(/Android/.test(u))return 'and';
+  return 'pc';
+}
+function openInstall(k){
+  const g=instGuess(),cur=k||g,d=INST[cur],inst=matchMedia('(display-mode: standalone)').matches||navigator.standalone,inClaude=/claude/.test(location.hostname)||window.top!==window;
+  let h='';
+  if(inClaude&&!k)h+='<p class="inote">You’re playing inside Claude, where your progress is saved to your Claude account. These steps are for the version on the web, at <b>dekensoftware.github.io/Mobile_Games</b>.</p>';
+  else if(inst&&!k)h+='<p class="inote ok">You’re already using the installed app, so your progress is safe on this device.</p>';
+  h+=`<div class="itabs">${Object.keys(INST).map(x=>`<button data-k="${x}" aria-pressed="${x==cur}">${INST[x].name}</button>`).join('')}</div>`;
+  if(!k)h+=`<p class="note" style="margin:6px 0 0">${inClaude?'Pick the kind of device you’ll play on.':`Looks like you’re on ${g=='pc'?'a computer':g=='and'?'an Android phone':g=='sam'?'a Samsung phone':'an iPhone or iPad'}. Not right? Pick yours above.`}</p>`;
+  h+=`<p class="hgoal" style="margin-top:12px">${d.why}</p><ol class="isteps">${d.steps.map(([t,ill])=>`<li><div>${t}</div>${ill&&ILL[ill]?ILL[ill]:ill?`<p class="note">${ill}</p>`:''}</li>`).join('')}</ol>`;
+  h+='<h3>Other things that can erase progress</h3><ul><li>Private or Incognito browsing forgets everything when the tab closes.</li><li>Opening the link inside another app (a text preview, Facebook) keeps a separate copy. Open it in your browser instead.</li><li>Clearing your browser’s history or website data erases it too.</li><li>Settings → <b>Back up progress</b> saves a copy you can restore on any device.</li></ul><p class="note">The pictures are simplified; your screens may look a little different.</p>';
+  $('inB').innerHTML=h;$('inst').hidden=false;if(!k)$('inst').querySelector('.sh').scrollTop=0;
+}
+$('inB').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)openInstall(b.dataset.k)});
+$('inBack').onclick=()=>$('inst').hidden=true;
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted().then(p=>{if(!p)navigator.storage.persist()})}catch(e){} // ask the browser to keep saves
 /* ---------- Help: rules and controls for the game on screen ---------- */
 const HELP={
 k:m=>({t:'Solitaire (Klondike)',goal:'Move all 52 cards up to the four piles at the top, one pile per suit, from Ace up to King.',
@@ -2510,7 +2580,7 @@ function openHelp(){
     (S.daily?'<p class="note">This is a daily: the same game for everyone today, one try, no hints. Your score can be shared when you finish.</p>':'');
   $('help').hidden=false;$('help').querySelector('.sh').scrollTop=0;
 }
-$('bHelp').onclick=openHelp;$('hpBack').onclick=()=>$('help').hidden=true;
+$('bHelp').onclick=openHelp;$('hpInst').onclick=()=>openInstall();$('sInst').onclick=()=>openInstall();$('hpBack').onclick=()=>$('help').hidden=true;
 /* ---------- Welcome: a first look at everything in the collection ---------- */
 function openWelcome(){
   const nm=FAM.length,nw=MODES.length;
