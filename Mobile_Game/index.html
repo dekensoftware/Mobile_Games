@@ -2273,16 +2273,20 @@ const FAM=[
   {cat:'Against the computer',name:'Bullshit',icon:'hb',modes:[['hb','4 players']]},
   {cat:'Against the computer',name:'Dominoes',icon:'do',modes:[['do2','Draw'],['do5','All Fives'],['dp2','Partners Block'],['dp5','Partners All Fives']]}
 ];
-function unfin(m){const g=D.saves[m];return !!(g&&g.S&&!g.won&&!g.S.over&&g.S.phase!='over')}
-function inProg(m){
-  const g=D.saves[m];if(!g||!g.S||g.won)return false;const x=g.S;
+function started(m,g){ // a game you've made at least one move in and haven't finished
+  if(!g||!g.S||g.won)return false;const x=g.S;
   if(m[0]=='m')return !!x.placed&&!x.over;
   if(m[0]=='n')return /[12]/.test(x.cur||'');
-  if(m[0]=='w')return (x.found||[]).length>0;
+  if(m[0]=='w')return (x.found||[]).length+(x.bonus||[]).length>0;
   if(m[0]=='g')return !x.over&&(x.guesses||[]).length>0;
-  if(m[0]=='h')return x.phase!='over'&&(x.handNo>0||x.trickNo>0);
+  if(m[0]=='h')return x.phase!='over'&&(x.handNo>0||x.trickNo>0||(x.trick||[]).length>0||!!(x.bids&&x.bids[0]!=null));
   if(m[0]=='d')return x.phase!='over'&&(x.round>1||!!x.c);
   return (g.moves||0)>0;
+}
+function inProg(m){return started(m,D.saves[m])}
+function unfin(m){ // your regular game, or today's daily, started and not finished
+  const d=D.saves[m+'@d'];
+  return inProg(m)||!!(d&&d.S&&d.S.daily==today()&&!(D.daily&&D.daily.res&&D.daily.res[m])&&started(m,d));
 }
 function nowName(){return NAMES[S.mode]+(isFC()||isNG()||((isWD()||isWG())&&S.num)?' #'+S.num:'')}
 function openPicker(){
@@ -2296,7 +2300,7 @@ function openPicker(){
   if(rec.length)h+=`<h3>Jump back in</h3><div class="rgrid">${rec.map(m=>`<button class="rtile" data-m="${m}">${SVGI[fam(m).icon]}<span><b>${fam(m).name}</b><small>${lvl(m)}${unfin(m)?`${lvl(m)?' · ':''}<em>Unfinished</em>`:''}</small></span></button>`).join('')}</div>`;
   h+=['Solitaire','Words and Puzzles','Against the computer'].map(c=>`<h3>${c}</h3><div class="igrid">`+
     FAM.map((f,i)=>[f,i]).filter(([f])=>f.cat==c).map(([f,i])=>`<button class="itile${f.modes.some(m=>m[0]==cur)?' cur':''}" data-f="${i}">${SVGI[f.icon]}<b>${f.name}</b>${f.modes.some(m=>unfin(m[0]))?'<i title="Unfinished"></i>':''}</button>`).join('')+'</div>').join('');
-  $('pList').innerHTML=h+'<p class="pnote">A green dot means you’ve started a game there and haven’t finished it.</p>';
+  $('pList').innerHTML=h+'<p class="pnote">A green dot means you’ve made a move in a game there (regular or today’s daily) and haven’t finished it.</p>';
   $('pick').hidden=false;$('pick').scrollTop=0;
 }
 function closePicker(){$('pick').hidden=true;scheduleHint()}
