@@ -153,7 +153,8 @@ footer button{padding:0 4px;min-width:0}
 .seat{position:absolute;z-index:300;font:600 15px/1.2 Barlow,sans-serif;background:rgba(0,0,0,.3);padding:5px 11px;border-radius:999px;white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums}
 .seat.on{box-shadow:0 0 0 2px #fff;background:rgba(0,0,0,.5)}
 .seat.pts{background:var(--gold);color:#2a2206}
-.hmsg{position:absolute;z-index:300;transform:translate(-50%,-50%);background:rgba(0,0,0,.5);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;width:min(260px,80%)}
+.tlogo{position:absolute;z-index:0;pointer-events:none;opacity:.6}
+.hmsg{position:absolute;z-index:300;transform:translate(-50%,-50%);background:rgba(0,0,0,.72);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;width:min(260px,80%)}
 .hmsg[hidden]{display:none}
 .hmsg button{width:100%;background:var(--gold);color:#2a2206}
 .hmsg.bid{width:min(300px,90%);transform:translate(-50%,-22%)}.hmsg .bids{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;width:100%}.hmsg .bids button{min-height:38px;padding:0;font:700 16px Barlow,sans-serif}
@@ -1126,6 +1127,20 @@ function hhHint(){
   else return toast('Wait for your turn');
   ids.forEach(id=>els[id].classList.add('hint'));
 }
+/* the mark in the middle of the table: a heart, a spade, or for Oh Hell the trump suit with the swearing inside it (the whole speech bubble when there's no trump) */
+const TSUIT=[ // by suit: shape, and the height its lettering sits at
+  ['<path d="M50 5C54 18 95 40 95 61 95 73 85 81 74 81 66 81 59 78 54 72 55 83 59 91 67 95H33C41 91 45 83 46 72 41 78 34 81 26 81 15 81 5 73 5 61 5 40 46 18 50 5Z"/>',59],
+  ['<path d="M50 93C20 68 5 51 5 32 5 17 16 8 29 8 38 8 46 13 50 22 54 13 62 8 71 8 84 8 95 17 95 32 95 51 80 68 50 93Z"/>',38],
+  ['<path d="M50 3Q66 29 90 50 66 71 50 97 34 71 10 50 34 29 50 3Z"/>',50],
+  ['<circle cx="50" cy="27" r="22"/><circle cx="27" cy="59" r="22"/><circle cx="73" cy="59" r="22"/><path d="M40 40H60L56 66Q57 88 67 95H33Q43 88 44 66Z"/>',58]];
+function hhLogo(){
+  const s=isOH()?S.trump:isSPD()?0:1,k=(isOH()?'o':'')+s,e=L.logo;if(e.dataset.k==k)return;e.dataset.k=k;
+  const z=Math.min(L.cw*4.2,Math.max(L.cw*3,L.yb*.6)),word=(y,f,w,c)=>`<text x="50" y="${y+f*.35}" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="${f}" text-anchor="middle" textLength="${w}" lengthAdjust="spacingAndGlyphs" fill="${c}">#@$%!</text>`;
+  const my=s>=0&&isOH()?TSUIT[s][1]:50; // what sits at the exact centre, in the gap between the four played cards
+  e.style.cssText=`width:${z}px;height:${z}px;left:${L.cx-z/2}px;top:${L.cy-z*my/100}px`;
+  e.innerHTML='<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">'+(s<0?'<path d="M8 31H92a7 7 0 0 1 7 7V65a7 7 0 0 1-7 7H40L24 89V72H8a7 7 0 0 1-7-7V38a7 7 0 0 1 7-7Z" fill="#fff"/>'+word(51,36,84,'#c8102e')
+    :`<g fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2">${TSUIT[s][0]}</g><g fill="${s==1||s==2?'#c8102e':'#16181d'}">${TSUIT[s][0]}</g>`+(isOH()?word(my,[27,30,25,27][s],[66,70,58,66][s],'#fff'):''))+'</svg>';
+}
 function hhLayout(){
   slots.forEach(e=>e.remove());slots=[];
   const BW=board.clientWidth,BH=board.clientHeight,W=Math.min(BW,560);
@@ -1135,6 +1150,7 @@ function hhLayout(){
   board.style.setProperty('--cw',cw+'px');board.style.setProperty('--ch',ch+'px');
   const pos=[`left:12px;top:${ya-36}px`,`left:8px;top:${cy-ch*.5-34}px`,`left:50%;transform:translateX(-50%);top:${ch*.28+8}px`,`right:8px;top:${cy-ch*.5-34}px`];
   L.lab=pos.map(css=>{const e=document.createElement('div');e.className='seat';e.style.cssText=css;board.appendChild(e);slots.push(e);return e});
+  L.logo=document.createElement('div');L.logo.className='tlogo';board.appendChild(L.logo);slots.push(L.logo);
   L.msg=document.createElement('div');L.msg.className='hmsg';L.msg.style.left=cx+'px';L.msg.style.top=cy+'px';board.appendChild(L.msg);slots.push(L.msg);
   L.msg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.b!=null)return spBid(0,+b.dataset.b);hhDoPass()});
   paintFaces();
@@ -1143,6 +1159,7 @@ function hhRender(){
   const {cw,ch,sp,BW,BH,ya,yb,cx,cy}=L;
   const seat=[[cx-cw/2,BH+ch],[-cw*.72,cy-ch*.5],[cx-cw/2,-ch*.72],[BW-cw*.28,cy-ch*.5]];
   const spot=[[cx-cw/2,cy+ch*.2],[cx-cw*1.5,cy-ch*.5],[cx-cw/2,cy-ch*1.2],[cx+cw*.5,cy-ch*.5]];
+  hhLogo();
   els.forEach(e=>e.classList.remove('dim'));
   for(let p=1;p<4;p++)S.hands[p].forEach((c,i)=>put(c,seat[p][0],seat[p][1],1+i,''));
   S.won.forEach((w,p)=>w.forEach((c,i)=>put(c,seat[p][0],seat[p][1],1+i,'')));
@@ -2631,7 +2648,7 @@ d:m=>{const five=m[2]=='5',part=m[1]=='p';return{t:'Dominoes · '+NAMES[m].split
  ui:['Tap a tile to play it. If it fits both ends, tap the end you want.','Bright tiles in your hand can be played; dim ones can’t.','The chart in the corner shows every tile: dark ones are played, yellow ones are yours. The colored L for each number 1–5 runs along its tiles.',five?'“Ends total” shows the current count of the open ends.':'','A name turns red when that player passes'+(five?' and gold when they score':'')+', until their next turn.'].filter(Boolean)}},
 ho:()=>({t:'Oh Hell',goal:'Bid exactly how many tricks you’ll take, then take exactly that many. Most points after 25 rounds wins.',
  rules:['Every player plays for themselves.','Round 1 deals 1 card each, round 2 deals 2, and so on up to 12. The next card is turned up and its suit is trump.','Then back down with no trump: 13 cards, 12, and so on to 1.','Each player bids, starting left of the dealer. The dealer bids last and can’t make the bids add up to the number of cards (the hook), so someone always misses.','Follow the suit led if you can; if not, play anything. The highest trump wins, otherwise the highest card of the suit led.','Make your bid exactly: 10 points plus your bid (a bid of 0 made is 10). Take more or fewer and you get 0 for the round.','The dealer moves one seat each round, and the player left of the dealer leads.'],
- ui:['Tap a number to bid. As dealer, the number you can’t bid is grayed out. Hint suggests a bid.','The title shows the trump suit for the round.','Each name shows the player’s score, bid and tricks won, and turns gold once their tricks match their bid. (D) marks the dealer.','Tap a card to play it. Cards you can’t play are dimmed.']}),
+ ui:['Tap a number to bid. As dealer, the number you can’t bid is grayed out. Hint suggests a bid.','The title and the middle of the table show the trump suit for the round. A speech bubble means no trump.','Each name shows the player’s score, bid and tricks won, and turns gold once their tricks match their bid. (D) marks the dealer.','Tap a card to play it. Cards you can’t play are dimmed.']}),
 hs:()=>({t:'Spades',goal:'You and North play as a team against West and East. First team to 500 points wins.',
  rules:['Everyone gets 13 cards. Spades are trump: a spade beats any card of another suit.','Before play, each player bids how many tricks they expect to take. A team’s two bids are added together.','Bid Nil (zero) to promise you’ll take no tricks at all: +100 if you make it, −100 if you take even one.','Follow the suit that was led if you can; if not, play anything, including a spade.','Spades can’t be led until one has been played, unless you have nothing else.','Make your team’s bid and score 10 points per trick bid, plus 1 for each extra trick (a bag). Fall short and lose 10 per trick bid.','Every 10 bags your team piles up costs 100 points, so taking far more than you bid hurts.','The first player left of the dealer leads, and the dealer moves around the table each hand. A team at −200 loses.'],
  ui:['Tap a number to bid when it’s your turn. Hint suggests a bid.','Tap a card to play it. Cards you can’t play are dimmed.','Each name shows that player’s bid and tricks won, and turns gold once their bid is made.','The top line shows both team totals.']}),
