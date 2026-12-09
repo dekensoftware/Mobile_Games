@@ -19,6 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script data-goatcounter="https://dekensoftware.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 
+<meta name="claude:search" content="A phone-friendly collection of games on a green card table: Solitaire (Klondike), FreeCell, Spider, Minesweeper, nonograms, word games, Hearts, Spades, Oh Hell and dominoes against the computer. Play new games or the dailies, and keep stats and progress.">
 <link rel="artifact-thumbnail" href="thumb.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@500;600&display=swap" rel="stylesheet">
@@ -46,6 +47,7 @@ h1{margin:0;font:700 22px/1 "Barlow Condensed",sans-serif;white-space:nowrap;ove
 .face,.back{position:absolute;inset:0;border-radius:inherit}
 .face{display:none;align-items:baseline;gap:.05em;padding:3% 7%;background:linear-gradient(#fff,#f3f1ec);color:var(--blk);box-shadow:0 1px 2px rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.12);overflow:hidden}
 .face.r{color:var(--red)}
+.card.tr .face{background:linear-gradient(#fff4cf,#f3dfa0)} /* trump cards in Oh Hell */
 .card.up .face{display:flex}.card.up .back{display:none}
 .rk{font:700 calc(var(--cw)*.36)/1 "Barlow Condensed",sans-serif;letter-spacing:-.03em;white-space:nowrap}
 .st{font:calc(var(--cw)*.31)/1 "Apple Symbols","Segoe UI Symbol",system-ui,sans-serif}
@@ -504,7 +506,7 @@ function paintFaces(){
     seen.add(c.id);const e=els[c.id],key=c.s+'-'+c.r;
     if(e.dataset.f!=key){e.dataset.f=key;e.innerHTML=`<div class="face${red(c.s)?' r':''}"><span class="rk">${RK[c.r]}</span><span class="st">${SU[c.s]}</span></div><div class="back"></div>`}
   });
-  els.forEach((e,i)=>{e.classList.toggle('gone',!seen.has(i));e.classList.remove('dim','hint')});
+  els.forEach((e,i)=>{e.classList.toggle('gone',!seen.has(i));e.classList.remove('dim','hint','tr')});
 }
 function layout(){
   const ms=isMS(),ng=isNG(),wd=isWD(),wg=isWG();$('ms').hidden=!ms;$('ng').hidden=!ng;$('wd').hidden=!wd;$('wg').hidden=!wg;board.hidden=ms||ng||wd||wg;
@@ -1162,7 +1164,7 @@ function hhRender(){
   const seat=[[cx-cw/2,BH+ch],[-cw*.72,cy-ch*.5],[cx-cw/2,-ch*.72],[BW-cw*.28,cy-ch*.5]];
   const spot=[[cx-cw/2,cy+ch*.2],[cx-cw*1.5,cy-ch*.5],[cx-cw/2,cy-ch*1.2],[cx+cw*.5,cy-ch*.5]];
   hhLogo();
-  els.forEach(e=>e.classList.remove('dim'));
+  els.forEach((e,id)=>{e.classList.remove('dim');e.classList.toggle('tr',isOH()&&S.trump>=0&&id<52&&Math.floor(id/13)==S.trump)});
   for(let p=1;p<4;p++)S.hands[p].forEach((c,i)=>put(c,seat[p][0],seat[p][1],1+i,''));
   S.won.forEach((w,p)=>w.forEach((c,i)=>put(c,seat[p][0],seat[p][1],1+i,'')));
   S.trick.forEach((x,i)=>put(x.c,spot[x.p][0],spot[x.p][1],200+i,'full'));
