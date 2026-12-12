@@ -627,7 +627,7 @@ function canFinish(){
 /* rules */
 function piles(){
   const a=[];
-  if(isPK()){S.hands.forEach((p,i)=>a.push({t:'hand',i,p}));a.push({t:'board',p:S.board},{t:'deck',p:S.deck});return a}
+  if(isPK()){S.hands.forEach((p,i)=>a.push({t:'hand',i,p}));a.push({t:'board',p:S.board},{t:'deck',p:S.deck},{t:'muck',p:S.muck||[]});return a}
   if(isHH()){if(S.pile)a.push({t:'pile',p:S.pile});S.hands.forEach((p,i)=>a.push({t:'hand',i,p}));a.push({t:'trick',p:S.trick.map(x=>x.c)});S.won.forEach((p,i)=>a.push({t:'won',i,p}));return a}
   if(isFC())S.cells.forEach((p,i)=>a.push({t:'cell',i,p}));
   else{a.push({t:'stock',p:S.stock});if(isK())a.push({t:'waste',p:S.waste})}
@@ -1682,7 +1682,7 @@ function pkShowEnd(){
   $('wtxt').innerHTML=`<p>${S.stacks[0]<=0?'You ran out of pennies.':`You finished with ${money(S.stacks[0])}.`} ${S.handNo} hands played.</p><p>Games won: ${D.wins[S.mode]||0} of ${D.played[S.mode]}.</p>`;
   $('bAgain').textContent='New game';$('bRetry').hidden=true;$('win').hidden=false;
 }
-function pkNextHand(){if(S.phase!='done')return;pkDeal(S);render();save();pkKick()}
+function pkNextHand(){if(S.phase!='done')return;pkDeal(S);paintFaces();render();save();pkKick()}
 /* pennies: little coins that fly to the pot and back, with a clink */
 let actx=null;
 function clink(n=1){
@@ -2477,7 +2477,7 @@ function canGiveUp(){ // puzzles with an answer to show, and every solo daily
   if(isNG()||isWD())return !!(S.sol||S.targets);
   if(isWG())return !!S.ans&&!S.over;
   if(isMS())return !S.over;
-  return !!S.daily&&isSol();
+  return isSol();
 }
 function giveUpScore(){ // partial credit for what was done before giving up
   if(isK()||isFC())return Math.round(500*S.found.reduce((a,p)=>a+p.length,0)/52);
@@ -2520,6 +2520,7 @@ function giveUp(){
   won=true;render();save();
   const wait=revealAnim(snap)+(isSol()?300:1100); // a moment to look at the finished board
   if(daily)return setTimeout(()=>dailyFinish(false),wait);
+  if(isSol()){$('wttl').textContent='Game over';$('wtxt').textContent='This one’s done. Deal a new game, or try the same deal again.';$('bAgain').textContent='New game';$('bRetry').textContent='Try this deal again';$('bRetry').hidden=false;$('win').hidden=false;return}
   $('wttl').textContent='Here’s the answer';
   $('wtxt').textContent=isWD()||isWG()?`The ${isWG()&&S.ans.length==1?'answer is':'words you didn’t get are'} shown in gold.`:isMS()?'All the mines are shown.':'The finished picture is shown.';
   $('bAgain').textContent='Next puzzle';$('bRetry').hidden=true;setTimeout(()=>$('win').hidden=false,wait);
@@ -2809,7 +2810,7 @@ function unfin(m){ // your regular game, or today's daily, started and not finis
 function nowName(){return NAMES[S.mode]+(isFC()||isNG()||((isWD()||isWG())&&S.num)?' #'+S.num:'')}
 function openPicker(){
   save(false);const cur=S.mode;
-  $('pNow').innerHTML=`<div class="pbtns" style="margin-bottom:12px"><button data-a="today" class="tbtn">Today’s dailies</button></div><div class="pnow"><div><small>Now playing</small><b>${S.daily?'Daily · ':''}${nowName()}</b></div><div class="pbtns"><button data-a="go">Continue</button>${S.daily?'':'<button data-a="restart">Restart</button><button data-a="new">New game</button>'}${canGiveUp()?'<button data-a="giveup">Give up</button>':''}</div></div>`;
+  $('pNow').innerHTML=`<div class="pbtns" style="margin-bottom:12px"><button data-a="today" class="tbtn">Today’s dailies</button></div><div class="pnow"><div><small>Now playing</small><b>${S.daily?'Daily · ':''}${nowName()}</b></div><div class="pbtns"><button data-a="go">Continue</button>${S.daily?'':'<button data-a="restart">Restart</button><button data-a="new">New game</button>'}${canGiveUp()?`<button data-a="giveup">${isSol()&&!S.daily?'End game':'Give up'}</button>`:''}</div></div>`;
   // jump back in: the last few games you played, always including one you left unfinished
   const fam=m=>FAM.find(f=>f.modes.some(x=>x[0]==m)),lvl=m=>{const f=fam(m),x=f.modes.find(y=>y[0]==m);return f.modes.length>1?x[1]:''};
   let rec=(D.recent||[]).filter(m=>m!=cur&&NAMES[m]).slice(0,4);
@@ -3471,7 +3472,7 @@ function msAct(i,flag){
   else if(flag){S.g[i]^=4}
   else{if(v&4)return;open(i)}
   moves++;touched=true;if(!S.over)startTimer();
-  if(S.over==1){stopTimer();render();save();if(S.daily){msBoom(()=>dailyFinish(false));return}msBoom(()=>{$('wttl').textContent='Boom!';$('wtxt').textContent='You hit a mine. Try the same board again, or deal a new one.';$('bAgain').textContent='New game';$('bRetry').hidden=false;$('win').hidden=false});return}
+  if(S.over==1){stopTimer();render();save();if(S.daily){msBoom(()=>dailyFinish(false));return}msBoom(()=>{$('wttl').textContent='Boom!';$('wtxt').textContent='You hit a mine. Try the same board again, or deal a new one.';$('bAgain').textContent='New game';$('bRetry').textContent='Try this board again';$('bRetry').hidden=false;$('win').hidden=false});return}
   if(S.g.every(x=>(x&1)||(x&2))){
     S.over=2;won=true;stopTimer();S.g=S.g.map(x=>x&1?x|4:x);
     D.wins[S.mode]=(D.wins[S.mode]||0)+1;D.best=D.best||{};const nb_=!D.best[S.mode]||secs<D.best[S.mode];if(nb_)D.best[S.mode]=secs;
