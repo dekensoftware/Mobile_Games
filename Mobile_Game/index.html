@@ -75,6 +75,7 @@ footer button{padding:0 4px;min-width:0}
 .isteps{padding-left:22px;margin:8px 0 14px}.isteps li{margin:0 0 14px;line-height:1.4}.isteps .ill{display:block;width:100%;max-width:340px;height:auto;margin-top:8px;border-radius:16px}
 .ill .hl{animation:hlp 1.6s ease-in-out infinite}@keyframes hlp{50%{opacity:.35}}
 .inote{padding:10px 12px;border-radius:12px;background:rgba(224,168,0,.14);box-shadow:inset 0 0 0 1.5px var(--gold);margin:0 0 10px}.inote.ok{background:rgba(52,199,89,.14);box-shadow:inset 0 0 0 1.5px #34c759}
+@keyframes rvl{from{transform:scale(.35);opacity:0}60%{transform:scale(1.12);opacity:1}to{transform:none;opacity:1}}
 .bjd{display:flex;flex-direction:column;align-items:center;gap:6px;margin:22px 0 6px;opacity:.85;font-size:13px}.bjd .bjdl{width:62px;height:64px;color:var(--ptx);display:block}
 #toast{position:fixed;left:50%;top:calc(var(--vt,0px) + var(--vh,100dvh) - env(safe-area-inset-bottom) - 120px);transform:translateX(-50%);background:rgba(0,0,0,.8);padding:8px 14px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;z-index:50}
 #toast.on{opacity:1}
@@ -999,8 +1000,9 @@ function hhDeal(st){
   const d=[];for(let s=0;s<4;s++)for(let r=1;r<=13;r++)d.push({id:s*13+r-1,s,r,up:false});shuffle(d,st.seed!=null?prng(st.seed+st.handNo*7919):undefined);
   const sp=st.mode=='hs';st.hands=[[],[],[],[]];d.forEach((c,i)=>{c.up=i%4==0;st.hands[i%4].push(c)});st.hands.forEach(h=>hsort(h));
   st.trick=[];st.won=[[],[],[],[]];st.taken=[0,0,0,0];st.broken=false;st.trickNo=0;st.sel=[];st.recv=[];st.last=[0,0,0,0];st.moon=-1;
-  st.phase=st.handNo%4==3?'play':'pass';if(st.phase=='play')hhLead(st);
-  if(sp){st.dealer=st.handNo%4;st.turn=st.leader=(st.dealer+1)%4;st.bids=[null,null,null,null];st.tk=[0,0,0,0];st.phase='bid'}
+  st.shoot=[];  st.phase=st.handNo%4==3?'play':'pass';if(st.phase=='play')hhLead(st);
+  if(sp){st.dealer=st.handNo%4;st.turn=st.leader=(st.dealer+1)%4;st.bids=[null,null,null,null];st.tk=[0,0,0,0];st.phase='bid';st.blind=[false,false,false,false];st.bx=null;
+    st.peek=!(st.ts&&st.ts[1]-st.ts[0]>=100);if(!st.peek)st.hands[0].forEach(c=>c.up=false)}
   if(st.mode=='ho'){
     const n=st.n=st.handNo<12?st.handNo+1:25-st.handNo;st.hands=[[],[],[],[]];
     for(let i=0;i<4*n;i++){const c=d[i];c.up=i%4==0;st.hands[i%4].push(c)}
@@ -1010,7 +1012,9 @@ function hhDeal(st){
   }
 }
 function hhLead(st){st.leader=st.turn=st.hands.findIndex(h=>h.some(c=>c.s==3&&c.r==2))}
-function hhNew(seed,mode){if(mode=='hb')return bsNew(seed);const st={mode:mode||'hh',handNo:0,scores:[0,0,0,0],seed};if(mode=='hs'){st.ts=[0,0];st.bags=[0,0]}hhDeal(st);return st}
+const PERS={hh:['bold','steady','careful'],h4:['bold','steady','careful'],hs:['gambler','steady','careful'],ho:['optimist','realist','pessimist']};
+function pickPersonas(st,list){const R_=st.seed!=null?prng(st.seed+91):Math.random,a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R_()*(i+1));[a[i],a[j]]=[a[j],a[i]]}st.persona=[null,...a]}
+function hhNew(seed,mode){if(mode=='hb')return bsNew(seed);const st={mode:mode||'hh',handNo:0,scores:[0,0,0,0],seed};pickPersonas(st,PERS[st.mode]||PERS.hh);if(mode=='hs'){st.ts=[0,0];st.bags=[0,0]}hhDeal(st);return st}
 function hhLegal(p){
   const h=S.hands[p],t=S.trick;
   if(isOH()){if(!t.length)return h.slice();const f=h.filter(c=>c.s==t[0].c.s);return f.length?f:h.slice()}
@@ -1031,6 +1035,9 @@ function hhPick(p){ // the computer players' strategy (also used for your hints)
   if(isSPD())return spPick(p);
   if(isOH())return ohPick(p);
   const L_=hhLegal(p),h=S.hands[p],t=S.trick,cnt=s=>h.filter(c=>c.s==s).length;
+  hhMoonCheck(p);
+  if(S.shoot&&S.shoot[p])return hhMoonPick(p,L_);
+  const stop=hhStopMoon(p,L_);if(stop)return stop;
   const qOut=!S.won.some(w=>w.some(isQS))&&!t.some(x=>isQS(x.c)),haveQ=h.some(isQS);
   const best=f=>L_.reduce((a,b)=>f(b)<f(a)?b:a);
   if(!t.length){ // lead the card most likely to lose the trick: lots of higher cards still out, counting only what has been seen
@@ -1051,6 +1058,37 @@ function hhPick(p){ // the computer players' strategy (also used for your hints)
     return t.length==3?pool.reduce((a,b)=>hv(b)>hv(a)?b:a):pool.reduce((a,b)=>hv(b)<hv(a)?b:a);
   }
   return best(c=>-(isQS(c)?1000:c.s==1?200+hv(c):c.s==0&&hv(c)>12&&qOut?150+hv(c):hv(c)+(6-cnt(c.s))*3));
+}
+function hhMoonCheck(p){ // decide (once per hand) whether to go for all 26, and give up as soon as anyone else takes a point
+  S.shoot=S.shoot||[];
+  if(S.shoot[p]&&S.taken.some((v,q)=>q!=p&&v>0))S.shoot[p]=false;
+  if(S.shoot[p]!=null||p==0)return;
+  const h=S.hands[p],hv2=c=>hv(c),H=h.filter(c=>c.s==1),hiH=H.filter(c=>hv2(c)>=11).length,aces=h.filter(c=>c.s!=1&&hv2(c)==14).length,kings=h.filter(c=>c.s!=1&&hv2(c)==13).length;
+  const qs=h.some(isQS)?2:h.some(c=>c.s==0&&hv2(c)>=13)&&h.filter(c=>c.s==0).length>=4?1:0;
+  const power=hiH*2+(H.length>=6?2:H.length>=4?1:0)+aces*1.5+kings*.6+qs;
+  const pe=S.persona[p]||'steady';let bar=pe=='bold'?8.5:pe=='careful'?11:9.5;
+  // the score: a moon gives everyone else 26. Great if that ends the game with you lowest; desperate when you're far behind
+  const me=S.scores[p],others=S.scores.filter((v,q)=>q!=p),after=others.map(v=>v+26),end=S.mode=='h4'?S.handNo>=3:Math.max(...after)>=100;
+  if(end&&after.every(v=>v>me))bar-=3;
+  if(end&&!after.every(v=>v>me))bar+=6;
+  if(me>=75&&me>Math.min(...others))bar-=2;
+  S.shoot[p]=power>=bar&&S.trickNo<=1;
+}
+function hhMoonPick(p,L_){ // trying to take every trick
+  const t=S.trick,hi=a=>a.reduce((x,y)=>hv(y)>hv(x)?y:x),lo=a=>a.reduce((x,y)=>hv(y)<hv(x)?y:x);
+  if(!t.length){const hearts=L_.filter(c=>c.s==1);return hi(hearts.length&&S.broken?hearts:L_)}
+  const ls=t[0].c.s,fol=L_.filter(c=>c.s==ls);
+  if(fol.length)return hi(fol);
+  const keep=L_.filter(c=>c.s!=1&&!isQS(c));return lo(keep.length?keep:L_); // void: throw away junk, never the points you want
+}
+function hhStopMoon(p,L_){ // someone has every point so far, late in the hand: take a point trick to stop a moon
+  const pts=S.taken.reduce((a,b)=>a+b,0),q=S.taken.findIndex(v=>v>0);
+  if(q<0||q==p||S.taken[q]!=pts||pts<8||S.trickNo<5)return null;
+  const t=S.trick;if(!t.length)return null;const ls=t[0].c.s;
+  let w=t[0];t.forEach(x=>{if(x.c.s==ls&&hv(x.c)>hv(w.c))w=x});
+  if(w.p!=q)return null;
+  const beat=L_.filter(c=>c.s==ls&&hv(c)>hv(w.c));if(beat.length&&(t.some(x=>hpts(x.c))||t.length==3))return beat.reduce((a,b)=>hv(b)<hv(a)?b:a);
+  return null;
 }
 function hhPassPick(p){
   const h=S.hands[p].slice(),sp=h.filter(c=>c.s==0).length,cnt=s=>h.filter(c=>c.s==s).length,hasQ=h.some(isQS);
@@ -1078,7 +1116,10 @@ function hhKick(){
   if(S.phase=='auto')return hhLater(hhEndHand,600);
   if(S.phase=='collect')return hhLater(hhCollect,900);
   if(S.phase=='done'||S.phase=='over')return hhLater(hhShowEnd,300);
-  if(S.phase=='bid'&&S.turn!=0){const t=S.turn;return hhLater(()=>{if(S.phase=='bid'&&S.turn==t)spBid(t,isOH()?ohBidPick(t):spBidPick(t))},700)}
+  if(S.phase=='bx')return hhLater(spBxStep,600);
+  if(S.phase=='bid'&&isSPD()&&!S.peek)return; // waiting on your blind nil choice
+  if(S.phase=='bid'&&S.turn==0&&S.preBlind){S.preBlind=false;return spBid(0,0,true)}
+  if(S.phase=='bid'&&S.turn!=0){const t=S.turn;return hhLater(()=>{if(S.phase=='bid'&&S.turn==t){if(isSPD()&&spBlindAI(t))return spBid(t,0,true);spBid(t,isOH()?ohBidPick(t):spBidPick(t))}},700)}
   if(S.phase=='play'&&S.turn!=0){const t=S.turn,k=S.trickNo*4+S.trick.length;hhLater(()=>{if(S.phase=='play'&&S.turn==t&&S.trickNo*4+S.trick.length==k)hhPlay(t,hhPick(t))},600)}
 }
 function hhPlay(p,c){
@@ -1134,6 +1175,7 @@ function hhTap(e){
   const ce=e.target.closest('.card');if(!ce)return;
   const id=+ce.dataset.id,c=S.hands[0].find(x=>x.id==id);if(!c)return;
   if(S.phase=='pass'){const i=S.sel.indexOf(id);if(i>=0)S.sel.splice(i,1);else{if(S.sel.length>=3)S.sel.shift();S.sel.push(id)}render();save(false);return}
+  if(S.phase=='bx'){if(!c.up)return;S.sel=S.sel[0]==id?[]:[id];render();save(false);return}
   if(S.phase!='play'||S.turn!=0)return;
   if(!hhLegal(0).some(x=>x.id==id)){
     const t=S.trick;shake([id]);
@@ -1179,7 +1221,7 @@ function hhLayout(){
     e.style.cssText=css;board.appendChild(e);slots.push(e);return e});
   L.logo=document.createElement('div');L.logo.className='tlogo';board.appendChild(L.logo);slots.push(L.logo);
   L.msg=document.createElement('div');L.msg.className='hmsg';L.msg.style.left=cx+'px';L.msg.style.top=cy+'px';board.appendChild(L.msg);slots.push(L.msg);
-  L.msg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(isBS())return bsMsgClick(b);if(b.dataset.b!=null)return spBid(0,+b.dataset.b);hhDoPass()});
+  L.msg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(isBS())return bsMsgClick(b);if(b.dataset.a=='blind')return spPeek(true);if(b.dataset.a=='peek')return spPeek(false);if(b.dataset.a=='bx')return spBxMine();if(b.dataset.b!=null)return spBid(0,+b.dataset.b);hhDoPass()});
   paintFaces();
 }
 function hhRender(){
@@ -1199,10 +1241,14 @@ function hhRender(){
     if(legal&&!legal.has(c.id))els[c.id].classList.add('dim');
   });
   if(isOH())L.lab.forEach((e,p)=>{e.textContent=`${SEAT[p]}${p==S.dealer?' (D)':''} · ${S.scores[p]}${p%2?'\n':' · '}${S.bids[p]==null?'bid –':'bid '+S.bids[p]} · won ${S.tk[p]}`;e.classList.toggle('pts',S.bids[p]!=null&&S.tk[p]==S.bids[p]&&(S.bids[p]>0||S.phase=='done'||S.phase=='over'))});
-  else if(isSPD())L.lab.forEach((e,p)=>{e.textContent=`${SEAT[p]}${p%2?'\n':' · '}${S.bids[p]==null?'bid –':S.bids[p]===0?'Nil':'bid '+S.bids[p]} · won ${S.tk[p]}`;e.classList.toggle('pts',S.bids[p]!=null&&(S.bids[p]===0?S.tk[p]>0:S.tk[p]>=S.bids[p]))});
+  else if(isSPD())L.lab.forEach((e,p)=>{e.textContent=`${SEAT[p]}${p%2?'\n':' · '}${S.bids[p]==null?'bid –':S.bids[p]===0?(S.blind&&S.blind[p]?'Blind nil':'Nil'):'bid '+S.bids[p]} · won ${S.tk[p]}`;e.classList.toggle('pts',S.bids[p]!=null&&(S.bids[p]===0?S.tk[p]>0:S.tk[p]>=S.bids[p]))});
   else L.lab.forEach((e,p)=>{e.textContent=`${SEAT[p]} · ${S.scores[p]}${S.taken[p]?` (+${S.taken[p]})`:''}`;e.classList.toggle('pts',S.taken[p]>0)});
   L.lab.forEach((e,p)=>{e.classList.toggle('on',(S.phase=='play'||S.phase=='collect')&&S.turn==p&&S.trick.length<4)});
-  if(S.phase=='bid'){L.msg.hidden=false;L.msg.classList.add('bid');
+  if(S.phase=='bid'&&isSPD()&&!S.peek){L.msg.hidden=false;L.msg.classList.add('bid');
+    L.msg.innerHTML=`<span>Your team is behind by ${S.ts[1]-S.ts[0]}. Bid <b>blind nil</b> before looking at your cards? It’s +200 if you take no tricks, −200 if you take any, and you and North trade one card.</span><div class="bids" style="grid-template-columns:1fr 1fr"><button data-a="blind">Blind nil</button><button data-a="peek">Look at my cards</button></div>`}
+  else if(S.phase=='bx'&&S.bx&&S.bx[0]){L.msg.hidden=false;L.msg.classList.add('bid');const x=S.bx[0],q=(x.b+2)%4,giver=x.step=='give'?x.b:q;
+    L.msg.innerHTML=giver==0?`<span>${x.step=='give'?'Pick a card to pass to North (usually your highest)':`North bid blind nil. Pick a card to pass back (usually a low one)`}</span><button data-a="bx" ${S.sel.length==1?'':'disabled'}>${S.sel.length==1?'Pass this card':'Tap a card'}</button>`:`<span>${SEAT[x.b]} bid blind nil · trading a card with ${q==0?'you':SEAT[q]}…</span>`}
+  else if(S.phase=='bid'){L.msg.hidden=false;L.msg.classList.add('bid');
     L.msg.innerHTML=isOH()?(S.turn==0?`<span>Your bid · ${S.trump<0?'no trump':SU[S.trump]+' trump'}${S.dealer==0?` · you can’t bid ${ohHook()}`:''}</span><div class="bids">${[...Array(S.n+1).keys()].map(b=>`<button data-b="${b}" ${S.dealer==0&&b==ohHook()?'disabled':''}>${b}</button>`).join('')}</div>`:`<span>${SEAT[S.turn]} is bidding…</span>`):S.turn==0?`<span>Your bid · ${S.bids[2]==null?'North hasn’t bid yet':'North bid '+(S.bids[2]||'Nil')}</span><div class="bids">${[...Array(14).keys()].map(b=>`<button data-b="${b}">${b||'Nil'}</button>`).join('')}</div>`:`<span>${SEAT[S.turn]} is bidding…</span>`}
   else if(S.phase=='pass'){L.msg.classList.remove('bid');L.msg.hidden=false;L.msg.innerHTML=`<span>Pick 3 cards to pass ${PASSDIR[S.handNo%4]}</span><button ${S.sel.length==3?'':'disabled'}>Pass ${S.sel.length}/3</button>`}
   else L.msg.hidden=true;
@@ -1211,12 +1257,46 @@ function hhRender(){
 
 /* ---------- Spades (runs on the Hearts table): you and North against West and East ---------- */
 const spBeats=(a,b)=>a.s==b.s?hv(a)>hv(b):a.s==0; // does card a beat the card b that is winning the trick
-function spBid(p,b){
+function spBlindOK(p){const tm=p%2;return S.ts[1-tm]-S.ts[tm]>=100&&!S.blind[(p+2)%4]&&S.bids[(p+2)%4]!==0}
+function spBlindAI(p){ // decided from the scores alone: the computer never looks at its cards first
+  if(!spBlindOK(p))return false;const tm=p%2,gap=S.ts[1-tm]-S.ts[tm],danger=S.ts[1-tm]>=400;
+  const pe=S.persona[p],base=pe=='gambler'?.55:pe=='steady'?.25:.1;
+  const R_=prng((S.seed||7)+S.handNo*131+p*17);return R_()<base+(gap>=200?.2:0)+(danger?.2:0);
+}
+function spPeek(blind){ // you decide on blind nil, then see your cards
+  if(S.peek)return;S.peek=true;S.hands[0].forEach(c=>c.up=true);touched=true;
+  if(blind){S.blind[0]=true;S.preBlind=true}
+  render();save();hhKick();
+}
+function spBid(p,b,blind){
   if(S.phase!='bid'||S.turn!=p)return;
+  if(blind)S.blind[p]=true;
   if(isOH()&&p==S.dealer&&b==ohHook())return p==0&&toast(`As dealer, you can’t bid ${b}: the bids can’t add up to ${S.n}`);
   S.bids[p]=b;S.turn=(p+1)%4;if(p==0)touched=true;
-  if(S.bids.every(x=>x!=null)){S.phase='play';S.turn=S.leader=(S.dealer+1)%4;L.msg&&L.msg.classList.remove('bid');startTimer()}
+  if(S.bids.every(x=>x!=null)){
+    L.msg&&L.msg.classList.remove('bid');
+    const bx=isSPD()?[0,1,2,3].filter(q=>S.blind[q]):[];
+    if(isSPD()&&bx.length){S.phase='bx';S.bx=bx.map(q=>({b:q,step:'give'}));S.sel=[]}
+    else{S.phase='play';S.turn=S.leader=(S.dealer+1)%4;startTimer()}
+  }
   render();save();hhKick();
+}
+/* blind nil: the bidder passes one card to their partner, who passes one back */
+function spGiveCard(from,to,c){const h=S.hands[from];h.splice(h.findIndex(x=>x.id==c.id),1);c.up=to==0;S.hands[to].push(c);hsort(S.hands[to],true);S.got=S.got||{};S.got[to]=c.id}
+function spBxStep(){
+  const x=S.bx&&S.bx[0];if(!x){S.bx=null;S.phase='play';S.turn=S.leader=(S.dealer+1)%4;startTimer();render();save();return hhKick()}
+  const q=(x.b+2)%4,giver=x.step=='give'?x.b:q,taker=x.step=='give'?q:x.b;
+  if(giver==0)return render(); // waiting for you to pick a card
+  const h=S.hands[giver],c=x.step=='give'?h.reduce((a,b)=>(b.s==0)-(a.s==0)||hv(b)-hv(a)>0?b:a):h.reduce((a,b)=>(b.s==0)-(a.s==0)||hv(b)-hv(a)<0?b:a); // blind nil gives its biggest card, partner returns its smallest
+  spGiveCard(giver,taker,c);
+  if(taker==0)toast(`${SEAT[giver]} passed you the ${RK[c.r]}${SU[c.s]}`);
+  if(x.step=='give')x.step='ret';else S.bx.shift();
+  if(!S.bx.length)return spBxStep();
+  render();save();hhLater(spBxStep,900);
+}
+function spBxMine(){
+  const x=S.bx&&S.bx[0];if(!x||S.sel.length!=1)return;const q=(x.b+2)%4,c=S.hands[0].find(y=>y.id==S.sel[0]);
+  spGiveCard(0,x.step=='give'?q:x.b,c);S.sel=[];if(x.step=='give')x.step='ret';else S.bx.shift();if(!S.bx.length)return spBxStep();render();save();hhLater(spBxStep,700);
 }
 function spBidPick(p){ // estimate the tricks this hand should take
   const h=S.hands[p],cnt=s=>h.filter(c=>c.s==s).length,has=(s,v)=>h.some(c=>c.s==s&&hv(c)==v),ns=cnt(0);
@@ -1227,19 +1307,25 @@ function spBidPick(p){ // estimate the tricks this hand should take
   const hi=[14,13,12].filter(v=>has(0,v));
   if(has(0,14))e+=1;if(has(0,13))e+=ns>=2?.9:.4;if(has(0,12))e+=ns>=3?.6:.2;
   e+=Math.max(0,ns-3-Math.max(0,hi.length-1))*.8;
-  const part=S.bids[(p+2)%4];
-  if(e<1.2&&!hi.length&&![1,2,3].some(s=>has(s,14))&&part!==0)return 0;
-  return Math.max(1,Math.min(13,Math.round(e+.45)));
+  const part=S.bids[(p+2)%4],tm=p%2,pe=S.persona[p]||'steady',us=S.ts[tm],them=S.ts[1-tm];
+  // personality and the score: gamblers stretch, careful players trim; lots of bags means bid up to use the tricks; near 500, bid what's safe
+  let adj=pe=='gambler'?.2:pe=='careful'?-.2:0;if(S.bags[tm]>=7)adj+=.25;if(us>=430)adj-=.25;
+  if(part===0)adj+=.5; // cover a partner who went nil
+  const nilBar=(pe=='gambler'?1.5:pe=='careful'?.9:1.2)+(them-us>=150?.4:0)+(them>=420&&them>us?.3:0);
+  if(e<nilBar&&!hi.length&&![1,2,3].some(s=>has(s,14))&&part!==0&&!S.blind[(p+2)%4])return 0;
+  // the team as a whole: don't let the two bids promise more than the deck allows
+  const b=Math.max(1,Math.min(13,Math.round(e+.45+adj)));return part>0?Math.min(b,13-part):b;
 }
 function spPick(p){
   const L_=hhLegal(p),t=S.trick,part=(p+2)%4,low=a=>a.reduce((x,y)=>((y.s==0)-(x.s==0)||hv(y)-hv(x))<0?y:x),high=a=>a.reduce((x,y)=>((y.s==0)-(x.s==0)||hv(y)-hv(x))>0?y:x);
   const nonNil=[p,part].filter(q=>S.bids[q]!==0),need=nonNil.reduce((a,q)=>a+S.bids[q]-S.tk[q],0);
-  const myNil=S.bids[p]===0&&!S.tk[p],partNil=S.bids[part]===0&&!S.tk[part];
+  const myNil=S.bids[p]===0&&!S.tk[p],partNil=S.bids[part]===0&&!S.tk[part],opNil=[(p+1)%4,(p+3)%4].find(q=>S.bids[q]===0&&!S.tk[q]);
   if(!t.length){
     if(myNil)return low(L_);
     const seen=new Set([...S.hands[p],...S.won.flat()].map(c=>c.id));
     const sure=L_.filter(c=>{for(let r=1;r<=13;r++){const v=r==1?14:r,id=c.s*13+r-1;if(v>hv(c)&&!seen.has(id))return false}return true});
     if((need>0||partNil)&&sure.length)return high(sure);
+    if(opNil!=null&&need<=0)return low(L_); // low leads make it hard for an opponent's nil to duck
     const side=L_.filter(c=>c.s!=0);if(!side.length)return need>0?high(L_):low(L_);
     const cnt=s=>S.hands[p].filter(c=>c.s==s).length;
     return side.reduce((a,b)=>cnt(b.s)>cnt(a.s)||cnt(b.s)==cnt(a.s)&&hv(b)<hv(a)?b:a);
@@ -1248,6 +1334,7 @@ function spPick(p){
   const wins=L_.filter(c=>spBeats(c,w.c)),loses=L_.filter(c=>!spBeats(c,w.c));
   if(myNil)return loses.length?high(loses):low(L_);
   if(partNil&&w.p==part&&wins.length)return t.length==3?low(wins):high(wins);
+  if(opNil!=null&&w.p==opNil&&loses.length)return high(loses); // leave the trick with the nil bidder to break their nil
   const partSafe=w.p==part&&(t.length==3||hv(w.c)>=13||w.c.s==0&&t[0].c.s!=0);
   if(partSafe)return low(L_);
   if(need>0&&wins.length){if(t.length==3)return low(wins);const fol=wins.filter(c=>c.s==t[0].c.s);return fol.length?high(fol):low(wins)}
@@ -1257,7 +1344,7 @@ function spPick(p){
 function spEndHand(){
   const add=[0,0],bags=[0,0],note=[];
   for(const tm of [0,1]){let bid=0,tr=0;
-    for(const p of [tm,tm+2]){if(S.bids[p]===0){add[tm]+=S.tk[p]?-100:100;bags[tm]+=S.tk[p];note.push(`${SEAT[p]} ${S.tk[p]?'missed':'made'} nil`)}else{bid+=S.bids[p];tr+=S.tk[p]}}
+    for(const p of [tm,tm+2]){if(S.bids[p]===0){const v=S.blind[p]?200:100;add[tm]+=S.tk[p]?-v:v;bags[tm]+=S.tk[p];note.push(`${SEAT[p]} ${S.tk[p]?'missed':'made'} ${S.blind[p]?'blind nil':'nil'}`)}else{bid+=S.bids[p];tr+=S.tk[p]}}
     if(bid){if(tr>=bid){add[tm]+=10*bid+tr-bid;bags[tm]+=tr-bid}else add[tm]-=10*bid}
     S.bags[tm]+=bags[tm];if(S.bags[tm]>=10){S.bags[tm]-=10;add[tm]-=100;note.push(`${tm?'West & East':'You & North'} hit 10 bags: −100`)}
     S.ts[tm]+=add[tm];}
@@ -1271,7 +1358,7 @@ function spEndHand(){
 function spShowEnd(){
   const over=S.phase=='over',win=S.ts[0]>S.ts[1];
   if(over&&S.daily)return dailyFinish(win);
-  const tb=tm=>{const ps=[tm,tm+2];return{bid:ps.map(p=>S.bids[p]===0?'Nil':S.bids[p]).join(' + '),won:ps.map(p=>S.tk[p]).join(' + ')}};
+  const tb=tm=>{const ps=[tm,tm+2];return{bid:ps.map(p=>S.bids[p]===0?(S.blind[p]?'Blind nil':'Nil'):S.bids[p]).join(' + '),won:ps.map(p=>S.tk[p]).join(' + ')}};
   $('wttl').textContent=over?(win?'You win!':'West & East win'):`Hand ${S.handNo+1} done`;
   $('wtxt').innerHTML=(S.note.length?`<p>${S.note.join('. ')}.</p>`:'')+'<table class="sc"><tr><th></th><th>Bid</th><th>Won</th><th>Hand</th><th>Bags</th><th>Total</th></tr>'+
     [0,1].map(tm=>{const r=tb(tm);return `<tr${tm==0?' class="me"':''}><td>${tm?'West & East':'You & North'}</td><td>${r.bid}</td><td>${r.won}</td><td>${S.lastT[tm]>0?'+':''}${S.lastT[tm]}</td><td>${S.bags[tm]}</td><td>${S.ts[tm]}</td></tr>`}).join('')+'</table>'+
@@ -1421,6 +1508,7 @@ function ohBidPick(p){
     if(c.s==tr)e+=v==14?1:v==13?.85:v==12?.65:v==11?.45:n>=6?.3:.18;
     else e+=v==14?(n<=2?.55:len>5?.6:.85):v==13?(n<=3?.2:len>=2&&len<=4?.45:.15):v==12&&len>=3&&len<=4&&n>=8?.2:0;}
   if(tr<0)e*=1.08;
+  const pe=S.persona&&S.persona[p];e+=pe=='optimist'?.3:pe=='pessimist'?-.3:0;
   let b=Math.max(0,Math.min(n,Math.round(e-.1)));
   if(p==S.dealer&&b==ohHook())b=b+(e>b||b==0?1:-1);
   return Math.max(0,Math.min(n,b));
@@ -1691,7 +1779,7 @@ const dNm=m=>m[1]=='p'?4:2,dN=()=>dNm(S.mode),dFive=()=>S.mode.endsWith('5'),dTe
 const dName=p=>(dN()==4?['You','West','Your partner','East']:['You','Computer'])[p];
 const dTeamName=t=>dN()==4?['Your team','West and East'][t]:['You','Computer'][t];
 function dNew(mode,seed){
-  const st={mode,round:1,scores:[0,0],target:mode=='dp5'?250:mode=='do5'?150:100,lead:-1,seed};
+  const st={mode,round:1,scores:[0,0],target:mode=='dp5'?250:mode=='do5'?150:100,lead:-1,seed};pickPersonas(st,['scorer','shedder','controller']);
   if(mode[1]=='p'){ // partners: everyone draws a tile, and the highest total plays first
     const d=shuffle([...Array(28).keys()],seed!=null?prng(seed+1):undefined).slice(0,4),val=id=>{const [a,b]=DPAIR[id];return (a+b)*10+b};
     st.drawFor=d;st.lead=d.reduce((w,id,p)=>val(id)>val(d[w])?p:w,0);
@@ -1764,8 +1852,10 @@ function dLegal(p){if(!S.c)return S.must!=null?(S.hands[p].includes(S.must)?[S.m
 function dBest(p,list){ // computer strategy (also your hints): All Fives points first, then shed heavy tiles and doubles
   let best=null;
   for(const id of list)for(const dir of dFits(id)){
-    const [a,b]=DPAIR[id];let v=a+b+(a==b?3:0);
-    if(dFive()){const t=dCopy(S);dAddS(t,id,dir);const sm=dSumS(t);if(sm&&sm%5==0)v+=sm*3;if(!S.c&&a==b)v+=6}
+    const [a,b]=DPAIR[id],pe=(S.persona&&S.persona[p])||'',w5=pe=='scorer'?4:pe=='shedder'?2.2:3,wh=pe=='shedder'?1.5:1;let v=(a+b)*wh+(a==b?3:0);
+    const t=dCopy(S);dAddS(t,id,dir);
+    if(dFive()){const sm=dSumS(t);if(sm&&sm%5==0)v+=sm*w5;if(!S.c&&a==b)v+=6}
+    if(pe=='controller'||dN()==4){const ends=dEndVals(t),mine=S.hands[p].filter(x=>x!=id),hold=n=>mine.filter(x=>DPAIR[x].includes(n)).length;v+=(pe=='controller'?1.6:.6)*ends.reduce((s2,n)=>s2+Math.min(2,hold(n)),0)}
     if(!best||v>best.v)best={id,dir,v};
   }
   return best;
@@ -2060,8 +2150,22 @@ function giveUpDetail(){
   if(isWG()&&S.ans.length>1)return `${wgSolved().filter(x=>x>=0).length} of ${S.ans.length} words`;
   return '';
 }
+function revealSnap(){ // what's showing before the answer is filled in
+  if(isNG())return S.cur;if(isMS())return mcs.map(c=>c.className);return null}
+function revealAnim(snap){ // fill in the answer a piece at a time so it can be seen; returns how long it takes
+  let els=[];
+  if(isNG())els=ngCells.filter((d,i)=>snap[i]!=S.cur[i]);
+  else if(isMS())els=mcs.filter((c,i)=>snap[i]!=c.className);
+  else if(isWD())els=[...$('wslots').querySelectorAll('.ww:not(.f) span')];
+  else if(isWG())els=[...$('wgb').querySelectorAll('.wgT.ans')];
+  if(!els.length)return 0;
+  const step=Math.max(18,Math.min(90,1600/els.length));
+  els.forEach((e,i)=>{e.style.animation='none';void e.offsetWidth;e.style.animation=`rvl .38s ease-out ${Math.round(i*step)}ms both`;setTimeout(()=>{e.style.animation=''},i*step+600)});
+  return els.length*step+450;
+}
 function giveUp(){
   if(!canGiveUp())return;
+  const snap=revealSnap();
   const daily=!!S.daily;
   if(daily){S.gaveUp=true;S.gaveScore=isMS()?null:giveUpScore();S.gaveDetail=giveUpDetail()}
   stopTimer();stopFin();clearHints();
@@ -2070,10 +2174,11 @@ function giveUp(){
   if(isMS()){S.over=1;S.gaveUp=true}
   if(isWG()){S.over=1;S.gaveUp=true;D.played=D.played||{};D.played[S.mode]=(D.played[S.mode]||0)+1}
   won=true;render();save();
-  if(daily)return dailyFinish(false);
+  const wait=revealAnim(snap)+(isSol()?300:1100); // a moment to look at the finished board
+  if(daily)return setTimeout(()=>dailyFinish(false),wait);
   $('wttl').textContent='Here’s the answer';
   $('wtxt').textContent=isWD()||isWG()?`The ${isWG()&&S.ans.length==1?'answer is':'words you didn’t get are'} shown in gold.`:isMS()?'All the mines are shown.':'The finished picture is shown.';
-  $('bAgain').textContent='Next puzzle';$('bRetry').hidden=true;setTimeout(()=>$('win').hidden=false,600);
+  $('bAgain').textContent='Next puzzle';$('bRetry').hidden=true;setTimeout(()=>$('win').hidden=false,wait);
 }
 function dailyScore(win){ // roughly 0-1000 for a typical result; faster and cleaner scores higher
   if(S.gaveUp&&S.gaveScore!=null)return S.gaveScore;
@@ -2819,7 +2924,7 @@ n:()=>({t:'Nonogram',goal:'Fill in the squares to reveal a hidden picture.',
  rules:['The numbers beside each row and above each column are the lengths of its filled runs, in order.','Runs in the same line have at least one empty square between them.','Use ✕ to mark squares you know are empty.'],
  ui:['The Mode button switches between Fill, ✕ and Pick. Tap or drag across squares.','In Pick mode, tap a square for Fill, ✕ or Clear.','Clue numbers turn gray when they’re met and red when the line can’t work.','A finished line locks and fills its blanks with ✕.','Pinch to zoom and drag to move on bigger puzzles.']}),
 h:m=>({t:'Hearts',goal:m=='h4'?'Take as few points as you can over four hands.':'Take as few points as you can. The game ends when someone reaches 100; the lowest score wins.',
- rules:['Each heart is 1 point and the Q♠ is 13.','Before each hand, pass three cards: to West, then East, then across to North, then no passing.','The 2♣ leads the first trick. Follow suit if you can; otherwise play anything.','No points can be played on the first trick.','Hearts can’t be led until a heart has been played on another suit.','The highest card of the suit led takes the trick and leads next.','Take all 26 points (shoot the moon) and everyone else gets 26 instead.'],
+ rules:['Each heart is 1 point and the Q♠ is 13.','Before each hand, pass three cards: to West, then East, then across to North, then no passing.','The 2♣ leads the first trick. Follow suit if you can; otherwise play anything.','No points can be played on the first trick.','Hearts can’t be led until a heart has been played on another suit.','The highest card of the suit led takes the trick and leads next.','Take all 26 points (shoot the moon) and everyone else gets 26 instead.','The computer players each get a style every game (bold, steady or careful). They go for the moon when their hand and the scores make it worth it, especially when a moon would end the game with them in front, and they’ll take a point trick to stop someone else’s moon.'],
  ui:['Tap three cards and then Pass to pass them.','Tap a card to play it. Cards you can’t play shake and say why.','A player’s name turns gold when they’ve taken points this hand.','Claim the rest appears when your cards are sure to win every trick left; the hand also finishes on its own once no points are left.']}),
 d:m=>{const five=m[2]=='5',part=m[1]=='p';return{t:'Dominoes · '+NAMES[m].split('· ')[1],goal:`First ${part?'team':'player'} to ${({do2:100,do5:150,dp2:100,dp5:250})[m]} points wins.`,
  rules:[part?'Four players, double-six set, seven tiles each, no boneyard. You and North (your partner) play against East and West.':'Two players, double-six set, seven tiles each. The rest are the boneyard.',
@@ -2838,8 +2943,8 @@ ho:()=>({t:'Oh Hell',goal:'Bid exactly how many tricks you’ll take, then take 
  rules:['Every player plays for themselves.','Round 1 deals 1 card each, round 2 deals 2, and so on up to 12. The next card is turned up and its suit is trump.','Then back down with no trump: 13 cards, 12, and so on to 1.','Each player bids, starting left of the dealer. The dealer bids last and can’t make the bids add up to the number of cards (the hook), so someone always misses.','Follow the suit led if you can; if not, play anything. The highest trump wins, otherwise the highest card of the suit led.','Make your bid exactly: 10 points plus your bid (a bid of 0 made is 10). Take more or fewer and you get 0 for the round.','The dealer moves one seat each round, and the player left of the dealer leads.'],
  ui:['Tap a number to bid. As dealer, the number you can’t bid is grayed out. Hint suggests a bid.','The title and the middle of the table show the trump suit for the round. A speech bubble means no trump.','Each name shows the player’s score, bid and tricks won, and turns gold once their tricks match their bid. (D) marks the dealer.','Tap a card to play it. Cards you can’t play are dimmed.']}),
 hs:()=>({t:'Spades',goal:'You and North play as a team against West and East. First team to 500 points wins.',
- rules:['Everyone gets 13 cards. Spades are trump: a spade beats any card of another suit.','Before play, each player bids how many tricks they expect to take. A team’s two bids are added together.','Bid Nil (zero) to promise you’ll take no tricks at all: +100 if you make it, −100 if you take even one.','Follow the suit that was led if you can; if not, play anything, including a spade.','Spades can’t be led until one has been played, unless you have nothing else.','Make your team’s bid and score 10 points per trick bid, plus 1 for each extra trick (a bag). Fall short and lose 10 per trick bid.','Every 10 bags your team piles up costs 100 points, so taking far more than you bid hurts.','The first player left of the dealer leads, and the dealer moves around the table each hand. A team at −200 loses.'],
- ui:['Tap a number to bid when it’s your turn. Hint suggests a bid.','Tap a card to play it. Cards you can’t play are dimmed.','Each name shows that player’s bid and tricks won, and turns gold once their bid is made.','The top line shows both team totals.']}),
+ rules:['Everyone gets 13 cards. Spades are trump: a spade beats any card of another suit.','Before play, each player bids how many tricks they expect to take. A team’s two bids are added together.','Bid Nil (zero) to promise you’ll take no tricks at all: +100 if you make it, −100 if you take even one.','Follow the suit that was led if you can; if not, play anything, including a spade.','Spades can’t be led until one has been played, unless you have nothing else.','Make your team’s bid and score 10 points per trick bid, plus 1 for each extra trick (a bag). Fall short and lose 10 per trick bid.','Every 10 bags your team piles up costs 100 points, so taking far more than you bid hurts.','Blind nil: when your team is behind by 100 or more, a player can bid nil before looking at their cards. It’s worth +200 or −200. The blind nil bidder then passes one card to their partner, who passes one card back.','The first player left of the dealer leads, and the dealer moves around the table each hand. A team at −200 loses.'],
+ ui:['When blind nil is allowed, you choose before your cards turn over. To trade, tap a card and then Pass this card.','Tap a number to bid when it’s your turn. Hint suggests a bid.','Tap a card to play it. Cards you can’t play are dimmed.','Each name shows that player’s bid and tricks won, and turns gold once their bid is made.','The top line shows both team totals.','The computer players each get a style every game (a gambler, a steady player, a careful one). They play for the game, not just the hand: bidding up with lots of bags, playing safe near 500, covering a partner’s nil and trying to break yours.']}),
 w:m=>({t:'Word wheel',goal:'Find every word on the list using the letters in the wheel.',
  rules:[wFree(m)?'Any letters: use any of the letters; the middle one isn’t required.':'Gold letter: every word must use the gold middle letter.','Each letter can be used once per word. Words have at least 4 letters, and one uses every letter.','A real word that isn’t on the list shows a free letter in a word the same length or shorter.'],
  ui:['Slide across letters and let go to enter a word, or tap them one at a time and tap the last letter again.','⌫ removes the last letter. Shuffle mixes up the wheel.','Hint shows a letter in the shortest word left.']}),

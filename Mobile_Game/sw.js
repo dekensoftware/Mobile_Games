@@ -1,6 +1,6 @@
 // Offline copy of the game. VERSION changes with every published update:
 // phones then download the new files and offer "New version available · tap to update".
-const VERSION = 'games-20261209-102031';
+const VERSION = 'games-20261211-205907';
 const FILES = ['./', 'index.html', 'words.txt', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
