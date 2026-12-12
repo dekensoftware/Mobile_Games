@@ -164,6 +164,11 @@ footer button{padding:0 4px;min-width:0}
 .hmsg .bsno{background:#c8102e;color:#fff;font:800 20px Barlow,sans-serif;min-height:50px}
 .bsbarw{width:100%;height:6px;border-radius:3px;background:rgba(255,255,255,.15);overflow:hidden}.bsbar{display:block;height:100%;width:100%;background:var(--gold)}
 .seat.passd{box-shadow:0 0 0 2px #fff}
+.coin{position:absolute;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f3b27a,#b5652e 60%,#7a3e15);box-shadow:0 1px 2px rgba(0,0,0,.4);z-index:400;pointer-events:none}
+.pot{position:absolute;transform:translate(-50%,-50%);background:rgba(0,0,0,.35);padding:4px 12px 4px 10px;border-radius:14px;font:700 15px Barlow,sans-serif;z-index:300;white-space:nowrap;display:flex;align-items:center;gap:0}
+.pot i{display:inline-block;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f3b27a,#b5652e 60%,#7a3e15);margin-right:-4px}.pot i:last-of-type{margin-right:6px}.pot[hidden]{display:none}
+.card.mini{transform-origin:0 0}
+.pkrow{display:flex;gap:6px;width:100%}.pkrow button{flex:1}.pkrow .sq{flex:0 0 44px;font-size:22px}.hmsg .alt{background:rgba(255,255,255,.18);color:#fff}
 .hmsg.bid{width:min(300px,90%);transform:translate(-50%,-22%)}.hmsg .bids{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;width:100%}.hmsg .bids button{min-height:38px;padding:0;font:700 16px Barlow,sans-serif}
 .card.dim .face{filter:brightness(.68) saturate(.5)}
 .wt{margin:0 0 18px}
@@ -389,6 +394,13 @@ details.tall{margin-top:18px}details.tall summary{cursor:pointer;font:600 15px B
   <div class="row"><input id="addNums" style="flex:1;width:auto" autocomplete="off" placeholder="e.g. 7001-7050, 7100"><button class="sm" id="addGo">Add</button></div>
   <p class="note">Marks those deal numbers as won, so new games skip them. History shows every number you’ve won.</p>
   </div>
+  <div id="sgPK">
+  <div class="row"><span>Ante</span><div class="seg" id="segAnte"><button data-v="1">1¢</button><button data-v="2">2¢</button><button data-v="5">5¢</button><button data-v="10">10¢</button></div></div>
+  <div class="row"><span>Most you can bet</span><div class="seg" id="segMax"><button data-v="5">5¢</button><button data-v="10">10¢</button><button data-v="25">25¢</button><button data-v="0">No limit</button></div></div>
+  <label class="sw"><span>Double it in later rounds</span><input type="checkbox" id="sProg"><i></i></label>
+  <label class="sw"><span>Penny sounds</span><input type="checkbox" id="sSnd"><i></i></label>
+  <p class="note">Changes start with the next hand.</p>
+  </div>
   <p class="note" id="sgNone">This game has no settings of its own.</p>
   <h3>Record</h3>
   <button class="wide" id="sList">Your stats</button>
@@ -455,13 +467,13 @@ details.tall{margin-top:18px}details.tall summary{cursor:pointer;font:600 15px B
 const SU=['♠','♥','♦','♣'].map(s=>s+'︎'),RK=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 const red=s=>s==1||s==2,top=p=>p[p.length-1],$=id=>document.getElementById(id);
 const board=$('board'),els=[],P=[],KEY='solitaire2';
-const NAMES={k1:'Solitaire · Draw 1',k3:'Solitaire · Draw 3',fc:'FreeCell',sp1:'Spider · 1 suit',sp2:'Spider · 2 suits',sp4:'Spider · 4 suits',m1:'Minesweeper · Beginner',m2:'Minesweeper · Intermediate',m3:'Minesweeper · Expert',n5:'Nonogram · 5×5',n10:'Nonogram · 10×10',n15:'Nonogram · 15×15',hh:'Hearts · To 100',h4:'Hearts · 4 hands',hs:'Spades · To 500',ho:'Oh Hell · Up and down',hb:'Bullshit · 4 players',do2:'Dominoes · Draw',do5:'Dominoes · All Fives',dp2:'Dominoes · Partners Block',dp5:'Dominoes · Partners All Fives',w7:'Word wheel · 7 letters',w8:'Word wheel · 8 letters',w9:'Word wheel · 9 letters',w7f:'Word wheel · 7 · any letters',w8f:'Word wheel · 8 · any letters',w9f:'Word wheel · 9 · any letters',g1:'Word guess · 1 word',g4:'Word guess · 4 words',g16:'Word guess · 16 words'};
+const NAMES={k1:'Solitaire · Draw 1',k3:'Solitaire · Draw 3',fc:'FreeCell',sp1:'Spider · 1 suit',sp2:'Spider · 2 suits',sp4:'Spider · 4 suits',m1:'Minesweeper · Beginner',m2:'Minesweeper · Intermediate',m3:'Minesweeper · Expert',n5:'Nonogram · 5×5',n10:'Nonogram · 10×10',n15:'Nonogram · 15×15',hh:'Hearts · To 100',h4:'Hearts · 4 hands',hs:'Spades · To 500',ho:'Oh Hell · Up and down',hb:'Bullshit · 4 players',pt:'Poker · Texas Hold’em',pd:'Poker · Five-Card Draw',ps:'Poker · Seven-Card Stud',do2:'Dominoes · Draw',do5:'Dominoes · All Fives',dp2:'Dominoes · Partners Block',dp5:'Dominoes · Partners All Fives',w7:'Word wheel · 7 letters',w8:'Word wheel · 8 letters',w9:'Word wheel · 9 letters',w7f:'Word wheel · 7 · any letters',w8f:'Word wheel · 8 · any letters',w9f:'Word wheel · 9 · any letters',g1:'Word guess · 1 word',g4:'Word guess · 4 words',g16:'Word guess · 16 words'};
 const LV={m1:{w:9,h:9,n:10},m2:{w:16,h:16,n:40},m3:{w:16,h:30,n:99}};
 const MODES=Object.keys(NAMES);
 const EARLIER=''; // FreeCell games completed elsewhere (none in the shared copy)
 let D={set:{mode:'k1',hints:false,delay:5},saves:{},wins:{},done:'',at:0};
 let done=new Set(),slots=[],S,S0,hist=[],moves=0,secs=0,won=false,timer=null,fin=null,drag=null,L={},hintT=null,touched=false;
-const isFC=()=>S.mode=='fc',isSP=()=>S.mode[0]=='s',isK=()=>S.mode[0]=='k',isMS=()=>S.mode[0]=='m',isNG=()=>S.mode[0]=='n',isHH=()=>S.mode[0]=='h',isSPD=()=>S.mode=='hs',isOH=()=>S.mode=='ho',isBS=()=>S.mode=='hb',isDO=()=>S.mode[0]=='d',isWD=()=>S.mode[0]=='w',isWG=()=>S.mode[0]=='g',isSol=()=>isK()||isFC()||isSP();
+const isFC=()=>S.mode=='fc',isSP=()=>S.mode[0]=='s',isK=()=>S.mode[0]=='k',isMS=()=>S.mode[0]=='m',isNG=()=>S.mode[0]=='n',isHH=()=>S.mode[0]=='h',isSPD=()=>S.mode=='hs',isOH=()=>S.mode=='ho',isBS=()=>S.mode=='hb',isPK=()=>S.mode[0]=='p',isDO=()=>S.mode[0]=='d',isWD=()=>S.mode[0]=='w',isWG=()=>S.mode[0]=='g',isSol=()=>isK()||isFC()||isSP();
 /* compact saved positions: one character per card, so the whole undo history fits in the save */
 const encC=c=>String.fromCharCode(256+((c.id*2+(c.up?1:0))*4+c.s)),decC=ch=>{const v=ch.charCodeAt(0)-256,id=v>>3;return{id,s:v&3,r:id%13+1,up:!!(v>>2&1)}};
 const encS=st=>JSON.stringify(st,(k,v)=>Array.isArray(v)&&(!v.length||(v[0]&&v[0].id!==undefined))?'~'+v.map(encC).join(''):v);
@@ -528,7 +540,7 @@ function paintFaces(){
 function layout(){
   const ms=isMS(),ng=isNG(),wd=isWD(),wg=isWG();$('ms').hidden=!ms;$('ng').hidden=!ng;$('wd').hidden=!wd;$('wg').hidden=!wg;board.hidden=ms||ng||wd||wg;
   dz.hidden=!isDO();if(isDO())return doLayout();
-  if(wg)return wgBuild();if(ms)return msBuild();if(ng)return ngBuild();if(wd)return wBuild();if(isHH())return hhLayout();
+  if(wg)return wgBuild();if(ms)return msBuild();if(ng)return ngBuild();if(wd)return wBuild();if(isHH()||isPK())return hhLayout();
   const n=S.tab.length,BW=board.clientWidth,BH=board.clientHeight,W=Math.min(BW,n*92),g=Math.max(3,Math.round(W*.013));
   let cw=Math.floor((W-g*(n+1))/n);cw=Math.max(22,Math.min(cw,Math.floor(BH/(1.42*4.2))));
   const ch=Math.round(cw*1.42);
@@ -555,6 +567,7 @@ function render(){
   if(isWG()){wgRender();ui();return}
   if(isNG()){ngRender();ui();return}
   if(isBS()){bsRender();ui();return}
+  if(isPK()){pkRender();ui();return}
   if(isHH()){hhRender();ui();return}
   const {g,cw,ch}=L;
   if(isFC())S.cells.forEach((p,i)=>p.forEach(c=>put(c,colX(i),L.top,2,'full')));
@@ -581,8 +594,9 @@ function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 function ui(){ui0();if(S&&S.daily){$('ttl').textContent='Daily · '+(isFC()?'FreeCell #'+S.num:isWG()?'Word guess':isWD()?'Word wheel '+WLV[S.mode].L+(wFree(S.mode)?' · any':''):NAMES[S.mode]);$('bHint').hidden=true}}
 function ui0(){
   const B=(id,show,txt,pressed)=>{const b=$(id);b.hidden=!show;if(txt!=null)b.textContent=txt;if(pressed==null)b.removeAttribute('aria-pressed');else b.setAttribute('aria-pressed',!!pressed)};
-  $('bUndo').hidden=isMS()||isHH()||isDO()||isWD()||isWG();$('bFin').hidden=true;B('bAlt',false);B('bHint',true,'Hint');
+  $('bUndo').hidden=isMS()||isHH()||isPK()||isDO()||isWD()||isWG();$('bFin').hidden=true;B('bAlt',false);B('bHint',true,'Hint');
   if(isDO()){$('ttl').textContent=NAMES[S.mode];$('stat').textContent=dN()==4?`Us ${S.scores[0]} · Them ${S.scores[1]}`:`You ${S.scores[0]} · Computer ${S.scores[1]}`;return}
+  if(isPK()){$('ttl').textContent=NAMES[S.mode].replace('Poker · ','');B('bHint',!S.daily);$('stat').textContent=`Hand ${S.handNo+(S.phase=='done'||S.phase=='over'?0:1)}${S.daily?' of 5':''} · ante ${S.ante}¢ · ${S.max?'max '+(pkLimit(S))+'¢':'no limit'}`;return}
   if(isBS()){$('ttl').textContent='Bullshit';$('stat').textContent=S.phase=='over'?'Game over':`Now: ${BSR[S.rank]} · pile ${S.pile.length}`;return}
   if(isOH()){$('ttl').textContent='Oh Hell · '+(S.trump<0?'no trump':SU[S.trump]+' trump');$('stat').textContent=`Round ${S.handNo+1} of 25 · ${S.n} card${S.n>1?'s':''}`;return}
   if(isSPD()){$('ttl').textContent='Spades';$('stat').textContent=`Us ${S.ts[0]} · Them ${S.ts[1]} · Hand ${S.handNo+1}`;return}
@@ -612,6 +626,7 @@ function canFinish(){
 /* rules */
 function piles(){
   const a=[];
+  if(isPK()){S.hands.forEach((p,i)=>a.push({t:'hand',i,p}));a.push({t:'board',p:S.board},{t:'deck',p:S.deck});return a}
   if(isHH()){if(S.pile)a.push({t:'pile',p:S.pile});S.hands.forEach((p,i)=>a.push({t:'hand',i,p}));a.push({t:'trick',p:S.trick.map(x=>x.c)});S.won.forEach((p,i)=>a.push({t:'won',i,p}));return a}
   if(isFC())S.cells.forEach((p,i)=>a.push({t:'cell',i,p}));
   else{a.push({t:'stock',p:S.stock});if(isK())a.push({t:'waste',p:S.waste})}
@@ -760,8 +775,8 @@ function save(changed=true){
   if((won||(isMS()&&S.over))&&!S.fin&&(S.mode[0]!='m'||S.placed))gameFinished();
   const key=SK(S);D.set.mode=S.mode;D.set.daily=!!S.daily;
   D.saves[key]={S,S0,moves,secs,won,t:Date.now()};D.done=ranges(done);D.ngDone={};for(const m in ngDone)D.ngDone[m]=ranges(ngDone[m]);D.wDone={};for(const m in wDone)D.wDone[m]=ranges(wDone[m]);
-  if(changed&&!isMS()&&!isHH()&&!isDO()&&!isWD()&&!isWG()){HM[key]={key:S0,moves,h:hist};try{localStorage.setItem(histKey(key),JSON.stringify(HM[key]))}catch(e){}}
-  if(changed&&!booting){D.at=Date.now();cloudDirty=true;if(!isMS()&&!isHH()&&!isDO()&&!isWD()&&!isWG())histDirty.add(key);clearTimeout(cloudT);cloudT=setTimeout(pushCloud,2000)}
+  if(changed&&!isMS()&&!isHH()&&!isPK()&&!isDO()&&!isWD()&&!isWG()){HM[key]={key:S0,moves,h:hist};try{localStorage.setItem(histKey(key),JSON.stringify(HM[key]))}catch(e){}}
+  if(changed&&!booting){D.at=Date.now();cloudDirty=true;if(!isMS()&&!isHH()&&!isPK()&&!isDO()&&!isWD()&&!isWG())histDirty.add(key);clearTimeout(cloudT);cloudT=setTimeout(pushCloud,2000)}
   try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}
 }
 function savedHist(m,g){
@@ -785,7 +800,7 @@ async function pushCloud(){
 }
 async function fetchHist(m){
   try{
-    if(!cloudBase||isMS()||isHH()||isDO()||isWD()||isWG())return;
+    if(!cloudBase||isMS()||isHH()||isPK()||isDO()||isWD()||isWG())return;
     const sn=await cloudBase.doc('h-'+m).get();if(!sn.exists)return;
     const o=sn.data();
     if(SK(S)==m&&o&&o.key==S0&&o.moves==moves&&Array.isArray(o.h)&&o.h.length>hist.length){hist=o.h.slice();HM[m]={key:S0,moves,h:hist};ui()}
@@ -832,13 +847,13 @@ function start(state,animate){
     S.tab.flat().forEach((c,i)=>els[c.id].style.transitionDelay=i*14+'ms');
     setTimeout(()=>els.forEach(e=>e.style.transitionDelay=''),1300);
   }
-  render();save();if(isHH())hhKick();if(isDO())dKick();if(isWD()&&S.pending)wFill();if(isWG()&&S.pending)wgFill();
+  render();save();if(isHH())hhKick();if(isPK())pkKick();if(isDO())dKick();if(isWD()&&S.pending)wFill();if(isWG()&&S.pending)wgFill();
 }
 function nextFC(n){for(let i=1;i<=32000;i++){const x=(n+i-1)%32000+1;if(!done.has(x))return x}return n%32000+1}
 function newGame(mode,num,seq){
   mode=mode||S.mode;
   if(mode=='fc'&&!num&&S.mode=='fc'&&S.seq&&won){num=nextFC(S.num);seq=true}
-  start(mode=='fc'?dealFreeCell(num||pickFC()):mode[0]=='s'?dealSpider(mode):mode[0]=='m'?blankMS(mode):mode[0]=='n'?ngNew(mode,num):mode[0]=='h'?hhNew(undefined,mode):mode[0]=='d'?dNew(mode):mode[0]=='w'?wNew(mode,num):mode[0]=='g'?wgNew(mode,num):dealKlondike(mode),true);
+  start(mode=='fc'?dealFreeCell(num||pickFC()):mode[0]=='s'?dealSpider(mode):mode[0]=='m'?blankMS(mode):mode[0]=='n'?ngNew(mode,num):mode[0]=='h'?hhNew(undefined,mode):mode[0]=='p'?pkNew(mode):mode[0]=='d'?dNew(mode):mode[0]=='w'?wNew(mode,num):mode[0]=='g'?wgNew(mode,num):dealKlondike(mode),true);
   if(seq){S.seq=true;S0=encS(S);save()}
 }
 function resume(mode,daily){
@@ -846,10 +861,10 @@ function resume(mode,daily){
   hhTok++;
   if(g&&g.S&&g.S.mode==mode&&!g.won&&!g.S.over&&!(mode[0]=='d'&&!g.S.br)&&(!daily||g.S.daily==today())){
     stopTimer();stopFin();S=g.S;S0=g.S0||encS(g.S);moves=g.moves||0;secs=g.secs||0;won=false;$('win').hidden=true;
-    hist=isMS()||isHH()||isDO()||isWD()||isWG()?[]:savedHist(key,g);
+    hist=isMS()||isHH()||isPK()||isDO()||isWD()||isWG()?[]:savedHist(key,g);
     if(isMS()&&S.placed&&(moves||!S.daily))startTimer();
     if(isHH()&&(S.handNo||S.trickNo))startTimer();
-    layout();render();save(false);fetchHist(key);if(isHH())hhKick();if(isDO())dKick();if(isWD()&&S.pending)wFill();if(isWG()&&S.pending)wgFill();if(isWD()&&!S.pending)wUpgrade();
+    layout();render();save(false);fetchHist(key);if(isHH())hhKick();if(isPK())pkKick();if(isDO())dKick();if(isWD()&&S.pending)wFill();if(isWG()&&S.pending)wgFill();if(isWD()&&!S.pending)wUpgrade();
   }else if(daily)start(makeDaily(mode),true);
   else newGame(mode);
 }
@@ -882,6 +897,7 @@ function hit(x,y){
 }
 board.addEventListener('pointerdown',e=>{
   if(isBS()){clearHints();bsTap(e);return}
+  if(isPK()){clearHints();pkTap(e);return}
   if(isHH()){clearHints();hhTap(e);return}
   if(isDO()){doTap(e);return}
   if(won||fin||drag)return;
@@ -911,18 +927,19 @@ function endDrag(e,cancel){
 board.addEventListener('pointerup',e=>endDrag(e,false));
 board.addEventListener('pointercancel',e=>endDrag(e,true));
 
-const inProgress=()=>isDO()?S.phase!='over'&&(S.round>1||!!S.c):isMS()?S.placed&&!S.over:isHH()?S.phase!='over'&&(S.handNo>0||S.trickNo>0||S.trick.length>0):isNG()?!won&&/[12]/.test(S.cur):moves>0&&!won;
+const inProgress=()=>isPK()?S.phase!='over'&&(S.handNo>0||S.rnd>0||!!(S.say&&S.say[0])):isDO()?S.phase!='over'&&(S.round>1||!!S.c):isMS()?S.placed&&!S.over:isHH()?S.phase!='over'&&(S.handNo>0||S.trickNo>0||S.trick.length>0):isNG()?!won&&/[12]/.test(S.cur):moves>0&&!won;
 function restart(){touched=true;stopFin();if(isMS()&&!S.placed)return newGame();start(decS(S0),true)}
 $('bNew').onclick=()=>openPicker();
 $('bAgain').onclick=()=>{touched=true;if(S.gaveUp&&!S.daily&&(isNG()||isWD())){const dn=isNG()?ngDone[S.mode]:wDone[S.mode];let n=S.num+1;while(dn.has(n))n++;return newGame(S.mode,n)}if(isHH()&&S.phase=='done')return hhNextHand();if(isDO()&&S.phase=='draw'){S.phase='play';$('win').hidden=true;render();save();dKick();return}if(isDO()&&S.phase=='done')return dNextRound();newGame()};
 $('bRetry').onclick=()=>restart();
 $('win').addEventListener('click',e=>{if(e.target.id=='win')$('win').hidden=true});
-$('bUndo').onclick=()=>{if(!hist.length||won||isMS()||isHH()||isDO())return;if(isNG())ngHidePop();stopFin();S=decS(hist.pop());moves++;touched=true;render();save()};
+$('bUndo').onclick=()=>{if(!hist.length||won||isMS()||isHH()||isPK()||isDO())return;if(isNG())ngHidePop();stopFin();S=decS(hist.pop());moves++;touched=true;render();save()};
 $('bHint').onclick=()=>{
   if(S.daily)return;
   if(isNG())return ngHint();
   if(isWD())return wHint();
   if(isBS())return bsHint();
+  if(isPK())return pkHint();
   if(isHH())return hhHint();
   if(isDO())return dHint();
   clearTimeout(hintT);showHints(true);
@@ -941,9 +958,10 @@ function syncSettings(){
   $('sHints').checked=D.set.hints;
   document.querySelectorAll('#segSide button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==(D.set.wgSide||'r')));
   // only the settings that matter for the game on screen
-  const hints=isSol()||isDO(),side=isWG(),fc=isFC()&&!S.daily;
-  $('sGameH').textContent=(isFC()?'FreeCell':isSPD()?'Spades':isOH()?'Oh Hell':isBS()?'Bullshit':NAMES[S.mode].split(' · ')[0])+' settings';
-  $('sgHints').hidden=!hints;$('sgSide').hidden=!side;$('sgFC').hidden=!fc;$('sgNone').hidden=hints||side||fc;
+  const hints=isSol()||isDO(),side=isWG(),fc=isFC()&&!S.daily,pk=isPK();$('sgPK').hidden=!pk;
+  if(pk){const ps=pkSet();document.querySelectorAll('#segAnte button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v==ps.ante));document.querySelectorAll('#segMax button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v==ps.max));$('sProg').checked=ps.prog;$('sSnd').checked=ps.snd}
+  $('sGameH').textContent=(isFC()?'FreeCell':isSPD()?'Spades':isOH()?'Oh Hell':isBS()?'Bullshit':isPK()?'Poker':NAMES[S.mode].split(' · ')[0])+' settings';
+  $('sgHints').hidden=!hints;$('sgSide').hidden=!side;$('sgFC').hidden=!fc;$('sgNone').hidden=hints||side||fc||pk;
   $('sHintNote').textContent=isDO()?'Highlights the tile the computer would play, after you stop playing for that long.':'Highlights every card with a move that makes progress, after you stop playing for that long. Moves to an empty column aren’t shown.';
   $('sfcCount').textContent=done.size.toLocaleString()+' of 32,000';
 }
@@ -951,6 +969,10 @@ $('bSet').onclick=()=>{syncSettings();$('sheet').hidden=false};
 $('sClose').onclick=()=>{$('sheet').hidden=true;scheduleHint()};
 $('sheet').addEventListener('click',e=>{if(e.target.id=='sheet')$('sClose').onclick()});
 $('sHints').onchange=e=>{D.set.hints=e.target.checked;touched=true;save()};
+const pkSave=(k,v)=>{D.set.pk=Object.assign(pkSet(),{[k]:v});touched=true;syncSettings();save(false)};
+$('segAnte').onclick=e=>{const b=e.target.closest('button');if(b)pkSave('ante',+b.dataset.v)};
+$('segMax').onclick=e=>{const b=e.target.closest('button');if(b)pkSave('max',+b.dataset.v)};
+$('sProg').onchange=e=>pkSave('prog',e.target.checked);$('sSnd').onchange=e=>{pkSave('snd',e.target.checked);if(e.target.checked)clink(2)};
 $('segSide').onclick=e=>{const b=e.target.closest('button');if(!b)return;D.set.wgSide=b.dataset.s;touched=true;syncSettings();save(false);if(isWG())wgRender()};
 $('segDelay').onclick=e=>{const b=e.target.closest('button');if(!b)return;D.set.delay=+b.dataset.d;touched=true;syncSettings();save()};
 $('sList').onclick=()=>{
@@ -1095,7 +1117,7 @@ function hhPassPick(p){
   const sc=c=>isQS(c)?(sp<=4?100:5):c.s==0&&hv(c)>12?(hasQ?12:sp<=3?90:20):c.s==1?hv(c)*2+10:hv(c)+(5-cnt(c.s))*3;
   return h.sort((a,b)=>sc(b)-sc(a)).slice(0,3);
 }
-function hhLater(f,ms){const tok=hhTok;setTimeout(()=>{if(tok==hhTok&&S&&isHH())f()},ms)}
+function hhLater(f,ms){const tok=hhTok;setTimeout(()=>{if(tok==hhTok&&S&&(isHH()||isPK()))f()},ms)}
 function hhCanClaim(p){ // the leader wins every trick if, in each suit they hold, nobody else has a higher card
   const h=S.hands[p];if(!h.length)return false;
   return h.every(c=>S.hands.every((o,q)=>q==p||!o.some(x=>x.s==c.s&&hv(x)>hv(c))));
@@ -1144,6 +1166,7 @@ function hhEndHand(){
   if(isOH())return ohEndHand();
   const moon=S.taken.indexOf(26),add=moon>=0?S.taken.map((v,i)=>i==moon?0:26):S.taken.slice();
   S.last=add;S.moon=moon;S.scores=S.scores.map((v,i)=>v+add[i]);
+  S.hx=(S.hx||[]).concat([{p:add[0],moon:moon==0?'me':moon>0?'other':null,q:S.won[0].some(isQS)}]);if(S.scores[0]>Math.min(...S.scores))S.trail=1;
   const over=S.mode=='h4'?S.handNo>=3:Math.max(...S.scores)>=100;S.phase=over?'over':'done';
   if(over){won=true;stopTimer();D.played=D.played||{};D.played[S.mode]=(D.played[S.mode]||0)+1;if(S.scores[0]==Math.min(...S.scores))D.wins[S.mode]=(D.wins[S.mode]||0)+1}
   render();save();
@@ -1221,7 +1244,7 @@ function hhLayout(){
     e.style.cssText=css;board.appendChild(e);slots.push(e);return e});
   L.logo=document.createElement('div');L.logo.className='tlogo';board.appendChild(L.logo);slots.push(L.logo);
   L.msg=document.createElement('div');L.msg.className='hmsg';L.msg.style.left=cx+'px';L.msg.style.top=cy+'px';board.appendChild(L.msg);slots.push(L.msg);
-  L.msg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(isBS())return bsMsgClick(b);if(b.dataset.a=='blind')return spPeek(true);if(b.dataset.a=='peek')return spPeek(false);if(b.dataset.a=='bx')return spBxMine();if(b.dataset.b!=null)return spBid(0,+b.dataset.b);hhDoPass()});
+  L.msg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(isBS())return bsMsgClick(b);if(isPK())return pkMsgClick(b);if(b.dataset.a=='blind')return spPeek(true);if(b.dataset.a=='peek')return spPeek(false);if(b.dataset.a=='bx')return spBxMine();if(b.dataset.b!=null)return spBid(0,+b.dataset.b);hhDoPass()});
   paintFaces();
 }
 function hhRender(){
@@ -1348,6 +1371,8 @@ function spEndHand(){
     if(bid){if(tr>=bid){add[tm]+=10*bid+tr-bid;bags[tm]+=tr-bid}else add[tm]-=10*bid}
     S.bags[tm]+=bags[tm];if(S.bags[tm]>=10){S.bags[tm]-=10;add[tm]-=100;note.push(`${tm?'West & East':'You & North'} hit 10 bags: −100`)}
     S.ts[tm]+=add[tm];}
+  {const ps=[0,2].filter(p=>S.bids[p]!==0),b=ps.reduce((a,p)=>a+S.bids[p],0),t=ps.reduce((a,p)=>a+S.tk[p],0),nil=[0,2].find(p=>S.bids[p]===0);
+   S.hx=(S.hx||[]).concat([nil!=null?(S.tk[nil]?'💥':S.blind[nil]?'🙈':'🕳️'):b&&t==b?'🎯':b&&t>b?'✅':'❌']);if(S.ts[0]<S.ts[1])S.trail=1}
   S.lastT=add;S.note=note;
   const over=(Math.max(...S.ts)>=500||Math.min(...S.ts)<=-200)&&S.ts[0]!=S.ts[1];S.phase=over?'over':'done';
   const win=S.ts[0]>S.ts[1];
@@ -1437,6 +1462,7 @@ function bsCall(q){
   hhTok++;S.caller=q;const L_=S.last,cards=L_.ids.map(id=>S.pile.find(c=>c.id==id)),lie=cards.some(c=>c.r!=L_.rank);
   cards.forEach(c=>c.up=true);S.phase='reveal';
   const loser=lie?L_.p:q,n=S.pile.length;
+  const bs=S.bst=S.bst||{};if(q==0){bs.c=(bs.c||0)+1;if(lie)bs.r=(bs.r||0)+1}if(L_.p==0&&lie)bs.caught=(bs.caught||0)+1;if(loser==0)bs.pick=(bs.pick||0)+1;
   S.msg=`${q?SEAT[q]:'You'} called Bullshit! ${lie?`${L_.p?SEAT[L_.p]+' was':'You were'} lying`:`${L_.p?SEAT[L_.p]+' was':'You were'} telling the truth`}. ${loser?SEAT[loser]+' takes':'You take'} the pile (${n} card${n>1?'s':''}).`;
   S.loser=loser;S.lie=lie;render();save();hhLater(bsTake,2600);
 }
@@ -1499,6 +1525,233 @@ function bsRender(){
   if(S.phase=='over'&&!S.msg)m.hidden=true;
   requestAnimationFrame(bsTick);
 }
+/* ---------- Poker (Texas Hold'em, Five-Card Draw, Seven-Card Stud) for pennies ---------- */
+const PKN=['High card','Pair','Two pair','Three of a kind','Straight','Flush','Full house','Four of a kind','Straight flush'];
+function pk5(cs){ // rank exactly five cards: a single number, bigger is better
+  const v=cs.map(hv).sort((a,b)=>b-a),fl=cs.every(c=>c.s==cs[0].s),cnt={};v.forEach(x=>cnt[x]=(cnt[x]||0)+1);
+  const g=Object.entries(cnt).map(([x,n])=>[n,+x]).sort((a,b)=>b[0]-a[0]||b[1]-a[1]);
+  let st=0;const u=[...new Set(v)];if(u.length==5){if(u[0]-u[4]==4)st=u[0];else if(u[0]==14&&u[1]==5)st=5}
+  let cat=st&&fl?8:g[0][0]==4?7:g[0][0]==3&&g[1][0]==2?6:fl?5:st?4:g[0][0]==3?3:g[0][0]==2&&g[1][0]==2?2:g[0][0]==2?1:0;
+  const kick=st?[st]:g.map(x=>x[1]);let k=cat;for(let i=0;i<5;i++)k=k*15+(kick[i]||0);return k;
+}
+function pkBest(cs){ // best five of up to seven
+  const n=cs.length;if(n<5)return pkPart(cs);if(n==5)return pk5(cs);let b=-1;
+  if(n==6){for(let a=0;a<6;a++){const k=pk5(cs.filter((x,i)=>i!=a));if(k>b)b=k}return b}
+  for(let a=0;a<n;a++)for(let c=a+1;c<n;c++){const k=pk5(cs.filter((x,i)=>i!=a&&i!=c));if(k>b)b=k}return b;
+}
+function pkPart(cs){ // fewer than five cards (stud up-cards): pairs and high cards only
+  const v=cs.map(hv).sort((a,b)=>b-a),cnt={};v.forEach(x=>cnt[x]=(cnt[x]||0)+1);
+  const g=Object.entries(cnt).map(([x,n])=>[n,+x]).sort((a,b)=>b[0]-a[0]||b[1]-a[1]);
+  const cat=g[0][0]==4?7:g[0][0]==3?3:g[0][0]==2&&g[1]&&g[1][0]==2?2:g[0][0]==2?1:0;let k=cat;for(let i=0;i<5;i++)k=k*15+((g[i]&&g[i][1])||0);return k;
+}
+const pkCat=k=>PKN[Math.floor(k/759375)];
+const PKV={pt:{rounds:4,hole:2,mid:2},pd:{rounds:2,hole:5,mid:1},ps:{rounds:6,hole:2,mid:3}};
+const PKP={rock:{raise:2.1,call:1.25,bluff:.03},shark:{raise:1.6,call:1,bluff:.12},loose:{raise:1.9,call:.7,bluff:.08},maniac:{raise:1.3,call:.8,bluff:.3}};
+const pkSet=()=>Object.assign({ante:5,max:10,prog:true,snd:true},D.set.pk||{});
+const money=c=>c>=100?`$${(c/100).toFixed(2)}`:`${c}¢`;
+function pkNew(mode,seed){
+  const R_=seed!=null?prng(seed+3):Math.random,ps=['rock','shark','loose','maniac'];for(let i=3;i>0;i--){const j=Math.floor(R_()*(i+1));[ps[i],ps[j]]=[ps[j],ps[i]]}
+  const st={mode,seed,stacks:[500,500,500,500],dealer:Math.floor(R_()*4),handNo:0,persona:[null,ps[0],ps[1],ps[2]],hx:[],phase:'idle'};
+  pkDeal(st);return st;
+}
+function pkDeal(st){
+  const set=pkSet(),R_=st.seed!=null?prng(st.seed+st.handNo*7919+11):Math.random;
+  const d=[];for(let s=0;s<4;s++)for(let r=1;r<=13;r++)d.push({id:s*13+r-1,s,r,up:false});shuffle(d,R_);
+  const live=st.stacks.map(v=>v>0);do st.dealer=(st.dealer+1)%4;while(!live[st.dealer]);
+  Object.assign(st,{deck:d,hands:[[],[],[],[]],board:[],in:live.slice(),allin:[false,false,false,false],tot:[0,0,0,0],rb:[0,0,0,0],rnd:0,cur:0,raises:0,need:[],win:null,show:false,sel:[],drew:[false,false,false,false],start:st.stacks.slice(),msg:'',ante:set.ante,max:set.max,prog:set.prog});
+  for(let p=0;p<4;p++)if(live[p])pkPay(st,p,Math.min(set.ante,st.stacks[p]));
+  const v=PKV[st.mode];for(let k=0;k<v.hole;k++)for(let i=1;i<=4;i++){const p=(st.dealer+i)%4;if(live[p])pkGive(st,p,false)}
+  pkRound(st);
+}
+function pkGive(st,p,up){const c=st.deck.pop();c.up=up||p==0;c.mine=p==0&&!up;st.hands[p].push(c);return c}
+function pkPay(st,p,a){a=Math.min(a,st.stacks[p]);st.stacks[p]-=a;st.tot[p]+=a;st.rb[p]+=a;if(!st.stacks[p]&&st.in[p])st.allin[p]=true;return a}
+const pkPot=st=>st.tot.reduce((a,b)=>a+b,0);
+const pkLive=st=>[0,1,2,3].filter(p=>st.in[p]);
+const pkCanAct=st=>[0,1,2,3].filter(p=>st.in[p]&&!st.allin[p]);
+function pkLimit(st){if(st.max==0)return Infinity;const v=PKV[st.mode];return st.prog&&st.rnd>=v.mid?st.max*2:st.max}
+function pkRound(st){ // start a betting round
+  st.rb=[0,0,0,0];st.cur=0;st.raises=0;st.phase='bet';
+  const ca=pkCanAct(st);
+  if(pkLive(st).length<2||ca.length<2){st.need=[];return}
+  st.need=ca.slice();let t=st.dealer;do t=(t+1)%4;while(!st.need.includes(t));st.turn=t;
+}
+function pkAct(p,a,amt){ // a: fold, check, call, raise (amt = how much more than the current bet)
+  if(S.phase!='bet'||S.turn!=p||!S.need.includes(p))return;
+  const toCall=S.cur-S.rb[p];let what='';
+  if(a=='fold'){S.in[p]=false;what='folds'}
+  else if(a=='check'){if(toCall>0)return;what='checks'}
+  else if(a=='call'){const x=pkPay(S,p,toCall);what=S.allin[p]?`calls ${money(x)}, all in`:`calls ${money(x)}`;pkCoins(p,x)}
+  else if(a=='raise'){
+    amt=Math.max(1,Math.min(amt,pkLimit(S),S.stacks[p]-toCall));
+    if(S.stacks[p]<=toCall){return pkAct(p,'call')}
+    const x=pkPay(S,p,toCall+amt);S.cur=S.rb[p];S.raises++;what=`${toCall?'raises':'bets'} ${money(amt)}${S.allin[p]?', all in':''}`;pkCoins(p,x);
+    S.need=pkCanAct(S).filter(q=>q!=p);
+  }
+  S.need=S.need.filter(q=>q!=p&&S.in[q]&&!S.allin[q]);
+  S.say=S.say||[];S.say[p]=what;if(p==0)touched=true;startTimer();
+  if(pkLive(S).length==1)return pkEndHand();
+  if(!S.need.length)return pkNextStreet();
+  let t=p;do t=(t+1)%4;while(!S.need.includes(t));S.turn=t;render();save();pkKick();
+}
+function pkNextStreet(){
+  S.rnd++;S.say=[];const v=PKV[S.mode];
+  if(S.rnd>=v.rounds)return pkShowdown();
+  if(S.mode=='pt'){const k=S.rnd==1?3:1;S.deck.pop();for(let i=0;i<k;i++){const c=S.deck.pop();c.up=true;S.board.push(c)}}
+  if(S.mode=='ps'){for(let i=1;i<=4;i++){const p=(S.dealer+i)%4;if(S.in[p])pkGive(S,p,S.rnd<=4)}}
+  if(S.mode=='pd'&&S.rnd==1){S.phase='draw';S.drew=[0,1,2,3].map(p=>!S.in[p]);let t=S.dealer;do t=(t+1)%4;while(S.drew[t]);S.turn=t;render();save();return pkKick()}
+  pkRound(S);
+  if(!S.need.length){render();save();return hhLater(pkNextStreet,900)} // everyone's all in: just deal it out
+  render();save();pkKick();
+}
+function pkDraw(p,ids){ // five-card draw: swap the chosen cards
+  if(S.phase!='draw'||S.turn!=p)return;
+  const h=S.hands[p];ids.forEach(id=>{const i=h.findIndex(c=>c.id==id);if(i>=0){h.splice(i,1);pkGive(S,p,false)}});
+  S.drew[p]=true;S.say=S.say||[];S.say[p]=ids.length?`draws ${ids.length}`:'stands pat';S.sel=[];
+  if(S.drew.every(x=>x)){pkRound(S);if(!S.need.length){render();save();return hhLater(pkNextStreet,900)}render();save();return pkKick()}
+  let t=p;do t=(t+1)%4;while(S.drew[t]);S.turn=t;render();save();pkKick();
+}
+function pkDrawPick(p){ // which cards to throw away
+  const h=S.hands[p],k=pk5(h),cat=Math.floor(k/759375);
+  if(cat>=4)return [];
+  const cnt={};h.forEach(c=>cnt[hv(c)]=(cnt[hv(c)]||0)+1);
+  if(cat>=1){const keep=h.filter(c=>cnt[hv(c)]>=2);return h.filter(c=>!keep.includes(c)).map(c=>c.id)}
+  for(let s=0;s<4;s++){const f=h.filter(c=>c.s==s);if(f.length==4)return h.filter(c=>c.s!=s).map(c=>c.id)}
+  const v=[...new Set(h.map(hv))].sort((a,b)=>a-b);for(let i=0;i+3<v.length;i++)if(v[i+3]-v[i]==3){const run=v.slice(i,i+4);return [h.find(c=>!run.includes(hv(c))).id]}
+  const srt=h.slice().sort((a,b)=>hv(b)-hv(a));return srt[0].r==1?srt.slice(1).map(c=>c.id):srt.slice(2).map(c=>c.id).slice(0,3);
+}
+function pkEquity(p,sims=180){ // how often this hand wins against the others still in, from what this player can see
+  const seen=new Set([...S.hands[p],...S.board].map(c=>c.id));
+  for(let q=0;q<4;q++)if(q!=p)S.hands[q].forEach(c=>{if(c.up)seen.add(c.id)});
+  const rest=[];for(let i=0;i<52;i++)if(!seen.has(i))rest.push({id:i,s:Math.floor(i/13),r:i%13+1});
+  const opp=pkLive(S).filter(q=>q!=p);if(!opp.length)return 1;
+  const fin=S.mode=='ps'?7:S.mode=='pd'?5:2;let w=0;
+  for(let n=0;n<sims;n++){
+    for(let i=rest.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[rest[i],rest[j]]=[rest[j],rest[i]]}
+    let k=0;const take=m=>{const a=rest.slice(k,k+m);k+=m;return a};
+    const board=S.mode=='pt'?S.board.concat(take(5-S.board.length)):[];
+    const mine=S.hands[p].concat(S.mode=='ps'?take(7-S.hands[p].length):[]).concat(board);
+    const me=pkBest(mine);let best=0,tie=1;
+    for(const q of opp){const up=S.mode=='ps'?S.hands[q].filter(c=>c.up):[];const hs=up.concat(take(fin-up.length)).concat(board);const v=pkBest(hs);if(v>best){best=v;tie=1}else if(v==best)tie++}
+    if(me>best)w++;else if(me==best)w+=1/(tie+1);
+  }
+  return w/sims;
+}
+function pkDecide(p){
+  const P=PKP[S.persona[p]||'shark'],eq=pkEquity(p),act=pkLive(S).length,r=eq*act,toCall=S.cur-S.rb[p],pot=pkPot(S);
+  const odds=toCall/(pot+toCall),lim=pkLimit(S),canRaise=(S.max==0||S.raises<3)&&S.stacks[p]>toCall;
+  const size=S.max==0?Math.max(S.ante*2,Math.round(pot*(r>2.2?.9:.55))):r>1.9?lim:Math.max(1,Math.ceil(lim/2));
+  if(canRaise&&(r>=P.raise||(toCall==0&&Math.random()<P.bluff)))return ['raise',size];
+  if(!toCall)return ['check'];
+  const allIn=toCall>=S.stacks[p];
+  if(eq>=odds*P.call*(allIn?1.15:1))return ['call'];
+  return ['fold'];
+}
+function pkKick(){
+  hhTok++;if(won||S.phase=='over'||S.phase=='done')return;
+  if(S.phase=='bet'&&!S.need.length)return hhLater(pkNextStreet,900); // nobody left to bet: deal the rest out
+  const t=S.turn;if(t==0)return;
+  if(S.phase=='draw')return hhLater(()=>{if(S.phase=='draw'&&S.turn==t)pkDraw(t,pkDrawPick(t))},800);
+  if(S.phase=='bet')hhLater(()=>{if(S.phase=='bet'&&S.turn==t){const [a,x]=pkDecide(t);pkAct(t,a,x)}},850+Math.random()*500);
+}
+function pkShowdown(){S.show=true;S.hands.forEach((h,p)=>{if(S.in[p])h.forEach(c=>c.up=true)});pkEndHand()}
+function pkEndHand(){
+  const live=pkLive(S),val=[0,1,2,3].map(p=>S.in[p]?pkBest(S.hands[p].concat(S.board)):-1),got=[0,0,0,0];
+  // side pots: each layer goes to the best hand among the players who paid into it
+  const levels=[...new Set(S.tot.filter(x=>x>0))].sort((a,b)=>a-b);let prev=0;
+  for(const lv of levels){let pot=0;for(let q=0;q<4;q++)pot+=Math.max(0,Math.min(S.tot[q],lv)-prev);
+    const elig=live.filter(q=>S.tot[q]>=lv);const pool=elig.length?elig:live;const best=Math.max(...pool.map(q=>val[q])),ws=pool.filter(q=>val[q]==best);
+    const each=Math.floor(pot/ws.length);ws.forEach(q=>got[q]+=each);let odd=pot-each*ws.length;let i=S.dealer;while(odd>0){i=(i+1)%4;if(ws.includes(i)){got[i]++;odd--}}
+    prev=lv}
+  got.forEach((g,q)=>S.stacks[q]+=g);
+  S.win=got;S.phase='done';S.handNo++;stopTimer();
+  const ws=[0,1,2,3].filter(q=>got[q]>0),wn=ws.map(q=>q?SEAT[q]:'You');
+  S.msg=live.length==1?`${wn[0]} ${ws[0]?'takes':'take'} the pot (${money(got[ws[0]])}). Everyone else folded.`:
+    `${wn.join(' and ')} ${ws.length>1?'split':ws[0]?'wins':'win'} ${money(got.reduce((a,b)=>a+b,0))} with ${pkCat(val[ws[0]]).toLowerCase()}.`;
+  S.hx.push(S.stacks[0]-S.start[0]);
+  const out=S.stacks[0]<=0,all=S.stacks.filter(x=>x>0).length==1,daily=S.daily&&S.handNo>=5;
+  if(out||all||daily){S.phase='over';won=true;D.played=D.played||{};D.played[S.mode]=(D.played[S.mode]||0)+1;const win=S.stacks[0]>=500;if(win)D.wins[S.mode]=(D.wins[S.mode]||0)+1}
+  render();save();pkPour(got);
+  if(S.phase=='over')hhLater(pkShowEnd,1800);
+}
+function pkShowEnd(){
+  const win=S.stacks[0]>=500;
+  if(S.daily)return dailyFinish(win);
+  $('wttl').textContent=S.stacks[0]<=0?'Busted':win?'You win!':'Game over';
+  $('wtxt').innerHTML=`<p>${S.stacks[0]<=0?'You ran out of pennies.':`You finished with ${money(S.stacks[0])}.`} ${S.handNo} hands played.</p><p>Games won: ${D.wins[S.mode]||0} of ${D.played[S.mode]}.</p>`;
+  $('bAgain').textContent='New game';$('bRetry').hidden=true;$('win').hidden=false;
+}
+function pkNextHand(){if(S.phase!='done')return;pkDeal(S);render();save();pkKick()}
+/* pennies: little coins that fly to the pot and back, with a clink */
+let actx=null;
+function clink(n=1){
+  if(!pkSet().snd)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state=='suspended')actx.resume()}catch(e){return}
+  for(let i=0;i<Math.min(n,8);i++){const t=actx.currentTime+i*.07+Math.random()*.03;
+    [2400+Math.random()*900,5200+Math.random()*900].forEach((f,k)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;
+      g.gain.setValueAtTime(k?.05:.12,t);g.gain.exponentialRampToValueAtTime(.0005,t+(k?.08:.18));o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.2)})}
+}
+function pkSeatXY(p){const {cx,cy,BW,ya}=L;return [[cx,ya-10],[46,cy-L.ch*.3],[cx,L.ch*.28+20],[BW-46,cy-L.ch*.3]][p]}
+function pkFly(from,to,n,delay=0){
+  for(let i=0;i<n;i++){const c=document.createElement('div');c.className='coin';c.style.left=from[0]+'px';c.style.top=from[1]+'px';board.appendChild(c);
+    const dx=to[0]-from[0]+(Math.random()-.5)*18,dy=to[1]-from[1]+(Math.random()-.5)*10,d=delay+i*70;if(!c.animate){c.remove&&c.remove();continue}
+    c.animate([{transform:'translate(-50%,-50%)',opacity:1},{transform:`translate(calc(${dx}px - 50%),calc(${dy}px - 50%))`,opacity:1}],{duration:420,delay:d,easing:'cubic-bezier(.3,.7,.3,1)',fill:'forwards'}).onfinish=()=>c.remove()}
+  setTimeout(()=>clink(n),delay+380);
+}
+function pkCoins(p,x){if(!x||!L.pot)return;pkFly(pkSeatXY(p),[L.cx,L.potY],Math.min(6,Math.max(1,Math.ceil(x/3))))}
+function pkPour(got){if(!L.pot)return;got.forEach((g,q)=>{if(g>0)pkFly([L.cx,L.potY],pkSeatXY(q),Math.min(14,Math.max(3,Math.ceil(g/4))),250)})}
+function pkRender(){
+  const {cw,ch,BW,BH,ya,yb,cx,cy}=L,mini=.6,mw=cw*mini;
+  if(L.logo.dataset.k!='pk'){L.logo.dataset.k='pk';const z=Math.min(cw*3.2,yb*.45);L.logo.style.cssText=`width:${z}px;height:${z}px;left:${cx-z/2}px;top:${cy-z*.45}px`;
+    L.logo.innerHTML='<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="10 8"/><circle cx="50" cy="50" r="26" fill="none" stroke="#fff" stroke-width="4"/></svg>'}
+  els.forEach(e=>{e.classList.remove('dim','tr','mini','hint')});
+  // everyone's cards
+  const fy=cy-ch*.5+46,fan=[null,[8,fy,1],[cx,ch*.28+44,0],[BW-8,fy,-1]];
+  for(let p=1;p<4;p++){const h=S.hands[p],n=h.length,gap=mw*(S.mode=='ps'?.5:.3),w=mw+(n-1)*gap,[ax,ay,dir]=fan[p];
+    const x0=dir==1?ax:dir==-1?ax-w:ax-w/2;
+    h.forEach((c,i)=>{put(c,x0+i*gap,ay,20+i,'');const e=els[c.id];e.classList.add('mini');e.style.transform+=` scale(${mini})`;if(!S.in[p])e.classList.add('dim')})}
+  const B=S.board,by=cy-ch*.05,bw=cw*.98;B.forEach((c,i)=>put(c,cx-(5*bw)/2+i*bw+(bw-cw)/2,by,40+i,''));
+  const h=S.hands[0],n=h.length,sp=Math.min(L.sp*1.25,(Math.min(BW,560)-24-cw)/Math.max(1,n-1)),x0=cx-((n-1)*sp+cw)/2;
+  h.forEach((c,i)=>{c.up=true;const sel=S.sel.includes(c.id);put(c,x0+i*sp,yb-(sel?ch*.22:0)+(c.mine&&S.mode=='ps'?ch*.12:0),60+i,'');if(!S.in[0])els[c.id].classList.add('dim')});
+  S.deck.forEach(c=>{put(c,cx-cw/2,-ch*2,1,'');c.up=false});
+  // pot
+  L.potY=S.mode=='pt'?by-30:cy;
+  if(!L.pot){L.pot=document.createElement('div');L.pot.className='pot';board.appendChild(L.pot);slots.push(L.pot)}
+  L.pot.style.left=cx+'px';L.pot.style.top=L.potY+'px';L.pot.innerHTML=`<i></i><i></i><i></i> Pot ${money(pkPot(S))}`;L.pot.hidden=S.phase=='done'||S.phase=='over';
+  L.lab.forEach((e,p)=>{const st=S.stacks[p]<=0&&!S.in[p]&&S.start[p]<=0?'out':!S.in[p]?'folded':S.allin[p]?'all in':(S.say&&S.say[p])||'';
+    e.textContent=`${p?SEAT[p]:'You'} · ${money(S.stacks[p])}${st?(p%2?'\n':' · ')+st:''}`;
+    e.classList.toggle('on',(S.phase=='bet'||S.phase=='draw')&&S.turn==p);e.classList.toggle('pts',!!(S.win&&S.win[p]>0&&(S.phase=='done'||S.phase=='over')))});
+  // your controls
+  const m=L.msg,lim=pkLimit(S),toCall=S.cur-S.rb[0];m.hidden=false;m.classList.add('bid');m.style.top=Math.min(ya-90,(by+ch+ya-36)/2)+'px';
+  if(S.phase=='bet'&&S.turn==0){
+    const cap=Math.min(lim,S.stacks[0]-toCall),canRaise=cap>=1&&(S.max==0||S.raises<3);S.amt=Math.max(1,Math.min(S.amt||Math.min(lim,S.max||S.ante*2),cap));
+    m.innerHTML=`<span>${toCall?`${money(toCall)} to call`:'Your move'}${S.mode=='pt'&&!S.board.length?' · before the flop':''}</span>
+      <div class="pkrow"><button data-a="pfold" class="alt">Fold</button><button data-a="pcall">${toCall?(toCall>=S.stacks[0]?'Call all in':`Call ${money(toCall)}`):'Check'}</button></div>
+      ${canRaise?`<div class="pkrow"><button data-a="pdn" class="sq">−</button><button data-a="praise">${toCall?'Raise':'Bet'} ${money(S.amt)}</button><button data-a="pup" class="sq">+</button></div>`:''}`}
+  else if(S.phase=='draw'&&S.turn==0){const ace=S.hands[0].some(c=>c.r==1&&!S.sel.includes(c.id)),mx=ace?4:3;
+    m.innerHTML=`<span>Tap up to ${mx} cards to throw away${ace?' (4 if you keep an Ace)':''}</span><button data-a="pdraw">${S.sel.length?`Draw ${S.sel.length}`:'Stand pat'}</button>`}
+  else if(S.phase=='done')m.innerHTML=`<span>${S.msg}</span><button data-a="pnext">Next hand</button>`;
+  else if(S.phase=='over')m.innerHTML=`<span>${S.msg}</span>`;
+  else m.innerHTML=`<span>${S.phase=='draw'?`${SEAT[S.turn]} is drawing…`:`${SEAT[S.turn]} is thinking…`}</span>`;
+}
+function pkTap(e){
+  const ce=e.target.closest('.card');if(!ce)return;const id=+ce.dataset.id;
+  if(S.phase=='draw'&&S.turn==0&&S.hands[0].some(c=>c.id==id)){
+    const i=S.sel.indexOf(id);if(i>=0)S.sel.splice(i,1);else{const keepAce=S.hands[0].some(c=>c.r==1&&c.id!=id&&!S.sel.includes(c.id));if(S.sel.length>=(keepAce?4:3))return toast(keepAce?'You can throw away up to 4 when you keep an Ace':'You can throw away up to 3');S.sel.push(id)}
+    render();save(false)}
+}
+function pkMsgClick(b){
+  const a=b.dataset.a,toCall=S.cur-S.rb[0];
+  if(a=='pfold')return pkAct(0,'fold');
+  if(a=='pcall')return pkAct(0,toCall?'call':'check');
+  if(a=='praise')return pkAct(0,'raise',S.amt);
+  if(a=='pup'||a=='pdn'){const st=S.max==0?(S.amt>=50?10:S.amt>=10?5:1):1;S.amt+=a=='pup'?st:-st;render();return}
+  if(a=='pdraw')return pkDraw(0,S.sel.slice());
+  if(a=='pnext')return pkNextHand();
+}
+function pkHint(){
+  if(S.phase=='draw'&&S.turn==0){S.sel=pkDrawPick(0);render();return toast(S.sel.length?`Throw away ${S.sel.length}`:'Stand pat')}
+  if(S.phase=='bet'&&S.turn==0){const eq=pkEquity(0,400),[a]=pkDecide(0);return toast(`You win about ${Math.round(eq*100)}% of the time from here. Suggested: ${a=='raise'?(S.cur-S.rb[0]?'raise':'bet'):a}.`)}
+  toast('Wait for your turn');
+}
 /* ---------- Oh Hell (also on the Hearts table): bid exactly, every player for themselves ---------- */
 const ohBeats=(a,b)=>a.s==b.s?hv(a)>hv(b):a.s==S.trump;
 const ohHook=()=>S.n-S.bids.reduce((t,b,i)=>t+(i!=S.dealer&&b!=null?b:0),0); // the dealer's forbidden bid
@@ -1531,6 +1784,7 @@ function ohPick(p){
 }
 function ohEndHand(){
   S.last=S.tk.map((k,p)=>k==S.bids[p]?10+k:0);S.last.forEach((v,p)=>S.scores[p]+=v);
+  S.hx=(S.hx||[]).concat([S.tk[0]==S.bids[0]?'✅':'❌']);if(S.scores[0]<Math.max(...S.scores))S.trail=1;
   const over=S.handNo>=24;S.phase=over?'over':'done';const win=S.scores[0]>=Math.max(...S.scores);
   if(over){won=true;stopTimer();D.played=D.played||{};D.played[S.mode]=(D.played[S.mode]||0)+1;if(win)D.wins[S.mode]=(D.wins[S.mode]||0)+1}
   render();save();
@@ -1874,7 +2128,7 @@ function dEndRound(w,why){
   const tw=dTeam(w);
   let pts=why!='target'?tp[1-tw]:0;if(dFive()||why=='blocked')pts=Math.round(pts/5)*5;
   S.scores[tw]+=pts;
-  S.last={tw,why,tp,pts,w};S.lead=w;S.pick=null;
+  S.last={tw,why,tp,pts,w};S.rx=(S.rx||[]).concat([{w:tw,b:why=='blocked',pts}]);if(S.scores[0]<S.scores[1])S.trail=1;S.lead=w;S.pick=null;
   const over=S.scores.some(v=>v>=S.target);S.phase=over?'over':'done';
   if(over){won=true;stopTimer();D.played=D.played||{};D.played[S.mode]=(D.played[S.mode]||0)+1;if(S.scores[0]>S.scores[1])D.wins[S.mode]=(D.wins[S.mode]||0)+1}
   render();save();
@@ -2065,7 +2319,7 @@ function dayNum(ds){const [y,m,d]=(ds||today()).split('-').map(Number);return Ma
 function dateLabel(ds){const [y,m,d]=ds.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}
 function hstr(t){let h=2166136261;for(const ch of t){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
 const SK=st=>st.daily?st.mode+'@d':st.mode;
-function ensureDay(){if(!D.daily||D.daily.date!=today())D.daily={date:today(),res:{},shown:{}}}
+function ensureDay(){if(!D.daily||D.daily.date!=today()){if(D.daily&&D.daily.res){const pl=D.set.playlist||[],r=D.daily.res;D.yday={date:D.daily.date,tot:pl.reduce((a,x)=>a+((r[x]&&r[x].score)||0),0)}}D.daily={date:today(),res:{},shown:{}}}}
 function msDaily(mode,rnd){ // fixed mines, and everyone starts from the same opened patch in the middle
   const st=blankMS(mode),{w,h,n}=st;
   const nbs=i=>{const x=i%w,y=(i/w)|0,o=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const X=x+dx,Y=y+dy;if(X>=0&&X<w&&Y>=0&&Y<h)o.push(Y*w+X)}return o};
@@ -2078,7 +2332,7 @@ function msDaily(mode,rnd){ // fixed mines, and everyone starts from the same op
 function makeDaily(mode){
   const t=today(),seed=hstr(t+'|'+mode),rnd=prng(seed),dn=dayNum(t);
   const st=mode=='fc'?dealFreeCell(1+seed%32000):mode[0]=='k'?dealKlondike(mode,rnd):mode[0]=='s'?dealSpider(mode,rnd):mode[0]=='m'?msDaily(mode,rnd):
-    mode[0]=='n'?ngNew(mode,1000000+dn):mode[0]=='w'?wNew(mode,1000000+dn):mode[0]=='g'?wgNew(mode,1000000+dn):mode[0]=='h'?hhNew(seed,mode):dNew(mode,seed);
+    mode[0]=='n'?ngNew(mode,1000000+dn):mode[0]=='w'?wNew(mode,1000000+dn):mode[0]=='g'?wgNew(mode,1000000+dn):mode[0]=='h'?hhNew(seed,mode):mode[0]=='p'?pkNew(mode,seed):dNew(mode,seed);
   st.daily=t;return st;
 }
 function playDaily(mode){
@@ -2194,6 +2448,7 @@ function dailyScore(win){ // roughly 0-1000 for a typical result; faster and cle
   if(isNG())return par({n5:45,n10:240,n15:720}[S.mode]);
   if(isWD())return par({7:240,8:360,9:480}[WLV[S.mode].L]);
   if(isWG())return wgScore();
+  if(isPK())return Math.max(0,Math.min(1200,Math.round(500+(S.stacks[0]-500)*1.5)));
   if(isBS())return S.winner==0?Math.max(400,1000-15*S.trickNo):Math.max(0,500-12*S.hands[0].length);
   if(isOH())return Math.max(0,Math.min(1200,Math.round(3*S.scores[0]+(win?150:0))));
   if(isSPD())return Math.max(0,Math.min(1200,Math.round(600+(S.ts[0]-S.ts[1])/2+(win?200:0))));
@@ -2210,18 +2465,78 @@ function dailyLine(win,sc){
   if(isNG())return `${nm}${p} · solved in ${t}`;
   if(isWG())return `${nm}${p} · ${wgLine(win)}`;
   if(isWD())return `${nm}${p} · all ${S.targets.length} words in ${t}${S.bonus.length?`, ${S.bonus.length} bonus`:''}`;
+  if(isPK()){const d=S.stacks[0]-500;return `${NAMES[S.mode]}${p} · ${d>=0?'up':'down'} ${money(Math.abs(d))} in ${S.handNo} hands`}
   if(isBS())return `Bullshit${p} · ${S.winner==0?`went out first in ${S.trickNo} plays`:`${SEAT[S.winner]} went out; I had ${S.hands[0].length} left`}`;
   if(isOH())return `Oh Hell${p} · ${S.scores[0]} points, ${win?'1st':'best rival '+Math.max(...S.scores.slice(1))}`;
   if(isSPD())return `Spades${p} · ${win?'won':'lost'} ${S.ts[0]} to ${S.ts[1]}`;
   if(isHH())return `Hearts${p} · ${win?'won':'lost'} with ${S.scores[0]} (W ${S.scores[1]}, N ${S.scores[2]}, E ${S.scores[3]})`;
   return `${nm}${p} · ${win?'won':'lost'} ${S.scores[0]}–${S.scores[1]}`;
 }
+/* ---------- Daily shares: an emoji picture for each game, plus badges for how it went ---------- */
+const SHORT=m=>({fc:'FreeCell',hh:'Hearts',h4:'Hearts 4',hs:'Spades',ho:'Oh Hell',hb:'Bullshit'})[m]||NAMES[m].replace('Word guess · ','Guess ').replace('Word wheel · ','Wheel ').replace('Solitaire · ','Solitaire ').replace('Dominoes · ','').replace(' letters','').replace(' words',' words').replace('Minesweeper · ','Mines ').replace('Nonogram · ','Nonogram ').replace('Spider · ','Spider ');
+const tierDot=sc=>sc>=900?'🟣':sc>=650?'🟢':sc>=350?'🟡':'🔴';
+const KEYCAP=n=>n<=10?['0️⃣','1️⃣','2️⃣','3️⃣','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣','🔟'][n]:String(n);
+const bar=(f,n=10,on='🟩',off='⬜')=>{const k=Math.round(Math.max(0,Math.min(1,f))*n);return on.repeat(k)+off.repeat(n-k)};
+function dailyPic(win){ // a few emoji lines that show how you played, never the answer
+  const t=fmt(secs);
+  if(isWG()){
+    const sv=wgSolved(),{max}=WGN[S.mode];
+    if(S.ans.length==1)return S.guesses.map(g=>wgEval(g,S.ans[0]).map(v=>['⬛','🟨','🟩'][v]).join('')).join('\n');
+    const cell=k=>k<0?'❌':KEYCAP(k+1);
+    if(S.ans.length==4)return sv.map(cell).join(' ');
+    return [0,1,2,3].map(r=>sv.slice(r*4,r*4+4).map(k=>k<0?'❌':String(k+1).padStart(2,' ')).join(' ')).join('\n');
+  }
+  if(isWD()){
+    const by={};S.targets.forEach(w=>{const L=w.length;by[L]=by[L]||[0,0];by[L][1]++;if(S.found.includes(w))by[L][0]++});
+    return Object.keys(by).sort((a,b)=>a-b).map(L=>`${L} ${'🟢'.repeat(by[L][0])}${'⚪'.repeat(by[L][1]-by[L][0])}`).join('  ')+(S.bonus.length?`  ✨${S.bonus.length}`:'');
+  }
+  if(isNG()){const n=parseInt(S.mode.slice(1));return `🧩 ${n}×${n} ${win?`solved in ⏱ ${t} ✓`:'gave up'}`}
+  if(isMS()){const o0=S.open0||0,safe=S.g.length-S.n-o0,open=S.g.filter(v=>(v&2)&&!(v&1)).length-o0,fl=S.g.filter(v=>v&4).length;
+    return win?`🚩×${S.n} all clear ✨ ⏱ ${t}`:`${bar(open/Math.max(1,safe))} ${Math.round(100*open/Math.max(1,safe))}% 💥`}
+  if(isFC()||isK()){const s=['♠️','♥️','♦️','♣️'];if(win)return `${s.join('')} all home · ⏱ ${t} · ${moves} moves`;
+    return S.found.map(p=>`${p.length?s[p[0].s]:'▫️'}${p.length}`).join(' ')+` of 13`}
+  if(isSP()){const n=S.found.filter(p=>p.length).length;return win?`🕷️ all 8 runs · ⏱ ${t} · ${moves} moves`:`🕷️ ${'🟩'.repeat(n)}${'⬜'.repeat(8-n)} ${n}/8 runs`}
+  if(isPK())return (S.hx||[]).map(d=>d>0?`🟢+${d}`:d<0?`🔴${d}`:'⚪0').join(' ');
+  if(isBS()){const b=S.bst||{};return `📣 called ${b.c||0}${b.c?` (${b.r||0} right)`:''} · 🤥 caught ${b.caught||0}× · 💩 picked up ${b.pick||0}×`}
+  if(isOH()){const h=S.hx||[];return `📈${h.slice(0,12).join('')}\n📉${h.slice(12).join('')}`}
+  if(isSPD())return (S.hx||[]).join('')+(S.bags?` 🎒${S.bags[0]}`:'');
+  if(isHH()){const h=S.hx||[],rank=S.scores.filter(v=>v<S.scores[0]).length;return h.map(x=>x.moon=='me'?'🌙':x.q?`${x.p}(Q♠️)`:x.p).join(' · ')+'  '+['🥇','🥈','🥉','4️⃣'][rank]}
+  if(isDO()){const r=S.rx||[];return r.map(x=>x.w==0?`+${x.pts}${x.b?'🔒':''}`:`−${x.pts}${x.b?'🔒':''}`).join(' ')}
+  return '';
+}
+function dailyMini(win,pic){ // one short line for the playlist report card
+  if(isWG()){const sv=wgSolved(),n=sv.filter(x=>x>=0).length,{max}=WGN[S.mode];return S.ans.length==1?(win?`🟩 ${S.guesses.length}/${max}`:`❌ X/${max}`):`${win?'✅':'❌'} ${n}/${S.ans.length} in ${S.guesses.length}`}
+  if(isOH()){const h=S.hx||[];return `🎯 ${h.filter(x=>x=='✅').length}/${h.length} bids`}
+  if(isHH()){const rank=S.scores.filter(v=>v<S.scores[0]).length;return `${['🥇','🥈','🥉','4️⃣'][rank]} ${S.scores[0]} pts${(S.hx||[]).some(x=>x.moon=='me')?' 🌙':''}`}
+  if(isSPD())return `${win?'🏆':'😬'} ${S.ts[0]}–${S.ts[1]} ${(S.hx||[]).slice(-4).join('')}`;
+  if(isDO())return `${win?'🏆':'😬'} ${S.scores[0]}–${S.scores[1]}`;
+  if(isPK()){const d=S.stacks[0]-500;return `${d>=0?'💰':'💸'} ${d>=0?'+':'−'}${money(Math.abs(d))}`}
+  if(isBS())return S.winner==0?'🏆 out first':`💩 ${S.hands[0].length} left`;
+  const p=(pic||'').split('\n');return p.length==1&&p[0].length<=34?p[0]:'';
+}
+function dailyTitle(win,sc){ // a word for how it went
+  if(S.gaveUp||!win)return 'Rough day';
+  if(isWG()){const {max}=WGN[S.mode];if(S.guesses.length==max)return 'Nail-biter'}
+  if(S.trail&&win)return 'Comeback';
+  if(isDO()&&Math.abs(S.scores[0]-S.scores[1])<=10)return 'Nail-biter';
+  if(isSPD()&&Math.abs(S.ts[0]-S.ts[1])<=30)return 'Nail-biter';
+  if(sc>=900)return 'Flawless';
+  return '';
+}
+function dailyStreak(){ // days in a row with at least one daily finished
+  const d=today(),st=D.streak||{d:'',n:0};if(st.d==d)return st.n;
+  const y=new Date();y.setDate(y.getDate()-1);const yd=`${y.getFullYear()}-${String(y.getMonth()+1).padStart(2,'0')}-${String(y.getDate()).padStart(2,'0')}`;
+  D.streak={d,n:st.d==yd?st.n+1:1};return D.streak.n;
+}
 let dpQ=[],dpAfter='';
 function dailyFinish(win){
   if(!S.daily)return;
   const m=S.mode;ensureDay();
   if(S.daily==D.daily.date&&!D.daily.res[m]){
-    const sc=dailyScore(win);D.daily.res[m]={won:!!win,score:sc,line:dailyLine(win,sc)};
+    const sc=dailyScore(win);let pic='';try{pic=dailyPic(win)}catch(e){}
+    D.dbest=D.dbest||{};const best=sc>(D.dbest[m]||0)&&D.dbest[m]!=null;if(sc>(D.dbest[m]||0)||D.dbest[m]==null)D.dbest[m]=Math.max(sc,D.dbest[m]||0);
+    let mini='';try{mini=dailyMini(win,pic)}catch(e){}
+    D.daily.res[m]={won:!!win,score:sc,line:dailyLine(win,sc),pic,mini,title:dailyTitle(win,sc),best,dot:tierDot(sc)};dailyStreak();
     dpQ=[['one',m]];
     const pl=D.set.playlist||[];
     if(pl.length&&pl.every(x=>D.daily.res[x])&&!D.daily.shown.pl){D.daily.shown.pl=1;dpQ.push(['pl'])}
@@ -2232,10 +2547,15 @@ function dailyFinish(win){
   showDp();
 }
 function dpText(kind,m){
-  const r=D.daily.res,head=`Daily games · ${dateLabel(D.daily.date)}`;
-  if(kind=='one')return head+'\n'+(r[m]?r[m].line:NAMES[m]+': not finished');
+  const r=D.daily.res,st=D.streak&&D.streak.d==today()&&D.streak.n>1?` · 🔥 ${D.streak.n}-day streak`:'';
+  const head=`🎲 Daily games · ${dateLabel(D.daily.date)}${st}`;
+  if(kind=='one'){const x=r[m];if(!x)return head+'\n'+NAMES[m]+': not finished';
+    return head+`\n${x.dot||''} ${x.line}${x.title?` · ${x.title}`:''}${x.best?' 🏅 New best!':''}`+(x.pic?'\n'+x.pic:'')}
   const list=kind=='pl'?(D.set.playlist||[]):MODES.filter(x=>r[x]),tot=list.reduce((a,x)=>a+((r[x]&&r[x].score)||0),0);
-  return head+(kind=='all'?' · every daily':'')+'\n'+list.map(x=>r[x]?r[x].line:`${NAMES[x]}: not finished`).join('\n')+`\nTotal: ${tot.toLocaleString()} pts`;
+  const one=x=>{const y=r[x];if(!y)return `▫️ ${SHORT(x)} · not played`;const pic=(y.pic||'').split('\n');
+    const short=y.mini!=null?(y.mini?' '+y.mini:''):pic.length>2||pic[0].length>34?'':' '+pic[0];return `${y.dot||''} ${SHORT(x)}${short} · ${y.score.toLocaleString()}${y.best?' 🏅':''}`};
+  const yd=D.yday&&kind=='pl'&&D.yday.tot?(tot>=D.yday.tot?` · ${(tot-D.yday.tot).toLocaleString()} more than yesterday`:''):'';
+  return head+(kind=='all'?' · every daily':'')+'\n'+list.map(one).join('\n')+`\nTotal ${tot.toLocaleString()}${yd}`;
 }
 function showDp(){
   const [kind,m]=dpQ[0],r=D.daily.res[m];
@@ -2358,6 +2678,7 @@ const SVGI={
   ng:'<svg viewBox="0 0 44 44"><rect x="4" y="4" width="36" height="36" rx="4" fill="#f4f1ea"/><g fill="#1f2a24"><rect x="8" y="8" width="8" height="8"/><rect x="18" y="8" width="8" height="8"/><rect x="28" y="18" width="8" height="8"/><rect x="8" y="28" width="8" height="8"/><rect x="18" y="28" width="8" height="8"/><rect x="28" y="28" width="8" height="8"/></g></svg>',
   ww:'<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="rgba(0,0,0,.25)"/><circle cx="22" cy="22" r="7" fill="#ffd75e"/><g fill="#f4f1ea"><circle cx="22" cy="8" r="5"/><circle cx="34" cy="15" r="5"/><circle cx="34" cy="29" r="5"/><circle cx="22" cy="36" r="5"/><circle cx="10" cy="29" r="5"/><circle cx="10" cy="15" r="5"/></g><polyline points="22,8 34,15 22,22 22,36" fill="none" stroke="#2a8a55" stroke-width="2.5" stroke-linejoin="round"/></svg>',
   wg:'<svg viewBox="0 0 44 44"><g font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="9" text-anchor="middle"><rect x="2" y="9" width="7.2" height="7.2" rx="1.2" fill="#2a8a55"/><rect x="10.7" y="9" width="7.2" height="7.2" rx="1.2" fill="rgba(0,0,0,.35)"/><rect x="19.4" y="9" width="7.2" height="7.2" rx="1.2" fill="#c49a1a"/><rect x="28.1" y="9" width="7.2" height="7.2" rx="1.2" fill="rgba(0,0,0,.35)"/><rect x="36.8" y="9" width="7.2" height="7.2" rx="1.2" fill="#2a8a55"/><rect x="2" y="18.4" width="7.2" height="7.2" rx="1.2" fill="#2a8a55"/><rect x="10.7" y="18.4" width="7.2" height="7.2" rx="1.2" fill="#2a8a55"/><rect x="19.4" y="18.4" width="7.2" height="7.2" rx="1.2" fill="#2a8a55"/><rect x="28.1" y="18.4" width="7.2" height="7.2" rx="1.2" fill="#c49a1a"/><rect x="36.8" y="18.4" width="7.2" height="7.2" rx="1.2" fill="#2a8a55"/><rect x="2" y="27.8" width="7.2" height="7.2" rx="1.2" fill="#2a8a55"/><rect x="10.7" y="27.8" width="7.2" height="7.2" rx="1.2" fill="#2a8a55"/><rect x="19.4" y="27.8" width="7.2" height="7.2" rx="1.2" fill="#2a8a55"/><rect x="28.1" y="27.8" width="7.2" height="7.2" rx="1.2" fill="#2a8a55"/><rect x="36.8" y="27.8" width="7.2" height="7.2" rx="1.2" fill="#2a8a55"/></g></svg>',
+  pk:'<svg viewBox="0 0 44 44"><ellipse cx="22" cy="33" rx="15" ry="5" fill="#8a4b22"/><rect x="7" y="25" width="30" height="8" fill="#b5652e"/><ellipse cx="22" cy="25" rx="15" ry="5" fill="#d98a4a"/><ellipse cx="22" cy="21" rx="15" ry="5" fill="#b5652e"/><ellipse cx="22" cy="18" rx="15" ry="5" fill="#e8a066"/><text x="22" y="21.5" text-anchor="middle" font-size="7" font-weight="800" fill="#7a3e15">1¢</text></svg>',
   hb:'<svg viewBox="0 0 100 100"><g><path d="M20 82c-9 0-13-9-6-14-3-7 3-13 10-12 0-8 8-13 16-10 2-9 13-12 19-5 4-6 14-3 13 5 8 0 12 9 6 14 7 4 5 14-4 15H22Z" fill="#7a4a24"/><path d="M26 68c10 4 38 4 48 0M30 54c8 3 30 3 38 0" stroke="#5c3518" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="40" cy="62" rx="6" ry="7" fill="#fff"/><ellipse cx="60" cy="62" rx="6" ry="7" fill="#fff"/><circle cx="41" cy="63" r="3" fill="#16181d"/><circle cx="59" cy="63" r="3" fill="#16181d"/><path d="M40 72q10 8 20 0" stroke="#16181d" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M52 18c4 2 2 6-1 7" stroke="#7a4a24" stroke-width="4" fill="none" stroke-linecap="round"/></g></svg>',
   ho:'<svg viewBox="0 0 44 44"><path d="M5 8h34a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H19l-8 7v-7H5a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3z" fill="#fff"/><text x="22" y="25" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="13" text-anchor="middle" fill="#c8102e">#@$%!</text></svg>',
   hs:'<svg viewBox="0 0 44 44"><rect x="10" y="5" width="24" height="34" rx="4" fill="#fff"/><text x="22" y="31" font-size="20" text-anchor="middle" fill="#16181d">♠︎</text></svg>',
@@ -2376,6 +2697,7 @@ const FAM=[
   {cat:'Against the computer',name:'Spades',icon:'hs',modes:[['hs','To 500']]},
   {cat:'Against the computer',name:'Oh Hell',icon:'ho',modes:[['ho','Up and down']]},
   {cat:'Against the computer',name:'Bullshit',icon:'hb',modes:[['hb','4 players']]},
+  {cat:'Against the computer',name:'Poker',icon:'pk',modes:[['pt','Texas Hold’em'],['pd','Five-Card Draw'],['ps','Seven-Card Stud']]},
   {cat:'Against the computer',name:'Dominoes',icon:'do',modes:[['do2','Draw'],['do5','All Fives'],['dp2','Partners Block'],['dp5','Partners All Fives']]}
 ];
 function started(m,g){ // a game you've made at least one move in and haven't finished
@@ -2386,6 +2708,7 @@ function started(m,g){ // a game you've made at least one move in and haven't fi
   if(m[0]=='g')return !x.over&&(x.guesses||[]).length>0;
   if(m[0]=='h')return x.phase!='over'&&(x.handNo>0||x.trickNo>0||(x.trick||[]).length>0||!!(x.bids&&x.bids[0]!=null));
   if(m[0]=='d')return x.phase!='over'&&(x.round>1||!!x.c);
+  if(m[0]=='p')return x.phase!='over'&&(x.handNo>0||x.rnd>0||!!(x.say&&x.say[0]));
   return (g.moves||0)>0;
 }
 function inProg(m){return started(m,D.saves[m])}
@@ -2936,6 +3259,11 @@ d:m=>{const five=m[2]=='5',part=m[1]=='p';return{t:'Dominoes · '+NAMES[m].split
   `Going out first scores the other ${part?'team’s':'player’s'} remaining pips${five?', rounded to the nearest 5':''}, and that player leads the next round.`,
   'If nobody can play, the board is blocked: whoever played last scores the other side’s pips, rounded to the nearest 5, and leads next.'].filter(Boolean),
  ui:['Tap a tile to play it. If it fits both ends, tap the end you want.','Bright tiles in your hand can be played; dim ones can’t.','The chart in the corner shows every tile: dark ones are played, yellow ones are yours. The colored L for each number 1–5 runs along its tiles.',five?'“Ends total” shows the current count of the open ends.':'','A name turns red when that player passes'+(five?' and gold when they score':'')+', until their next turn.'].filter(Boolean)}},
+p:m=>({t:NAMES[m].replace('Poker · ',''),goal:'Win pennies from the three computer players. Everyone starts with $5.00; you’re out when you run out. In the daily, it’s five hands and your score is what you won.',
+ rules:['Everyone puts in the ante before each hand (set it in Settings).',
+  m=='pt'?'Texas Hold’em: you get two cards face down. Five shared cards come face up in the middle: three (the flop), then one (the turn), then one (the river), with a round of betting before each and after the last. Make your best five-card hand from your two and the five shared.':m=='pd'?'Five-Card Draw: you get five cards face down and bet. Then each player can throw away up to three cards (four if keeping an Ace) and draw new ones, then bet again.':'Seven-Card Stud: you get two cards face down and bet. Then four cards come face up one at a time, with a bet after each, and a last card face down for a final bet. Make your best five of your seven.',
+  'On your turn: fold (give up the hand), check or call (match the current bet), or bet or raise.','Bets are capped at the maximum set in Settings, or no limit. Progressive doubles the maximum in the later rounds. With a limit, there are at most 3 raises a round.','The best hand at the end wins the pot. If you run out of money in a hand, you’re all in and can still win what you put in.','Hands from best: straight flush, four of a kind, full house, flush, straight, three of a kind, two pair, pair, high card.'],
+ ui:['Use Fold, Check or Call, and − / + to choose your bet before tapping Bet or Raise.',m=='pd'?'At the draw, tap the cards to throw away, then Draw (or Stand pat).':m=='ps'?'Your face-down cards sit a little lower than your face-up ones.':'The shared cards are in the middle.','Hint tells you how often your hand wins from here and what it would do.','Each computer player gets a style every game: a rock, a shark, a loose caller or a maniac who bluffs. Their pennies clink into the pot as they bet (sound can be turned off in Settings).']}),
 hb:()=>({t:'Bullshit',goal:'Be the first to get rid of all your cards.',
  rules:['The whole deck is dealt to four players.','Turns go around the table asking for Aces, then 2s, 3s and so on up to Kings, then back to Aces.','On your turn, put 1 to 4 cards face down and say they are that rank. The number of cards is always true; the rank can be a lie.','After each play, anyone can call “Bullshit!” The cards are turned over. If any card isn’t the rank claimed, the player who lied takes the whole pile. If they were all honest, the caller takes the pile.','Play then moves to the next player and the next rank.','You win by playing your last cards without getting caught. If your last play is called and was a lie, you pick up the pile and keep going.'],
  ui:['Tap up to four cards to pick them, then tap Play.','When someone else plays, a red Bullshit! button appears with a shrinking timer bar. Tap it before the time runs out to call them out.','Hint picks cards for you, or during a call tells you how fishy the claim looks.','The computer players never peek. Each has a style: one rarely lies, one bluffs a lot, one calls often. Watch and figure out who is who.']}),
@@ -2952,7 +3280,7 @@ g:m=>({t:'Word guess',goal:WGN[m].n==1?'Guess the hidden five-letter word in 6 t
  rules:['Each guess must be a real five-letter word.','Green: right letter in the right spot. Gold: in the word, but in a different spot. Dark: not in the word.','A repeated letter is only colored as many times as it appears in the answer.'],
  ui:['Type with the keyboard and tap Enter. Once five letters are in, big Submit and Clear buttons appear; Settings picks which side they’re on.',WGN[m].n==1?'Keys take the best color each letter has shown.':WGN[m].n==4?'Each key is split in four corners, one per board still open, in the same layout as the boards.':'Cream keys are letters you’ve tried that are still in an unsolved word. Dark keys can’t help anymore.',WGN[m].n>1?'A solved word folds into the row at the top, in the order you found it, with the guess number that got it.':'','Your results by number of guesses are kept in Settings → Games finished.'].filter(Boolean)})};
 function openHelp(){
-  const m=S.mode,k=m=='fc'?'fc':m=='hs'||m=='ho'||m=='hb'?m:m.slice(0,2)=='sp'?'sp':m[0],h=HELP[k](m),li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  const m=S.mode,k=m=='fc'?'fc':m=='hs'||m=='ho'||m=='hb'?m:m[0]=='p'?'p':m.slice(0,2)=='sp'?'sp':m[0],h=HELP[k](m),li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
   $('hpT').textContent=h.t;
   $('hpB').innerHTML=`<p class="hgoal">${h.goal}</p><h3>Rules</h3>${li(h.rules)}<h3>Controls</h3>${li(h.ui)}<h3>Buttons at the bottom</h3>${li(['<b>Games</b>: switch games, levels and dailies, or give up the game you’re in.','<b>Undo</b> and <b>Hint</b> appear in games that have them. Dailies have no hints.','<b>Settings</b>: options, stats, completed games and backups.'])}`+
     (S.daily?'<p class="note">This is a daily: the same game for everyone today, one try, no hints. Your score can be shared when you finish.</p>':'');
