@@ -557,7 +557,7 @@ function layout(){
 }
 
 function put(c,x,y,z,kind){
-  P[c.id]=[x,y];const e=els[c.id];
+  P[c.id]=[x,y];const e=els[c.id];if(e.style.visibility)e.style.visibility='';
   if(!e.classList.contains('drag')){e.style.transform=`translate(${x}px,${y}px)`;e.style.zIndex=z}
   e.classList.toggle('up',c.up);e.classList.toggle('full',kind=='full');e.classList.toggle('side',kind=='side');
 }
@@ -1713,7 +1713,7 @@ function pkRender(){
   const B=S.board,by=cy-ch*.05,bw=cw*.98;B.forEach((c,i)=>put(c,cx-(5*bw)/2+i*bw+(bw-cw)/2,by,40+i,''));
   const h=S.hands[0],n=h.length,sp=Math.min(L.sp*1.25,(Math.min(BW,560)-24-cw)/Math.max(1,n-1)),x0=cx-((n-1)*sp+cw)/2;
   h.forEach((c,i)=>{c.up=true;const sel=S.sel.includes(c.id);put(c,x0+i*sp,yb-(sel?ch*.22:0)+(c.mine&&S.mode=='ps'?ch*.12:0),60+i,'');if(!S.in[0])els[c.id].classList.add('dim')});
-  S.deck.forEach(c=>{put(c,cx-cw/2,-ch*2,1,'');c.up=false;els[c.id].style.visibility=''});
+  S.deck.forEach(c=>{put(c,cx-cw/2,-ch*2,1,'');c.up=false});
   (S.muck||[]).forEach(c=>{put(c,cx-cw/2,-ch*2,1,'');els[c.id].style.visibility='hidden'});
   // pot
   L.potY=S.mode=='pt'?by-30:cy;
