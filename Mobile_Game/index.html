@@ -1560,6 +1560,8 @@ function pkPart(cs){ // fewer than five cards (stud up-cards): pairs and high ca
 const pkCat=k=>PKN[Math.floor(k/759375)];
 const PKV={pt:{rounds:4,hole:2,mid:2},pd:{rounds:2,hole:5,mid:1},ps:{rounds:6,hole:2,mid:3}};
 const PKP={rock:{raise:2.1,call:1.25,bluff:.03},shark:{raise:1.6,call:1,bluff:.12},loose:{raise:1.9,call:.7,bluff:.08},maniac:{raise:1.3,call:.8,bluff:.3}};
+const lastAmt=(k,d)=>{const v=D.lastAmt&&D.lastAmt[k];return v>0?v:d};const keepAmt=(k,v)=>{D.lastAmt=D.lastAmt||{};D.lastAmt[k]=v};
+const capTxt=c=>c===Infinity?'no limit':money(c);
 const pkSet=()=>Object.assign({ante:5,max:10,prog:true,snd:true},D.set.pk||{});
 const money=c=>c>=100?`$${(c/100).toFixed(2)}`:`${c}¢`;
 function pkNew(mode,seed){
@@ -1739,10 +1741,10 @@ function pkRender(){
   // your controls
   const m=L.msg,lim=pkLimit(S),toCall=S.cur-S.rb[0];m.hidden=false;m.classList.add('bid');m.style.top=Math.min(ya-90,(by+ch+ya-36)/2)+'px';
   if(S.phase=='bet'&&S.turn==0){
-    const cap=Math.min(lim,S.stacks[0]-toCall),canRaise=cap>=1&&(S.max==0||S.raises<3);S.amt=Math.max(1,Math.min(S.amt||Math.min(lim,S.max||S.ante*2),cap));
+    const cap=Math.min(lim,S.stacks[0]-toCall),canRaise=cap>=1&&(S.max==0||S.raises<3);S.amt=Math.max(1,Math.min(S.want??lastAmt('pk',Math.min(lim,S.max||S.ante*2)),cap));
     m.innerHTML=`<span>${toCall?`${money(toCall)} to call`:'Your move'}${S.mode=='pt'&&!S.board.length?' · before the flop':''}</span>
       <div class="pkrow"><button data-a="pfold" class="alt">Fold</button><button data-a="pcall">${toCall?(toCall>=S.stacks[0]?'Call all in':`Call ${money(toCall)}`):'Check'}</button></div>
-      ${canRaise?`<div class="pkrow"><button data-a="pdn" class="sq">−</button><button data-a="praise">${toCall?'Raise':'Bet'} ${money(S.amt)}</button><button data-a="pup" class="sq">+</button></div>`:''}`}
+      ${canRaise?`<div class="pkrow"><button data-a="pdn" class="sq">−</button><button data-a="praise">${toCall?'Raise':'Bet'} ${money(S.amt)} / ${capTxt(cap)}</button><button data-a="pup" class="sq">+</button></div>`:''}`}
   else if(S.phase=='draw'&&S.turn==0){const ace=S.hands[0].some(c=>c.r==1&&!S.sel.includes(c.id)),mx=ace?4:3;
     m.innerHTML=`<span>Tap up to ${mx} cards to throw away${ace?' (4 if you keep an Ace)':''}</span><button data-a="pdraw">${S.sel.length?`Draw ${S.sel.length}`:'Stand pat'}</button>`}
   else if(S.phase=='done')m.innerHTML=`<span>${S.msg}</span><button data-a="pnext">Next hand</button>`;
@@ -1761,8 +1763,8 @@ function pkMsgClick(b){
   const a=b.dataset.a,toCall=S.cur-S.rb[0];
   if(a=='pfold')return pkAct(0,'fold');
   if(a=='pcall')return pkAct(0,toCall?'call':'check');
-  if(a=='praise')return pkAct(0,'raise',S.amt);
-  if(a=='pup'||a=='pdn'){const st=S.max==0?(S.amt>=50?10:S.amt>=10?5:1):1;S.amt+=a=='pup'?st:-st;render();return}
+  if(a=='praise'){keepAmt('pk',S.amt);return pkAct(0,'raise',S.amt)}
+  if(a=='pup'||a=='pdn'){const st=S.max==0?(S.amt>=50?10:S.amt>=10?5:1):1;S.amt+=a=='pup'?st:-st;S.want=Math.max(1,S.amt);render();return}
   if(a=='pdraw')return pkDraw(0,S.sel.slice());
   if(a=='pnext')return pkNextHand();
 }
@@ -1837,7 +1839,7 @@ function trSwap(p){const h=S.hands[p];S.hands[p]=S.dead;S.dead=h;S.dead.forEach(
 function trDeadChoice(p,take){ // the dealer takes the dead hand, or keeps theirs and puts the dead hand up for sale
   if(S.phase!='dead'||S.turn!=p)return;
   if(take){trSwap(p);S.say[p]='took dead hand';S.msg=`${p?SEAT[p]+' takes':'You take'} the dead hand.`;return trPoker()}
-  S.say[p]='selling';S.phase='sell';const ord=[];for(let q=trNx(S.dealer);q!=S.dealer;q=trNx(q))ord.push(q);S.bid={hi:0,who:null,i:0,ord};S.turn=ord[0];S.amt=1;render();save();trKick();
+  S.say[p]='selling';S.phase='sell';const ord=[];for(let q=trNx(S.dealer);q!=S.dealer;q=trNx(q))ord.push(q);S.bid={hi:0,who:null,i:0,ord};S.turn=ord[0];render();save();trKick();
 }
 function trBidAI(p){
   const P=TRPER[S.persona[p]],gain=trDeadEV(p)-trEV(S.hands[p]),cap=Math.max(0,Math.min(S.stacks[p],Math.floor(gain*.6*P.bid)));
@@ -1845,15 +1847,16 @@ function trBidAI(p){
 }
 function trBid(p,x){
   if(S.phase!='sell'||S.turn!=p)return;
-  if(x>S.bid.hi&&x<=S.stacks[p]){S.bid.hi=x;S.bid.who=p;S.say[p]=`bid ${money(x)}`}else S.say[p]='pass';
+  if(x>S.bid.hi&&x<=S.stacks[p]){S.bid.hi=x;S.bid.who=p;S.say[p]=`bid ${money(x)}`;S.bid.np=0}else{S.say[p]='pass';S.bid.np=(S.bid.np||0)+1}
   S.bid.i++;
-  const ord=S.bid.ord||[1,2,3].map(k=>(S.dealer+k)%4);
-  if(S.bid.i>=ord.length){const w=S.bid.who,dl=S.dealer;
+  const ord=S.bid.ord||[1,2,3].map(k=>(S.dealer+k)%4),nxt=ord[S.bid.i%ord.length];
+  // the bidding goes around until it comes back to the high bidder (or nobody bids at all)
+  if(S.bid.who!=null?nxt==S.bid.who:S.bid.np>=ord.length){const w=S.bid.who,dl=S.dealer;
     if(w!=null){S.stacks[w]-=S.bid.hi;S.stacks[dl]+=S.bid.hi;pkFly(pkSeatXY(w),pkSeatXY(dl),Math.min(8,S.bid.hi),0);trSwap(w);S.say[dl]=`sold for ${money(S.bid.hi)}`;S.say[w]='bought it';
       S.msg=`${w?SEAT[w]+' buys':'You buy'} the dead hand from ${dl?SEAT[dl]:'you'} for ${money(S.bid.hi)}.`}
     else S.msg='Nobody wanted the dead hand.';
     return trPoker()}
-  S.turn=ord[S.bid.i];render();save();trKick();
+  S.turn=nxt;render();save();trKick();
 }
 let TRDIST=null;
 function trPct(v){ // how a poker hand ranks against hands of this size
@@ -1862,8 +1865,8 @@ function trPct(v){ // how a poker hand ranks against hands of this size
 }
 const trUnit=()=>{const m=pkSet().max;return m||10};
 function trPoker(){ // a betting round for the poker jar: it goes on until everyone still in has called or checked
-  S.phase='pbet';S.pb={bet:[0,0,0,0],fold:[0,1,2,3].map(p=>!trIn(p)),hi:0,raises:0,act:[0,1,2,3].map(p=>!trIn(p)),pre:S.msg||''};
-  S.turn=trNx(S.dealer);S.say=['','','',''];S.amt=trUnit();trPbSkip();render();save();trKick();
+  S.phase='pbet';S.pb={bet:[0,0,0,0],fold:[0,1,2,3].map(p=>!trIn(p)),hi:0,raises:0,act:[0,1,2,3].map(p=>!trIn(p)),pre:'',log:[]};S.msg='';
+  S.turn=trNx(S.dealer);S.say=['','','',''];trPbSkip();render();save();trKick();
 }
 function trPbLive(){return [0,1,2,3].filter(p=>!S.pb.fold[p])}
 function trPbSkip(){ // pass over anyone who has folded or has no money left to act with
@@ -1877,10 +1880,15 @@ function trPbAct(p,a,amt){ // a: 'fold' | 'call' (also check) | 'raise'
   if(a=='fold'&&owe>0){b.fold[p]=true;S.say[p]='folds'}
   else if(a=='raise'&&S.stacks[p]>owe){const r=Math.max(1,Math.min(amt||trUnit(),S.stacks[p]-owe,pkSet().max||Infinity));trPbPay(p,owe+r);b.hi=b.bet[p];b.raises++;b.act=b.act.map((v,q)=>q==p);S.say[p]=`${b.hi==r?'bets':'raises'} ${money(r)}`}
   else{const x=trPbPay(p,owe);S.say[p]=owe>0?(x<owe?`all in ${money(x)}`:`calls ${money(x)}`):'checks'}
-  b.act[p]=true;
-  if(trPbDone())return trShowdown();
-  S.turn=(p+1)%4;trPbSkip();if(trPbDone())return trShowdown();
-  S.amt=Math.max(1,Math.min(S.amt||trUnit(),pkSet().max||999));render();save();trKick();
+  b.act[p]=true;(b.log=b.log||[]).push(`${p?SEAT[p]:'You'} ${p?S.say[p]:S.say[p].startsWith('all')?'go '+S.say[p]:S.say[p].replace(/s( |$)/,'$1')}`);
+  if(trPbDone())return trPbEnd();
+  S.turn=trNx(p);trPbSkip();if(trPbDone())return trPbEnd();
+  render();save();trKick();
+}
+function trPbEnd(){ // a pause so everyone can see how the betting ended before the hands are compared
+  const b=S.pb,live=trPbLive();S.turn=-1;S.phase='pwait';
+  S.msg=live.length<2?'Everyone else folded.':b.hi?'Everyone still in has called.':'Everyone checked.';render();save();
+  hhLater(()=>{if(S.phase=='pwait')trShowdown()},1500);
 }
 function trPbAI(p){
   const b=S.pb,P=TRPER[S.persona[p]],pc=trPct(trBest(S.hands[p])),owe=b.hi-b.bet[p],agg=P.take+.3,pot=S.pots.poker;
@@ -1899,12 +1907,16 @@ function trShowdown(){
   ws.forEach(p=>{S.stacks[p]+=each;S.gain[p]+=each;trPourJar('poker',p,each,300)});
   back.forEach((x,q)=>{if(x){S.stacks[q]+=x;pkFly(trJarXY('poker'),pkSeatXY(q),Math.min(5,x),500)}});
   const cat=live.length>1?pkCat(top_).toLowerCase():'';S.pokerWin={ws,cat,amt:each};S.phase='poker';S.turn=-1;
-  S.msg=(b.pre?b.pre+' ':'')+`${ws.map(p=>p?SEAT[p]:'You').join(' and ')} ${ws.length>1?'split':ws[0]?'wins':'win'} the Pot (${money(each)}${ws.length>1?' each':''})${cat?' with '+cat+(ws.length>1?'; the winners show their hands':ws[0]?' and must show it':', shown to the table'):', everyone else folded'}.`;
+  S.msg=`${ws.map(p=>p?SEAT[p]:'You').join(' and ')} ${ws.length>1?'split':ws[0]?'wins':'win'} the Pot (${money(each)}${ws.length>1?' each':''})${cat?' with '+cat+(ws.length>1?'; the winners show their hands':ws[0]?' and must show it':', shown to the table'):', everyone else folded'}.`;
   S.say=['','','',''];if(live.length>1)ws.forEach(p=>{const five=trBest5(S.hands[p]);five.forEach(c=>{c.shown=true;if(p)c.up=true});S.say[p]='showed '+cat});
   render();save();trKick();
 }
 function trStartPlay(){if(S.phase!='poker')return;S.hands.forEach((h,p)=>h.forEach(c=>{c.shown=false;if(p)c.up=false}));S.phase='play';S.say=S.say.map(t=>t.startsWith('showed')?t:'');S.need=null;S.cont=false;S.passes=0;S.msg='';S.run=[];S.news=[];
-  for(let v=2;v<=14;v++)for(const su of [3,2,0,1]){const f=trHolder(su,v);if(f){S.msg=`${f[0]?SEAT[f[0]]+' has':'You have'} the ${cardName(f[1])} and ${f[0]?'starts':'start'}.`;if(!f[0]){S.waitId=f[1].id;S.turn=0;S.cont=true;render();save();return}return trPlay(f[0],f[1])}}
+  const miss=[];
+  for(let v=2;v<=14;v++)for(const su of [3,2,0,1]){const f=trHolder(su,v);if(!f){miss.push(RK[v==14?1:v]+SU[su]);continue}
+    S.msg=`${miss.length?`Nobody has the ${miss.join(', ')} (${miss.length>1?'they’re':'it’s'} in the dead hand), so the ${cardName(f[1])} starts. `:''}${f[0]?SEAT[f[0]]+' has':'You have'} the ${cardName(f[1])}.`;
+    S.waitId=f[1].id;S.turn=f[0];S.cont=true;S.starting=true;render();save();
+    S.startDelay=miss.length?2600:1400;return trStep()}
 }
 function trLegal(p){const h=S.hands[p];return h.filter(c=>S.need==null||+red(c.s)==S.need)}
 function trLow(p,s){return S.hands[p].filter(c=>c.s==s).sort((a,b)=>hv(a)-hv(b))[0]}
@@ -1921,7 +1933,7 @@ function trLead(p,s){
   S.run=[];S.passes=0;S.say=['','','',''];S.news=[];trPlay(p,c);
 }
 function trPlay(p,c){
-  const h=S.hands[p],i=h.findIndex(x=>x.id==c.id);if(i<0)return;S.waitId=null;h.splice(i,1);c.up=true;c.mine=false;
+  const h=S.hands[p],i=h.findIndex(x=>x.id==c.id);if(i<0)return;S.waitId=null;S.startDelay=0;h.splice(i,1);c.up=true;c.mine=false;
   S.played.push(c);S.run.push(c);S.by[c.id]=p;S.last=p;S.cont=true;S.turn=-1;clink(1);
   if(c.s==1&&TRPAY[c.r])trCollect(p,TRPAY[c.r]);
   if(c.s==1&&c.r==13&&S.by[1*13+12-1]==p)trCollect(p,'KQ');
@@ -1931,9 +1943,10 @@ function trPlay(p,c){
 }
 function trHolder(s,v){for(let p=0;p<4;p++){const c=S.hands[p].find(x=>x.s==s&&hv(x)==v);if(c)return [p,c]}return null}
 function trStep(){ // what happens next in the runs part
-  if(S.phase!='play'||S.waitId!=null)return;
+  if(S.phase!='play')return;
+  if(S.waitId!=null){const q=S.turn;if(q>0){const c=S.hands[q].find(x=>x.id==S.waitId);if(c)hhLater(()=>{if(S.phase=='play'&&S.waitId==c.id)trPlay(q,c)},S.startDelay||900)}return}
   if(S.cont){const c=top(S.run),nx=hv(c)<14?trHolder(c.s,hv(c)+1):null;
-    if(nx&&nx[0]==0){S.waitId=nx[1].id;S.turn=0;render();save();return} // your card: you tap it
+    if(nx&&nx[0]==0){S.waitId=nx[1].id;S.turn=0;S.msg='';render();save();return} // your card: you tap it
     if(nx)return hhLater(()=>{if(S.phase=='play'&&S.cont&&top(S.run)==c)trPlay(nx[0],nx[1])},430);
     S.cont=false;S.need=red(c.s)?0:1;S.turn=S.last;S.passes=0;
     S.msg=hv(c)==14?`${cardName(c)} ends the run.`:`Nobody has the ${RK[hv(c)==13?1:c.r+1]}${SU[c.s]}.`;
@@ -1978,6 +1991,7 @@ function trKick(){
   if(!L.jars)return;if(!S.anted){S.anted=true;save(false);trAnteFx()}
   const t=S.turn;
   if(S.phase=='dead'&&t>0)return hhLater(()=>{if(S.phase=='dead'&&S.turn==t){const P=TRPER[S.persona[t]];trDeadChoice(t,trDeadEV(t)-trEV(S.hands[t])>1.5-P.take*3)}},1100);
+  if(S.phase=='pwait')return hhLater(()=>{if(S.phase=='pwait')trShowdown()},600);
   if(S.phase=='pbet'&&t>0)return hhLater(()=>{if(S.phase=='pbet'&&S.turn==t){const [a,x]=trPbAI(t);trPbAct(t,a,x)}},900);
   if(S.phase=='sell'&&t>0)return hhLater(()=>{if(S.phase=='sell'&&S.turn==t)trBid(t,trBidAI(t))},900);
   if(S.phase=='play')trStep();
@@ -2021,24 +2035,26 @@ function trRender(){
     c.up=true;put(c,px+dx,py+dy,30+i,'');const e=els[c.id];e.classList.add('mini');e.style.transform+=` rotate(${a}deg) scale(${ps})`;e.style.transformOrigin='50% 50%';if(c===act)e.classList.add('tr')});
   // your hand
   const h=S.hands[0],n=h.length,sp=Math.min(L.sp*1.1,(Math.min(BW,560)-16-cw)/Math.max(1,n-1)),x0=cx-((n-1)*sp+cw)/2;
-  const legal=S.phase=='play'&&S.waitId!=null?new Set([S.waitId]):S.phase=='play'&&!S.cont&&S.turn==0?new Set(trLegal(0).map(c=>c.id)):null;
+  const legal=S.phase=='play'&&S.waitId!=null&&S.turn==0?new Set([S.waitId]):S.phase=='play'&&!S.cont&&S.turn==0?new Set(trLegal(0).map(c=>c.id)):null;
   h.forEach((c,i)=>{c.up=true;put(c,x0+i*sp,yb,60+i,'');const e=els[c.id];e.classList.toggle('shown',!!c.shown);if(legal&&!legal.has(c.id))e.classList.add('dim')});
   // messages and your choices
   const m=L.msg;m.hidden=false;m.classList.add('bid');m.style.zIndex=900;m.style.top=(yb-34)+'px';m.style.transform='translate(-50%,-100%)';
   const news=S.news.length?`<small class="trn">${S.news.slice(-2).join('<br>')}</small>`:'';
   if(S.phase=='dead')m.innerHTML=S.turn==0?`<span>You dealt. Take the dead hand without looking, or keep yours and sell the dead hand?</span><div class="pkrow"><button data-a="tkeep" class="alt">Keep mine, sell it</button><button data-a="ttake">Take dead hand</button></div>`:`<span>${SEAT[S.turn]} dealt and is deciding about the dead hand…</span>`;
   else if(S.phase=='sell'){
-    if(S.turn==0){const cap=S.stacks[0];S.amt=Math.max(S.bid.hi+1,Math.min(S.amt||1,cap));
-      m.innerHTML=`<span>${SEAT[S.dealer]} is selling the dead hand. ${S.bid.who!=null?`High bid: ${money(S.bid.hi)} (${SEAT[S.bid.who]}).`:'No bids yet.'}</span>${S.bid.hi<cap?`<div class="pkrow"><button data-a="tdn" class="sq">−</button><button data-a="tbid">Bid ${money(S.amt)}</button><button data-a="tup" class="sq">+</button></div>`:''}<button data-a="tpass" class="alt">Pass</button>`}
+    if(S.turn==0){const cap=S.stacks[0];S.amt=Math.max(S.bid.hi+1,Math.min(S.wantBid??lastAmt('trd',1),cap));
+      m.innerHTML=`<span>${SEAT[S.dealer]} is selling the dead hand. ${S.bid.who!=null?`High bid: ${money(S.bid.hi)} (${S.bid.who?SEAT[S.bid.who]:'you'}).`:'No bids yet.'} Bidding goes around until nobody tops the high bid.</span>${S.bid.hi<cap?`<div class="pkrow"><button data-a="tdn" class="sq">−</button><button data-a="tbid">Bid ${money(S.amt)} / ${money(cap)}</button><button data-a="tup" class="sq">+</button></div>`:''}<button data-a="tpass" class="alt">Pass</button>`}
     else m.innerHTML=`<span>${S.dealer?SEAT[S.dealer]+' is':'You are'} selling the dead hand. ${S.bid.who!=null?`High bid ${money(S.bid.hi)} (${S.bid.who?SEAT[S.bid.who]:'you'}).`:''} ${SEAT[S.turn]} is thinking…</span>`}
-  else if(S.phase=='pbet'){const b=S.pb,pt=`Poker jar ${money(S.pots.poker)}.`,cat=pkCat(trBest(S.hands[0])).toLowerCase();
-    if(S.turn==0){const owe=b.hi-b.bet[0],cap=Math.min(pkSet().max||Infinity,S.stacks[0]-owe);S.amt=Math.max(1,Math.min(S.amt||1,cap));
-      m.innerHTML=`<span>${b.pre?b.pre+' ':''}Poker: you have ${cat}. ${pt}${owe?` ${money(owe)} to call.`:''}</span><div class="pkrow">${owe?'<button data-a="pfold" class="alt">Fold</button>':''}<button data-a="pcall">${owe?(owe>=S.stacks[0]?'All in':'Call '+money(owe)):'Check'}</button></div>${cap>=1?`<div class="pkrow"><button data-a="tdn" class="sq">−</button><button data-a="praise">${b.hi?'Raise':'Bet'} ${money(S.amt)}</button><button data-a="tup" class="sq">+</button></div>`:''}`}
-    else m.innerHTML=`<span>Poker: you have ${cat}. ${pt} ${b.fold[0]?'You folded. ':''}${SEAT[S.turn]} is thinking…</span>`}
+  else if(S.phase=='pwait')m.innerHTML=`<span>${S.msg}</span><small class="trn">${(S.pb.log||[]).slice(-4).join(' · ')}</small>`;
+  else if(S.phase=='pbet'){const b=S.pb,pt=`Pot ${money(S.pots.poker)}.`,cat=pkCat(trBest(S.hands[0])).toLowerCase(),lg=(b.log||[]).length?`<small class="trn">${b.log.slice(-4).join(' · ')}</small>`:'';
+    if(S.turn==0){const owe=b.hi-b.bet[0],cap=Math.min(pkSet().max||Infinity,S.stacks[0]-owe);S.amt=Math.max(1,Math.min(S.want??lastAmt('trb',trUnit()),cap));
+      m.innerHTML=`<span>Poker: you have ${cat}. ${pt}${owe?` ${money(owe)} to call.`:''}</span>${lg}<div class="pkrow">${owe?'<button data-a="pfold" class="alt">Fold</button>':''}<button data-a="pcall">${owe?(owe>=S.stacks[0]?'All in':'Call '+money(owe)):'Check'}</button></div>${cap>=1?`<div class="pkrow"><button data-a="tdn" class="sq">−</button><button data-a="praise">${b.hi?'Raise':'Bet'} ${money(S.amt)} / ${money(cap)}</button><button data-a="tup" class="sq">+</button></div>`:''}`}
+    else m.innerHTML=`<span>Poker: you have ${cat}. ${pt} ${b.fold[0]?'You folded. ':''}${SEAT[S.turn]} is thinking…</span>${lg}`}
   else if(S.phase=='poker')m.innerHTML=`<span>${S.msg}</span><button data-a="tplay">Play the runs</button>`;
   else if(S.phase=='play'){
     const col=S.need==null?'':S.need?'red':'black';
-    if(S.waitId!=null){const w=S.hands[0].find(x=>x.id==S.waitId);m.innerHTML=`<span>${S.msg&&!S.run.length?S.msg+' ':''}Your ${w?cardName(w):'card'} is next: tap it.</span>${news}`}
+    if(S.waitId!=null&&S.turn==0){const w=S.hands[0].find(x=>x.id==S.waitId);m.innerHTML=`<span>${S.msg&&!S.run.length?S.msg+' ':''}Your ${w?cardName(w):'card'} is next: tap it.</span>${news}`}
+    else if(S.waitId!=null&&!S.run.length)m.innerHTML=`<span>${S.msg}</span>`
     else if(S.cont){if(news)m.innerHTML=news;else m.hidden=true}
     else if(S.turn==0)m.innerHTML=trLegal(0).length?`<span>${S.msg?S.msg+' ':''}${col?`Switch to ${col}: tap a ${col} card.`:'Your lead: tap a card.'} The lowest card of that suit is played.</span>${news}`:`<span>${S.msg} You have no ${col} card.</span>`;
     else m.innerHTML=`<span>${S.msg?S.msg+' ':''}${SEAT[S.turn]} ${col?`must start a ${col} run`:'leads'}…</span>${news}`}
@@ -2047,16 +2063,16 @@ function trRender(){
 }
 function trTap(e){
   const ce=e.target.closest('.card');if(!ce)return;const id=+ce.dataset.id,c=S.hands[0].find(x=>x.id==id);if(!c)return;
-  if(S.phase=='play'&&S.waitId!=null){const w=S.hands[0].find(x=>x.id==S.waitId);if(c.id==S.waitId)return trPlay(0,c);return toast(`Play your ${cardName(w)}`)}
+  if(S.phase=='play'&&S.waitId!=null){if(S.turn!=0)return;const w=S.hands[0].find(x=>x.id==S.waitId);if(c.id==S.waitId)return trPlay(0,c);return toast(`Play your ${cardName(w)}`)}
   if(S.phase=='play'&&!S.cont&&S.turn==0){if(S.need!=null&&+red(c.s)!=S.need)return toast(`You need a ${S.need?'red':'black'} card`);trLead(0,c.s)}
 }
 function trMsgClick(b){
   const a=b.dataset.a;
   if(a=='ttake')return trDeadChoice(0,true);if(a=='tkeep')return trDeadChoice(0,false);
-  if(a=='tbid')return trBid(0,S.amt);if(a=='tpass')return trBid(0,0);
-  if(a=='pfold')return trPbAct(0,'fold');if(a=='pcall')return trPbAct(0,'call');if(a=='praise')return trPbAct(0,'raise',S.amt);
+  if(a=='tbid'){keepAmt('trd',S.amt);return trBid(0,S.amt)}if(a=='tpass')return trBid(0,0);
+  if(a=='pfold')return trPbAct(0,'fold');if(a=='pcall')return trPbAct(0,'call');if(a=='praise'){keepAmt('trb',S.amt);return trPbAct(0,'raise',S.amt)}
   if(a=='tup'||a=='tdn'){const st=S.phase=='pbet'?(pkSet().max?1:5):1;S.amt+=a=='tup'?st:-st;
-    S.amt=S.phase=='pbet'?Math.max(1,Math.min(S.amt,pkSet().max||Infinity,S.stacks[0]-(S.pb.hi-S.pb.bet[0]))):Math.max(S.bid.hi+1,Math.min(S.amt,S.stacks[0]));render();return}
+    if(S.phase=='pbet')S.want=Math.max(1,Math.min(S.amt,pkSet().max||Infinity,S.stacks[0]-(S.pb.hi-S.pb.bet[0])));else S.wantBid=Math.max(S.bid.hi+1,Math.min(S.amt,S.stacks[0]));render();return}
   if(a=='tplay')return trStartPlay();if(a=='tnext')return trNext();
 }
 function trHint(){
@@ -2064,7 +2080,7 @@ function trHint(){
   if(S.phase=='dead'&&S.turn==0){const d=trDeadEV(0);return toast(d-ev>1.5?`Take the dead hand: yours should earn about ${money(Math.max(0,Math.round(ev)))}, an unseen one about ${money(Math.round(d))}.`:`Keep yours and sell the dead hand: yours should earn about ${money(Math.max(0,Math.round(ev)))}.`)}
   if(S.phase=='sell'&&S.turn==0){const w=Math.floor((trDeadEV(0)-ev)*.6);return toast(w>S.bid.hi?`Worth up to about ${money(w)} to you.`:'Pass: your hand should earn more than an unseen one.')}
   if(S.phase=='pbet'&&S.turn==0){const pc=trPct(trBest(S.hands[0]));return toast(pc>.8?'Strong hand: raise.':pc>.45?'Middling hand: call or check.':'Weak hand: check, or fold to a bet.')}
-  if(S.phase=='play'&&S.waitId!=null){els[S.waitId].classList.add('hint');return toast('Play the highlighted card')}
+  if(S.phase=='play'&&S.waitId!=null&&S.turn==0){els[S.waitId].classList.add('hint');return toast('Play the highlighted card')}
   if(S.phase=='play'&&!S.cont&&S.turn==0){const s=trPickSuit(0);if(s==null)return toast('No card of that color');const c=trLow(0,s);els[c.id].classList.add('hint');return toast(`Lead ${SU[s]}: your ${cardName(c)}`)}
   toast('Wait for your turn');
 }
