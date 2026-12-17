@@ -46,15 +46,16 @@ h1{margin:0;font:700 22px/1 "Barlow Condensed",sans-serif;white-space:nowrap;ove
 .card.drag{transition:none}
 .card.gone{display:none}
 .face,.back{position:absolute;inset:0;border-radius:inherit}
-.face{display:none;align-items:baseline;gap:.05em;padding:3% 7%;background:linear-gradient(#fff,#f3f1ec);color:var(--blk);box-shadow:0 1px 2px rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.12);overflow:hidden}
+.face{display:none;align-items:baseline;gap:.05em;padding:2% 6%;background:linear-gradient(#fff,#f3f1ec);color:var(--blk);box-shadow:0 1px 2px rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.12);overflow:hidden}
 .face.r{color:var(--red)}
 .card.tr .face{background:linear-gradient(#fff4cf,#f3dfa0)} /* trump cards in Oh Hell */
 .card.up .face{display:flex}.card.up .back{display:none}
-.rk{font:700 calc(var(--cw)*.36)/1 "Barlow Condensed",sans-serif;letter-spacing:-.03em;white-space:nowrap}
-.st{font:calc(var(--cw)*.31)/1 "Apple Symbols","Segoe UI Symbol",system-ui,sans-serif}
-.card.side .face{flex-direction:column;align-items:flex-start;gap:0;padding-left:5%}
-.card.full .rk{position:absolute;left:7%;top:3%;font-size:calc(var(--cw)*.64)}
-.card.full .st{position:absolute;right:7%;bottom:4%;font-size:calc(var(--cw)*.8)}
+.rk{font:700 calc(var(--cw)*.46)/1 "Barlow Condensed",sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.st{font:calc(var(--cw)*.4)/1 "Apple Symbols","Segoe UI Symbol",system-ui,sans-serif}
+.big{display:none}
+.card.side .face{flex-direction:column;align-items:flex-start;gap:0;padding-left:4%}.card.side .rk{font-size:calc(var(--cw)*.4);letter-spacing:-.07em}.card.side .st{font-size:calc(var(--cw)*.36)}
+.card.full .rk{font-size:calc(var(--cw)*.54)}.card.full .st{font-size:calc(var(--cw)*.46)}
+.card.full .big{display:block;position:absolute;left:0;right:0;bottom:7%;text-align:center;font:calc(var(--cw)*.78)/1 "Apple Symbols","Segoe UI Symbol",system-ui,sans-serif} /* the top card: its corner plus a big suit in the middle */
 .back{background:repeating-linear-gradient(45deg,#8e1b2b 0 4px,#a3263a 4px 8px);box-shadow:0 1px 2px rgba(0,0,0,.4),inset 0 0 0 calc(var(--cw)*.05) #fff,inset 0 0 0 calc(var(--cw)*.065) rgba(0,0,0,.15)}
 .card.shake .face{animation:sh .3s}
 @keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
@@ -544,7 +545,7 @@ function paintFaces(){
   const seen=new Set();
   allCards().forEach(c=>{
     seen.add(c.id);const e=els[c.id],key=c.s+'-'+c.r;
-    if(e.dataset.f!=key){e.dataset.f=key;e.innerHTML=`<div class="face${red(c.s)?' r':''}"><span class="rk">${RK[c.r]}</span><span class="st">${SU[c.s]}</span></div><div class="back"></div>`}
+    if(e.dataset.f!=key){e.dataset.f=key;e.innerHTML=`<div class="face${red(c.s)?' r':''}"><span class="rk">${RK[c.r]}</span><span class="st">${SU[c.s]}</span><span class="big">${SU[c.s]}</span></div><div class="back"></div>`}
   });
   els.forEach((e,i)=>{e.classList.toggle('gone',!seen.has(i));e.classList.remove('dim','hint','tr')});
 }
@@ -552,7 +553,7 @@ function layout(){
   const ms=isMS(),ng=isNG(),wd=isWD(),wg=isWG();$('ms').hidden=!ms;$('ng').hidden=!ng;$('wd').hidden=!wd;$('wg').hidden=!wg;board.hidden=ms||ng||wd||wg;
   dz.hidden=!isDO();if(isDO())return doLayout();
   if(wg)return wgBuild();if(ms)return msBuild();if(ng)return ngBuild();if(wd)return wBuild();if(isHH()||isPK())return hhLayout();
-  const n=S.tab.length,BW=board.clientWidth,BH=board.clientHeight,W=Math.min(BW,n*92),g=Math.max(3,Math.round(W*.013));
+  const n=S.tab.length,BW=board.clientWidth,BH=board.clientHeight,W=Math.min(BW,n*104),g=Math.max(2,Math.round(W*.008));
   let cw=Math.floor((W-g*(n+1))/n);cw=Math.max(22,Math.min(cw,Math.floor(BH/(1.42*4.2))));
   const ch=Math.round(cw*1.42);
   L={n,g,cw,ch,ox:(BW-(cw*n+g*(n-1)))/2,top:g,ty:g*3+ch,stockSlot:null};
@@ -594,7 +595,7 @@ function render(){
   const avail=board.clientHeight-L.ty-g-ch;
   S.tab.forEach((p,t)=>{
     if(!p.length)return;
-    let dn=ch*.13,up=ch*.3;const nd=p.filter(c=>!c.up).length,nu=p.length-nd-1;
+    let dn=ch*.13,up=ch*.37;const nd=p.filter(c=>!c.up).length,nu=p.length-nd-1;
     if(nd*dn+nu*up>avail&&nu>0)up=Math.max(ch*.2,(avail-nd*dn)/nu);
     if(nd*dn+nu*up>avail&&nd>0)dn=Math.max(ch*.05,(avail-nu*up)/nd);
     let y=L.ty;p.forEach((c,i)=>{put(c,colX(t),y,100+i,i==p.length-1?'full':'');y+=c.up?up:dn});
@@ -1076,14 +1077,19 @@ function hhPick(p){ // the computer players' strategy (also used for your hints)
   const stop=hhStopMoon(p,L_);if(stop)return stop;
   const qOut=!S.won.some(w=>w.some(isQS))&&!t.some(x=>isQS(x.c)),haveQ=h.some(isQS);
   const best=f=>L_.reduce((a,b)=>f(b)<f(a)?b:a);
-  if(!t.length){ // lead the card most likely to lose the trick: lots of higher cards still out, counting only what has been seen
+  const pe=S.persona[p]||'steady',lowSp=h.filter(c=>c.s==0&&hv(c)<12),bigSp=h.filter(c=>c.s==0&&hv(c)>12);
+  if(!t.length){
+    // hunting the queen: keep leading spades under the queen, the jack and ten first, so the low ones are left to lead again later
+    const hunt=!haveQ&&qOut&&lowSp.length&&(pe=='bold'?(!bigSp.length||lowSp.length>=3):pe=='steady'?lowSp.length>=2&&(!bigSp.length||lowSp.length>=4):lowSp.length>=3&&!bigSp.length);
+    if(hunt&&L_.some(c=>c.s==0))return lowSp.reduce((a,c)=>hv(c)>hv(a)?c:a);
+    // lead the card most likely to lose the trick: lots of higher cards still out, counting only what has been seen
     const seen=new Set([...h,...S.won.flat(),...t.map(x=>x.c)].map(c=>c.id));
     const out=c=>{let n=0;for(let r=1;r<=13;r++){const id=c.s*13+r-1,v=r==1?14:r;if(v>hv(c)&&!seen.has(id))n++}return n};
     return best(c=>{const o=out(c);let v=-o*3+hv(c)*.5;
       if(o==0)v+=50;                                   // would surely win the trick
       if(isQS(c))v+=100;
       if(c.s==0&&!haveQ&&qOut)v+=hv(c)>12?60:-4;       // flush the queen out with low spades, never with the ace or king
-      if(c.s==0&&haveQ&&!isQS(c))v+=8;                 // keep spades back to guard the queen
+      if(c.s==0&&haveQ&&!isQS(c))v+=14;                // keep spades back to guard the queen
       return v});
   }
   const ls=t[0].c.s;
@@ -1098,11 +1104,19 @@ function hhPick(p){ // the computer players' strategy (also used for your hints)
 function hhMoonCheck(p){ // decide (once per hand) whether to go for all 26, and give up as soon as anyone else takes a point
   S.shoot=S.shoot||[];
   if(S.shoot[p]&&S.taken.some((v,q)=>q!=p&&v>0))S.shoot[p]=false;
-  if(S.shoot[p]!=null||p==0)return;
+  if(p==0)return;
+  if(S.shoot[p]===false){ // already said no: look again mid-hand if every point so far is yours and your cards now run the table
+    const pe=S.persona[p]||'steady',mine=S.taken[p],tot=S.taken.reduce((a,v)=>a+v,0);
+    if(mine==tot&&mine>=(pe=='bold'?2:pe=='steady'?5:13)&&S.trickNo>=3&&S.trickNo<=10){
+      const h=S.hands[p],seen=new Set([...h,...S.won.flat(),...S.trick.map(x=>x.c)].map(c=>c.id));
+      const boss=h.filter(c=>{for(let r=1;r<=13;r++){const v=r==1?14:r;if(v>hv(c)&&!seen.has(c.s*13+r-1))return false}return true}).length;
+      if(boss/h.length>=(pe=='bold'?.55:pe=='steady'?.7:.85))S.shoot[p]=true}
+    return}
+  if(S.shoot[p]!=null)return;
   const h=S.hands[p],hv2=c=>hv(c),H=h.filter(c=>c.s==1),hiH=H.filter(c=>hv2(c)>=11).length,aces=h.filter(c=>c.s!=1&&hv2(c)==14).length,kings=h.filter(c=>c.s!=1&&hv2(c)==13).length;
   const qs=h.some(isQS)?2:h.some(c=>c.s==0&&hv2(c)>=13)&&h.filter(c=>c.s==0).length>=4?1:0;
   const power=hiH*2+(H.length>=6?2:H.length>=4?1:0)+aces*1.5+kings*.6+qs;
-  const pe=S.persona[p]||'steady';let bar=pe=='bold'?8.5:pe=='careful'?11:9.5;
+  const pe=S.persona[p]||'steady';let bar=pe=='bold'?8:pe=='careful'?11:9.5;
   // the score: a moon gives everyone else 26. Great if that ends the game with you lowest; desperate when you're far behind
   const me=S.scores[p],others=S.scores.filter((v,q)=>q!=p),after=others.map(v=>v+26),end=S.mode=='h4'?S.handNo>=3:Math.max(...after)>=100;
   if(end&&after.every(v=>v>me))bar-=3;
@@ -1112,18 +1126,32 @@ function hhMoonCheck(p){ // decide (once per hand) whether to go for all 26, and
 }
 function hhMoonPick(p,L_){ // trying to take every trick
   const t=S.trick,hi=a=>a.reduce((x,y)=>hv(y)>hv(x)?y:x),lo=a=>a.reduce((x,y)=>hv(y)<hv(x)?y:x);
-  if(!t.length){const hearts=L_.filter(c=>c.s==1);return hi(hearts.length&&S.broken?hearts:L_)}
+  if(!t.length){ // lead the sure winners first (pulling out everyone's cards), then the hearts
+    const seen=new Set([...S.hands[p],...S.won.flat()].map(c=>c.id)),boss=c=>{for(let r=1;r<=13;r++){const v=r==1?14:r;if(v>hv(c)&&!seen.has(c.s*13+r-1))return false}return true};
+    const sure=L_.filter(boss),nh=sure.filter(c=>c.s!=1);if(nh.length)return hi(nh);if(sure.length)return hi(sure);
+    const hearts=L_.filter(c=>c.s==1);return hi(hearts.length&&S.broken?hearts:L_)}
   const ls=t[0].c.s,fol=L_.filter(c=>c.s==ls);
   if(fol.length)return hi(fol);
   const keep=L_.filter(c=>c.s!=1&&!isQS(c));return lo(keep.length?keep:L_); // void: throw away junk, never the points you want
 }
-function hhStopMoon(p,L_){ // someone has every point so far, late in the hand: take a point trick to stop a moon
-  const pts=S.taken.reduce((a,b)=>a+b,0),q=S.taken.findIndex(v=>v>0);
-  if(q<0||q==p||S.taken[q]!=pts||pts<8||S.trickNo<5)return null;
-  const t=S.trick;if(!t.length)return null;const ls=t[0].c.s;
-  let w=t[0];t.forEach(x=>{if(x.c.s==ls&&hv(x.c)>hv(w.c))w=x});
-  if(w.p!=q)return null;
-  const beat=L_.filter(c=>c.s==ls&&hv(c)>hv(w.c));if(beat.length&&(t.some(x=>hpts(x.c))||t.length==3))return beat.reduce((a,b)=>hv(b)<hv(a)?b:a);
+function hhStopMoon(p,L_){ // one player has every point so far: make sure somebody else takes at least one
+  const pts=S.taken.reduce((a,b)=>a+b,0),q=S.taken.findIndex(v=>v>0),pe=S.persona[p]||'steady';
+  if(q<0||q==p||S.taken[q]!=pts||pts<(pe=='careful'?3:pe=='steady'?5:7)||S.trickNo<2)return null;
+  const h=S.hands[p],t=S.trick,seen=new Set([...h,...S.won.flat(),...t.map(x=>x.c)].map(c=>c.id));
+  const boss=c=>{for(let r=1;r<=13;r++){const v=r==1?14:r;if(v>hv(c)&&!seen.has(c.s*13+r-1))return false}return true};
+  const hi=a=>a.reduce((x,y)=>hv(y)>hv(x)?y:x),lo=a=>a.reduce((x,y)=>hv(y)<hv(x)?y:x);
+  if(!t.length){const sure=L_.filter(c=>c.s==1&&boss(c));return sure.length?lo(sure):null} // a heart nobody can beat takes a point for you
+  const ls=t[0].c.s;let w=t[0];t.forEach(x=>{if(x.c.s==ls&&hv(x.c)>hv(w.c))w=x});
+  const qIn=t.some(x=>x.p==q),fol=L_.filter(c=>c.s==ls);
+  if(fol.length){
+    if(w.p!=q)return null;
+    const beat=fol.filter(c=>hv(c)>hv(w.c));
+    if(beat.length&&(t.some(x=>hpts(x.c))||t.length==3||fol.some(c=>c.s==1)))return lo(beat);
+    return null}
+  // you can't follow: points go to anyone but the shooter, and nothing goes to the shooter
+  const pc=L_.filter(c=>hpts(c)),junk=L_.filter(c=>!hpts(c));
+  if(w.p!=q&&qIn&&pc.length)return pc.some(isQS)?pc.find(isQS):hi(pc);
+  if(junk.length)return hi(junk);
   return null;
 }
 function hhPassPick(p){
@@ -1248,7 +1276,7 @@ function hhLogo(){
 function hhLayout(){
   slots.forEach(e=>e.remove());slots=[];
   const BW=board.clientWidth,BH=board.clientHeight,W=Math.min(BW,560);
-  const cw=Math.floor(Math.min(72,(W-24)/6.2,BH*.3/1.42)),ch=Math.round(cw*1.42),sp=(W-24-cw)/6;
+  const cw=Math.floor(Math.min(86,(W-16)/5.4,BH*.3/1.42)),ch=Math.round(cw*1.42),sp=(W-16-cw)/6;
   const yb=BH-8-ch,ya=yb-ch*.5,cy=Math.max(ch*1.35,(ya-28)/2+ch*.15),cx=BW/2;
   L={hh:true,cw,ch,sp,BW,BH,ya,yb,cx,cy,n:0,g:0,ox:0,top:0,ty:0};
   board.style.setProperty('--cw',cw+'px');board.style.setProperty('--ch',ch+'px');
@@ -1522,10 +1550,10 @@ function bsRender(){
   const py=cy-ch*1.25;
   S.pile.forEach((c,i)=>{const j=(c.id*37)%11-5,show=S.phase=='reveal'&&S.last.ids.includes(c.id);
     const k=S.last?S.last.ids.indexOf(c.id):-1;put(c,show?cx-(S.last.n*cw*.62)/2+k*cw*.62:cx-cw/2+j*.8,show?py-ch*.08:py+((c.id*13)%7-3)*.6,10+i+(show?200:0),show?'full':'')});
-  // your hand: up to 14 cards per row
-  const h=bsSort(S.hands[0]),n=h.length,rows=Math.max(1,Math.ceil(n/14)),per=Math.ceil(n/rows),rg=Math.min(ch*.46,(yb-cy-ch*.9)/Math.max(1,rows));
+  // your hand: up to 9 cards per row, so every corner shows
+  const h=bsSort(S.hands[0]),n=h.length,rows=Math.max(1,Math.ceil(n/9)),per=Math.ceil(n/rows),rg=Math.min(ch*.46,(yb-cy-ch*.9)/Math.max(1,rows));
   h.forEach((c,i)=>{const row=Math.floor(i/per),k=i%per,cnt=Math.min(per,n-row*per),sp=Math.min(L.sp,(W-24-cw)/Math.max(1,cnt-1)),x=cx-((cnt-1)*sp+cw)/2+k*sp,y=yb-(rows-1-row)*rg-(S.sel.includes(c.id)?ch*.22:0);
-    c.up=true;put(c,x,y,300+i,'');els[c.id].classList.toggle('dim',S.phase=='play'&&S.turn==0&&S.sel.length>=4&&!S.sel.includes(c.id))});
+    c.up=true;put(c,x,y,300+i,sp<cw*.62?'side':'');els[c.id].classList.toggle('dim',S.phase=='play'&&S.turn==0&&S.sel.length>=4&&!S.sel.includes(c.id))});
   L.lab[0].style.top=(yb-(rows-1)*rg-34-ch*.25)+'px';
   L.lab.forEach((e,p)=>{const k=S.hands[p].length;e.textContent=p%2?`${SEAT[p]}\n${k} card${k==1?'':'s'}`:`${p?SEAT[p]:'You'} · ${k} card${k==1?'':'s'}`;
     e.classList.toggle('on',S.phase=='play'&&S.turn==p);e.classList.toggle('pts',S.phase=='reveal'&&S.caller==p);e.classList.toggle('passd',S.phase=='call'&&S.last&&S.last.p==p)});
@@ -2037,7 +2065,7 @@ function trRender(){
   // your hand
   const h=S.hands[0],n=h.length,sp=Math.min(L.sp*1.1,(Math.min(BW,560)-16-cw)/Math.max(1,n-1)),x0=cx-((n-1)*sp+cw)/2;
   const legal=S.phase=='play'&&S.waitId!=null&&S.turn==0?new Set([S.waitId]):S.phase=='play'&&!S.cont&&S.turn==0?new Set(trLegal(0).map(c=>c.id)):null;
-  h.forEach((c,i)=>{c.up=true;put(c,x0+i*sp,yb,60+i,'');const e=els[c.id];e.classList.toggle('shown',!!c.shown);if(legal&&!legal.has(c.id))e.classList.add('dim')});
+  h.forEach((c,i)=>{c.up=true;put(c,x0+i*sp,yb,60+i,sp<cw*.62?'side':'');const e=els[c.id];e.classList.toggle('shown',!!c.shown);if(legal&&!legal.has(c.id))e.classList.add('dim')});
   // messages and your choices
   const m=L.msg;m.hidden=false;m.classList.add('bid');m.style.zIndex=900;m.style.top=(yb-34)+'px';m.style.transform='translate(-50%,-100%)';
   const news=S.news.length?`<small class="trn">${S.news.slice(-2).join('<br>')}</small>`:'';
@@ -3679,7 +3707,7 @@ n:()=>({t:'Nonogram',goal:'Fill in the squares to reveal a hidden picture.',
  rules:['The numbers beside each row and above each column are the lengths of its filled runs, in order.','Runs in the same line have at least one empty square between them.','Use ✕ to mark squares you know are empty.'],
  ui:['The Mode button switches between Fill, ✕ and Pick. Tap or drag across squares.','In Pick mode, tap a square for Fill, ✕ or Clear.','Clue numbers turn gray when they’re met and red when the line can’t work.','A finished line locks and fills its blanks with ✕.','Pinch to zoom and drag to move on bigger puzzles.']}),
 h:m=>({t:'Hearts',goal:m=='h4'?'Take as few points as you can over four hands.':'Take as few points as you can. The game ends when someone reaches 100; the lowest score wins.',
- rules:['Each heart is 1 point and the Q♠ is 13.','Before each hand, pass three cards: to West, then East, then across to North, then no passing.','The 2♣ leads the first trick. Follow suit if you can; otherwise play anything.','No points can be played on the first trick.','Hearts can’t be led until a heart has been played on another suit.','The highest card of the suit led takes the trick and leads next.','Take all 26 points (shoot the moon) and everyone else gets 26 instead.','The computer players each get a style every game (bold, steady or careful). They go for the moon when their hand and the scores make it worth it, especially when a moon would end the game with them in front, and they’ll take a point trick to stop someone else’s moon.'],
+ rules:['Each heart is 1 point and the Q♠ is 13.','Before each hand, pass three cards: to West, then East, then across to North, then no passing.','The 2♣ leads the first trick. Follow suit if you can; otherwise play anything.','No points can be played on the first trick.','Hearts can’t be led until a heart has been played on another suit.','The highest card of the suit led takes the trick and leads next.','Take all 26 points (shoot the moon) and everyone else gets 26 instead.','The computer players each get a style every game (bold, steady or careful). They go for the moon when their hand and the scores make it worth it (sometimes partway through a hand, when everything is falling their way). They watch for someone else’s moon and take a point, or give one away, to stop it, and they hunt for the queen by leading spades under it, the jack and ten first.'],
  ui:['Tap three cards and then Pass to pass them.','Tap a card to play it. Cards you can’t play shake and say why.','A player’s name turns gold when they’ve taken points this hand.','Claim the rest appears when your cards are sure to win every trick left; the hand also finishes on its own once no points are left.']}),
 d:m=>{const five=m[2]=='5',part=m[1]=='p';return{t:'Dominoes · '+NAMES[m].split('· ')[1],goal:`First ${part?'team':'player'} to ${({do2:100,do5:150,dp2:100,dp5:250})[m]} points wins.`,
  rules:[part?'Four players, double-six set, seven tiles each, no boneyard. You and North (your partner) play against East and West.':'Two players, double-six set, seven tiles each. The rest are the boneyard.',
