@@ -522,6 +522,7 @@ body.words{--felt:light-dark(#2f4466,#1c2a44);--felt2:light-dark(#22324f,#121b2e
   <h3>App</h3>
   <label class="sw"><span>Sound effects</span><input type="checkbox" id="sSfx"><i></i></label>
   <button class="wide" id="sInst">Save the game to your phone</button>
+  <button class="wide" id="sShare">Share the games with a friend</button>
   <button class="wide" id="sWel">Show the welcome screen</button>
   <button class="wide" id="sReload">Reload the game</button>
   <p class="note">Gets the newest version and starts the page fresh. Your games and records are kept.</p>
@@ -3602,9 +3603,8 @@ function showDp(){
 }
 const SHARE_URL='https://dekensoftware.github.io/Mobile_Games/';
 function shareText(t){
-  t=t.replace(/\s+$/,'');const withLink=t+'\nPlay: '+SHARE_URL; // a copied message needs the address written out
-  const copy=()=>{try{navigator.clipboard.writeText(withLink).then(()=>toast('Copied. Paste it into a text.'),()=>toast('Press and hold the results to copy them'))}catch(e){toast('Press and hold the results to copy them')}};
-  try{if(navigator.share){navigator.share({text:t,url:SHARE_URL}).catch(err=>{if(!err||err.name!='AbortError')copy()});return}}catch(e){}
+  const copy=()=>{try{navigator.clipboard.writeText(t).then(()=>toast('Copied. Paste it into a text.'),()=>toast('Press and hold the results to copy them'))}catch(e){toast('Press and hold the results to copy them')}};
+  try{if(navigator.share){navigator.share({text:t}).catch(err=>{if(!err||err.name!='AbortError')copy()});return}}catch(e){}
   copy();
 }
 $('dpS').onclick=()=>shareText($('dpX').textContent);
@@ -4452,7 +4452,9 @@ function openHelp(){
     (S.daily?'<p class="note">This is a daily: the same game for everyone today, one try, no hints. Your score can be shared when you finish.</p>':'');
   $('help').hidden=false;$('help').querySelector('.sh').scrollTop=0;
 }
-$('bHelp').onclick=openHelp;$('hpInst').onclick=()=>openInstall();$('sInst').onclick=()=>openInstall();$('hpBack').onclick=()=>$('help').hidden=true;
+$('bHelp').onclick=openHelp;$('hpInst').onclick=()=>openInstall();$('sInst').onclick=()=>openInstall();
+$('sShare').onclick=()=>{const copy=()=>{try{navigator.clipboard.writeText(SHARE_URL).then(()=>toast('Link copied. Paste it into a text.'),()=>toast(SHARE_URL))}catch(e){toast(SHARE_URL)}};
+  try{if(navigator.share){navigator.share({title:'Games',text:'Try these games:',url:SHARE_URL}).catch(err=>{if(!err||err.name!='AbortError')copy()});return}}catch(e){}copy()};$('hpBack').onclick=()=>$('help').hidden=true;
 /* ---------- Welcome: a first look at everything in the collection ---------- */
 function openWelcome(){
   const nm=FAM.length,nw=MODES.length;
