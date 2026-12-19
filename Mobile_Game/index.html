@@ -3602,9 +3602,9 @@ function showDp(){
 }
 const SHARE_URL='https://dekensoftware.github.io/Mobile_Games/';
 function shareText(t){
-  if(!t.includes(SHARE_URL))t=t.replace(/\s+$/,'')+'\nPlay: '+SHARE_URL; // so whoever gets it can play too
-  const copy=()=>{try{navigator.clipboard.writeText(t).then(()=>toast('Copied. Paste it into a text.'),()=>toast('Press and hold the results to copy them'))}catch(e){toast('Press and hold the results to copy them')}};
-  try{if(navigator.share){navigator.share({text:t}).catch(err=>{if(!err||err.name!='AbortError')copy()});return}}catch(e){}
+  t=t.replace(/\s+$/,'');const withLink=t+'\nPlay: '+SHARE_URL; // a copied message needs the address written out
+  const copy=()=>{try{navigator.clipboard.writeText(withLink).then(()=>toast('Copied. Paste it into a text.'),()=>toast('Press and hold the results to copy them'))}catch(e){toast('Press and hold the results to copy them')}};
+  try{if(navigator.share){navigator.share({text:t,url:SHARE_URL}).catch(err=>{if(!err||err.name!='AbortError')copy()});return}}catch(e){}
   copy();
 }
 $('dpS').onclick=()=>shareText($('dpX').textContent);
