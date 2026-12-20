@@ -5130,7 +5130,8 @@ function netFBLoad(){return netFBP=netFBP||(window.__netFBStub?Promise.resolve(w
   return Object.assign({db:Db.getDatabase(app)},Db)})().catch(e=>{netFBP=null;throw e}))}
 function netFB(o={}){
   const room=String(o.room||'').toUpperCase().replace(/[^A-Z0-9]/g,''),tv=o.role=='tv',id=tv?'tv':String(o.id||netId),base=`rooms/${room}/`,key=x=>String(x).replace(/[.#$\[\]\/]/g,'_');
-  const me={on:null,reliable:true,q:[],F:null,off:[],send(m){if(me.F)put(m);else me.q.push(m)},close(){me.dead=true;me.off.forEach(f=>{try{f()}catch(e){}});me.off=[]}};
+  const me={on:null,reliable:true,q:[],F:null,off:[],stat(o){if(!tv||!me.F)return;const d=new Date(),day=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const w=me.F.push(me.F.ref(me.F.db,'stats/'+day),Object.assign(o,{room,t:Date.now()}));if(w&&w.catch)w.catch(e=>console.warn('stats',e))},send(m){if(me.F)put(m);else me.q.push(m)},close(){me.dead=true;me.off.forEach(f=>{try{f()}catch(e){}});me.off=[]}};
   const put=m=>{const F=me.F;let j;try{j=JSON.stringify(m)}catch(e){return}const v={j};
     const w=tv?(m.type=='tv'?F.set(F.ref(F.db,base+'tv'),v):m.to?F.push(F.ref(F.db,base+'in/'+key(m.to)),v):null):F.push(F.ref(F.db,base+'in/'+key(m.to||'tv')),v);
     if(w&&w.catch)w.catch(e=>netFBErr(e))};
@@ -5186,6 +5187,8 @@ function netBase(root,tr,carry,kind,title,cls){
     if(m.type=='leave'){delete T.cl[m.from];if(T.host==m.from)T.host=null}
     if(!quiet)T.push()});
   T.push=force=>T.wrap(()=>{if(T.dead)return;T.draw&&T.draw();
+    if(T.kind!='menu'&&T.phase!=T.lastPh){if(T.lastPh=='lobby'&&T.phase!='lobby'&&T.tr.stat){const hu=Object.keys(T.cl).filter(x=>T.alive(x)&&!T.cl[x].bot);
+      T.tr.stat({g:T.kind,n:hu.length,k:hu.filter(x=>T.cl[x].kid).length,b:(T.G&&T.G.ids?T.G.ids.filter(x=>!x).length:0)+Object.keys(T.cl).filter(x=>T.alive(x)&&T.cl[x].bot).length,m:netPocketOn?'phones':'tv'})}T.lastPh=T.phase}
     const tbl={pl:Object.keys(T.cl).filter(T.alive).map(x=>[x,T.cl[x].name,T.cl[x].bot?1:0,T.cl[x].kid?1:0,T.cl[x].via?1:0]),game:T.kind=='menu'?'':T.title};
     for(const id in T.cl)if(T.alive(id)&&!T.cl[id].bot){const v=Object.assign(T.view(id),{type:'view',to:id,kind:T.kind,room:T.room},id==T.host?{tbl}:{});
       if(v.ui&&id==T.host&&T.kind!='menu'&&T.phase!='lobby'&&(T.isBreak?T.isBreak():/^(show|reveal|final)$/.test(T.phase)))v.ui=Object.assign({},v.ui,{blocks:[...v.ui.blocks,{t:'btn',a:'endgame',label:'End game · back to the game list',end:1}]});
