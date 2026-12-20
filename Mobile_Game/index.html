@@ -3415,8 +3415,8 @@ function dPut(i,x,y,o,v1,v2,sz,cls,dir){
 }
 const dSort=(x,y)=>(DPAIR[x][0]+DPAIR[x][1])-(DPAIR[y][0]+DPAIR[y][1])||DPAIR[x][0]-DPAIR[y][0];
 const dNm=m=>m[1]=='p'?4:2,dN=()=>dNm(S.mode),dFive=()=>S.mode.endsWith('5'),dTeam=p=>dN()==4?p%2:p;
-const dName=p=>(dN()==4?['You','West','Your partner','East']:['You','Computer'])[p];
-const dTeamName=t=>dN()==4?['Your team','West and East'][t]:['You','Computer'][t];
+const dName=p=>S&&S.net&&S.names?S.names[p]:(dN()==4?['You','West','Your partner','East']:['You','Computer'])[p];
+const dTeamName=t=>S&&S.net&&S.names?(t?`${S.names[1]} & ${S.names[3]}`:'Your team'):dN()==4?['Your team','West and East'][t]:['You','Computer'][t];
 function dNew(mode,seed){
   const st={mode,round:1,scores:[0,0],target:mode=='dp5'?250:mode=='do5'?150:100,lead:-1,seed};pickPersonas(st,['scorer','shedder','controller']);
   if(mode[1]=='p'){ // partners: everyone draws a tile, and the highest total plays first
@@ -3524,16 +3524,16 @@ function dShowEnd(){
   if(S.phase!='done'&&S.phase!='over')return;
   if(S.phase=='over'&&S.daily)return dailyFinish(S.scores[0]>S.scores[1]);
   const l=S.last,over=S.phase=='over',four=dN()==4;
-  $('wttl').textContent=over?(S.scores[0]>S.scores[1]?(four?'Your team wins!':'You win!'):(four?'West and East win':'Computer wins')):(l.tw==0?(four?'Your team wins the round':'You win the round'):(four?'West and East win the round':'Computer wins the round'));
+  $('wttl').textContent=over?(S.scores[0]>S.scores[1]?(four?'Your team wins!':'You win!'):(four?dTeamName(1)+' win':'Computer wins')):(l.tw==0?(four?'Your team wins the round':'You win the round'):(four?dTeamName(1)+' win the round':'Computer wins the round'));
   $('wtxt').innerHTML=`<p>${l.why=='domino'?(l.w==0?'You played your last tile!':dName(l.w)+' played the last tile.'):l.why=='blocked'?`${dName(l.w)} blocked the board.`:dName(l.w)+' reached '+S.target+'.'}</p>`+
     `<table class="sc"><tr><th></th><th>Pips left</th><th>Total</th></tr>`+[0,1].map(t=>`<tr${t?'':' class="me"'}><td>${dTeamName(t)}</td><td>${l.tp[t]}</td><td>${S.scores[t]}</td></tr>`).join('')+'</table>'+
     (l.pts?`<p>${dTeamName(l.tw)} scored ${l.pts} for the other side’s pips${l.why=='blocked'||dFive()?', rounded to the nearest 5':''}.</p>`:'')+
     (over?`<p>Games won: ${D.wins[S.mode]||0} of ${D.played[S.mode]}.</p>`:`<p>${dName(S.lead)} ${S.lead==0?'lead':'leads'} the next round. First to ${S.target} wins.</p>`);
   $('bAgain').textContent=over?'New game':'Next round';$('bRetry').hidden=true;$('win').hidden=false;
 }
-function dNextRound(){S.round++;dDeal(S);$('win').hidden=true;render();save();dKick()}
+function dNextRound(){if(S.net){netCardsSend({type:'next'});$('win').hidden=true;return}S.round++;dDeal(S);$('win').hidden=true;render();save();dKick()}
 function dLater(f,ms){const tok=hhTok;setTimeout(()=>{if(tok==hhTok&&S&&isDO())f()},ms)}
-function dKick(){
+function dKick(){if(S.net)return;
   if(S.phase=='draw')return dLater(dShowDraw,300);
   if(S.phase=='done'||S.phase=='over')return dLater(dShowEnd,300);
   if(S.turn!=0){const p=S.turn,k=S.hands.map(h=>h.length).join()+'/'+S.bone.length+'/'+S.passes;dLater(()=>{if(S.phase=='play'&&S.turn==p&&S.hands.map(h=>h.length).join()+'/'+S.bone.length+'/'+S.passes==k)dAI(p)},750)}
@@ -3547,21 +3547,25 @@ function dAI(p){
 function dPass(p){S.passes++;S.pass=S.pass||[];S.pass[p]=true;dPassPop(p);if(S.passes>=dN())return dEndRound(-1,'blocked');S.turn=(p+1)%dN();render();save();dKick()}
 function dNope(id){const e=dEls[id];e.classList.remove('nope');void e.offsetWidth;e.classList.add('nope')}
 function doTap(e){
+  if(S.net&&S.phase!='play'&&S.phase!='done')return;
   if(S.phase=='draw')return dShowDraw();
   if(S.phase=='done'||S.phase=='over')return dShowEnd();
   if(S.phase!='play'||S.turn!=0)return;
   const tg=e.target.closest('[data-dir]'),dir=tg&&tg.dataset.dir;
-  if(S.pick!=null&&dir&&dFits(S.pick).includes(dir))return dPlace(0,S.pick,dir);
+  if(S.pick!=null&&dir&&dFits(S.pick).includes(dir))return dGo(S.pick,dir);
   const t=e.target.closest('.dom');if(!t)return;
   const id=+t.dataset.t;if(!S.hands[0].includes(id))return;
   const l=dLegal(0);
   if(!l.includes(id)){dNope(id);toast(!S.c&&S.must!=null?'Lead with your highest tile, the one that isn’t dimmed':l.length?'That tile doesn’t match an open end':S.bone.length?'Nothing fits. Draw from the boneyard.':'Nothing fits. Tap Pass.');return}
-  touched=true;startTimer();
+  if(!S.net){touched=true;startTimer()}
   const f=dFits(id);
   if(f.length>1){S.pick=S.pick==id?null:id;render();if(S.pick!=null)toast('Tap the end you want to play it on');return}
-  dPlace(0,id,f[0]);
+  dGo(id,f[0]);
 }
+// your play: on a phones-only table it goes to the phone running the table
+function dGo(id,dir){if(S.net){S.pick=null;netCardsSend({type:'play',id,dir});return}dPlace(0,id,dir)}
 function dYouDraw(){
+  if(S.net){if(S.phase=='play'&&S.turn==0&&!dLegal(0).length)netCardsSend({type:'pass'});return}
   if(S.phase!='play'||S.turn!=0||dLegal(0).length)return;
   touched=true;startTimer();
   if(S.bone.length){S.hands[0].push(S.bone.pop());S.hands[0].sort(dSort);render();save()}else dPass(0);
@@ -5292,11 +5296,18 @@ function netCardsShow(P,sp){const first=!netCards.on;netCards.P=P;
   if(first){netCards.on=true;netCards.prev=S;netCards.blk=window.netBlock;netCards.seat=SEAT.slice();window.netBlock=true;hhTok++;document.body.classList.add('netcards');const ph=document.getElementById('netPh');if(ph)ph.style.visibility='hidden';
     let lv=document.getElementById('ncLeave');if(!lv){lv=document.createElement('button');lv.id='ncLeave';lv.textContent='Leave table';lv.onclick=()=>{if(!confirm('Leave the table?'))return;const P_=netCards.P;netCardsHide();P_.seats().forEach(x=>P_.send({type:'leave',from:x.id}));P_.onLeave&&P_.onLeave()};document.querySelector('footer').appendChild(lv)}}
   const keep=S&&S.net&&S.phase==sp.phase&&S.handNo==sp.handNo?S.sel:[];
+  const prev=!first&&S&&S.net&&S.mode==sp.mode?S:null;
   if(sp.callLeft)sp.callEnd=Date.now()+sp.callLeft;
   S=Object.assign(sp,{sel:sp.phase=='pass'||sp.phase=='bx'||(sp.mode=='hb'&&sp.phase=='play'&&sp.turn==0)?keep.filter(id=>sp.hands[0].some(c=>c.id==id)):[]});won=false;
   sp.names.forEach((n,k)=>SEAT[k]=n);$('win').hidden=true;
-  if(first||netCards.mode!=sp.mode){netCards.mode=sp.mode;layout()}else paintFaces();
+  if(first||netCards.mode!=sp.mode){netCards.mode=sp.mode;layout()}else if(sp.mode[0]!='d')paintFaces();
   render();$('ttl').textContent=sp.mode=='ho'?'Oh Hell · '+(sp.trump<0?'no trump':SU[sp.trump]+' trump'):sp.title;$('stat').textContent=sp.mode=='hb'?`Room ${sp.room} · ${BSR[sp.rank]} · pile ${sp.pile.length}`:sp.mode=='ho'?`Room ${sp.room} · Round ${sp.handNo+1}/25 · ${sp.n} card${sp.n>1?'s':''}`:`Room ${sp.room} · Hand ${sp.handNo+1}`;
+  if(sp.mode[0]=='d'){$('ttl').textContent='Dominoes';$('stat').textContent=`Room ${sp.room} · Game ${sp.game} · ${sp.scores[0]}–${sp.scores[1]}`;
+    if(prev&&sp.round==prev.round){ // what just happened, the same way the single-player game shows it
+      for(let t=0;t<2;t++){const d=sp.scores[t]-prev.scores[t];if(d>0&&sp.phase=='play')dPop(t,d,`${dName(sp.lastP)} · ${dEndVals(sp).join(' + ')} = ${d}`)}
+      for(let q=0;q<4;q++)if(sp.pass[q]&&!(prev.pass||[])[q])dPassPop(q);
+      if(sp.phase=='done'&&prev.phase!='done'&&sp.last&&sp.last.pts)dPop(sp.last.tw,sp.last.pts,`${dTeamName(sp.last.tw)} · pips left over`)}
+    if(sp.phase=='done')setTimeout(()=>{if(S===sp)dShowEnd()},prev&&prev.phase=='done'?0:1300)}
   const mine=(sp.phase=='play'&&sp.turn==0)||(sp.phase=='bid'&&sp.turn==0)||sp.phase=='pass';
   if(mine&&!netCards.myTurn){try{navigator.vibrate&&navigator.vibrate([120,80,120])}catch(e){}if(sp.phase=='play')toast('Your turn')}netCards.myTurn=mine}
 function netCardsHide(){if(!netCards.on)return;netCards.on=false;S=netCards.prev;netCards.seat.forEach((n,k)=>SEAT[k]=n);window.netBlock=netCards.blk;document.body.classList.remove('netcards');
@@ -5324,7 +5335,7 @@ function netGearFill(sh){const t=netG.t,me=netG.P.id;if(!t)return sh.remove();
 function netPhoneBase(P,kind,onView){ // what every phone shares: talking to the TV, keeping time with it, changing games with it
   P.off=0;P.send=m=>P.tr.send(Object.assign({from:P.as||P.id,to:'tv',name:P.asName||P.getName()},P.room?{room:P.room}:{},m));
   P.seats=()=>[{id:P.id,name:P.getName(),kid:!!D.set.netKid},...(P.seatsOK?netSeats().map((n,k)=>({id:P.id+'~'+(k+1),name:n,kid:!!(D.set.netKids||{})[n]})):[])];
-  P.tr.on=m=>{if(P.dead||m._server)return;if(m.type=='tv'){if(m.now&&(!P.room||m.room==P.room)){P.off=m.now-Date.now();{const pk=!!m.pocket&&!['hearts','spades','ohell','bs'].includes(m.game);P.pocket=pk;if(pk!==netTbl.shown||netTbl.P!==P){netTbl.shown=pk;netTblBtn(P)}}}return}
+  P.tr.on=m=>{if(P.dead||m._server)return;if(m.type=='tv'){if(m.now&&(!P.room||m.room==P.room)){P.off=m.now-Date.now();{const pk=!!m.pocket&&!['hearts','spades','ohell','bs','dom'].includes(m.game);P.pocket=pk;if(pk!==netTbl.shown||netTbl.P!==P){netTbl.shown=pk;netTblBtn(P)}}}return}
     if(m.to!=P.id||P.room&&m.room&&m.room!=P.room)return;if(m.for&&m.for!=P.id&&!P.multi)return; // only game screens that can switch between people take the others' screens
     if(m.type=='scr'){netTbl.h=m.h;netTbl.cls=m.cls;netTblPaint();return}
     if(m.type=='view'&&(!m.for||m.for==P.id))netGearSet(P,m.tbl||null);
@@ -5468,9 +5479,16 @@ function NetTV(root,tr,carry){
       const ts=T.seats[g.turn];if(v.host&&g.phase=='play'&&ts&&!ts.cpu&&!alive(ts.id))v.drop={seat:g.turn,name:nm(g.turn)};
       if(g.phase=='draw'&&g.spread){v.g.spread=g.spread;v.g.picks=g.picks;v.g.lead=g.drawFor?g.lead:null}
       if(g.phase!='play')v.g.hands=g.hands;
+      if(netPocketOn&&p>=0&&(g.phase=='play'||g.phase=='done'))v.sp=spFor(p);
     }
     return v;
   }
+  function spFor(p){const g=T.g,r=q=>(q-p+4)%4,R=a=>[0,1,2,3].map(k=>a[(k+p)%4]),mt=nTeam(p),RT=a=>[a[mt],a[1-mt]];
+    return{mode:'dp5',net:1,round:g.round,handNo:g.round,target:g.target,scores:RT(g.scores),hands:[0,1,2,3].map(k=>k?Array(g.hands[(k+p)%4].length).fill(-1):g.hands[p].slice()),
+      bone:[],c:g.c,br:g.br,spin:g.spin,pass:R(g.pass||[false,false,false,false]),sc:[],passes:g.passes,pick:null,phase:g.phase,must:g.turn==p?g.must:null,
+      lastId:g.lastId==null?-1:g.lastId,lastP:g.lastP==null?null:r(g.lastP),turn:r(g.turn),lead:r(g.lead),persona:[],
+      last:g.last?{tw:g.last.tw==mt?0:1,why:g.last.why,tp:RT(g.last.tp),pts:g.last.pts,w:r(g.last.w)}:null,
+      names:R([0,1,2,3].map(nm)).map((n,k)=>k?n:'You'),room:T.room,game:T.match.game,wins:RT(T.match.wins),title:'Dominoes'}}
   T.view=view;T.draw=()=>render();const push=f=>T.push(f);
   T.hostPick=()=>{const s=T.seats.find(s=>s&&!s.cpu&&alive(s.id));return s&&s.id};
   const stage=T.stage,inn=T.inn,popL=T.popL;
@@ -5555,6 +5573,7 @@ function NetPhone(root,tr,id,getName,room){
   const keepSlots=()=>{try{localStorage.setItem(slotKey+id,JSON.stringify(slots))}catch(e){}};
   const send=m=>P.send(m);
   netPhoneBase(P,'dom',m=>{const k=JSON.stringify(m);if(k==P.vk)return;P.vk=k;P.v=m;
+    if(m.sp&&P.seats().length<2)return netCardsShow(P,m.sp);if(netCards.on)netCardsHide();
     const g=m.g,my=g&&g.phase=='play'&&g.turn==m.seat&&m.seat>=0;
     if(my&&!P.lastTurn){try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}P.lastTurn=my;
     if(g&&g.hand){ // keep your own arrangement: tiles stay in the spots you put them; new ones fill the first empty spot
