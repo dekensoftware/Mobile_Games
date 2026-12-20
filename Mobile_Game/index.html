@@ -966,6 +966,7 @@ body.words{--felt:light-dark(#2f4466,#1c2a44);--felt2:light-dark(#22324f,#121b2e
 <div id="stats" class="sheet" hidden><div class="sh" role="dialog" aria-label="Global stats">
   <div class="shh"><h2>Global stats</h2><button class="sm" id="stBack">Back</button></div>
   <div id="stBody"></div>
+  <div id="stNet"></div>
 </div></div>
 
 <div id="list" class="sheet" hidden><div class="sh" role="dialog" aria-label="Your stats">
@@ -3821,13 +3822,24 @@ function openStats(){ // everyone's totals, from the shared counter
     }
     $('stBody').innerHTML=h;
   };
-  draw(undefined,null);$('stats').hidden=false;
+  draw(undefined,null);$('stats').hidden=false;netStatsShow();
   if(!window.goatcounter){draw(null,null);return}
   Promise.all([gcCount('player'),...MODES.map(m=>gcCount('finish-'+m)),...MODES.map(m=>gcCount('won-'+m))]).then(([tot,...a])=>{
     if(a.every(x=>x==null))return draw(null,null);
     const all={f:{},w:{}};MODES.forEach((m,i)=>{all.f[m]=a[i]||0;all.w[m]=a[i+MODES.length]||0});draw(all,tot);
   });
 }
+/* Game Night totals for everyone, from Firebase: games started and people playing, by game */
+function netStatsShow(){const el=$('stNet');el.innerHTML='';if(!netWeb())return;
+  el.innerHTML='<h3>Game Night online</h3><p class="note">Loading…</p>';
+  netFBLoad().then(F=>F.get(F.ref(F.db,'totals'))).then(sn=>{const t=sn&&sn.val?sn.val():null,n=x=>(x||0).toLocaleString();
+    const rows=Object.entries(t||{}).filter(([g,v])=>v&&v.games).sort((a,b)=>b[1].games-a[1].games);
+    if(!rows.length){el.innerHTML='<h3>Game Night online</h3><p class="note">No online games counted yet.</p>';return}
+    const G=rows.reduce((a,[,v])=>a+v.games,0),P=rows.reduce((a,[,v])=>a+(v.people||0),0);
+    el.innerHTML=`<h3>Game Night online</h3><div class="stat"><span>Games started</span><b>${n(G)}</b></div><div class="stat"><span>Players in those games</span><b>${n(P)}</b></div>`+
+      `<h3>By game · games · average players</h3>`+rows.map(([g,v])=>{const x=NET_GAMES.find(y=>y.id==g);return `<div class="stat"><span>${x?x.icon+' '+dtEsc(x.name):dtEsc(g)}</span><b>${n(v.games)} · ${(v.people/v.games).toFixed(1)}</b></div>`}).join('')+
+      '<p class="note">Counts games started over the internet since Dec. 20, 2026. Games on the Pi and single-player games aren’t included.</p>'})
+  .catch(()=>{el.innerHTML='<h3>Game Night online</h3><p class="note">Can’t reach Game Night right now.</p>'})}
 /* look back at a daily you've finished today: the final board, with play turned off */
 function viewDaily(m){
   const g=D.saves[m+'@d'];
@@ -5131,7 +5143,8 @@ function netFBLoad(){return netFBP=netFBP||(window.__netFBStub?Promise.resolve(w
 function netFB(o={}){
   const room=String(o.room||'').toUpperCase().replace(/[^A-Z0-9]/g,''),tv=o.role=='tv',id=tv?'tv':String(o.id||netId),base=`rooms/${room}/`,key=x=>String(x).replace(/[.#$\[\]\/]/g,'_');
   const me={on:null,reliable:true,q:[],F:null,off:[],stat(o){if(!tv||!me.F)return;const d=new Date(),day=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-    const w=me.F.push(me.F.ref(me.F.db,'stats/'+day),Object.assign(o,{room,t:Date.now()}));if(w&&w.catch)w.catch(e=>console.warn('stats',e))},send(m){if(me.F)put(m);else me.q.push(m)},close(){me.dead=true;me.off.forEach(f=>{try{f()}catch(e){}});me.off=[]}};
+    const F=me.F,w=F.push(F.ref(F.db,'stats/'+day),Object.assign(o,{room,t:Date.now()}));if(w&&w.catch)w.catch(e=>console.warn('stats',e));
+    if(F.increment&&/^[a-z]{2,12}$/.test(o.g)){const u=F.update(F.ref(F.db,'totals/'+o.g),{games:F.increment(1),people:F.increment(o.n)});if(u&&u.catch)u.catch(e=>console.warn('totals',e))}},send(m){if(me.F)put(m);else me.q.push(m)},close(){me.dead=true;me.off.forEach(f=>{try{f()}catch(e){}});me.off=[]}};
   const put=m=>{const F=me.F;let j;try{j=JSON.stringify(m)}catch(e){return}const v={j};
     const w=tv?(m.type=='tv'?F.set(F.ref(F.db,base+'tv'),v):m.to?F.push(F.ref(F.db,base+'in/'+key(m.to)),v):null):F.push(F.ref(F.db,base+'in/'+key(m.to||'tv')),v);
     if(w&&w.catch)w.catch(e=>netFBErr(e))};
