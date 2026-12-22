@@ -41,4 +41,8 @@ Needs Node and [Playwright](https://playwright.dev).
 
 **Single player:** write `src/games/my-game.js`, end it with `addGame({...})`, and add its name to `ORDER` in `build.py`. The list of what a game can say about itself is at the top of `src/core/state.js`; `src/games/rummy.js` is a good one to copy. Saves are filed under the mode keys, so never rename one.
 
+**Embers** (the empire game) keeps its rules apart from its screen: `src/games/embers/rules.js` has every number that affects balance in `EM_DIALS`, `rivals.js` is how the computer governors think, and `node tests/embers.js x 100 '{"years":60}' e2` plays 100 games with changed numbers in a few seconds.
+
+**Family Farm** is built the same way: `src/games/farm/rules.js` has its numbers in `AG_DIALS`, `families.js` is how the other families think, and `node tests/farm.js x 100 '{"cgrow":20}' a2 more` plays 100 games and shows how the farms grew.
+
 **Game Night:** write `src/party/my-game.js`, end it with `addPartyGame({...})` (described at the top of `src/net/kit.js`), and add it to `ORDER`. `src/party/great-minds.js` is a short example. For a card game that already exists as a single-player game, `src/party/rummy.js` shows how little is needed.

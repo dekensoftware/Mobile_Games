@@ -18,7 +18,7 @@ function openPicker(){
   if(!rec.some(unfin)){const ip=[...(D.recent||[]),...MODES].find(m=>m!=cur&&NAMES[m]&&unfin(m));if(ip)rec=[...rec.slice(0,3),ip]}
   let h='';
   if(rec.length)h+=`<h3>Jump back in</h3><div class="rgrid">${rec.map(m=>`<button class="rtile" data-m="${m}">${SVGI[fam(m).icon]}<span><b>${fam(m).name}</b><small>${lvl(m)}${unfin(m)?`${lvl(m)?' · ':''}<em>Unfinished</em>`:''}</small></span></button>`).join('')}</div>`;
-  h+=['Solitaire','Words and Puzzles','Against the computer'].map(c=>`<h3>${c}</h3><div class="igrid">`+
+  h+=['Solitaire','Words and Puzzles','Against the computer','Strategy'].map(c=>`<h3>${c}</h3><div class="igrid">`+
     FAM.map((f,i)=>[f,i]).filter(([f])=>f.cat==c).map(([f,i])=>`<button class="itile${f.modes.some(m=>m[0]==cur)?' cur':''}" data-f="${i}">${SVGI[f.icon]}<b>${f.name}</b>${f.modes.some(m=>unfin(m[0]))?'<i title="Unfinished"></i>':''}</button>`).join('')+'</div>').join('');
   if(netWeb())h+=`<h3>Game Night</h3><div class="pgn"><p>Party games on a TV for 2 to 8 people, with everyone playing on their own phone, from anywhere.</p><p class="pgnstep"><b>1 · The TV.</b> In the TV’s web browser (or on a computer or tablet), go to<br><b class="pgnurl">dekensoftware.github.io/Mobile_Games/tv</b></p><div class="pbtns"><button class="tbtn" id="pGnTV">📺 Or use this screen as the TV</button></div><div class="pbtns"><button class="tbtn" id="pGnPocket">📱 No TV? Play with phones only</button></div><p class="pgnstep"><b>2 · The phones.</b> Scan the code on the TV, or type the 4-letter code here:</p><div class="pgnj"><input id="pGnCode" maxlength="4" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false"><button class="tbtn" id="pGnJoin">📱 Join a table</button></div></div>`;
   else if(NET_BETA)h='<div class="pbtns" style="margin:4px 0 8px"><button class="tbtn" id="pNetTest">Multiplayer test table (dominoes)</button></div>'+h;
@@ -61,7 +61,7 @@ function pickMode(m){ // choosing a game offers today's daily first, until that 
   ensureDay();
   const go=d=>{$('ask').hidden=true;touched=true;save(false);if(d)return playDaily(m);if(m==S.mode&&!S.daily)return scheduleHint();resume(m,false);save()};
   if(S.daily==D.daily.date&&S.mode==m&&!won)return;
-  if(D.daily.res[m])return go(false);
+  if(D.daily.res[m]||gameOf(m).noDaily)return go(false);
   const g=D.saves[m+'@d'],ip=g&&g.S&&g.S.daily==D.daily.date&&!g.won;
   $('askT').textContent=NAMES[m];
   $('askX').textContent=ip?'You have today’s daily in progress.':'Today’s daily is still open: the same game for everyone, with no hints and one try.';

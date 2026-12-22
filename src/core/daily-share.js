@@ -44,7 +44,7 @@ function dailyFinish(win){
     dpQ=[['one',m]];
     const pl=D.set.playlist||[];
     if(pl.length&&pl.every(x=>D.daily.res[x])&&!D.daily.shown.pl){D.daily.shown.pl=1;dpQ.push(['pl'])}
-    if(MODES.every(x=>D.daily.res[x])&&!D.daily.shown.all){D.daily.shown.all=1;dpQ.push(['all'])}
+    if(dailyModes().every(x=>D.daily.res[x])&&!D.daily.shown.all){D.daily.shown.all=1;dpQ.push(['all'])}
     save();
   }else dpQ=[['one',m]];
   dpAfter=(D.set.playlist||[]).includes(m)?'next':'today';
@@ -55,7 +55,7 @@ function dpText(kind,m){
   const head=`🎲 Daily games · ${dateLabel(D.daily.date)}${st}`;
   if(kind=='one'){const x=r[m];if(!x)return head+'\n'+NAMES[m]+': not finished';
     return head+`\n${x.dot||''} ${x.line}${x.title?` · ${x.title}`:''}${x.best?' 🏅 New best!':''}`+(x.pic?'\n'+x.pic:'')}
-  const list=kind=='pl'?(D.set.playlist||[]):MODES.filter(x=>r[x]),tot=list.reduce((a,x)=>a+((r[x]&&r[x].score)||0),0);
+  const list=kind=='pl'?(D.set.playlist||[]):dailyModes().filter(x=>r[x]),tot=list.reduce((a,x)=>a+((r[x]&&r[x].score)||0),0);
   const one=x=>{const y=r[x];if(!y)return `▫️ ${SHORT(x)} · not played`;const pic=(y.pic||'').split('\n');
     const short=y.mini!=null?(y.mini?' '+y.mini:''):pic.length>2||pic[0].length>34?'':' '+pic[0];return `${y.dot||''} ${SHORT(x)}${short} · ${y.score.toLocaleString()}${y.best?' 🏅':''}`};
   const yd=D.yday&&kind=='pl'&&D.yday.tot?(tot>=D.yday.tot?` · ${(tot-D.yday.tot).toLocaleString()} more than yesterday`:''):'';
@@ -92,12 +92,12 @@ function openToday(){
   if(!pl.length)h+=`<div class="pnow"><div>Pick the daily games you want to play each day, in order, with Edit playlist below.</div></div>`;
   else h+=`<p class="tdate" style="margin:0 0 6px">${pl.filter(m=>res[m]).length} of ${pl.length} done${pl.length>3&&pl.some(m=>!res[m])?' · showing the next 3':''}</p><div class="tlist">${pl.map((m,i)=>[m,i]).filter(([m])=>!res[m]).slice(0,3).map(([m,i])=>row(m,i)).join('')}</div><div class="pbtns" style="margin-top:10px">${next?`<button data-p="${next}">Play next: ${NAMES[next]}</button>`:'<button data-t="sharepl">Share playlist results</button>'}</div>`;
   h+=`<div class="pbtns" style="margin-top:8px"><button data-t="edit" style="background:rgba(255,255,255,.14);color:#fff">Edit playlist</button></div>`;
-  const fin=MODES.filter(m=>res[m]);
+  const fin=dailyModes().filter(m=>res[m]);
   if(fin.length)h+=`<h3>Finished today</h3><div class="tlist">${fin.map(m=>row(m)).join('')}</div>`;
   const ip=Object.keys(D.saves).filter(k=>NAMES[k]&&inProg(k)).sort((a,b)=>(D.saves[b].t||0)-(D.saves[a].t||0)).slice(0,3);
   if(ip.length)h+=`<h3>Pick up where you left off</h3><div class="tlist">${ip.map(k=>`<div class="trow"><div class="tt"><b>${NAMES[k]}${k=='fc'?' #'+D.saves[k].S.num:''}</b><small>In progress</small></div><button data-c="${k}">Continue</button></div>`).join('')}</div>`;
   h+=`<div class="pbtns" style="margin-top:16px"><button data-t="games">All games</button></div>`;
-  h+=`<details class="tall"><summary>All daily games · ${MODES.filter(m=>res[m]).length} of ${MODES.length} done</summary><div class="tlist">${MODES.map(m=>row(m)).join('')}</div></details>`;
+  h+=`<details class="tall"><summary>All daily games · ${dailyModes().filter(m=>res[m]).length} of ${dailyModes().length} done</summary><div class="tlist">${dailyModes().map(m=>row(m)).join('')}</div></details>`;
   h+=`<p class="pnote">Dailies are the same for everyone today: no hints, no restarts and one try each. They start over at midnight.</p>`;
   $('tdy').innerHTML=h;$('today').hidden=false;$('today').scrollTop=0;
 }
@@ -105,7 +105,7 @@ function openPlEdit(){
   const pl=D.set.playlist||[];
   let h=`<div class="fh"><h2>Playlist</h2><button class="sm" data-t="done">Done</button></div><p class="pnote" style="margin-top:0">Tap a game to add it, or tap it again to take it out. Use the arrows to change the order.</p>`;
   h+=`<div class="tlist" style="margin:10px 0 6px">${pl.map((m,i)=>`<div class="trow"><span class="tn">${i+1}</span><div class="tt"><b>${NAMES[m]}</b></div><button class="ic" data-up="${i}" aria-label="Move up">↑</button><button class="ic" data-dn="${i}" aria-label="Move down">↓</button><button class="ic" data-rm="${i}" aria-label="Remove">✕</button></div>`).join('')||'<p class="pnote">Nothing yet.</p>'}</div>`;
-  h+=FAM.map(f=>`<h3>${f.name}</h3><div class="pchips">${f.modes.map(([m,l])=>`<button class="pchip${pl.includes(m)?' on':''}" data-add="${m}">${l=='Play'?f.name:l}</button>`).join('')}</div>`).join('');
+  h+=FAM.filter(f=>!gameOf(f.modes[0][0]).noDaily).map(f=>`<h3>${f.name}</h3><div class="pchips">${f.modes.map(([m,l])=>`<button class="pchip${pl.includes(m)?' on':''}" data-add="${m}">${l=='Play'?f.name:l}</button>`).join('')}</div>`).join('');
   $('tdy').innerHTML=h;
 }
 $('today').addEventListener('click',e=>{

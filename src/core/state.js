@@ -10,14 +10,16 @@ const board=$('board'),els=[],P=[],KEY='solitaire2';
    layout() render() head(B) piles(a)   put it on the screen, the title line, where every card is
    tap(e) msgClick(b) hint() alt() again() kick()   touches, buttons, and getting the computer players going
    points() line() pic() mini() close()   how a finished daily scores and what gets shared
+   noDaily   there is no daily of this game
    undo, solitaire, view, settings, words   what the shared screen should offer
    Anything left out gets the ordinary behavior. */
-const GAMES=[],NAMES={},MODES=[],FAM=[],SVGI={},VIEWS=['ms','ng','wd','wg','fr'],BY_MODE={};
+const GAMES=[],NAMES={},MODES=[],FAM=[],SVGI={},VIEWS=['ms','ng','wd','wg','fr','em','ag'],BY_MODE={};
 function addGame(g){
   if(g.base)Object.setPrototypeOf(g,GAMES.find(x=>x.id==g.base));
   GAMES.push(g);SVGI[g.id]=g.svg;FAM.push({cat:g.cat,name:g.name,icon:g.id,modes:Object.entries(g.modes).map(([m,x])=>[m,x[1]]),fc:!!g.numberedDeals});
   for(const m in g.modes){NAMES[m]=g.modes[m][0];MODES.push(m);BY_MODE[m]=g}
 }
+const dailyModes=()=>MODES.filter(m=>!BY_MODE[m].noDaily);
 const gameOf=m=>BY_MODE[m],gm=()=>BY_MODE[S.mode]; // the game a mode belongs to, and the one on screen
 const LV={m1:{w:9,h:9,n:10},m2:{w:16,h:16,n:40},m3:{w:16,h:30,n:99}};
 const EARLIER='@@EARLIER@@'; // FreeCell deals finished somewhere else before this app; the build fills it in for a private copy

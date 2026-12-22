@@ -13,13 +13,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'src')
 WEB = os.path.join(HERE, 'Mobile_Game')
 ORDER = {
-    'css': '''app games/flush-rush-solo table party/dominoes party/party party/kaboom party/overlays party/menu party/caveman
+    'css': '''app games/flush-rush-solo games/embers games/farm table party/dominoes party/party party/kaboom party/overlays party/menu party/caveman
               party/fill-the-blank party/critter-pass party/tripoli party/flush-rush'''.split(),
     'js': '''core/state core/screen core/flow core/save core/input
              games/solitaire/deals games/solitaire/rules games/solitaire/hints
              games/klondike games/freecell games/spider
              games/minesweeper games/nonogram games/word-guess games/flush-rush games/word-wheel
              games/hearts games/spades games/oh-hell games/bullshit games/rummy games/canasta games/sergeant-major games/poker games/tripoli games/dominoes
+             games/embers/rules games/embers/rivals games/embers/art games/embers/view games/embers/tutorial games/embers/lab
+             games/farm/rules games/farm/families games/farm/art games/farm/view games/farm/lab
              core/celebrate core/dailies core/daily-share core/app core/picker core/install core/help core/welcome core/boot
              net/qr net/transport net/kit net/phone
              party/dominoes party/doodle-telephone party/great-minds party/most-likely party/live-sketch party/picture-reveal party/kaboom
