@@ -3,9 +3,9 @@
    Their leanings are the w numbers in AG_WHO. agAdvice uses the same thinking for the player's Advisor button. */
 function agCropVal(G,p,i,c){ // what planting c here is worth to p, counting what it does to the ground
   const R=G.R,s=G.sq[i],C=AG_CROP[c],rem=G.R.years-G.year,pr=c=='cattle'?.5+.5*G.price.cattle:G.price[c]*.55+.45,wx=G.hint=='dry'?.6+.4*C.dry:G.hint=='wet'&&s.t=='bottom'?.85:1;
-  return agYield(G,i,c,1)*pr*wx-(c=='cattle'&&s.c=='cattle'?0:C.seed*R.seed/100)+C.soil*(C.soil<0?R.wear/100:1)*(R.land*.4/75+Math.min(rem,5)*.055)+(c=='cattle'?Math.min(rem,2)*1.4+1.5:0)}
+  return agYield(G,i,c,1)*pr*wx-(c=='cattle'&&s.c=='cattle'?0:C.seed*R.seed/100+(c=='cattle'?agHerd(G)*.15:0))+C.soil*(C.soil<0?R.wear/100:1)*(R.land*.4/75+Math.min(rem,5)*.055)+(c=='cattle'?Math.min(rem,2)*1.4+1.5:0)}
 function agPlan(G,p,max){ // the best next blocks to plant
-  const R=G.R,mine=agMine(G,p),home=agHomeFarm(G,p),b=agBlock(G,p),used=new Set(mine.filter(i=>G.sq[i].done)),val={},out=[];
+  const R=G.R,mine=agMine(G,p),home=agHomeFarm(G,p),b=agBlock(G,p),used=new Set(mine.filter(i=>G.sq[i].done||G.sq[i].c=='cattle')),val={},out=[];
   const cs=['corn','soy','cattle'];mine.forEach(i=>cs.forEach(c=>val[i+c]=agCropVal(G,p,i,c)));const save=c=>AG_CROP[c].seed*R.seed/100*(R.side??35)/100,kin=(c,j,q)=>agNear(j).filter(k=>q.includes(k)||G.sq[k].o==p&&G.sq[k].c==c&&(G.sq[k].done||c=='cattle')||out.some(x=>x.c==c&&x.sq.includes(k))).length*save(c);
   const best=i=>Math.max(...cs.map(c=>val[i+c])),keep=i=>G.sq[i].c=='cattle'?val[i+'cattle']:0;
   const base=G.P[p].taste=G.P[p].taste||{};if(base.y!=G.year){base.y=G.year;cs.forEach(c=>base[c]=(agRnd(G)-.5)*4)}
@@ -34,6 +34,8 @@ function agIdeas(G,p){
     mine.forEach(i=>{const s=G.sq[i];if(!agCanDig(s))return;const k=agDigCost(G,i)+agTrip(G,p,[i]),n=3-(s.dig||0);if(P.cash<k+bills+(G.lots.length?60:30))return;add(s.t=='hill'?rem*1.9+4-k*n:rem*2.4*(R.wet/16)-k*n,n,{k:'dig',i},s.t=='hill'?'That hill could be terraced and planted.':'Drained, that bottomland won’t flood.')});
     const cow=mine.filter(i=>G.sq[i].c=='cattle').length,ann={barn:cow*5+(cow>1?1:0),bins:mine.length>5?2.2:.8,glass:4,shop:2*((R.shop??1.5)*2.6-2.2)};
     for(const x in AG_BLD){const n=AG_BLD[x].o-(P.bld[x]||0),k=agBldCost(G,x);if(n<1||P.cash<k+bills+26)continue;add(ann[x]*(rem+.5)-k*n*.7,n,{k:'build',b:x},{barn:'With that many cattle, a barn will pay.',bins:'You could hold grain for a better price.',glass:'It earns a little every winter, for good.',shop:'People will pay for something fresh.'}[x])}}
+  // clear pasture that would do better under the plow, if there are hands to plant it
+  if(G.q==0&&rem>0){const seen=new Set(),room=b*(R.orders+P.hands*R.perhand)-row;mine.forEach(i=>{if(G.sq[i].c!='cattle'||seen.has(i)||room<1)return;const q=agHerds(G,p,i,Math.min(b,room));q.forEach(j=>seen.add(j));const v=q.reduce((n,j)=>n+Math.max(agCropVal(G,p,j,'corn'),agCropVal(G,p,j,'soy'))-agCropVal(G,p,j,'cattle'),0)-agTrip(G,p,q)-q.length*3;if(v>4)put(2+v*.5,{k:'cull',sq:q},'That ground would earn more planted.')})}
   if(G.q==1)agPlan(G,p,left).forEach(x=>{const c=agR1(agSeed(G,x.c,x.sq)+agTrip(G,p,x.sq));if(P.cash>=c)put(x.v,{k:'plant',c:x.c,sq:x.sq},`${AG_CROP[x.c].n} should do well there.`);else if(agCredit(G,p)>c)put(x.v+50,{k:'borrow',amt:Math.ceil(c-P.cash+4)},'You need money for seed.')});
   if(G.q==2){
     const done=new Set();mine.forEach(i=>{const s=G.sq[i];if(!s.c)return;

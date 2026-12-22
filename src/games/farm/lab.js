@@ -46,6 +46,7 @@ addGame({
       '<b>Winter:</b> buy land, hire, build and improve ground. Orders you don’t use earn money in town. <b>Spring:</b> plant. <b>Summer:</b> bring in wheat, fight pests and drought, cut hay. <b>Fall:</b> bring in the crop, sell, and plant wheat for next year.',
       '<b>Harvest</b> takes hands. A crop you don’t have the orders for comes in late and loses a quarter of its value.',
       '<b>Winter wheat</b> goes in after the fall harvest and is ready the next summer, so it stays out of the way of spring planting.',
+      '<b>Cattle</b> cost a lot up front, then earn every fall without being replanted. To plant that ground again, sell the herd, which takes one order. You get back a little less than a herd costs that day.',
       '<b>Hay</b> can be cut from pasture or resting land. It keeps in a big barn, sells high in a dry year, and carries your cattle through a drought.',
       '<b>The farm stand</b> takes an order each time you open it, and earns more the more kinds of things you raise. Shut for two years, it has to be fixed.',
       '<b>Scouting</b> a field in summer protects it from late pests. Big fields need it most.',
