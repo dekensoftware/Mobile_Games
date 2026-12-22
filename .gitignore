@@ -1,0 +1,5 @@
+# things that belong to one person or one machine
+src/private/
+build/
+node_modules/
+__pycache__/

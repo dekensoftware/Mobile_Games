@@ -10,17 +10,6 @@ Progress is saved on each device. Use **Settings → Back up progress** to copy 
 
 ## Files
 
-| File | What it is |
-| --- | --- |
-| `index.html` | The whole game |
-| `words.txt` | Word wheel dictionary (`+`, `*`, `^` mark answer words by how common they are) |
-| `sw.js` | Offline support and update notices |
-| `manifest.webmanifest`, `icon-*.png`, `apple-touch-icon.png` | Home Screen app name and icons |
-
-## Publishing an update
-
-1. Replace `index.html` (and `words.txt` if it changed).
-2. In `sw.js`, change `VERSION` to something new, for example the date.
-3. Commit. GitHub Pages republishes in a minute or two, and phones offer **New version available · tap to update** the next time the game is opened.
+Everything here is written by `build.py` from `src/`, except the icons, `thumb.png` and `manifest.webmanifest`. Don't edit `index.html`, `sw.js`, `words.txt` or `img/` by hand.
 
 Keep the repository name and Pages address the same, since each phone's saved progress is tied to the address.

@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Put the game together from the files in src/.
+
+    python3 build.py              the web copy, in Mobile_Game/ (what GitHub Pages serves)
+    python3 build.py --pi FOLDER  one self-contained index.html (plus words.txt) for the Raspberry Pi
+
+Nothing to install: it only joins files. ORDER below is the order they are joined in, which is also the
+order games appear in the lists. To add a game: write src/games/my-game.js (or src/party/my-game.js) and add its name.
+"""
+import base64, datetime, hashlib, json, os, re, shutil, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(HERE, 'src')
+WEB = os.path.join(HERE, 'Mobile_Game')
+ORDER = {
+    'css': '''app games/flush-rush-solo table party/dominoes party/party party/kaboom party/overlays party/menu party/caveman
+              party/fill-the-blank party/critter-pass party/tripoli party/flush-rush'''.split(),
+    'js': '''core/state core/screen core/flow core/save core/input
+             games/solitaire/deals games/solitaire/rules games/solitaire/hints
+             games/klondike games/freecell games/spider
+             games/minesweeper games/nonogram games/word-guess games/flush-rush games/word-wheel
+             games/hearts games/spades games/oh-hell games/bullshit games/rummy games/canasta games/sergeant-major games/poker games/tripoli games/dominoes
+             core/celebrate core/dailies core/daily-share core/app core/picker core/install core/help core/welcome core/boot
+             net/qr net/transport net/kit net/phone
+             party/dominoes party/doodle-telephone party/great-minds party/most-likely party/live-sketch party/picture-reveal party/kaboom
+             party/caveman party/fill-the-blank party/critter-pass party/tripoli party/flush-rush
+             party/trick-games party/bullshit party/card-table party/rummy party/canasta party/sergeant-major party/tripoli-phones party/poker party/pictures
+             net/menu net/page'''.split(),
+}
+WEB_HEAD = '''<title>Games</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b4a2c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Games">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta property="og:title" content="Games">
+<meta property="og:description" content="Cards, puzzles, words, and party games for the TV. New dailies every day.">
+<meta property="og:image" content="https://dekensoftware.github.io/Mobile_Games/Mobile_Game/thumb.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script data-goatcounter="https://dekensoftware.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+'''
+
+
+def read(path, mode='r'):
+    with open(path, mode, **({} if 'b' in mode else {'encoding': 'utf-8'})) as f:
+        return f.read()
+
+
+def write(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(text)
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()[:10]
+
+
+def pictures():
+    d = os.path.join(SRC, 'img', 'tv')
+    return {f[:-4]: read(os.path.join(d, f), 'rb') for f in sorted(os.listdir(d)) if f.endswith('.jpg')}
+
+
+def page(shots, earlier=''):
+    used = {os.path.normpath(os.path.join(SRC, ('css/' if k == 'css' else '') + n + '.' + k)) for k in ORDER for n in ORDER[k]}
+    have = {os.path.join(d, f) for d, _, fs in os.walk(SRC) for f in fs if f.endswith(('.js', '.css'))}
+    if have - used:
+        sys.exit('Not in ORDER, so they would be left out: ' + ', '.join(sorted(os.path.relpath(x, SRC) for x in have - used)))
+    css = ''.join(read(os.path.join(SRC, 'css', n + '.css')) for n in ORDER['css'])
+    js = ''.join(read(os.path.join(SRC, n + '.js')) for n in ORDER['js'])
+    js = js.replace('@@SHOTS@@', json.dumps(shots, separators=(',', ':'))).replace('@@EARLIER@@', earlier)
+    return read(os.path.join(SRC, 'page.html')).replace('@@CSS@@', css).replace('@@JS@@', js)
+
+
+def web():
+    # pictures and the word list carry their fingerprint, so an update only downloads the ones that changed
+    assets, shots = {}, {}
+    out = os.path.join(WEB, 'img', 'tv')
+    shutil.rmtree(out, ignore_errors=True)
+    os.makedirs(out)
+    for name, data in pictures().items():
+        with open(os.path.join(out, name + '.jpg'), 'wb') as f:
+            f.write(data)
+        assets[f'img/tv/{name}.jpg'] = digest(data)
+        shots[name] = f'img/tv/{name}.jpg'
+    shutil.copy(os.path.join(SRC, 'words.txt'), os.path.join(WEB, 'words.txt'))
+    assets['words.txt'] = digest(read(os.path.join(SRC, 'words.txt'), 'rb'))
+    html = page(shots)
+    assert html.count('<title>Solitaire</title>') == 1
+    html = html.replace('<title>Solitaire</title>', WEB_HEAD, 1)
+    write(os.path.join(WEB, 'index.html'), html)
+    version = 'games-' + datetime.datetime.now().strftime('%Y%m%d-%H%M%S')
+    sw = read(os.path.join(SRC, 'sw.js.txt')).replace('@@VERSION@@', version).replace('@@ASSETS@@', json.dumps(assets, indent=2))
+    write(os.path.join(WEB, 'sw.js'), sw)
+    print(f'web copy: {len(html.encode()) / 1e6:.2f} MB page, {len(assets)} separate files, version {version}')
+
+
+def pi(folder):
+    # src/private is never committed; it can hold FreeCell deals finished in another app
+    mine = os.path.join(SRC, 'private', 'earlier-freecell.txt')
+    earlier = read(mine).strip() if os.path.exists(mine) else ''
+    assert re.fullmatch(r'[\d, -]*', earlier)
+    shots = {k: 'data:image/jpeg;base64,' + base64.b64encode(v).decode() for k, v in pictures().items()}
+    html = page(shots, earlier)
+    write(os.path.join(folder, 'index.html'), html)
+    shutil.copy(os.path.join(SRC, 'words.txt'), os.path.join(folder, 'words.txt'))
+    print(f'Pi copy: {len(html.encode()) / 1e6:.2f} MB, one file, in {folder}')
+
+
+if __name__ == '__main__':
+    if '--pi' in sys.argv:
+        pi(os.path.abspath(sys.argv[sys.argv.index('--pi') + 1]))
+    else:
+        web()

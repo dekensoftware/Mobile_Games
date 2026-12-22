@@ -1,0 +1,88 @@
+/* Flush Rush */
+.ntv.frz,.frz.ntv{background:radial-gradient(circle at 40% 30%,#2b7fa8,#174a66 70%)}
+.frp{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.frp path{fill:none;stroke-linecap:butt}.frp .o{stroke:#38414a;stroke-width:34}.frp .i{stroke:#9aa7b3;stroke-width:24}.frp .s{stroke:#d5dde4;stroke-width:6;transform:translate(-5px,-5px);opacity:.8}
+.frp .j{fill:#9aa7b3;stroke:#38414a;stroke-width:6}
+.wet .frp .i,.wet .frp .j{stroke:#2f9bd6;fill:#4fb6ec}.wet .frp .i{stroke:#4fb6ec}.wet .frp .s{stroke:#bfe8ff}
+.frg{position:absolute;inset:14%;width:72%;height:72%}.frg circle{fill:#2a2f35;stroke:#8a96a3;stroke-width:6}.frg path{stroke:#8a96a3;stroke-width:6;stroke-linecap:round}
+.frem{position:absolute;inset:0;display:grid;place-items:center;font:44px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;z-index:2}.frem.t{font-size:40px;opacity:.95}
+.frboard{position:absolute;left:36px;top:86px;display:grid;grid-template-columns:34px repeat(6,88px);grid-template-rows:34px repeat(6,88px);gap:4px;padding:10px;background:rgba(0,0,0,.22);border-radius:20px}
+.frboard>b{display:grid;place-items:center;font:700 26px "Barlow Condensed",sans-serif;color:#cfe8f5;border-radius:10px}.frboard>b.on{background:#ffd75e;color:#16181d}
+.frc{position:relative;background:#e9eef2;border-radius:10px;overflow:hidden;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.frc small{position:absolute;bottom:2px;left:0;right:0;text-align:center;font:700 14px Barlow,sans-serif;color:#16181d;z-index:3}
+.frc.line{background:#fff6cf}.frc.tgt{box-shadow:0 0 0 5px #ffd75e,0 0 22px #ffd75e}
+.frboard.win .frc{background:#f4fbff;box-shadow:inset 0 0 0 2px #bfe8ff,0 0 14px rgba(191,232,255,.7)}.frboard.win .frp .i{stroke:#7fd8ff}
+.frboard.lose .frc{background:#c9a77a}.frboard.lose .frp .i,.frboard.lose .frp .j{stroke:#7a5230;fill:#8b5e34}
+.frside{position:absolute;left:640px;top:96px;width:430px;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
+.frturn small{display:block;font-size:20px;opacity:.8}.frturn b{font:700 46px "Barlow Condensed",sans-serif;color:#ffd75e}
+.frdice{display:flex;gap:20px}.frdice span{width:110px;height:110px;border-radius:22px;background:#fff;color:#16181d;display:grid;place-items:center;font:700 64px "Barlow Condensed",sans-serif;box-shadow:0 8px 20px rgba(0,0,0,.4);animation:frroll .7s ease-out}
+.frdice .d1{background:#ffe08a}.frdice .d2{background:#a8e6ff}
+@keyframes frroll{0%{transform:rotate(-200deg) scale(.4)}100%{transform:none}}
+.frmsg{font-size:26px;margin:0;line-height:1.3}.frtodo{font-size:24px;margin:0}.frgi{display:inline-block;position:relative;width:46px;height:46px;vertical-align:middle}.frgi .frob{inset:0;width:100%;height:100%}
+.frob{position:absolute;inset:3%;width:94%;height:94%;z-index:2;overflow:visible;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+.frnow{position:relative;width:170px;height:170px;background:#e9eef2;border-radius:20px;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.frnow{overflow:hidden}.frnow .frp{inset:0}.frpoo{font:110px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}.frback{font:700 90px "Barlow Condensed",sans-serif;color:#9aa7b3}
+.frstat{font-size:21px;margin:0;opacity:.95}
+.frtrack{position:absolute;right:26px;top:90px;bottom:30px;width:120px;display:flex;flex-direction:column;align-items:center;gap:6px;background:linear-gradient(90deg,#5c6670,#a9b4bf 45%,#5c6670);border-radius:30px;padding:12px 0}
+.frtrack small{font:700 16px Barlow,sans-serif;color:#16181d}.frtrack span{flex:1;width:84px;max-height:64px;border-radius:14px;background:rgba(0,0,0,.25);display:grid;place-items:center;font:40px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.frtrack span.full{background:#8b5e34}.frtrack em{font:700 18px Barlow,sans-serif;font-style:normal;color:#16181d}
+.frflush{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(10,40,70,.55);animation:frfl 3.4s ease forwards;pointer-events:none;overflow:hidden}
+.frflush h1{font:800 76px/1 "Barlow Condensed",sans-serif;color:#ffd75e;margin:4px 0 0;text-shadow:0 4px 0 #0006;animation:frpop .5s 1.1s both}.frflush p{font-size:28px;margin:6px 0 0;color:#fff;animation:frpop .5s 1.2s both}
+.frflt{position:relative;width:340px;height:340px;animation:frwob .45s 1.05s 3 ease-in-out}.frflt svg{width:100%;height:100%;overflow:visible}
+.frflp{position:absolute;left:50%;top:44%;font:84px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;transform:translate(-50%,-50%);opacity:0;animation:frgulp 1.5s .15s cubic-bezier(.4,0,.7,1) forwards}
+.frmo{transform-box:fill-box;transform-origin:center;animation:frchomp .28s 1s 5 alternate}.frlid{transform-box:fill-box;transform-origin:20% 100%;animation:frlid .9s .1s 2 alternate ease-in-out}
+.frsw{animation:frswirl .5s linear infinite}.frsw.b{animation-duration:.35s;animation-direction:reverse}
+.frflush b{position:absolute;bottom:-30px;width:22px;height:22px;border-radius:50%;background:rgba(160,220,255,.8);box-shadow:inset -4px -4px 0 rgba(255,255,255,.6);animation:frbub 1.6s ease-in both}
+@keyframes frfl{0%{opacity:0}8%{opacity:1}85%{opacity:1}100%{opacity:0}}
+@keyframes frgulp{0%{opacity:1;transform:translate(calc(-50% - 330px),calc(-50% - 260px)) rotate(-120deg) scale(1.1)}45%{opacity:1;transform:translate(calc(-50% - 60px),calc(-50% - 170px)) rotate(60deg) scale(1)}70%{opacity:1;transform:translate(-50%,calc(-50% - 10px)) rotate(240deg) scale(.85)}85%{opacity:1;transform:translate(-50%,-50%) rotate(600deg) scale(.45)}100%{opacity:0;transform:translate(-50%,-50%) rotate(1000deg) scale(0)}}
+@keyframes frchomp{from{transform:scaleY(1)}to{transform:scaleY(.15)}}@keyframes frlid{from{transform:rotate(0)}to{transform:rotate(-14deg)}}
+@keyframes frwob{0%,100%{transform:rotate(0)}30%{transform:rotate(-5deg) scale(1.04)}70%{transform:rotate(5deg) scale(1.04)}}
+@keyframes frswirl{to{stroke-dashoffset:-32}}@keyframes frpop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes frbub{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-640px);opacity:0}}
+.frcard.sm{flex-direction:row;gap:12px;align-items:center}.frcard.sm .frbig{flex:0 0 64px;width:64px;height:64px}.frcard.sm span{font-size:15px;opacity:.85}
+.frover,.frwin{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.frover .goo{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#7a4a20,#5a3416);border-radius:40% 40% 0 0;animation:frgoo 2.4s ease-in forwards}
+.frover i,.frwin i{position:absolute;font:56px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-style:normal}
+.frover i{top:-80px;animation:frdrop 1.6s ease-in infinite}.frwin i{animation:frsp 1.4s ease-in-out infinite}
+.frover h1,.frwin h1{position:relative;font:700 110px/1 "Barlow Condensed",sans-serif;margin:0;text-shadow:0 6px 0 rgba(0,0,0,.35)}.frover h1{color:#ffe08a}.frwin h1{color:#fff}
+.frover p,.frwin p{position:relative;font-size:30px;margin:12px 0 0;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+.frwin{background:radial-gradient(circle,rgba(20,70,110,.55),rgba(127,216,255,.12) 60%,transparent)}.frwin h1{text-shadow:0 4px 0 #1b6fa0,0 8px 24px rgba(0,0,0,.5)}
+@keyframes frgoo{to{height:62%}}@keyframes frdrop{to{transform:translateY(860px) rotate(220deg)}}@keyframes frsp{0%,100%{transform:scale(.4);opacity:.3}50%{transform:scale(1.3);opacity:1}}
+.pgrid{display:grid;grid-template-columns:20px repeat(6,1fr);gap:3px;align-items:center}
+.pgrid>b{text-align:center;font:700 15px Barlow,sans-serif;opacity:.85}
+.pgrid button{position:relative;aspect-ratio:1;min-height:0;padding:0;background:#e9eef2;border-radius:7px;overflow:hidden}.pgrid button:disabled{opacity:1}
+.pgrid button.ok{box-shadow:0 0 0 3px #ffd75e,0 0 10px #ffd75e;background:#fff6cf}.pgrid button.bad{background:#ffb3b3}
+.pgrid .frem{font-size:22px}.pgrid .frp .o{stroke-width:30}
+.frcard{display:flex;align-items:center;justify-content:center;gap:16px}.frbig{position:relative;flex:0 0 110px;width:110px;height:110px;background:#e9eef2;border-radius:16px;overflow:hidden}.frcard .frp.big{position:relative;width:110px;height:110px;background:#e9eef2;border-radius:16px;padding:0}
+.nph .frrot{width:auto;padding:0 18px;min-height:52px;font-size:19px}
+
+.cpg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
+.cpg h4{grid-column:1/3;margin:2px 2px 0;font:700 16px "Barlow Condensed",sans-serif;opacity:.8}
+.cpg>div{background:rgba(255,255,255,.09);border-radius:12px;padding:6px 8px;transition:opacity .2s}
+.cpg>div.w{grid-column:1/3}
+.cpg p{margin:0;font:20px/1.35 Barlow,sans-serif;text-align:left;word-spacing:0;letter-spacing:0}.cpg .nw{white-space:nowrap;display:inline-block;margin-right:6px}
+.cpg b{font:700 19px Barlow,sans-serif;color:#ffd75e;margin:0 4px 0 2px;letter-spacing:0}
+.cpg .cpgx{display:none;font-size:17px;margin-top:4px;color:#fff}
+.cpg.pick>div:not(.on){opacity:.3}.cpg>div.on{grid-column:1/3;order:-1;box-shadow:0 0 0 3px #ffd75e;background:rgba(255,215,94,.16)}.cpg>div.on p:first-child{font-size:26px}.cpg>div.on .cpgx{display:block}
+.cpg h4{order:-2}
+
+.ntv.cvz,.cvz.ntv{background:radial-gradient(ellipse at 50% 115%,rgba(255,170,80,.28),transparent 55%),radial-gradient(circle at 18% 30%,rgba(255,255,255,.05) 0 60px,transparent 61px),radial-gradient(circle at 78% 22%,rgba(0,0,0,.18) 0 90px,transparent 91px),radial-gradient(circle at 60% 70%,rgba(0,0,0,.14) 0 120px,transparent 121px),linear-gradient(160deg,#6b5442,#4a3a2e 55%,#2e241c)}
+.cvart{position:absolute;inset:0;pointer-events:none}.cvart svg{width:100%;height:100%}
+.cvtop{background:rgba(30,20,12,.55)!important;border:3px solid rgba(255,200,140,.18)}
+.cvman{width:120px;height:136px;margin:-34px 0 -24px -8px;flex:0 0 auto;font-size:0}.cvman svg{width:100%;height:100%;filter:drop-shadow(0 6px 6px rgba(0,0,0,.4))}
+.cvlog span{background:linear-gradient(#8d7b6a,#6f5f50)!important;border-radius:22px 16px 24px 14px!important;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25),0 4px 10px rgba(0,0,0,.3);color:#fff8ec}
+.cvlog .got{background:linear-gradient(#6f9a52,#4f7a3a)!important}.cvlog .bonk{background:linear-gradient(#b5523a,#8a3a28)!important}
+.cvgo{position:absolute;left:0;right:0;top:232px;text-align:center;font:700 34px "Barlow Condensed",sans-serif;color:#ffe08a}.cvgo.hot{color:#ff9a3c;animation:cvpulse 1s ease-in-out infinite}
+@keyframes cvpulse{50%{transform:scale(1.06)}}
+.cvlog{top:290px!important}.cvbig{position:absolute;left:90px;bottom:70px;width:230px;height:268px;transform:rotate(-6deg)}.cvbig svg{width:100%;height:100%;filter:drop-shadow(0 10px 10px rgba(0,0,0,.45))}
+.cvbonk span{width:200px;height:300px;display:block;transform-origin:50% 90%}.cvbonk span svg{width:100%;height:100%}
+.cvbonk h1{text-shadow:0 6px 0 #6b2a10}
+
+.nseats{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.nseats span{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border-radius:12px;padding:6px 6px 6px 12px;font-weight:600}
+.nph .nseats button{width:auto;min-height:30px;padding:0 10px;background:rgba(0,0,0,.25);font-size:14px}
+.ntab .nph>*{width:100%;max-width:620px;margin-left:auto;margin-right:auto;box-sizing:border-box}.ntab .nph>.pinfo,.ntab .nph>.pturn{max-width:none}
+.ntab .nph>.pb-canvas:has(.pcside){max-width:940px}.pcside{display:flex;gap:18px;align-items:center}.pcside .pctool{flex:1;display:flex;flex-direction:column;gap:10px}.pcside .dtpal{grid-template-columns:repeat(4,1fr)}
+.ntab .nph .phand{grid-template-columns:repeat(4,1fr)}.ntab .pk-blank .phand{grid-template-columns:1fr 1fr}
+.ncover{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;min-height:80vh}
+.ncover>*{flex:0 0 auto}.ncover button{min-height:64px;font-size:20px}.ncover p{font-size:22px;margin:0;opacity:.85}.ncover h1{font:700 54px/1.05 "Barlow Condensed",sans-serif;color:#ffd75e;margin:0 0 20px}.ncover button{max-width:320px}
+.kbic{position:relative;display:grid;place-items:center;width:1.15em;height:1.15em}.kbic svg{position:absolute;inset:-6%;width:112%!important;height:112%!important}.kbic i{position:relative;font-style:normal;font-size:.72em;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}

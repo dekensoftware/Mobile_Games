@@ -1,0 +1,15 @@
+// The web copy: works offline, and an update downloads only what changed.   node tests/web.js
+const {chromium}=require('./browser');const http=require('http'),fs=require('fs'),path=require('path'),os=require('os');
+(async()=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'web'));fs.cpSync(path.join(__dirname,'../Mobile_Game'),dir,{recursive:true});let log=[];
+ const srv=http.createServer((q,r)=>{let p=q.url.split('?')[0];if(p=='/')p='/index.html';const f=path.join(dir,p);log.push(p);if(!fs.existsSync(f)){r.writeHead(404);return r.end()}
+  r.writeHead(200,{'content-type':{'.html':'text/html','.js':'text/javascript','.jpg':'image/jpeg','.png':'image/png','.txt':'text/plain'}[path.extname(f)]||'application/json'});r.end(fs.readFileSync(f))}).listen(0,'127.0.0.1');await new Promise(r=>srv.on('listening',r));
+ const url=`http://127.0.0.1:${srv.address().port}/`,b=await chromium.launch({args:['--no-proxy-server']}),ctx=await b.newContext(),p=await ctx.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));let bad=0;const say=(ok,t)=>{if(!ok)bad++;console.log((ok?'ok   ':'FAIL ')+t)};
+ await p.goto(url);await p.evaluate(async()=>{await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready});await p.waitForTimeout(1500);
+ const kept=await p.evaluate(()=>caches.open('games-assets').then(c=>c.keys()).then(k=>k.length));const jpgs=fs.readdirSync(path.join(dir,'img/tv')).length;say(kept==jpgs+1,`first visit keeps ${kept} separate files (${jpgs} pictures and the word list)`);
+ await p.reload();log=[];await ctx.setOffline(true);await p.reload();await p.waitForTimeout(500);
+ const off=await p.evaluate(async()=>({title:document.getElementById('ttl').textContent,words:(await (await fetch('words.txt')).text()).length,pic:(await fetch('img/tv/hearts.jpg')).ok}));say(!!off.title&&off.words>1e5&&off.pic,`offline: opens ${off.title}, word list and pictures there`);
+ await ctx.setOffline(false);log=[];const sw=path.join(dir,'sw.js');fs.writeFileSync(sw,fs.readFileSync(sw,'utf8').replace(/VERSION = 'games-[^']*'/,"VERSION = 'games-next'").replace(/"img\/tv\/hearts.jpg": "\w+"/,'"img/tv/hearts.jpg": "0000000000"'));
+ await p.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update();await new Promise(x=>setTimeout(x,1500));if(r.waiting)r.waiting.postMessage('skip');await new Promise(x=>setTimeout(x,1000))});
+ const got=log.filter(x=>/words|\.jpg/.test(x));say(log.includes('/index.html')||log.includes('/'),'an update fetches the new page');say(got.join()=='/img/tv/hearts.jpg','and of the 21 kept files, only the one that changed: '+(got.join(', ')||'none'));
+ await p.evaluate(async()=>{for(let i=0;i<40;i++){const r=await navigator.serviceWorker.getRegistration();if(r.active&&r.active.state=='activated'&&!r.waiting)break;await new Promise(x=>setTimeout(x,200))}});const ks=await p.evaluate(()=>caches.keys());say(ks.sort().join()=='games-assets,games-next','old versions are cleaned up: '+ks);say(!errs.length,'no page errors'+(errs.length?': '+errs[0]:''));
+ await b.close();srv.close();fs.rmSync(dir,{recursive:true,force:true});process.exitCode=bad?1:0})();

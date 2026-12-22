@@ -1,0 +1,12 @@
+#!/usr/bin/env python3
+"""Build both copies and run every test (about seven minutes).   python3 tests/run.py [solo tables online web]"""
+import os, subprocess, sys, tempfile
+here = os.path.dirname(os.path.abspath(__file__))
+root = os.path.dirname(here)
+want = sys.argv[1:] or ['solo', 'tables', 'online', 'web']
+tmp = tempfile.mkdtemp()
+subprocess.run([sys.executable, os.path.join(root, 'build.py'), '--pi', tmp], check=True)
+subprocess.run([sys.executable, os.path.join(root, 'build.py')], check=True)
+failed = [t for t in want if subprocess.run(['node', os.path.join(here, t + '.js'), os.path.join(tmp, 'index.html')]).returncode]
+print('\nFAILED: ' + ', '.join(failed) if failed else '\nEverything passed.')
+sys.exit(bool(failed))

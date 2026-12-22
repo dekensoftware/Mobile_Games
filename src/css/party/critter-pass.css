@@ -1,0 +1,19 @@
+/* Critter Pass */
+.ntv.cpz,.cpz.ntv{background:radial-gradient(circle at 30% 20%,#7a4fb5,#4a2f7a 60%,#2e1d52)}
+.cptop{position:absolute;left:40px;right:40px;top:84px;display:flex;align-items:center;gap:18px;justify-content:center}
+.cptop>b{font:700 30px "Barlow Condensed",sans-serif}.cptop>span{font-size:20px;opacity:.85}
+.cptop .dtchips{position:static;transform:none;margin:0}.cptop .pclkw{margin:0;flex-direction:row}.cptop .pclkw .dtclk{width:64px;height:64px;font-size:30px}.cptop .pclkw .dttv{width:160px}
+.cpgrid{position:absolute;left:28px;right:28px;top:162px;bottom:24px;display:grid;grid-template-columns:repeat(var(--c),1fr);grid-auto-rows:minmax(0,1fr);gap:12px}
+.cpp{background:rgba(0,0,0,.25);border-radius:18px;padding:10px 14px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.cph{display:flex;justify-content:space-between;align-items:baseline}.cph b{font:700 26px "Barlow Condensed",sans-serif}.cph span{font:700 28px "Barlow Condensed",sans-serif;color:#ffd75e}.cph em{font-style:normal;color:#7ee787;font-size:22px}
+.cptl{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;flex:1}.cptl small{opacity:.6;font-size:17px}
+.cpt{position:relative;background:#fffaf0;border-radius:12px;box-shadow:inset 0 0 0 4px var(--kc);padding:6px 9px;min-width:54px;text-align:center}
+.cpt i{font:30px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-style:normal;letter-spacing:-8px}
+.cpt em{position:absolute;right:-6px;top:-8px;background:#16181d;color:#fff;border-radius:10px;font:700 15px/1 Barlow,sans-serif;font-style:normal;padding:3px 6px}
+.cpt u{position:absolute;left:-6px;top:-10px;text-decoration:none;font-size:18px}
+.cpt.new{box-shadow:inset 0 0 0 4px var(--kc),0 0 0 3px #fff,0 0 18px rgba(255,255,255,.7)}
+.cpd{margin:0;font-size:17px;color:#7ee787}.cpp{border:2px solid transparent}.cpp.ok{border-color:rgba(126,231,135,.6)}.cpp.ok .cph b{color:#7ee787}.cpf{margin:0;font-size:15px;opacity:.7}
+.cptd{position:absolute;left:0;right:0;top:44px;text-align:center;font-size:22px}
+.phc.k-cpbunny{--kc:#ff8fb5}.phc.k-cppiglet{--kc:#ffb3c7}.phc.k-cpchick{--kc:#ffd54f}.phc.k-cpbal1,.phc.k-cpbal2,.phc.k-cpbal3{--kc:#ff6b6b}
+.phc.k-cpham{--kc:#e0a96d}.phc.k-cppup{--kc:#c58b52}.phc.k-cpuni{--kc:#b388ff}.phc.k-cpcrown{--kc:#ffc107}.phc.k-cppaws{--kc:#4fc3f7}.phc.k-cpteddy{--kc:#a1887f}
+.phc.k-cpbal2 span,.phc.k-cpbal3 span{font-size:24px;letter-spacing:-6px}

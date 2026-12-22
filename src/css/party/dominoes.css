@@ -1,0 +1,11 @@
+/* TV dominoes, sized for across the room: the board is a cross through the middle, everything else sits in the corners */
+.ntv .nseat{transform:none;padding:12px 20px;gap:10px;font:600 30px Barlow,sans-serif}.ntv .nseat.l{align-items:flex-start}.ntv .nseat.r{align-items:flex-end}
+.ntv .nseat span{font-size:21px}.ntv .nbk{gap:5px;min-height:36px}.ntv .nbk i{width:18px;height:36px;border-radius:4px}.ntv .nrev{gap:6px}
+.ntv .ntitle b{font-size:36px}.ntv .ntitle span{font-size:19px}
+.ntv .nsh{font-size:26px;gap:10px}.ntv .nsh i{width:16px;height:16px}.ntv .nxs svg{width:70px;height:70px}.ntv .nxs{margin-top:6px}
+.ntv .ninfo{right:28px;top:auto;bottom:178px;font-size:23px}
+.ntv .nmark{font-size:22px;border-radius:14px}
+.ntv .npop{left:640px;top:170px;font-size:56px;padding:4px 26px;border-radius:999px;background:rgba(0,0,0,.55);z-index:4}
+.ntv .nover{font-size:26px;min-width:600px;max-width:760px}.ntv .nover h2{font-size:48px}
+.ntv .ndrawT{font-size:26px;top:auto;bottom:22px}.ntv .nflip span{font-size:22px}
+

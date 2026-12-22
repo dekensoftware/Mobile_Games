@@ -1,0 +1,51 @@
+/* the game list on the TV */
+.mn .mnL{position:absolute;left:24px;top:88px;width:316px;bottom:20px;overflow:hidden}
+.mn .mnL .nqr{flex-direction:column;align-items:flex-start;gap:26px;margin:0}
+.mn .mnL .nqr svg{width:316px;height:316px;border-radius:16px}
+.mn .mnL .nqr p{font-size:17px;line-height:1.25;margin:0 0 4px}.mn .mnL .nqr .nsmall{display:none}
+.mn .mnL h2{font:700 24px "Barlow Condensed",sans-serif;margin:12px 0 6px}.mn .mnL .dtpl span{font-size:16px;padding:4px 10px}
+.mn .mnL .dtpl{gap:8px}
+.mnsp{position:absolute;left:364px;right:24px;top:86px;height:292px;background:rgba(0,0,0,.3);border-radius:22px;padding:18px 22px;display:flex;gap:22px;overflow:hidden}
+.mnsp.new .mnspT,.mnsp.new img{animation:mnspin .6s ease-out}@keyframes mnspin{from{opacity:0;transform:translateX(30px)}}
+.mnspT{flex:1;min-width:0;max-height:212px;overflow:hidden}.mnspH{display:flex;gap:14px;align-items:center}.mnspH .mnic{width:64px;height:64px;font-size:54px}.mnspH .mnic svg{width:58px;height:58px}
+.mnspH b{display:block;font:700 44px/1 "Barlow Condensed",sans-serif}.mnspH small{font-size:18px;opacity:.8}
+.mnspB{font-size:21px;line-height:1.25;margin:12px 0 8px}.mnsp ul{margin:0;padding-left:20px;font-size:17px;line-height:1.3;opacity:.9}.mnsp li{margin-bottom:4px}
+.mnsp img{height:256px;aspect-ratio:16/9;object-fit:cover;border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,.4);flex:none}
+.mnspP{position:absolute;left:22px;right:22px;bottom:8px;height:4px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}.mnspP i{display:block;height:100%;background:#ffd75e;animation:mnprog linear forwards}@keyframes mnprog{from{width:0}to{width:100%}}
+.mnic[data-g="spades"]{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 5px rgba(255,255,255,.5))}
+.mnspL.host{background:#fff;box-shadow:0 0 0 3px #ffd75e}
+.mnspL{position:absolute;left:22px;bottom:14px;background:#ffd75e;color:#16181d;border-radius:12px;padding:3px 12px;font-size:17px;font-weight:700}
+.mnwall{position:absolute;left:364px;right:24px;top:392px;bottom:52px;display:flex;flex-direction:column;justify-content:space-between}
+.mnrow{display:flex;align-items:center;gap:12px}.mnrow h4{width:110px;flex:none;margin:0;font:700 19px/1.1 "Barlow Condensed",sans-serif;opacity:.75;text-transform:uppercase;letter-spacing:.5px}
+.mnrow>div{display:flex;gap:8px;flex:1}
+.mnt{position:relative;width:88px;height:58px;background:rgba(0,0,0,.25);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:2px solid transparent;transition:transform .3s}
+.mnt .mnic{width:28px;height:28px;font-size:24px}.mnt .mnic svg{width:26px;height:26px}.mnt b{font-size:13.5px;line-height:1.05;text-align:center;font-weight:600;padding:0 3px}
+.mnt.on{border-color:#ffd75e;box-shadow:0 0 16px rgba(255,215,94,.45);transform:scale(1.08)}.mnt.few{opacity:.45}
+.mnt em{position:absolute;top:-8px;right:-6px;background:#ffd75e;color:#16181d;border-radius:9px;padding:0 5px;font-size:13px;font-style:normal;font-weight:700}
+.mngrid{position:absolute;left:364px;right:24px;top:86px;bottom:56px;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:12px}
+.mncard{position:relative;background:rgba(0,0,0,.28);border-radius:18px;padding:12px 14px;display:grid;grid-template-columns:52px 1fr;grid-template-rows:auto 1fr auto;column-gap:12px;align-content:start;overflow:hidden;border:2px solid transparent}
+.mnic{font:40px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-style:normal;display:grid;place-items:center}
+.mncard .mnic{width:52px;height:52px}
+.mnic svg{width:44px;height:44px}
+.mncard b{display:block;font:700 27px/1.05 "Barlow Condensed",sans-serif}
+.mncard small{font-size:15px;opacity:.75}
+.mncard p{grid-column:1/3;margin:6px 0 0;font-size:16.5px;line-height:1.25;opacity:.92}
+.mncard em{grid-column:1/3;font-style:normal;color:#ffd75e;font-size:15px;margin-top:4px}
+.mncard.on{border-color:#ffd75e;box-shadow:0 0 22px rgba(255,215,94,.35)}
+.mncard.few{opacity:.62}
+.mnwho{position:absolute;right:8px;bottom:8px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;max-width:70%}
+.mnwho span{background:#ffd75e;color:#16181d;border-radius:10px;padding:2px 10px;font-size:15px;font-weight:600}
+.mngrid{grid-template-columns:repeat(4,1fr);gap:10px}
+.mncard{padding:10px 12px;grid-template-columns:42px 1fr;column-gap:10px}.mncard .mnic{width:42px;height:42px;font-size:32px}.mncard .mnic svg{width:36px;height:36px}
+.mncard b{font-size:23px}.mncard small{font-size:13.5px}.mncard p{font-size:14.5px;line-height:1.22;margin-top:4px}.mncard em{font-size:13px}
+.mnF{position:absolute;left:364px;right:24px;bottom:14px;margin:0;font-size:20px;text-align:center;opacity:.85}
+/* the game list on a phone */
+.mnh{margin:16px 2px 8px;font:700 20px "Barlow Condensed",sans-serif}
+.mnlist{display:flex;flex-direction:column;gap:10px}
+.nph button.mnb{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:center;text-align:left;background:rgba(255,255,255,.09);padding:12px 14px;width:100%;flex:0 0 auto}
+.mnb .mnic{font-size:34px}.mnb .mnic svg{width:38px;height:38px}
+.mnb b{display:block;font-size:19px}.mnb small{display:block;font-size:13px;opacity:.7;font-weight:400}.mnb em{display:block;font-style:normal;font-size:14px;opacity:.9;margin-top:3px;font-weight:400}
+.mnd{background:rgba(0,0,0,.22);border-radius:16px;padding:14px;margin:6px 0 14px;flex:0 0 auto}
+.mndh{display:flex;gap:12px;align-items:center}.mndh .mnic{font-size:44px}.mndh .mnic svg{width:48px;height:48px}.mndh h2{margin:0;font:700 28px "Barlow Condensed",sans-serif}.mndh small{opacity:.75}
+.mnd img{width:100%;border-radius:12px;margin:12px 0 4px;display:block;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.mnbl{font-size:16px;margin:8px 0}.mnd h3{margin:12px 0 6px;font-size:17px;color:#ffd75e}.mnd ol{margin:0;padding-left:22px}.mnd li{margin:0 0 7px;font-size:15.5px;line-height:1.35}.mnop{font-size:15px;margin:10px 0 0}
