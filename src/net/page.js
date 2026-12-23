@@ -12,6 +12,13 @@ function netKeepAwake(){netAwake();document.addEventListener('visibilitychange',
 /* "This screen is" lasts only until the app is closed: closing and reopening it always goes back to Automatic */
 function netDisp(){try{return sessionStorage.getItem('netDisp')||'auto'}catch(e){return 'auto'}}
 function netIsTV(){const d=netDisp();return d=='tv'||(d=='auto'&&/(^|[\/#?&])tv\b/i.test(location.pathname+location.hash+location.search))}
+/* A browser won't make a sound until somebody clicks or presses a key, so a TV opens with a "come on in" box, and that press turns the sound on.
+   It isn't needed when sound already works, and it never blocks a game that's going (a TV that reloads by itself): then it steps aside, and the small note is there instead */
+function netDoor(){if(D.set.sfx===false)return;const on=()=>!!actx&&actx.state=='running',wake=()=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();return actx.resume()}catch(e){}};wake();
+  setTimeout(()=>{if(on())return;const o=document.createElement('div'),t0=Date.now();o.id='netDoor';o.innerHTML='<div role="dialog" aria-label="Welcome"><h1>Game Night</h1><p>Press OK on the remote, or click anywhere, to come in and turn on the sound.</p><button>Let’s play</button></div>';document.body.appendChild(o);const b=o.querySelector('button');b.focus();
+    const shut=()=>{if(!o.isConnected)return;clearInterval(iv);removeEventListener('keydown',go,true);o.remove();if(netTV&&netTV.redraw)netTV.redraw()},go=e=>{e.stopPropagation();if(e.type=='keydown'&&e.key!='F5')e.preventDefault();Promise.resolve(wake()).then(()=>{if(on()&&o.isConnected){shut();tvSound('win')}})};
+    o.addEventListener('click',go);addEventListener('keydown',go,true);
+    const iv=setInterval(()=>{if(on()||netTV&&netTV.busy&&netTV.busy()&&Date.now()-t0>15000)shut()},500)},400)}
 async function netOpenTV(){ // this screen is the TV
   window.netBlock=true;netKeepAwake();
   const o=document.createElement('div');o.id='netTV';document.body.appendChild(o);
@@ -20,7 +27,7 @@ async function netOpenTV(){ // this screen is the TV
   // a TV that reloads keeps its room (so phones stay joined), and within half an hour picks its game back up
   const sv=await netStore.get('tables/tv');
   if(sv&&sv.room&&Date.now()-(sv.at||0)<12*3600e3){carry.room=sv.room;if(sv.state&&sv.kind&&Date.now()-sv.at<30*60e3){k=sv.kind;carry.state=sv.state;carry.host=sv.host;carry.bots=sv.bots}}
-  netTV=netMakeTV(k,o,netTransport({room:carry.room,id:'tv',role:'tv'})||netMemHub().join(),carry);
+  netTV=netMakeTV(k,o,netTransport({room:carry.room,id:'tv',role:'tv'})||netMemHub().join(),carry);netDoor();
 }
 var netSeenRoom=null,netSeenGame=null;
 function netWatch(){ // a phone: listen for a TV table on the network, and only then offer to join

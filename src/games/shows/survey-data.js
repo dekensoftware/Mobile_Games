@@ -105,5 +105,109 @@ Name something you’d find at a buffet|Fried chicken/chicken=19|Salad/salad bar
 Name something you’d do at the lake|Swim=35|Fish/fishing=28|Boat/go boating/boating=16|Water ski/ski/tubing=7|Sunbathe/tan=5|Picnic/grill=4
 Name something people wait in line for|Rides/amusement park/roller coaster=24|Food/restaurant=19|Bathroom/restroom=16|Concert tickets/tickets/concert=14|Groceries/checkout/store=11|New phone/phone=7|The DMV/dmv=6
 Name something you’d find in a clown car|Clowns/clown=46|Balloons/balloon=14|Red nose/noses=10|Big shoes/shoes=9|Horn=8|Wigs/wig=6|Pie/pies=4
+Name something you’d find in Santa’s workshop|Toys/toy=36|Elves/elf=29|Tools/hammer=12|Wrapping paper/paper=8|List/naughty list/the list=7|Milk and cookies/cookies=5|Reindeer=3
+Name something people do on Christmas morning|Open presents/open gifts/presents=58|Eat breakfast/breakfast/cinnamon rolls=14|Drink coffee/coffee=9|Take pictures/pictures/photos=7|Go to church/church=6|Sleep in/sleep=4
+Name something people return to the store after Christmas|Clothes/shirt/sweater/pants=44|Toys/toy=16|Shoes/slippers=13|Electronics/tv/phone/headphones=11|Kitchen gadget/blender/air fryer/toaster=9|Lights/decorations=5
+Name something you’d see at a high school football game|Cheerleaders/cheerleader=28|Players/football players/team=23|Band/marching band=19|Fans/crowd/parents=13|Hot dogs/concession stand/popcorn/nachos=9|Scoreboard=6
+Name something you’d find in a barn|Hay/straw=35|Horses/horse=25|Cows/cow=18|Tractor=11|Cats/cat/kittens=6|Pitchfork=4
+Name something people do in a hammock|Sleep/nap/take a nap=57|Read/read a book=21|Swing/rock=11|Fall out/flip over/fall=7|Drink/drink lemonade=3
+Name something you’d hear in the woods|Birds/bird=37|Wind/leaves/leaves rustling=16|Owl/hooting=14|Crickets/bugs=12|Wolves/coyotes/howling=10|Twigs snapping/footsteps/branch=8
+Name something that’s always at a potluck|Potato salad=25|Deviled eggs=20|Casserole/tater tot casserole/green bean casserole=18|Baked beans/beans=13|Chips/chips and dip=11|Fried chicken/chicken=8|Jello/jell o=4
+Name something you’d find in a lunchroom|Tables/table=31|Food/lunch=26|Kids/students=17|Trays/tray=14|Milk=7|Lunch lady/cook=5
+Name something people do before company comes over|Clean/clean the house/vacuum/tidy up=66|Cook/make food=15|Take a shower/shower=7|Hide things/hide the mess/shove stuff in a closet=5|Light a candle/candle=4
+Name something people name their boats after|Wife/woman/girlfriend/women=49|Fish/fishing=14|A joke/pun=12|The sea/ocean/water=10|Kids/daughter/grandkids=9|Money/retirement=4
+Name something you’d find in a pickup truck|Tools/toolbox=29|Dog=18|Trash/fast food bags/wrappers=14|Gun rack/gun=12|Cooler=9|Dirt/mud/hay=9|Jumper cables/tow strap/rope=6
+Name something that takes practice|Playing an instrument/piano/guitar/music=38|Sports/golf/baseball/basketball=29|Driving/parallel parking=12|Dancing/dance=8|Cooking=6|Typing=4
+Name a reason to pull over while driving|Police/cops/get pulled over/ambulance/siren=36|Flat tire/car trouble=24|Phone call/phone/text=13|Bathroom/pee=10|Tired/sleepy/nap=8|Bad weather/rain/storm=6
+Name something kids ask on a long car ride|Are we there yet/how much longer=72|Can we stop/bathroom/i have to go to the bathroom=12|Can we eat/food/snack=8|Can I have the phone/tablet/phone=5
+Name something you’d see at the beach besides sand and water|Seagulls/birds/seagull=22|Shells/seashells=21|Umbrellas/umbrella=15|People/swimsuits/bikinis=14|Lifeguard=11|Towels/towel=8|Sandcastle/sand castles=6
+Name something you’d find at a playground besides kids|Swings/swing/swing set=39|Slide=31|Monkey bars=12|Seesaw/teeter totter=6|Merry go round=5|Parents/moms=4
+Name something you’d see at a rodeo|Bulls/bull=33|Horses/horse=25|Cowboys/cowboy=20|Clowns/rodeo clown/clown=14|Lasso/rope=4|Cowboy hats/boots/hats=3
+Name something a dog buries|Bone/bones=79|Toy/ball/toys=9|Food/treat=5|Shoe/sock/shoes=4
+Name something dogs chase|Cats/cat=28|Balls/ball=22|Squirrels/squirrel=20|Cars/car=15|Their tail/tail=10|Mailman/mail carrier=3
+Name something a cat would knock off a table|Glass/cup/glass of water/drink=48|Vase/flowers=16|Phone/remote=12|Pen/pencil/pens=9|Keys=7|Plant=5
+Name something you’d find on a teacher’s wish list|Pencils/pens/markers=26|A raise/money/better pay=24|Summer/time off/vacation=16|Quiet class/good kids/well behaved kids=14|Coffee/gift card=11|Tissues/kleenex=6
+Name something that’s in every purse in America|Wallet/money=31|Phone/cell phone=22|Lipstick/lip gloss/chapstick/makeup=19|Keys=11|Gum/mints=8|Tissues/kleenex=5
+Name something people do at a wedding reception|Dance/dancing=45|Eat/eat cake/cake=24|Drink=17|Give a toast/toast/speech=6|Take pictures/pictures=4|Cry=2
+Name a word people yell at a sporting event|Go/go team=30|Defense=17|Boo=16|Goal/touchdown/score=13|Yes/yeah/woo=9|Ref/come on ref=8|Charge=4
+Name something you’d find in a science lab|Beakers/test tubes/beaker/test tube=39|Microscope=25|Goggles/safety goggles=12|Chemicals/acid=11|Bunsen burner/fire=8|Skeleton=3
+Name a reason people get out of bed at night|Bathroom/go to the bathroom/pee=64|Baby/kids=11|Hungry/snack/food=9|Thirsty/water/drink=7|Noise/heard a noise=5|Dog=3
+Name something people do with old T-shirts|Rags/clean/use as rags/dust=34|Donate them/goodwill/give away=27|Sleep in them/pajamas=16|Throw them away/trash=11|Make a quilt/quilt=6|Paint in them/yard work=4
+Name something you’d find under the bed|Dust/dust bunnies=33|Shoes=19|Monster/monsters/boogeyman=14|Boxes/storage=12|Socks/clothes=10|Toys/toy=6|Cat/dog=4
+Name a sound that makes you hungry|Bacon frying/sizzling/sizzle/bacon=41|Microwave beep/microwave=16|Popcorn popping/popcorn=14|Dinner bell/bell/oven timer=11|Bag of chips opening/chips/wrapper=9|Ice cream truck=6
+Name something you wouldn’t want to drop|Phone/cell phone=36|Baby=29|Eggs/egg=12|Glass/dishes/plates/china=10|Bowling ball/hammer/knife=6|Birthday cake/cake/food=5
+Name something that runs out at the worst time|Toilet paper=39|Gas=22|Phone battery/battery/batteries=17|Money=9|Time=6|Milk/coffee=5
+Name something you’d find in an attic|Christmas decorations/decorations=27|Boxes=22|Dust/cobwebs/spiders=17|Old clothes/clothes=12|Insulation=8|Bats/mice/squirrels=6|Pictures/photo albums=5
+Name something you’d find in a basement|Washer and dryer/washer/laundry=24|Water/mold/flood=16|Spiders/bugs=14|Boxes/junk/storage=14|Furnace/water heater=13|Tools/workbench=9|Couch/tv/pool table=7
+Name a reason to stay home from work|Sick/flu/cold=68|Snow/weather/bad weather=11|Kids sick/sick kid/kids=8|Tired/hungover/sleep=6|Doctor appointment/doctor=4
+Name something you’d find at a carnival|Rides/ferris wheel/roller coaster=33|Clowns/clown=18|Cotton candy=17|Games/ring toss=13|Funnel cake/corn dog/food=11|Stuffed animals/prizes/goldfish=6
+Name a food that’s messy to eat|Ribs/barbecue=29|Spaghetti/pasta=22|Tacos/taco=16|Wings/chicken wings=13|Sloppy joe/sloppy joes=9|Ice cream cone/ice cream=5|Corn on the cob/watermelon/corn=4
+Name something people dunk|Cookies/oreos/cookie=41|Donuts/doughnut=24|Basketball/ball=23|Bread/french bread=5|Tea bag=4
+Name something you’d put on a baked potato|Butter=38|Sour cream=27|Cheese=15|Bacon/bacon bits=9|Chives/green onions=6|Chili/salt=4
+Name something you’d put on a salad|Dressing/ranch=36|Tomatoes/tomato=20|Cheese=12|Croutons=11|Chicken/bacon bits/bacon=8|Cucumbers/onions/carrots=8|Eggs/egg=3
+Name an ice cream flavor|Vanilla=33|Chocolate=29|Strawberry=13|Cookies and cream/oreo=8|Mint chocolate chip/mint=7|Butter pecan=5|Rocky road/cookie dough=4
+Name something you’d find in a taco|Beef/meat/ground beef=43|Cheese=20|Lettuce=16|Salsa/hot sauce=8|Tomatoes/tomato=5|Sour cream/guacamole=4|Beans=3
+Name something you’d find in a soup|Noodles/noodle=30|Chicken=21|Vegetables/carrots/celery=18|Broth/water=12|Potatoes/potato=7|Beans=6|Crackers=4
+Name a drink people have with breakfast|Coffee=44|Orange juice/juice/oj=34|Milk=12|Tea=5|Water=4
+Name something you spread on toast|Butter=48|Jelly/jam=27|Peanut butter=12|Avocado=6|Cinnamon sugar/cinnamon/honey=5
+Name something you’d find at a salad bar besides lettuce|Tomatoes/tomato=24|Croutons=17|Cheese=15|Dressing/ranch=14|Cucumbers=9|Eggs=8|Sneeze guard=5|Cottage cheese/beets=4
+Name a job kids say they want when they grow up|Doctor/nurse=20|Firefighter/fireman=18|Police officer/cop/policeman=14|Teacher=12|Astronaut=11|YouTuber/influencer/famous/gamer=10|Athlete/football player=9|Veterinarian/vet=5
+Name a job where you wear a uniform|Police officer/cop/police=34|Military/soldier/army=20|Firefighter/fireman=14|Nurse/doctor=12|Mail carrier/mailman/ups=8|Fast food worker/waitress/mcdonalds=7|Pilot/flight attendant=4
+Name a job where you have to get up early|Farmer=26|Baker/donut maker=17|Teacher=15|Garbage collector/trash man=11|Bus driver=10|Construction worker/construction=9|News anchor/weatherman=6|Nurse=4
+Name something people do to fall asleep|Count sheep=31|Read/read a book=20|Watch TV/tv=16|Take a pill/melatonin/medicine=11|White noise/fan/music/listen to music=10|Drink warm milk/milk/tea=6|Look at phone/phone=4
+Name something you’d see on a farmer|Overalls=36|Hat/straw hat/cap=24|Boots=18|Dirt/mud=12|Tan/sunburn=5|Gloves=4
+Name something that goes up and down|Elevator/escalator=37|Yo-yo/yoyo=17|Seesaw/teeter totter=13|Prices/gas prices/stock market=11|Stairs=8|Roller coaster=7|Weight/temperature=5
+Name something that’s green|Grass=43|Leaves/trees/tree=21|Money=14|Frogs/frog=8|Peas/broccoli/lettuce/vegetables=7|Kermit/grinch/shrek/hulk=4
+Name something that’s red|Apple/apples=27|Fire truck=17|Blood=16|Stop sign/stop light=14|Roses/rose=10|Tomato/strawberry=7|Santa’s suit/santa=5
+Name something that’s blue|Sky/the sky=51|Ocean/water=22|Jeans/blue jeans=10|Eyes=6|Blueberries/blueberry=5|Blue jay/smurfs=4
+Name something round|Ball/basketball=43|Earth/planet/globe/moon=17|Wheel/tire=14|Circle=9|Pizza/pie=7|Plate/coin=5|Orange/head=3
+Name something that’s heavier than it looks|Baby/toddler/kid=19|Bowling ball=17|Books/box of books=16|Couch/sofa bed/mattress=15|Watermelon=10|Cast iron skillet/pan=8|Purse=7|Dog/cat=5
+Name something that breaks easily|Glass/glasses=52|Phone screen/phone=14|Heart/hearts=9|Eggs/egg=9|Toys/toy=6|Pencil/crayon=5|Nails=3
+Name something people wash by hand|Dishes=41|Car=20|Delicates/bra/underwear/sweater=18|Pots and pans/pan/knives=9|Dog=7|Hands=3
+Name something that has teeth besides an animal or person|Comb=38|Saw/chainsaw=33|Zipper=12|Gear/gears=8|Fork/rake=5
+Name something with wheels|Car/truck=46|Bike/bicycle=23|Skateboard/roller skates/skates=10|Wagon=8|Shopping cart/cart=6|Suitcase/luggage=4
+Name something with strings|Guitar/violin=51|Kite=14|Yo-yo/yoyo=11|Shoes/hoodie=9|Puppet=7|Tennis racket/balloon=5
+Name something with a handle|Door=27|Suitcase/bag=16|Cup/mug/coffee mug=16|Pan/pot=13|Hammer/tool/axe=10|Broom/shovel/rake=9|Bucket=5
+Name something you plug in|Phone/phone charger/charger=36|Lamp/lights/light=19|TV/television=16|Toaster/coffee maker=11|Hair dryer/curling iron=8|Computer/laptop=7
+Name something you hang on a wall|Pictures/picture/art/painting=59|Clock=14|Mirror=11|TV/television=8|Calendar=4|Wreath/deer head=2
+Name something you’d find in a church|Bible/bibles=26|Pews/pew=23|Cross=19|Preacher/priest/pastor=14|Choir/organ/piano=8|Stained glass/candles=6|Hymnals/hymnal=3
+Name something you’d find at a library besides books|Computers/computer=30|Librarian=25|Tables/chairs/desk=13|Quiet/people whispering/silence=12|Magazines/newspapers=10|Movies/dvds=6
+Name something you’d find at a bank|Money=56|Tellers/teller=16|Vault/safe=11|Pens on chains/pen/pens=7|ATM=4|Suckers/lollipops/candy=3
+Name something you’d find at the dentist|Chair=21|Drill=20|Toothbrushes/toothbrush/floss=18|Magazines=12|X-ray machine/xray/light=10|Mask/gloves=8|Nervous people/fear=6
+Name something you’d find in a barber shop|Scissors=28|Chair/barber chair=22|Hair=18|Clippers/razor=13|Mirror=8|Barber pole/pole=6|Combs/comb=4
+Name something you’d find at an airport|Planes/plane/airplane=36|Luggage/suitcases/bags=20|Long lines/security/tsa=16|People/travelers/pilots=11|Overpriced food/food/restaurants=9|Gates/moving sidewalk=5
+Name something people do on an airplane|Sleep=35|Watch a movie/movie/tv=20|Read=17|Eat/snack/eat peanuts=11|Talk/talk to a stranger=7|Listen to music/music=5|Look out the window=4
+Name something you’d pack for a trip to Florida|Swimsuit/bathing suit=39|Sunscreen/sunblock=27|Shorts/tank top=11|Flip flops/sandals=9|Sunglasses/hat=8|Camera/phone=3
+Name something you’d do at a campfire|Roast marshmallows/smores/make smores=52|Tell ghost stories/tell stories/stories=18|Sing/play guitar=13|Get warm/sit/keep warm=8|Drink beer/drink=5
+Name something you’d find in a tackle box|Hooks/hook=35|Lures/bait/lure/worms=31|Bobbers/bobber=13|Line/fishing line=10|Weights/sinkers=6|Pliers/knife=4
+Name something you’d see in a swamp|Alligators/alligator/gator/crocodile=48|Mosquitoes/bugs=15|Snakes/snake=13|Mud/water=9|Frogs/frog=7|Trees/moss=4
+Name something people do on a snowy day besides stay inside|Build a snowman/make a snowman/snowman=32|Go sledding/sled/sledding=28|Shovel/shovel snow=17|Have a snowball fight/snowball fight=11|Ski=5|Make snow angels/snow angels=4
+Name something people do in the fall|Rake leaves/leaves=31|Carve pumpkins/pumpkins/pumpkin patch=20|Watch football/football=17|Go hunting/hunt=9|Jump in leaves=8|Trick or treat/halloween=7|Hayride/corn maze/pick apples=5
+Name something people do in the spring|Plant a garden/plant flowers/garden=34|Clean/spring cleaning=24|Sneeze/allergies=12|Play baseball/go outside/baseball=11|Mow/mow the lawn=9|Go on spring break/vacation/spring break=7
+Name something you’d find in a garden|Flowers/flower=34|Tomatoes/tomato/vegetables/veggies=26|Weeds=12|Dirt/soil=9|Worms/bugs/bees=8|Gnome/scarecrow=5|Hose/shovel=4
+Name something that lives in the ocean|Fish=32|Sharks/shark=26|Whales/whale=16|Dolphins/dolphin=10|Octopus/jellyfish/squid=7|Crabs/lobster/crab=5|Mermaids/spongebob=2
+Name something that comes out at night|Moon/stars=29|Owls/owl=20|Bats/bat=16|Raccoons/possums/raccoon=10|Vampires/monsters/vampire=9|Fireflies/lightning bugs/bugs=8|Teenagers=4
+Name an animal you’d see on a farm|Cow/cows=41|Pig/pigs=21|Chicken/chickens/rooster=17|Horse/horses=12|Sheep=5|Goat/goats=3
+Name an animal that sleeps a lot|Cat=34|Sloth=22|Bear=17|Dog=13|Koala=9|Lion=2
+Name an animal that’s fast|Cheetah=57|Horse=15|Rabbit=9|Dog/greyhound=6|Deer=5|Leopard/lion=4
+Name an animal with stripes|Zebra=61|Tiger=29|Skunk=5|Raccoon=2|Chipmunk=2
+Name something people are allergic to|Peanuts/nuts/peanut=34|Pollen/grass/ragweed=20|Cats/cat/dogs/pets=17|Bees/bee stings=11|Milk/dairy=6|Shellfish/shrimp=6|Dust=4
+Name something Grandma makes better than anyone|Cookies=27|Pie/apple pie=22|Fried chicken/chicken=11|Biscuits/rolls/bread=11|Mashed potatoes/gravy=9|Quilts/quilt/blankets=8|Chicken and dumplings/soup=7
+Name something Grandpa always says|Back in my day/when i was your age=48|Pull my finger=17|Get off my lawn=12|Turn off the lights/shut the door=9|What/huh=8|Ask your grandma=3
+Name something parents always say|Because I said so=31|No=21|Clean your room=17|I love you/be careful=10|We’ll see/maybe=9|Money doesn’t grow on trees=6|Ask your mother/ask your dad=5
+Name something teenagers do all day|Look at their phone/phone/text=33|Sleep=30|Eat=13|Play video games/video games=12|Complain/roll their eyes=7
+Name something you’d do with a million dollars’ worth of free time|Travel/vacation=41|Sleep=17|Fish/golf/hunt=13|Read=10|Be with family/family=9|Hobbies/play games=6
+Name something people keep in the freezer besides ice|Meat/chicken/hamburger/beef=33|Ice cream=30|Frozen vegetables/vegetables/peas=13|Pizza=11|Popsicles=5|Leftovers/casserole=4
+Name something people microwave|Popcorn=34|Leftovers=31|Frozen dinner/tv dinner/burrito=12|Coffee/water=10|Soup=6|Hot dogs/bacon=4
+Name something you’d find in a cereal bowl|Milk=37|Cereal/cheerios=33|Spoon=14|Marshmallows=7|Fruit/bananas/banana=5
+Name something kids are afraid of|The dark/dark=34|Monsters/monster=23|Shots/doctor/the dentist=14|Clowns/clown=9|Spiders/bugs=8|Thunder/storms=6|Being alone=3
+Name something you’d find in a haunted house|Ghosts/ghost=43|Cobwebs/spiders/spider webs=17|Skeletons/skeleton=12|Creaky floors/creaky door=9|Bats=6|Vampires/zombies/monsters=6|Candles/organ=3
+Name something a pirate has|Eye patch=29|Parrot=19|Sword=15|Hook/hook hand=11|Treasure/treasure map/gold=10|Peg leg/wooden leg=8|Ship=6
+Name something a princess has|Crown/tiara=46|Dress/gown=17|Castle=16|Prince=11|Jewels/jewelry=4|Glass slipper/horse/carriage=4
+Name something you’d find in a castle|King/queen/royalty=25|Knights/armor/suit of armor=20|Dungeon=16|Throne=13|Moat/drawbridge=12|Tower/towers=6|Dragon/ghost=5
+Name something an astronaut would miss on a long trip|Family/wife/kids=39|Food/pizza/real food=21|Gravity=12|Fresh air/air=9|Shower/bath/bathroom=8|Bed=5|Grass/earth/sun=4
+Name something people do in a hot tub|Relax=44|Drink/drink wine=22|Talk=14|Kiss/make out=9|Soak/soak sore muscles=6|Splash=2
+Name something you’d find in a glove compartment|Registration/insurance/papers=42|Napkins=15|Owner’s manual/manual=14|Gloves=10|Pen/pens=6|Flashlight=5|Ketchup packets/mints/gum=4|Maps/map=3
+Name something people do when the power goes out|Light candles/candles/candle=39|Get a flashlight/flashlight=25|Go to bed/sleep=11|Call the power company/call the electric company=9|Play board games/play games/cards=8|Panic/yell=4|Start the generator/generator=3
 `.trim().split('\n').map(l=>{const p=l.split('|');return{q:p[0],a:p.slice(1).map(s=>{const i=s.lastIndexOf('=');return{t:s.slice(0,i).split('/'),n:+s.slice(i+1)}})}});
 const ES_WRONG=['Um… a ham sandwich','My cousin Gary','Tuesday','Soup','A trombone','Lasagna?','The moon','Forty-two','A canoe','My left shoe','Gravy','Bees','A better attitude','Ohio','Pickles','The good scissors','Nothing. I panicked','Uncle Steve','A second canoe','Potato','Is it horses?','Jazz'];

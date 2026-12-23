@@ -91,6 +91,7 @@ function netBase(root,tr,carry,kind,title,cls){
   T.waiting=ids=>Object.keys(T.cl).filter(id=>T.alive(id)&&!ids.includes(id)).map(id=>T.cl[id].name);
   const unlock=()=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}setTimeout(()=>{T.last='';T.wrap(()=>T.draw&&T.draw())},100)};
   root.addEventListener('pointerdown',unlock);addEventListener('keydown',unlock);
+  T.redraw=()=>{T.last='';T.wrap(()=>T.draw&&T.draw())};T.busy=()=>T.kind!='menu'&&T.phase!='lobby';
   // the table is saved on the Pi as it goes, so a TV that reloads (or a Fire Stick that naps) picks up where it left off
   T.autosave=()=>{if((netSrv.v<2&&!netWeb())||T.dead)return;const s=JSON.stringify({kind:T.kind,room:T.room,host:T.host,bots:Object.keys(T.cl).filter(T.isBot).map(id=>[id,T.cl[id].name]),state:T.phase!='lobby'&&T.snap?T.snap():null});
     if(s==T.saved)return;T.saved=s;clearTimeout(T.svT);T.svT=setTimeout(()=>netStore.put('tables/tv',Object.assign(JSON.parse(s),{at:Date.now()})),800)};

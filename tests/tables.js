@@ -7,7 +7,7 @@ const [,,file,...only]=process.argv;
  const b=await chromium.launch();let bad=0;
  const p0=await b.newPage();await p0.goto('file://'+f);await p0.waitForTimeout(500);
  const list=await p0.evaluate(()=>{const e=__t.eng();return __t.games().filter(g=>!g.hidden).flatMap(g=>e[g.id]&&g.id!='tri'?e[g.id].vars.map(v=>[g.id,v[0]]):[[g.id,'']]).concat([['tri','pr']])});await p0.close();
- for(const [game,v] of list){if(only.length&&!only.includes(game))continue;
+ for(const [game,v] of list){if(only.length&&!only.includes(game)||['quiz','wheel','survey','charts'].includes(game))continue; // the game shows have showsnet.js
   const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()=='error'&&!/ERR_|Failed to load/.test(m.text()))errs.push(m.text().slice(0,160))});
   await p.goto('file://'+f);await p.waitForTimeout(500);
   const r=await p.evaluate(async([game,v])=>{
