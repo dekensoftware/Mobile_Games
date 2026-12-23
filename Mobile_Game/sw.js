@@ -1,13 +1,14 @@
 // Offline copy of the game. Written by build.py from src/sw.js.txt; don't edit the built one.
 // VERSION changes with every published update: phones then download the new page and offer "New version available · tap to update".
 // ASSETS (the TV pictures and the word list) are kept from one version to the next and only downloaded when their fingerprint changes.
-const VERSION = 'games-20261223-063526', KEEP = 'games-assets';
+const VERSION = 'games-20261223-111408', KEEP = 'games-assets';
 const PAGE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 const ASSETS = {
   "img/tv/blank.jpg": "22e9984f03",
   "img/tv/bs.jpg": "74570d0349",
   "img/tv/canasta.jpg": "d9e06d2541",
   "img/tv/cave.jpg": "47a9db023a",
+  "img/tv/charts.jpg": "70c2458ba9",
   "img/tv/critter.jpg": "06d704a57e",
   "img/tv/dom.jpg": "5f21ec729f",
   "img/tv/draw.jpg": "a93345138f",
@@ -22,11 +23,14 @@ const ASSETS = {
   "img/tv/peek.jpg": "5a4c716c79",
   "img/tv/pitch.jpg": "c80c1a0a8d",
   "img/tv/poker.jpg": "e52b74f9f3",
+  "img/tv/quiz.jpg": "e6875e8adf",
   "img/tv/rummy.jpg": "d4dcac20c9",
   "img/tv/sarge.jpg": "5caa680882",
   "img/tv/sketch.jpg": "90d09bd39d",
   "img/tv/spades.jpg": "5ca66b33f8",
+  "img/tv/survey.jpg": "032ae32e22",
   "img/tv/tri.jpg": "cc67ec7e47",
+  "img/tv/wheel.jpg": "264234041a",
   "words.txt": "8069ce51ec"
 };
 const keyOf = p => new URL(p + '?v=' + ASSETS[p], self.registration.scope).href;

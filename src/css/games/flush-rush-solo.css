@@ -51,6 +51,7 @@
 #dpD .wgdr i{background:rgba(0,0,0,.35)}#dpD .wgdr.hl i{background:#2a8a55}
 #stBody .wgdr i{background:rgba(255,255,255,.18)}#stBody .wgdr.hl i{background:#2a8a55}
 .wgN{position:absolute;top:-6px;left:-6px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#14301f;box-shadow:0 0 0 1.5px #2a8a55;font:700 11px/18px Barlow,sans-serif;text-align:center;z-index:1}
+.wgB.auto{background:rgba(255,215,94,.28);box-shadow:0 0 0 2px var(--gold)}
 .wgB.ok{background:rgba(42,138,85,.22)}.wgB.miss{background:rgba(168,50,58,.25)}
 .wgR{display:flex;gap:var(--tg,3px)}
 .wgR.bad{animation:sh .3s}

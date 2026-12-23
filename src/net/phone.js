@@ -35,7 +35,7 @@ function NetUIPhone(root,tr,id,getName,room,kind){
   netPhoneBase(P,kind,m=>{if(m.type=='live'){if(!m.for||m.for==(P.as||P.id))live(m);return}if(m.type=='view'&&!m.for){if(m.sp&&P.seats().length<2)return netCardsShow(P,m.sp);if(netCards.on)netCardsHide()}const who=m.for||P.id,s=JSON.stringify(m);if(P.views[who]&&P.views[who].s==s)return;P.views[who]={s,m};pickSeat()});
   // with several people on one phone: show whoever has something to do. Switching people shows a "pass the phone" screen first
   const NOACT=['next','leave','endgame','again','start','addbot','rmbot','bonk','noway'];
-  const rank=v=>{const u=v&&v.ui;if(!u)return 0;if(u.buzz||u.blocks.some(b=>['text','pick','submit','range','sling'].includes(b.t)||(b.t=='grid'&&(b.ok||[]).length)||(b.t=='canvas'&&!b.lock)))return 2;return u.blocks.some(b=>b.t=='btn'&&!NOACT.includes(b.a)&&!b.off)?1:0};
+  const rank=v=>{const u=v&&v.ui;if(!u)return 0;if(u.blocks.some(b=>b.t=='gs'&&b.mine))return 2;if(u.buzz||u.blocks.some(b=>['text','pick','submit','range','sling'].includes(b.t)||(b.t=='grid'&&(b.ok||[]).length)||(b.t=='canvas'&&!b.lock)))return 2;return u.blocks.some(b=>b.t=='btn'&&!NOACT.includes(b.a)&&!b.off)?1:0};
   function pickSeat(){const ss=P.seats().filter(x=>P.views[x.id]);if(!ss.length)return;const cur=ss.find(x=>x.id==(P.as||P.id))||ss[0];
     let best=cur,br=rank(P.views[cur.id].m);if(br<2)for(const x of ss){const r=rank(P.views[x.id].m);if(r>br){best=x;br=r}}
     const changed=best.id!=(P.as||P.id);P.as=best.id==P.id?null:best.id;P.asName=best.id==P.id?null:best.name;
@@ -59,18 +59,20 @@ function NetUIPhone(root,tr,id,getName,room,kind){
     if(u.key!=P.key){const t=isTurn(u),nw=t&&!P.wasTurn;P.wasTurn=t;if(u.buzz||nw)try{navigator.vibrate&&navigator.vibrate(nw?[120,80,120]:150)}catch(e){}const ae=document.activeElement,foc=ae&&root.contains(ae)&&ae.dataset&&ae.dataset.in;if(foc&&P.carry)P.carry[foc]=ae.value;P.key=u.key;P.vals=P.carry||{};P.carry=null;P.sent=null;full();if(nw)turnBanner();
       if(foc){const x=root.querySelector(`input[data-in="${foc}"]`);if(x&&x.value){x.focus();try{x.setSelectionRange(x.value.length,x.value.length)}catch(e){}}}}
     else if(root.querySelectorAll('[data-b]').length!=u.blocks.length)full();
-    else u.blocks.forEach((b,i)=>{const el=root.querySelector(`[data-b="${i}"]`);if(!el||b.t=='canvas'||b.t=='text'||b.t=='range'||b.t=='name'||(b.t=='sling'&&P.slDrag))return;const h=block(b,i);if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}});
+    else u.blocks.forEach((b,i)=>{const el=root.querySelector(`[data-b="${i}"]`);if(b.t=='gs')return gsMount(el,b);if(!el||b.t=='canvas'||b.t=='text'||b.t=='range'||b.t=='name'||(b.t=='sling'&&P.slDrag))return;const h=block(b,i);if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}});
     root.querySelectorAll('.psl canvas').forEach(slingInit)}
   function full(){const u=ui(),inp=root.querySelector('#nmIn'),typing=inp&&document.activeElement===inp?{v:inp.value,s:inp.selectionStart}:null;
     let h=`<div class="nphT"><span>● ${dtEsc(myName())}${P.v.host?' · host':''}</span><span>${dtEsc(u.head||'')}</span></div>`;
     if(u.timer)h+=`<div class="dttime"><i class="dtfill"></i><b class="dtsec"></b></div>`;
     h+=u.blocks.map((b,i)=>`<div class="pb pb-${b.t}" data-b="${i}">${block(b,i)}</div>`).join('');
     root.innerHTML=`<div class="nph pph pk-${kind}${isTurn(u)?' myturn':''}">${h}</div>`;
-    root.querySelectorAll('[data-b]').forEach(el=>{el.dataset.h=el.innerHTML});
+    root.querySelectorAll('[data-b]').forEach(el=>{el.dataset.h=el.innerHTML});u.blocks.forEach((b,i)=>{if(b.t=='gs')gsMount(root.querySelector(`[data-b="${i}"]`),b)});
     const w=root.querySelector('.pcvw');if(w)w.appendChild(picture(u.blocks.find(b=>b.t=='canvas')));
     root.querySelectorAll('.psl canvas').forEach(slingInit);
     root.querySelectorAll('input[data-in]').forEach(x=>x.addEventListener('input',()=>{P.vals[x.dataset.in]=x.value;const l=x.dataset.max&&root.querySelector(`[data-rv="${x.dataset.in}"]`);if(l)l.textContent=rangeTxt(+x.value,+x.dataset.max)}));
     if(typing){const n=root.querySelector('#nmIn');if(n){n.value=typing.v;n.focus();try{n.setSelectionRange(typing.s,typing.s)}catch(e){}}}}
+  // a game show: the same screens as playing alone (src/games/shows/screens.js), with the clock kept by the TV
+  function gsMount(el,b){if(!el)return;el.dataset.gsroot='1';el._now=tvNow;gsBind(el,(a,x)=>{const c=ui().blocks.find(z=>z.t=='gs');send({type:'gs',a,x,pn:c&&c.v.pn})});gsPaint(el,b.v,b.m);if(b.m=='full')gsSound(b.v,'ph')}
   function block(b,i){const v=P.v;
     switch(b.t){
       case 'name':return `<div class="ncard"><label for="nmIn"><b>Your name${b.host?' · you’re the host':''}</b></label><div class="nname"><input id="nmIn" maxlength="16" value="${dtEsc(getName())}" autocomplete="off"><button data-a="rename">Save</button></div><button class="nkid${D.set.netKid?' on':''}" data-a="kid">${D.set.netKid?'🧒 Kid mode is on: more time, easier spelling':'🧒 I’m a kid'}</button></div>`;

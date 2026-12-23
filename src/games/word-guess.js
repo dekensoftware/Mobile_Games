@@ -67,16 +67,16 @@ function wgRender(){
     if(sv[bi]<0){
       if(over)h+=`<div class="wgR">${[...a].map(ch=>tile(ch,'ans')).join('')}</div>`;
       else{
-        const c=S.cur;h+=`<div class="wgR${wgShake?' bad':''}">${[0,1,2,3,4].map(i=>tile(c[i],c[i]?'in'+(i==c.length-1&&!wgBk?' pop':''):i==c.length?'cur'+(wgBk?' pop':''):'')).join('')}</div>`;
+        const c=wgAuto?wgAuto.s:S.cur;h+=`<div class="wgR${wgShake?' bad':''}">${[0,1,2,3,4].map(i=>tile(c[i],c[i]?'in'+(i==c.length-1&&!wgBk?' pop':''):i==c.length?'cur'+(wgBk?' pop':''):'')).join('')}</div>`;
         if(N==1)for(let r=G.length+1;r<max;r++)h+=`<div class="wgR">${tile()+tile()+tile()+tile()+tile()}</div>`;
       }
     }
-    return `<div class="wgB${sv[bi]>=0&&N>1?' ok':over&&sv[bi]<0&&N>1?' miss':''}" data-b="${bi}">${h}</div>`;
+    return `<div class="wgB${sv[bi]>=0&&N>1?' ok':over&&sv[bi]<0&&N>1?' miss':wgAuto&&wgAuto.b==bi?' auto':''}" data-b="${bi}">${h}</div>`;
   }).join('');
   wgAnim=-1;wgShake=false;
-  const q=$('wgq');if(q){q.hidden=over||S.cur.length<5;q.classList.toggle('l',D.set.wgSide=='l')}
+  const q=$('wgq');if(q){q.hidden=over||!!wgAuto||S.cur.length<5;q.classList.toggle('l',D.set.wgSide=='l')}
   const left=max-G.length;
-  $('wgmsg').textContent=over?'':N>1?`${left} guess${left==1?'':'es'} left`:'';
+  $('wgmsg').textContent=over?'':wgAuto?'All green! Playing it for you':N>1?`${left} guess${left==1?'':'es'} left`:'';
   wgKeys();
 }
 function wgKeys(){ // color the keyboard from what the guesses have shown
@@ -98,27 +98,40 @@ function wgKeys(){ // color the keyboard from what the guesses have shown
   });
 }
 let wgBk=false;
+/* once the guesses have turned every spot of a word green, there's nothing left to work out, so it types that word in and plays it for you.
+   Each word needs a guess of its own anyway, so this never costs one. wgAuto is what it's typing; your own letters wait in S.cur */
+let wgAuto=null,wgAutoT=0;
+const wgKnown=()=>{const sv=wgSolved();return S.ans.findIndex((a,i)=>sv[i]<0&&[0,1,2,3,4].every(k=>S.guesses.some(g=>g[k]==a[k])))};
+function wgAutoSoon(ms){
+  const t=++wgAutoT,st=S,live=()=>t==wgAutoT&&S===st&&!!st.ans&&!won&&!st.over;wgAuto=null;if(!live()||wgKnown()<0)return;
+  const step=()=>{if(!live()){if(t==wgAutoT)wgAuto=null;return}
+    if(document.hidden||[...document.querySelectorAll('.ov,.sheet,#pick,#today')].some(x=>!x.hidden))return setTimeout(step,400);
+    if(!wgAuto){const b=wgKnown();if(b<0)return;clearTimeout(wgSay.t);wgAuto={b,s:'',w:st.ans[b]};wgRender();const e=$('wgb').querySelector('.wgB.auto');if(e)e.scrollIntoView({block:'nearest',behavior:'smooth'});return setTimeout(step,500)}
+    if(wgAuto.s.length<5){wgAuto.s=wgAuto.w.slice(0,wgAuto.s.length+1);wgRender();return setTimeout(step,wgAuto.s.length<5?130:480)}
+    const w=wgAuto.w;wgAuto=null;wgSubmit(w)};
+  setTimeout(step,ms)}
 function wgKey(key){
   if(!S||!isWG()||!S.ans||won||S.over)return;
-  if(key=='enter')return wgSubmit();
+  if(key=='enter')return wgAuto?undefined:wgSubmit();
   if(key=='back'){if(S.cur){S.cur=S.cur.slice(0,-1);wgBk=true;wgRender()}return}
   if(key=='clear'){S.cur='';wgBk=true;wgRender();return}
   if(/^[a-z]$/.test(key)&&S.cur.length<5){S.cur+=key;wgBk=false;startTimer();wgRender()}
 }
 function wgSay(t){$('wgmsg').textContent=t;clearTimeout(wgSay.t);wgSay.t=setTimeout(()=>{if(isWG()&&S.ans&&!won)wgRender()},1500)}
-function wgSubmit(){
-  const g=S.cur;
+function wgSubmit(auto){
+  const g=auto||S.cur;
   if(g.length<5){wgShake=true;wgRender();return wgSay('Not enough letters')}
-  if(!WG5){wgSay('Checking…');return wLoad().then(()=>{wgLists();wgSubmit()})}
-  if(!WG5.has(g)&&!S.ans.includes(g)){wgShake=true;wgRender();wgSay('Not a valid word');setTimeout(()=>{if(S.cur==g){S.cur='';wgRender();$('wgmsg').textContent='Not a valid word'}},450);return}
+  if(!auto&&!WG5){wgSay('Checking…');return wLoad().then(()=>{wgLists();wgSubmit()})}
+  if(!auto&&!WG5.has(g)&&!S.ans.includes(g)){wgShake=true;wgRender();wgSay('Not a valid word');setTimeout(()=>{if(S.cur==g){S.cur='';wgRender();$('wgmsg').textContent='Not a valid word'}},450);return}
   if(S.guesses.includes(g)){wgShake=true;wgRender();return wgSay('Already guessed')}
-  S.guesses.push(g);S.cur='';wgAnim=S.guesses.length-1;moves=S.guesses.length;
+  S.guesses.push(g);if(!auto)S.cur='';wgAnim=S.guesses.length-1;moves=S.guesses.length;
   const sv=wgSolved(),all=sv.every(x=>x>=0),out=S.guesses.length>=WGN[S.mode].max;
   const hit=S.ans.length>1?S.ans.indexOf(g):-1,from=hit>=0&&document.querySelector(`#wgb .wgB[data-b="${hit}"] .wgR:last-child`);
   const r0=from&&from.getBoundingClientRect();
   if(all||out)return wgEnd(all);
   render();save();
   if(hit>=0)wgFound(hit,r0);
+  wgAutoSoon(hit>=0?1900:1150);
 }
 function wgFound(bi,r0){ // "Found one!" and the word glides from its board up to the found row
   clearTimeout(wgSay.t);const m=$('wgmsg');m.textContent='Found one!';m.classList.remove('found');void m.offsetWidth;m.classList.add('found');
@@ -172,6 +185,7 @@ addGame({
   render(){wgRender();},
   head(B){$('ttl').textContent='Word guess'+(S.num&&!S.daily?' #'+S.num:'');B('bHint',false);if(S.ans){const n=S.ans.length,sv=wgSolved().filter(x=>x>=0).length;$('stat').textContent=`${n>1?`${sv}/${n} found · `:''}Guess ${Math.min(S.guesses.length+(won?0:1),WGN[S.mode].max)}/${WGN[S.mode].max}`}else $('stat').textContent='';},
   kick(){if(S.pending)wgFill()},
+  resumed(){if(S.ans)wgAutoSoon(700)},
   begun(x){return !x.over&&(x.guesses||[]).length>0;},
   canGiveUp(){return !!S.ans&&!S.over;},
   giveScore(){return wgScore();},
@@ -191,5 +205,5 @@ addGame({
   dailyName(){return 'Word guess';},
   help:m=>({t:'Word guess',goal:WGN[m].n==1?'Guess the hidden five-letter word in 6 tries.':`Guess all ${WGN[m].n} hidden five-letter words in ${WGN[m].max} tries. Each guess is played on every board at once.`,
  rules:['Each guess must be a real five-letter word.','Green: right letter in the right spot. Gold: in the word, but in a different spot. Dark: not in the word.','A repeated letter is only colored as many times as it appears in the answer.'],
- ui:['Type with the keyboard and tap Enter. Once five letters are in, big Submit and Clear buttons appear; Settings picks which side they’re on.',WGN[m].n==1?'Keys take the best color each letter has shown.':WGN[m].n==4?'Each key is split in four corners, one per board still open, in the same layout as the boards.':'Cream keys are letters you’ve tried that are still in an unsolved word. Dark keys can’t help anymore.',WGN[m].n>1?'A solved word folds into the row at the top, in the order you found it, with the guess number that got it.':'','Your results by number of guesses are kept in Settings → Games finished.'].filter(Boolean)})
+ ui:['When your guesses have turned every spot of a word green, it’s played for you. It never costs you a guess you didn’t need.','Type with the keyboard and tap Enter. Once five letters are in, big Submit and Clear buttons appear; Settings picks which side they’re on.',WGN[m].n==1?'Keys take the best color each letter has shown.':WGN[m].n==4?'Each key is split in four corners, one per board still open, in the same layout as the boards.':'Cream keys are letters you’ve tried that are still in an unsolved word. Dark keys can’t help anymore.',WGN[m].n>1?'A solved word folds into the row at the top, in the order you found it, with the guess number that got it.':'','Your results by number of guesses are kept in Settings → Games finished.'].filter(Boolean)})
 });

@@ -1,6 +1,6 @@
 /* ---------- Get Off My Lawn: the rules, with no drawing in here (tests/lawn.js plays it without a screen).
-   The yard is 5 lanes across and 8 squares deep. Pests come in at the top (y=0) and walk down to the porch (y=8). Time is in seconds, health in squirts of the sprinkler. ---------- */
-const LW_L=5,LW_R=8;
+   The yard is 6 lanes across and 8 squares deep. Pests come in at the top (y=0) and walk down to the porch (y=8). Time is in seconds, health in squirts of the sprinkler. ---------- */
+const LW_L=6,LW_R=8;
 /* what Grandpa can put out. cost in cents, re: seconds before you can put out another, hp, ev: seconds between turns */
 const LW_DEF={
   lemon:{n:'Lemonade stand',cost:50,re:5,hp:6,ev:11.5,w:'Makes a quarter every so often. It’s mostly water.'},
@@ -32,38 +32,39 @@ const LW_FOE={
   hoa:{n:'Lady from the HOA',hp:34,sp:.165,bite:2,c:5,w:'Writes citations. Anything she cites shuts down until it’s sorted out.'},
   boss:{n:'The HOA President',hp:430,sp:.043,bite:40,c:0,w:'Has a golf cart, a clipboard, and a problem with your gnomes.'}};
 const LW_YARD=['spring','summer','fall','night','winter'],LW_YN={spring:'Spring',summer:'Summer',fall:'Fall',night:'Halloween night',winter:'Winter'};
-/* n: name, f: who's in it, w: waves, b: the budget of the first wave, g: how much each wave adds, big: which waves are crowds, cash: money to start, get: what you win, say: Grandpa's word on it */
+/* the name and what Grandpa says are two different hints about who's coming; neither should give it away.
+   n: name, f: who's in it, w: waves, b: the budget of the first wave, g: how much each wave adds, big: which waves are crowds, cash: money to start, get: what you win, say: what Grandpa says first */
 const LW_LV=[
-  {n:'Just squirrels',f:['squir'],w:5,b:1,g:.55,big:[5],cash:100,get:'gnome',say:'Forty years I’ve had this lawn. Forty years, and not one weed.'},
-  {n:'Hard hats',f:['squir','hat'],w:6,b:1.2,g:.7,big:[6],cash:75,get:'rake',say:'That’s my good flowerpot.'},
-  {n:'Honk',f:['squir','hat','goose'],w:7,b:1.5,g:.8,big:[4,7],cash:75,get:'cooler',say:'They don’t migrate anymore. They just move in.'},
-  {n:'Trash night',f:['squir','hat','goose','coon'],w:8,b:1.6,g:.9,big:[5,8],cash:75,get:'cake',say:'I bungee-corded that lid. TWICE.'},
-  {n:'Personal best',f:['squir','hat','jog','coon'],w:8,b:1.8,g:1,big:[4,8],cash:75,get:'blower',say:'In my day, if a man was running, something was chasing him.'},
-  {n:'Have you got a minute?',f:['squir','hat','jog','sales'],w:8,b:2,g:1.05,big:[5,8],cash:75,get:'flam',say:'No. I don’t have a minute. I’ve got a hose.'},
-  {n:'Read the sign',f:['squir','hat','goose','skate','sales'],w:9,b:2,g:1.1,big:[5,9],cash:75,get:'radio',say:'There’s a sign. I made the sign.'},
-  {n:'The truck',f:['squir','hat','coon','skate','jog'],end:['truck'],w:9,b:2.2,g:1.15,big:[5,9],cash:75,get:'',say:'If I hear that song one more time…'},
-  {n:'Who dug this?',f:['squir','hat','mole','coon'],w:9,b:2,g:1.1,big:[5,9],cash:75,get:'dog',say:'I just seeded that!'},
-  {n:'It went over the fence',f:['squir','hat','kid','mole','goose'],w:9,b:2.2,g:1.1,big:[5,9],cash:75,get:'',say:'Finders keepers. I’ve got eleven of those balls.'},
-  {n:'Leaf season',f:['hat','goose','coon','kid','skate','sales'],w:10,b:2.5,g:1.3,big:[5,10],cash:75,get:'',say:'I raked that pile on purpose. Nobody touch the pile.'},
-  {n:'Tailgate party',f:['hat','coon','jog','kid','mole','sales'],end:['truck'],w:10,b:2.6,g:1.35,big:[5,10],cash:75,get:'zap',say:'Who’s parking on the GRASS?'},
-  {n:'Trick or treat',f:['squir','hat','goose','drone','kid'],w:10,b:1.8,g:1.15,big:[5,10],cash:200,get:'',say:'I’m giving out pencils this year.'},
-  {n:'Violation',f:['hat','drone','coon','hoa','skate'],w:10,b:1.8,g:1.1,big:[5,10],cash:200,get:'tater',say:'My grass is a QUARTER INCH too tall? Come here and say that.'},
-  {n:'Egg weather',f:['hat','goose','jog','skate','kid','hoa'],w:10,b:1.8,g:1.1,big:[5,10],cash:225,get:'',say:'I know every one of your grandmothers.'},
-  {n:'Midnight snack',f:['hat','coon','mole','drone','sales','hoa'],end:['truck','truck'],w:10,b:1.9,g:1.15,big:[5,10],cash:225,get:'wash',say:'Who sells ice cream at midnight? In OCTOBER?'},
+  {n:'Empty bird feeder',f:['squir'],w:5,b:1,g:.55,big:[5],cash:100,get:'gnome',say:'I filled that this morning. THIS MORNING.'},
+  {n:'Hard hats',f:['squir','hat'],w:6,b:1.2,g:.7,big:[6],cash:75,get:'rake',say:'Where is my good flowerpot?'},
+  {n:'Flying south',f:['squir','hat','goose'],w:7,b:1.5,g:.8,big:[4,7],cash:75,get:'cooler',say:'What’s all that damn honking?'},
+  {n:'Trash night',f:['squir','hat','goose','coon'],w:8,b:1.6,g:.9,big:[5,8],cash:75,get:'cake',say:'Something knocked my cans over again.'},
+  {n:'Personal best',f:['squir','hat','jog','coon'],w:8,b:1.8,g:1,big:[4,8],cash:75,get:'blower',say:'Who’s that breathing so hard?'},
+  {n:'Have you got a minute?',f:['squir','hat','jog','sales'],w:8,b:2,g:1.05,big:[5,8],cash:75,get:'flam',say:'Nobody answer the door.'},
+  {n:'Read the sign',f:['squir','hat','goose','skate','sales'],w:9,b:2,g:1.1,big:[5,9],cash:75,get:'radio',say:'What’s that rumbling on the sidewalk?'},
+  {n:'Brain freeze',f:['squir','hat','coon','skate','jog'],end:['truck'],w:9,b:2.2,g:1.15,big:[5,9],cash:75,get:'',say:'If I hear that song one more time…'},
+  {n:'Lumpy lawn',f:['squir','hat','mole','coon'],w:9,b:2,g:1.1,big:[5,9],cash:75,get:'dog',say:'That hill wasn’t there yesterday.'},
+  {n:'Over the fence',f:['squir','hat','kid','mole','goose'],w:9,b:2.2,g:1.1,big:[5,9],cash:75,get:'',say:'That’s the third window this month.'},
+  {n:'Leaf season',f:['hat','goose','coon','kid','skate','sales'],w:10,b:2.3,g:1.2,big:[5,10],cash:75,get:'',say:'Did that pile just sneeze?'},
+  {n:'Tailgate party',f:['hat','coon','jog','kid','mole','sales'],end:['truck'],w:10,b:2.4,g:1.22,big:[5,10],cash:75,get:'zap',say:'Who’s parking on the GRASS?'},
+  {n:'Free shipping',f:['squir','hat','goose','drone','kid'],w:10,b:1.8,g:1.15,big:[5,10],cash:200,get:'',say:'What’s that buzzing? It’s October.'},
+  {n:'Strongly worded letter',f:['hat','drone','coon','hoa','skate'],w:10,b:1.8,g:1.1,big:[5,10],cash:200,get:'tater',say:'Who’s out there with a ruler?'},
+  {n:'Egg weather',f:['hat','goose','jog','skate','kid','hoa'],w:10,b:1.8,g:1.1,big:[5,10],cash:225,get:'',say:'I’m giving out pencils this year. They won’t like it.'},
+  {n:'Midnight snack',f:['hat','coon','mole','drone','sales','hoa'],end:['truck','truck'],w:10,b:1.9,g:1.15,big:[5,10],cash:225,get:'wash',say:'I hear that song in my sleep. Wait. I’m not asleep.'},
   {n:'Black ice',f:['hat','jog','skate','goose','coon'],w:11,b:2.1,g:1.2,big:[5,11],cash:150,get:'',say:'I didn’t salt it. I wanted to watch.'},
-  {n:'Package thieves',f:['hat','drone','coon','sales','mole','kid'],w:11,b:2.4,g:1.3,big:[4,8,11],cash:100,get:'',say:'That’s eleven boxes this week. I ordered SOCKS.'},
-  {n:'Carolers',f:['hat','goose','skate','coon','hoa','kid','jog'],end:['truck'],w:11,b:2.4,g:1.25,big:[4,8,11],cash:150,get:'',say:'It’s the same three songs.'},
-  {n:'The annual meeting',f:['hat','coon','drone','hoa','goose','mole','skate'],boss:1,w:10,b:2.4,g:1.2,big:[5,10],cash:175,get:'',say:'All in favor of getting off my lawn, say HONK.'}];
+  {n:'Porch pirates',f:['hat','drone','coon','sales','mole','kid'],w:11,b:2.4,g:1.3,big:[4,8,11],cash:100,get:'',say:'I ordered those socks three weeks ago.'},
+  {n:'Not-so-silent night',f:['hat','goose','skate','coon','hoa','kid','jog'],end:['truck'],w:11,b:2.4,g:1.25,big:[4,8,11],cash:150,get:'',say:'It’s the same three songs. Every year.'},
+  {n:'The annual meeting',f:['hat','coon','drone','hoa','goose','mole','skate'],boss:1,w:10,b:2.4,g:1.2,big:[5,10],cash:175,get:'',say:'They sent a letter. Now they’re sending somebody.'}];
 const LW_KEYS=Object.keys(LW_DEF),lwGot=top=>['lemon','sprink',...LW_LV.slice(0,top).map(x=>x.get).filter(Boolean)]; // what you own after finishing that many levels
 const lwSlots=top=>top<9?6:7,lwYard=lv=>LW_YARD[(lv-1)/4|0],lwNew=lv=>lv==1?'squir':lv>LW_LV.length?'':Object.keys(LW_FOE).find(k=>[...LW_LV[lv-1].f,...(LW_LV[lv-1].end||[])].includes(k)&&!LW_LV.slice(0,lv-1).some(x=>x.f.includes(k)||(x.end||[]).includes(k)))||'';
 function lwR(G){let t=G.rs=G.rs+0x6D2B79F5|0;t=Math.imul(t^t>>>15,1|t);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
 /* lv 0 is the endless yard */
 function lwStart(lv,deck,seed){
-  const q=lv?LW_LV[lv-1]:null,G={lv,rs:seed|0,t:0,cash:q?q.cash:125,deck:deck.slice(),D:[],F:[],P:[],C:[],cd:{},wave:0,waves:q?q.w:0,next:lv==1?24:20,q:[],yell:[1,1,1,1,1],id:1,coin:5,yard:q?lwYard(lv):LW_YARD[0],pool:[],pile:[],ice:[],put:0,gone:0,over:'',ev:[]};
+  const q=lv?LW_LV[lv-1]:null,G={lv,rs:seed|0,t:0,cash:q?q.cash:125,deck:deck.slice(),D:[],F:[],P:[],C:[],cd:{},wave:0,waves:q?q.w:0,next:lv==1?24:20,q:[],yell:Array(LW_L).fill(1),id:1,coin:5,yard:q?lwYard(lv):LW_YARD[0],pool:[],pile:[],ice:[],put:0,gone:0,over:'',ev:[]};
   lwGround(G);return G}
 function lwGround(G){ // what makes each season's yard different
   const pick=(n,lo,hi)=>{const a=[];while(a.length<n){const s=[Math.floor(lwR(G)*LW_L),lo+Math.floor(lwR(G)*(hi-lo+1))];if(!a.some(x=>x[0]==s[0]&&Math.abs(x[1]-s[1])<2))a.push(s)}return a};
-  G.pool=G.yard=='summer'?pick(2,2,5):[];G.pile=G.yard=='fall'?pick(4,1,4):[];G.ice=G.yard=='winter'?[Math.floor(lwR(G)*2),3+Math.floor(lwR(G)*2)]:[]}
+  G.pool=G.yard=='summer'?pick(2,2,5):[];G.pile=G.yard=='fall'?pick(4,1,4):[];G.ice=G.yard=='winter'?[Math.floor(lwR(G)*3),3+Math.floor(lwR(G)*3)]:[]}
 const lwAt=(G,l,r)=>G.D.find(d=>d.l==l&&d.r==r),lwWet=(G,l,r)=>G.pool.some(p=>p[0]==l&&p[1]==r);
 function lwCan(G,k,l,r){return !G.over&&G.deck.includes(k)&&G.cash>=LW_DEF[k].cost&&!(G.cd[k]>0)&&l>=0&&l<LW_L&&r>=0&&r<LW_R&&!lwAt(G,l,r)&&!lwWet(G,l,r)}
 function lwPut(G,k,l,r){if(!lwCan(G,k,l,r))return false;const q=LW_DEF[k];G.cash-=q.cost;G.cd[k]=q.re;G.put++;const p=G.pile.findIndex(x=>x[0]==l&&x[1]==r);if(p>=0)G.pile.splice(p,1);
@@ -79,20 +80,20 @@ function lwWave(G){ // spend a wave's budget on who's allowed, never too many bi
     // the newest pest shows up more, and early waves lean on the small ones
     const k=can[Math.floor(Math.pow(lwR(G),q&&lwNew(G.lv)&&can.includes(lwNew(G.lv))?1:.85)*can.length)];out.push(k);b-=LW_FOE[k].c;if(out.length>40)break}
   const nw=q&&lwNew(G.lv);if(nw&&w==2&&LW_FOE[nw].c<9&&!out.includes(nw))out[0]=nw;if(q&&w==q.w)out.push(...(q.end||[]),...(q.boss?['boss']:[]));
-  const lanes=shuffle5(G);let n=0;out.forEach((k,i)=>{G.q.push([G.t+(big?2.6:0)+n,k,k=='boss'?2:lanes[(i+Math.floor(i/5))%5]]);n+=(big?.45:.8)+lwR(G)*(big?.8:1.6)});
+  const lanes=lwLanes(G);let n=0;out.forEach((k,i)=>{G.q.push([G.t+(big?2.6:0)+n,k,k=='boss'?2+Math.floor(lwR(G)*2):lanes[(i+Math.floor(i/LW_L))%LW_L]]);n+=(big?.45:.8)+lwR(G)*(big?.8:1.6)});
   if(big)G.ev.push(['big',w==G.waves]);else G.ev.push(['wave',w]);if(big&&G.pile.length)G.pile.slice().forEach(p=>{if(lwR(G)<.75)G.q.push([G.t+3+lwR(G)*4,'squir',p[0],p[1]+.2])});
   G.next=lwEndless(G)&&w%5==0?28:24;
   if(!G.lv&&w%10==0){G.turn=1}}
 const lwEndless=G=>!G.lv;
-function shuffle5(G){const a=[0,1,2,3,4];for(let i=4;i>0;i--){const j=Math.floor(lwR(G)*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function lwLanes(G){const a=[...Array(LW_L).keys()];for(let i=LW_L-1;i>0;i--){const j=Math.floor(lwR(G)*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function lwHit(G,f,n,how){if(f.out)return;f.hp-=n;f.hurt=.15;if(f.hp<=0){f.out=1;G.gone++;G.ev.push(['flee',f.k,f.l,f.y,how||'',f.id]);
-  if(f.k=='truck')['kid','jog','squir'].forEach((k,i)=>lwFoe(G,k,Math.max(0,Math.min(4,f.l+i-1)),Math.max(.2,f.y-.3)))}}
+  if(f.k=='truck')['kid','jog','squir'].forEach((k,i)=>lwFoe(G,k,Math.max(0,Math.min(LW_L-1,f.l+i-1)),Math.max(.2,f.y-.3)))}}
 const lwSeen=f=>!f.out&&f.st!='under'&&f.y>-.35,lwUp=(G,d)=>G.F.filter(f=>f.l==d.l&&lwSeen(f)&&f.y<d.r+.75); // who's up the lane from here
 const lwFirst=a=>a.reduce((x,y)=>!x||y.y>x.y?y:x,null);
 function lwStep(G,dt){if(G.over)return;G.t+=dt;
   for(const k in G.cd)if(G.cd[k]>0)G.cd[k]=Math.max(0,G.cd[k]-dt);
   // quarters turn up in the grass, except at night
-  if(G.yard!='night'){G.coin-=dt;if(G.coin<=0){G.coin=5.5+lwR(G)*2.5;G.C.push({id:G.id++,x:.3+lwR(G)*4.4,y:1+lwR(G)*5.5,v:25,t:0})}}
+  if(G.yard!='night'){G.coin-=dt;if(G.coin<=0){G.coin=5.5+lwR(G)*2.5;G.C.push({id:G.id++,x:.3+lwR(G)*(LW_L-.6),y:1+lwR(G)*5.5,v:25,t:0})}}
   for(let i=G.C.length;i--;){const c=G.C[i];c.t+=dt;if(c.t>13)G.C.splice(i,1)}
   // waves: the next one comes early once the yard is clear
   const last=G.lv&&G.wave>=G.waves;if(!last){G.next-=dt;if(!G.F.length&&!G.q.length&&G.wave&&G.next>6)G.next=6;if(G.next<=0)lwWave(G)}
@@ -126,7 +127,7 @@ function lwWalk(G,f,dt){const q=LW_FOE[f.k];f.t+=dt;if(f.hurt)f.hurt=Math.max(0,
   if(f.k=='mole'&&f.st=='under'){f.y+=sp*dt;if(f.y>=5.2){f.st='';f.daze=2.2;f.busy=1;G.ev.push(['dig',f.l,f.y])}return}
   if(f.daze>0){f.daze-=dt;f.busy=1;return}
   if(f.k=='hoa'||f.k=='boss'){f.cd=(f.cd==null?3.5:f.cd)-dt;if(f.cd<=0&&f.y>.2){f.cd=f.k=='boss'?5:7;const c=G.D.filter(d=>d.r+.5>f.y&&!(d.off>0)&&!['cake','rake'].includes(d.k)&&(f.k=='boss'||Math.abs(d.l-f.l)<=1));if(c.length){const d=c[Math.floor(lwR(G)*c.length)];d.off=f.k=='boss'?6:7;f.cite=1.2;G.ev.push(['cite',f.l,f.y,d.l,d.r])}}if(f.cite>0)f.cite-=dt}
-  if(f.k=='boss'){f.sum=(f.sum==null?9:f.sum)-dt;if(f.sum<=0){f.sum=11;const l=Math.floor(lwR(G)*5),k=['hat','goose','skate','jog','hoa'][Math.floor(lwR(G)*5)];lwFoe(G,k,l);G.ev.push(['boss',f.l,f.y])}}
+  if(f.k=='boss'){f.sum=(f.sum==null?9:f.sum)-dt;if(f.sum<=0){f.sum=11;const l=Math.floor(lwR(G)*LW_L),k=['hat','goose','skate','jog','hoa'][Math.floor(lwR(G)*5)];lwFoe(G,k,l);G.ev.push(['boss',f.l,f.y])}}
   if(f.st!='air'){const d=G.D.filter(d=>d.l==f.l&&!(d.k=='rake'&&d.set)&&d.k!='cake'&&d.r+.5>f.y-.2&&d.r+.5<f.y+.68).sort((a,b)=>a.r-b.r)[0];
     if(d){if(f.k=='goose'&&!f.hopd){f.st='hop';f.to=d.r+1.35;G.ev.push(['honk',f.l,f.y]);return}
       f.busy=1;if(f.k=='skate'&&!f.fell){f.fell=1;lwBite(G,d,5,'skate');G.ev.push(['crash',f.l,f.y]);return}
@@ -140,7 +141,7 @@ function lwWalk(G,f,dt){const q=LW_FOE[f.k];f.t+=dt;if(f.hurt)f.hurt=Math.max(0,
 const lwStars=G=>Math.max(1,3-G.yell.filter(x=>!x).length);
 /* a decent player: used by the tests to check that every level can be won and isn't a walkover */
 function lwBot(G,care=1){for(const c of G.C.slice())if(c.t>1.4*care+.3)lwTake(G,c.id);if(G.t-(G.bt||-9)<.7*care)return;G.bt=G.t;
-  const has=k=>G.deck.includes(k),n=k=>G.D.filter(d=>d.k==k).length,ok=(k,l,r)=>lwCan(G,k,l,r)&&lwPut(G,k,l,r),lanes=[0,1,2,3,4],foe=l=>G.F.filter(f=>f.l==l&&f.y>-.5),
+  const has=k=>G.deck.includes(k),n=k=>G.D.filter(d=>d.k==k).length,ok=(k,l,r)=>lwCan(G,k,l,r)&&lwPut(G,k,l,r),lanes=[...Array(LW_L).keys()],foe=l=>G.F.filter(f=>f.l==l&&f.y>-.5),
     pow=l=>G.D.filter(d=>d.l==l).reduce((a,d)=>a+({sprink:1,cooler:1.4,tater:1.6,wash:1.4,flam:1.5,zap:1.2}[d.k]||0),0)+[l-1,l+1].reduce((a,x)=>a+G.D.filter(d=>d.l==x&&d.k=='zap').length*.5,0),
     thr=l=>foe(l).reduce((a,f)=>a+f.hp/10*(.5+Math.max(0,f.y)/5),0),need=l=>thr(l)-pow(l)*1.3;
   const free=(l,rs)=>rs.find(r=>!lwAt(G,l,r)&&!lwWet(G,l,r));
@@ -148,7 +149,7 @@ function lwBot(G,care=1){for(const c of G.C.slice())if(c.t>1.4*care+.3)lwTake(G,
   for(const l of lanes){const f=lwFirst(foe(l).filter(f=>f.st!='under'));if(!f)continue;const r=Math.min(7,Math.max(0,Math.floor(f.y+.6)));if(f.y>4.2&&need(l)>.3){if(has('cake')&&need(l)>2.2&&ok('cake',l,r))return;if(has('dog')&&f.st!='air'&&f.y<6.5&&ok('dog',l,Math.min(7,r+1)))return}}
   for(const l of lanes)for(const f of foe(l))if(has('rake')&&f.st!='air'&&f.y<4.6&&need(l)>0){const r=Math.floor(f.y+LW_FOE[f.k].sp*4+.7);if(r<7&&ok('rake',l,r))return}
   for(const l of lanes)for(const f of foe(l))if(has('rake')&&f.st=='under'&&f.y<3.6){const r=free(l,[5,4,6]);if(r!=null&&!G.D.some(d=>d.l==l&&d.k=='rake')&&ok('rake',l,r))return}
-  const lem=n('lemon'),want=G.lv==1?4:G.yard=='night'?8:7,shoot=G.D.length-lem;
+  const lem=n('lemon'),want=G.lv==1?4:G.yard=='night'?9:8,shoot=G.D.length-lem;
   const worst=lanes.slice().sort((a,b)=>need(b)-need(a))[0];
   if(lem<want&&(need(worst)<.6||lem<2)&&lem<=shoot+2){const spots=[7,6].flatMap(r=>lanes.map(l=>[l,r])).filter(([l,r])=>!lwAt(G,l,r)&&!lwWet(G,l,r));if(spots.length&&ok('lemon',...spots[0]))return;if(!lem)return}
   const guns=['wash','tater','cooler','sprink'].filter(has),l=need(worst)>-.5?worst:lanes.slice().sort((a,b)=>pow(a)-pow(b))[0];

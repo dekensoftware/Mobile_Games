@@ -50,6 +50,8 @@ Needs Node and [Playwright](https://playwright.dev).
 
 **Get Off My Lawn** keeps its rules in `src/games/lawn/rules.js`: `LW_DEF` is what you can put out, `LW_FOE` is who comes, and `LW_LV` is the 20 levels. `art.js` has the drawings and `view.js` the screens and the jokes. After changing a number, `node tests/lawn.js x 40` shows how often a decent player wins each level.
 
+**The game shows** (`src/games/shows`): the questions, puzzles and lists are the `-data.js` files, one to a line. `rules.js` has all four games with no screens in it, `screens.js` draws them three ways (a whole show on a phone, a buzzer phone, the TV), `solo.js` is playing alone, and `src/party/shows.js` is Game Night. The Everybody Says points are guesses. Every Off the Charts list comes from the records it names, except the ones marked “According to Claude”, which are the longer Everybody Says questions. `tests/shows.js` plays the rules and checks the data, and `tests/showsnet.js` plays whole games on phones and a TV
+
 **Hamster Roundup and Pipe Panic** (`src/games/arcade`) share `kit.js`: the clock, canvas, sounds and the boxes between levels. Their rules are in files of their own so `tests/arcade.js` can play them without a screen.
 
 **Game Night:** write `src/party/my-game.js`, end it with `addPartyGame({...})` (described at the top of `src/net/kit.js`), and add it to `ORDER`. `src/party/great-minds.js` is a short example. For a card game that already exists as a single-player game, `src/party/rummy.js` shows how little is needed.
