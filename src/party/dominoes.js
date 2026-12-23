@@ -49,7 +49,7 @@ function NetTV(root,tr,carry){
       g.log=`${nm(g.lead)} drew highest and plays first`;
       later(()=>{if(T.g==g&&g.phase=='draw'){g.phase='play';g.turn=g.lead;g.must=null;g.spread=null;g.log='';push();kick()}},4500)}
     push()}
-  function pop(text,team){const e=document.createElement('div');e.className='npop';e.style.top=(150+56*popL.children.length)+'px';e.innerHTML=`<b style="color:${team<0?'#fff':NCOL[team]}">${text}</b>`;popL.appendChild(e);setTimeout(()=>e.remove(),2300)}
+  function pop(text,team){const e=document.createElement('div');e.className='npop';e.style.top=(150+56*popL.children.length)+'px';e.innerHTML=`<b style="color:${team<0?'#fff':NCOL[team]}">${text}</b>`;popL.appendChild(e);netTap(['pop',e.outerHTML,2300]);setTimeout(()=>e.remove(),2300)}
   function place(p,id,dir){
     const g=T.g;const h=g.hands[p];h.splice(h.indexOf(id),1);dAddS(g,id,dir);g.seq.push(id);
     g.must=null;g.passes=0;g.lastId=id;g.lastP=p;if(g.pass)g.pass[p]=false;
@@ -147,7 +147,7 @@ function NetTV(root,tr,carry){
         <div class="nwr"><span>Waiting room</span><b>${wr.length?wr.join(', '):'nobody yet'}</b></div></div><div class="nlobR">`+
         [2,1,3,0].map(p=>{const s=T.seats[p];return `<div class="nls s${p}${s?'':' open'}"><b>${s?nm(p):'Open seat'}</b><span>${NSEAT[p]}${s&&T.host==s.id?' · host':''}${s?'':' · computer if empty'}</span></div>`}).join('')+
         `<div class="nlt">Partners sit across</div></div></div><p class="nlobF">The host (first to join) presses <b>Start</b> on their phone.</p>`;
-      if(h!=T.last){T.last=h;inn.innerHTML=h}return;
+      T.paint(h);return;
     }
     h+=`<div class="nsc t1"><div class="nsh"><i style="background:${NCOL[1]}"></i>${NTEAM[1]} <b style="color:${NCOL[1]}">${g.scores[1]}</b><em>${'★'.repeat(T.match.wins[1])}</em></div><div class="nxs">${nXs(Math.min(g.scores[1],g.target),NCOL[1])}</div></div>`;
     h+=`<div class="nsc t0"><div class="nsh"><i style="background:${NCOL[0]}"></i>${NTEAM[0]} <b style="color:${NCOL[0]}">${g.scores[0]}</b><em>${'★'.repeat(T.match.wins[0])}</em></div><div class="nxs">${nXs(Math.min(g.scores[0],g.target),NCOL[0])}</div></div>`;
@@ -167,7 +167,7 @@ function NetTV(root,tr,carry){
       h+=`<div class="nover"><h2>${g.phase=='match'?NTEAM[g.gw]+' win the set!':g.phase=='game'?NTEAM[g.gw]+' win game '+T.match.game:NTEAM[l.tw]+' win the round'}</h2>
         <p>${l.why=='domino'?nm(l.w)+' played the last tile.':l.why=='blocked'?nm(l.w)+' blocked the board.':NTEAM[l.tw]+' reached '+g.target+'.'}${l.pts?` ${NTEAM[l.tw]} score ${l.pts} for the other side’s pips.`:''}</p>
         <p>${NTEAM[0]} ${g.scores[0]} · ${NTEAM[1]} ${g.scores[1]}</p><p class="nsmall">Anyone can tap ${g.phase=='match'?'New set':'Next'} on their phone.</p></div>`}
-    if(h!=T.last){T.last=h;inn.innerHTML=h}
+    T.paint(h);
   }
   // saving and picking the table back up after the TV reloads
   T.snap=()=>({seats:T.seats,match:T.match,phase:T.phase,g:T.g});

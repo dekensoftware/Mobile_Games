@@ -35,6 +35,8 @@ Needs Node and [Playwright](https://playwright.dev).
 * **lawn** has a computer player try every level of Get Off My Lawn many times.
 * **tables** plays every Game Night game with random people, watching for crashes, stuck games, lost pennies and cards shown to the wrong person.
 * **online** joins two phones by code over a stand-in for Firebase.
+* **family** plays Who Said It?, Two Truths and a Lie, and Who's in the Photo? with 16 people and two TVs, and checks that no photo is left anywhere.
+* **door** is the TV's welcome box, and **houses** plays every game on two TVs in two houses and compares the pictures.
 * **web** checks that the web copy works offline and that an update downloads only what changed.
 * `node tests/compare.js old.html new.html` compares two builds screen by screen. Use it after restructuring.
 
@@ -49,6 +51,10 @@ Needs Node and [Playwright](https://playwright.dev).
 `node tests/deep.js page.html 20` plays every single-player game for 20 seconds each at high speed, looking for lost cards, bad scores, freezes, and saves that come back different. When a game ends with an animation, use `celebrate(...)` or `endLater(...)` (in `src/core/flow.js`) for the result, never a bare `setTimeout`, or it can land on whatever game is opened next.
 
 **Get Off My Lawn** keeps its rules in `src/games/lawn/rules.js`: `LW_DEF` is what you can put out, `LW_FOE` is who comes, and `LW_LV` is the 20 levels. `art.js` has the drawings and `view.js` the screens and the jokes. After changing a number, `node tests/lawn.js x 40` shows how often a decent player wins each level.
+
+**Games about the people in the room** (`src/party/family.js`): the questions and the cards with players' names on them are in `family-data.js`, where `{A}` and `{B}` turn into names. Classroom mode is at the end of that file: its questions and cards, the games it leaves out, and the word list. Photos stay on their owner's phone until their turn, and anything sent with `tmp:1` is taken out of the database after 25 seconds even if nobody picked it up.
+
+**House to house** (`src/net/houses.js`): a second TV, in another house, shows the first TV's table. The first TV sends the page, its layers, the clock and any drawing as parts, and only what changed. A new TV game gets this for free if it draws with `T.paint` and `T.layer`; anything else that happens on the screen needs a `netTap([...])`, or a `T.mx` for a drawing board (see Live Sketch).
 
 **The game shows** (`src/games/shows`): the questions, puzzles and lists are the `-data.js` files, one to a line. `rules.js` has all four games with no screens in it, `screens.js` draws them three ways (a whole show on a phone, a buzzer phone, the TV), `solo.js` is playing alone, and `src/party/shows.js` is Game Night. The Everybody Says points are guesses. Every Off the Charts list comes from the records it names, except the ones marked “According to Claude”, which are the longer Everybody Says questions. `tests/shows.js` plays the rules and checks the data, and `tests/showsnet.js` plays whole games on phones and a TV
 

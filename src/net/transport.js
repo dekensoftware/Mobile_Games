@@ -35,6 +35,7 @@ function netFB(o={}){
     if(F.increment&&/^[a-z]{2,12}$/.test(o.g)){const u=F.update(F.ref(F.db,'totals/'+o.g),{games:F.increment(1),people:F.increment(o.n)});if(u&&u.catch)u.catch(e=>console.warn('totals',e))}},send(m){if(me.F)put(m);else me.q.push(m)},close(){me.dead=true;me.off.forEach(f=>{try{f()}catch(e){}});me.off=[]}};
   const put=m=>{const F=me.F;let j;try{j=JSON.stringify(m)}catch(e){return}const v={j};
     const w=tv?(m.type=='tv'?F.set(F.ref(F.db,base+'tv'),v):m.to?F.push(F.ref(F.db,base+'in/'+key(m.to)),v):null):F.push(F.ref(F.db,base+'in/'+key(m.to||'tv')),v);
+    if(m.tmp&&w){const rm=()=>{try{const x=F.remove(w);x&&x.catch&&x.catch(()=>{})}catch(e){}};setTimeout(rm,25000);try{const x=F.onDisconnect(w).remove();x&&x.catch&&x.catch(()=>{})}catch(e){}} // a picture: whoever gets it deletes it at once, and if nobody does, it goes in 25 seconds or when this screen closes
     if(w&&w.catch)w.catch(e=>netFBErr(e))};
   const deliver=v=>{if(!v||typeof v.j!='string'||!me.on)return;let m;try{m=JSON.parse(v.j)}catch(e){return}try{me.on(m)}catch(e){console.error(e)}};
   netFBLoad().then(F=>{if(me.dead)return;me.F=F;const inb=F.ref(F.db,base+'in/'+key(id));

@@ -36,6 +36,13 @@ function dtShifts(n){ // who handles each step of a chain: step k of chain c goe
   return best[Math.floor(Math.random()*best.length)]}
 function netRoom(){const c='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<4;i++)s+=c[Math.floor(Math.random()*c.length)];return s}
 
+/* the reveal: a drawing starts as big as the screen is tall, holds, then shrinks into its place in the chain */
+function dtZoom(T,n){const card=T.inn.querySelectorAll('.dtc')[n],im=card&&card.querySelector('img,.dtnone');if(!im||!card.classList.contains('dtd'))return;
+  const zoom=()=>{if(!im.isConnected)return;try{im.getAnimations().forEach(a=>a.cancel())}catch(e){}
+    const sr=T.stage.getBoundingClientRect(),k=sr.height/720||1,r=im.getBoundingClientRect();if(r.width<4)return;const x=(r.left-sr.left)/k,y=(r.top-sr.top)/k,w=r.width/k||1,S_=680/w,big=`translate(${640-340-x}px,${20-y}px) scale(${S_})`;
+    im.style.transformOrigin='0 0';im.style.position='relative';im.style.zIndex=50;
+    try{im.animate([{transform:big,boxShadow:'0 0 0 2000px rgba(20,10,40,.75)'},{transform:big,boxShadow:'0 0 0 2000px rgba(20,10,40,.75)',offset:.55},{transform:'none',boxShadow:'0 0 0 2000px rgba(20,10,40,0)'}],{duration:3300,easing:'cubic-bezier(.6,0,.3,1)'})}catch(e){}},
+    go=()=>requestAnimationFrame(zoom);if(im.tagName=='IMG'&&!(im.complete&&im.naturalWidth))im.addEventListener('load',go,{once:true});else go()}
 function NetDrawTV(root,tr,carry){
   const T=netBase(root,tr,carry,'draw','Doodle Telephone','dtv');T.morph=1;Object.assign(T,{G:null,rtok:0,syn:dtSynLoad()});
   const now=T.now,alive=T.alive,stage=T.stage,inn=T.inn,popL=T.popL;
@@ -154,12 +161,8 @@ function NetDrawTV(root,tr,carry){
       else{const p=tally(G.n,8),ord=G.players.map((id,j)=>j).sort((a,b)=>p[b]-p[a]),top=p[ord[0]],win=ord.filter(j=>p[j]==top);
         h+=`<div class="dtfin"><h1>${win.length>1?'It’s a tie!':'🏆 '+dtEsc(nm(win[0]))+' wins!'}</h1>${ord.map(j=>`<div class="${p[j]==top?'w':''}"><span>${1+p.filter(x=>x>p[j]).length}</span><b>${dtEsc(nm(j))}</b><em>${p[j]}</em></div>`).join('')}<p class="nsmall">The host taps Play again on their phone.</p></div>`}}
     T.paint(h);
-    if(T.phase=='reveal'&&T.rv.zoom&&T.rv.zoom==T.rv.shown){T.rv.zoom=0;const card=inn.querySelectorAll('.dtc')[T.rv.shown-1],im=card&&card.querySelector('img,.dtnone');if(im&&card.classList.contains('dtd')){const go=()=>requestAnimationFrame(()=>zoom(im));if(im.tagName=='IMG'&&!(im.complete&&im.naturalWidth))im.addEventListener('load',go,{once:true});else go()}}}
-  function zoom(im){ // start as big as the screen is tall, hold, then shrink into place
-    if(!im.isConnected)return;try{im.getAnimations().forEach(a=>a.cancel())}catch(e){}
-    const sr=stage.getBoundingClientRect(),k=sr.height/720||1,r=im.getBoundingClientRect();if(r.width<4)return;const x=(r.left-sr.left)/k,y=(r.top-sr.top)/k,w=r.width/k||1,S_=680/w,big=`translate(${640-340-x}px,${20-y}px) scale(${S_})`;
-    im.style.transformOrigin='0 0';im.style.position='relative';im.style.zIndex=50;
-    try{im.animate([{transform:big,boxShadow:'0 0 0 2000px rgba(20,10,40,.75)'},{transform:big,boxShadow:'0 0 0 2000px rgba(20,10,40,.75)',offset:.55},{transform:'none',boxShadow:'0 0 0 2000px rgba(20,10,40,0)'}],{duration:3300,easing:'cubic-bezier(.6,0,.3,1)'})}catch(e){}}
+    if(T.phase=='reveal'&&T.rv.zoom&&T.rv.zoom==T.rv.shown){T.rv.zoom=0;netTap(['zoom',T.rv.shown-1]);dtZoom(T,T.rv.shown-1)}}
+  T.mck=()=>T.G&&T.G.end&&(T.phase=='play'||T.phase=='vote')?T.G:null;
   T.onPause=()=>{T.rtok++;clearInterval(T.clk)};
   netStore.get('draw/synonyms').then(j=>{if(j&&typeof j=='object')for(const a in j){const l=T.syn[a]=T.syn[a]||[];if(Array.isArray(j[a]))for(const x of j[a])if(!l.includes(x))l.push(x)}});
   // saving and picking the game back up after the TV reloads: the clock for the current step starts over

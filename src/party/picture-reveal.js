@@ -129,25 +129,30 @@ function pkBlob(x,cx,cy,r,seed,grow=1){ // a paint splat: a lumpy blob with a fe
   x.beginPath();x.moveTo((pts[0][0]+pts[n-1][0])/2,(pts[0][1]+pts[n-1][1])/2);
   for(let k=0;k<n;k++){const p=pts[k],q=pts[(k+1)%n];x.quadraticCurveTo(p[0],p[1],(p[0]+q[0])/2,(p[1]+q[1])/2)}x.closePath();
   const drops=3+Math.floor(R()*4);for(let k=0;k<drops;k++){const a=R()*Math.PI*2,d=r*grow*(1.15+R()*.6),dr=r*grow*(.07+R()*.12);x.moveTo(cx+Math.cos(a)*d+dr,cy+Math.sin(a)*d);x.arc(cx+Math.cos(a)*d,cy+Math.sin(a)*d,dr,0,7)}}
+function pkBoard(T){const FW=560,box=document.createElement('div');box.className='pkbox';T.stage.insertBefore(box,T.popL);
+  // the picture is ordinary page text underneath (big emoji draw reliably there, not on a canvas); the cover sits on top and each splat punches a hole in it
+  const pic=document.createElement('div'),cv=document.createElement('canvas'),fx=document.createElement('canvas');pic.className='pkpic';cv.width=cv.height=fx.width=fx.height=FW;box.append(pic,cv,fx);let picFor=null;
+  function picture(k){if(picFor!==k){picFor=k;pic.innerHTML=pkArt(PK_PICS[k][0])}}
+  function cover(k){cv.style.transition='none';cv.style.opacity=1;const x=cv.getContext('2d');x.globalCompositeOperation='source-over';x.fillStyle='#2b2f3a';x.fillRect(0,0,FW,FW);x.strokeStyle='rgba(255,255,255,.05)';x.lineWidth=2;for(let k=-FW;k<FW;k+=18){x.beginPath();x.moveTo(k,0);x.lineTo(k+FW,FW);x.stroke()}
+    void cv.offsetWidth;picture(k);requestAnimationFrame(()=>requestAnimationFrame(()=>{cv.style.transition=''}))} // the cover goes up at once (no fade) before the new picture is put behind it
+  function splat(s,grow=1){const x=cv.getContext('2d'),cx=s.x*FW,cy=s.y*FW,r=PK.r*FW;
+    x.globalCompositeOperation='source-over';x.fillStyle=s.col;pkBlob(x,cx,cy,r*1.12,s.seed,grow);x.fill(); // the paint's colored edge
+    x.globalCompositeOperation='destination-out';x.fillStyle='#000';pkBlob(x,cx,cy,r,s.seed,grow);x.fill();x.globalCompositeOperation='source-over'} // the hole the picture shows through
+  function fly(s,done,quiet){const x=fx.getContext('2d'),t0=performance.now(),sx=FW/2,sy=FW*1.25,tx=s.x*FW,ty=s.y*FW;if(!quiet)tvSound('boing');
+    const step=now=>{const k=Math.min(1,(now-t0)/520),px=sx+(tx-sx)*k,py=sy+(ty-sy)*k-Math.sin(k*Math.PI)*FW*.25,rr=PK.r*FW*(.2+.25*k);
+      x.clearRect(0,0,FW,FW);x.fillStyle=s.col;x.beginPath();x.arc(px,py,rr,0,7);x.fill();
+      if(k<1)requestAnimationFrame(step);else{x.clearRect(0,0,FW,FW);if(!quiet)tvSound('splat');splat(s);done&&done()}};requestAnimationFrame(step)}
+  return{box,pic,cv,cover,splat,fly}}
+/* the same board on another house's TV */
+function pkCopy(T){const b=pkBoard(T);let r=null,n=0;return{pk:1,box:b.box,draw(o){if(!o)return;b.box.style.display=o.on?'block':'none';const k=o.r+'/'+o.p;if(r!==k||n>o.s.length){const late=r===null;r=k;n=0;b.cover(o.p);if(late){o.s.forEach(s=>b.splat(s));n=o.s.length}}
+    while(n<o.s.length){const s=o.s[n++];b.fly(s,null,true)}b.cv.style.opacity=o.up?0:1}}}
 function NetPeekTV(root,tr,carry){
   const T=netBase(root,tr,carry,'peek','Picture Reveal','pty pk');Object.assign(T,{G:null});T.opts={mode:'squares'};
   netPartyKit(T,2,'A hidden picture slowly shows itself. Type what you think it is on your phone. With flipping squares, everyone who gets it scores, and the sooner the better. With the paint slingshot, everyone who gets it on the same splat scores a point, and then the picture shows!');
   const alive=T.alive,N=PK.grid*PK.grid,PTS=[5,4,3,2],MODES=[['squares','Squares'],['paint','Paint slingshot']],FW=560;
   // ---- the paint board on the TV: kept outside the redrawn part of the screen ----
-  const box=document.createElement('div');box.className='pkbox';T.stage.insertBefore(box,T.popL);
-  // the picture is ordinary page text underneath (big emoji draw reliably there, not on a canvas); the cover sits on top and each splat punches a hole in it
-  const pic=document.createElement('div'),cv=document.createElement('canvas'),fx=document.createElement('canvas');pic.className='pkpic';cv.width=cv.height=fx.width=fx.height=FW;box.append(pic,cv,fx);let picFor=null;
-  function picture(){const G=T.G,k=G.pics[G.r];if(picFor!==k){picFor=k;pic.innerHTML=pkArt(PK_PICS[k][0])}}
-  function cover(){cv.style.transition='none';cv.style.opacity=1;const x=cv.getContext('2d');x.globalCompositeOperation='source-over';x.fillStyle='#2b2f3a';x.fillRect(0,0,FW,FW);x.strokeStyle='rgba(255,255,255,.05)';x.lineWidth=2;for(let k=-FW;k<FW;k+=18){x.beginPath();x.moveTo(k,0);x.lineTo(k+FW,FW);x.stroke()}
-    void cv.offsetWidth;picture();requestAnimationFrame(()=>requestAnimationFrame(()=>{cv.style.transition=''}))} // the cover goes up at once (no fade) before the new picture is put behind it
-  function splat(s,grow=1){const x=cv.getContext('2d'),cx=s.x*FW,cy=s.y*FW,r=PK.r*FW;
-    x.globalCompositeOperation='source-over';x.fillStyle=s.col;pkBlob(x,cx,cy,r*1.12,s.seed,grow);x.fill(); // the paint's colored edge
-    x.globalCompositeOperation='destination-out';x.fillStyle='#000';pkBlob(x,cx,cy,r,s.seed,grow);x.fill();x.globalCompositeOperation='source-over'} // the hole the picture shows through
-  function repaint(){cover();if(T.G)T.G.splats.forEach(s=>splat(s));if(T.phase=='show')cv.style.opacity=0}
-  function fly(s,done){const x=fx.getContext('2d'),t0=performance.now(),sx=FW/2,sy=FW*1.25,tx=s.x*FW,ty=s.y*FW;tvSound('boing');
-    const step=now=>{const k=Math.min(1,(now-t0)/520),px=sx+(tx-sx)*k,py=sy+(ty-sy)*k-Math.sin(k*Math.PI)*FW*.25,rr=PK.r*FW*(.2+.25*k);
-      x.clearRect(0,0,FW,FW);x.fillStyle=s.col;x.beginPath();x.arc(px,py,rr,0,7);x.fill();
-      if(k<1)requestAnimationFrame(step);else{x.clearRect(0,0,FW,FW);tvSound('splat');splat(s);done&&done()}};requestAnimationFrame(step)}
+  const bd=pkBoard(T),{box,cv,splat}=bd,cover=()=>bd.cover(T.G.pics[T.G.r]),repaint=()=>{cover();if(T.G)T.G.splats.forEach(s=>splat(s));if(T.phase=='show')cv.style.opacity=0},fly=bd.fly;
+  T.mx=()=>{const G=T.G;return G&&G.mode=='paint'&&G.splats?{pk:JSON.stringify({on:box.style.display!='none',p:G.pics[Math.min(G.r,G.pics.length-1)],r:G.r,up:T.phase=='show'?1:0,s:G.splats})}:{}};
   function layout(){const on=T.G&&T.G.mode=='paint'&&(T.phase=='peek'||T.phase=='show');box.style.display=on?'block':'none'}
   T.handle=m=>{const host=m.from==T.host,G=T.G;
     if(m.type=='opt'&&host&&T.phase=='lobby'&&m.id=='mode'&&MODES.some(x=>x[0]==m.val)){T.opts.mode=m.val;return}

@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'src')
 WEB = os.path.join(HERE, 'Mobile_Game')
 ORDER = {
-    'css': '''app games/flush-rush-solo games/embers games/farm games/sudoku games/trumps games/lawn games/arcade games/shows table party/dominoes party/party party/kaboom party/overlays party/menu party/caveman
+    'css': '''app games/flush-rush-solo games/embers games/farm games/sudoku games/trumps games/lawn games/arcade games/shows table party/dominoes party/party party/kaboom party/overlays party/family party/menu party/caveman
               party/fill-the-blank party/critter-pass party/tripoli party/flush-rush'''.split(),
     'js': '''core/state core/screen core/flow core/save core/input
              games/solitaire/deals games/solitaire/rules games/solitaire/hints
@@ -26,9 +26,9 @@ ORDER = {
              games/arcade/kit games/arcade/hamster-rules games/arcade/hamster games/arcade/pipe-rules games/arcade/pipe
              games/shows/quiz-data games/shows/quiz-wrong games/shows/wheel-data games/shows/survey-data games/shows/charts-data games/shows/rules games/shows/screens games/shows/sound games/shows/fx games/shows/solo
              core/celebrate core/dailies core/daily-share core/app core/picker core/install core/help core/welcome core/boot
-             net/qr net/transport net/kit net/phone
+             net/qr net/transport net/kit net/houses net/phone
              party/dominoes party/doodle-telephone party/great-minds party/shows party/most-likely party/live-sketch party/picture-reveal party/kaboom
-             party/caveman party/fill-the-blank party/critter-pass party/tripoli party/flush-rush
+             party/caveman party/fill-the-blank party/family-data party/family party/critter-pass party/tripoli party/flush-rush
              party/trick-games party/bullshit party/card-table party/rummy party/canasta party/sergeant-major party/euchre party/pitch party/gin party/tripoli-phones party/poker party/pictures
              net/menu net/page'''.split(),
 }

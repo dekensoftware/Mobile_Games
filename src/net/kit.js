@@ -29,17 +29,23 @@ function cardSeats(T){
 const netKicked={}; // phones the host took off the table (they can come back by joining again)
 function netBase(root,tr,carry,kind,title,cls){
   const T={root,tr,kind,title,room:carry&&carry.room||netRoom(),cl:carry&&carry.cl||{},host:carry&&carry.host||null,phase:'lobby',tok:0,n:0,sent:{},wrap:f=>f()};
+  // the host keeps their place for a few seconds after the TV reloads, and in class for five minutes, so the teacher's screen never lands on a student's phone because the teacher's went to sleep
+  T.born=Date.now();T.holdHost=()=>{const h=T.cl[T.host],q=Date.now();return !!h&&netClass()&&q-h.last<300000};
+  // after a reload nobody is host until the one we had checks in, or doesn't for a while
+  T.hostWas=null;if(T.host&&!T.cl[T.host]){T.hostWas=T.host;T.host=null}const saved=id=>T.hostWas&&T.hostWas!=id&&Date.now()-T.born<(netClass()?300000:9000);
   T.now=()=>Date.now();T.alive=id=>!!(id&&T.cl[id]&&(T.cl[id].bot||Date.now()-T.cl[id].last<7000));T.isBot=id=>!!(T.cl[id]&&T.cl[id].bot);
   (carry&&carry.bots||[]).forEach(([id,name])=>{T.cl[id]={name,bot:1,last:0}});T.send=m=>{const c=m.to&&T.cl[m.to];if(c&&c.via)m=Object.assign({},m,{to:c.via,for:m.to});T.tr.send(m)};
   T.tr.on=m=>T.wrap(()=>{
     if(m._server){if(m._server=='left'&&m.room==T.room&&T.cl[m.id]){T.cl[m.id].last=0;T.onLeft&&T.onLeft(m.id);T.push()}return} // the Pi says a phone dropped
     if(m.to&&m.to!='tv'||m.room&&m.room!=T.room||!m.from||m.from=='tv')return;
     if(netKicked[m.from]){if(m.type=='hello')delete netKicked[m.from];else return}
-    const c=T.cl[m.from]=T.cl[m.from]||{name:'Player',last:0};c.last=Date.now();if(m.name)c.name=String(m.name).slice(0,16);if(m.kid!=null)c.kid=!!m.kid;if(String(m.from).includes('~'))c.via=String(m.from).split('~')[0];
+    if(m.mr)return netHouseMsg(T,m); // another house's TV
+    if(netClass())classClean(m);
+    const c=T.cl[m.from]=T.cl[m.from]||{name:'Player',last:0};c.last=Date.now();if(m.h)c.h=+m.h||1;if(m.name){c.nm=String(m.name).slice(0,16);c.name=netHTagged(T,c)}if(m.kid!=null)c.kid=!!m.kid;if(String(m.from).includes('~'))c.via=String(m.from).split('~')[0];
     if(m.type=='hello')T.sent[m.from]=null;
-    if((!T.host||!T.alive(T.host))&&!c.bot&&!c.via)T.host=m.from;
+    if((!T.host||!T.alive(T.host)&&!T.holdHost())&&!c.bot&&!c.via&&!saved(m.from)){T.host=m.from;T.hostWas=null}
     if(m.type=='tbl'){c.tbl=!!m.open;T.scr[m.from]='';return}
-    if(m.type=='game'&&m.from==T.host&&T.phase=='lobby'&&m.game!=T.kind&&T.switchTo&&(!netPocketOn||netPhonesOnly(m.game)))return T.switchTo(m.game);
+    if(m.type=='game'&&m.from==T.host&&T.phase=='lobby'&&m.game!=T.kind&&T.switchTo&&(!netPocketOn||netPhonesOnly(m.game))&&!(netClass()&&CLASS_NO.includes(m.game)))return T.switchTo(m.game);
     if(m.type=='endgame'&&m.from==T.host&&T.kind!='menu'&&T.switchTo)return T.switchTo('menu');
     if(m.type=='sethost'&&m.from==T.host&&T.alive(m.id)&&!T.cl[m.id].bot&&!T.cl[m.id].via){T.host=m.id;T.flash&&T.flash(`<b>${dtEsc(T.cl[m.id].name)}</b> is the host now`);T.push(true);return}
     if(m.type=='kick'&&m.from==T.host&&m.id&&m.id!=T.host&&T.cl[m.id]){const ids=[m.id,...Object.keys(T.cl).filter(x=>T.cl[x].via==m.id)];
@@ -67,20 +73,21 @@ function netBase(root,tr,carry,kind,title,cls){
   if(netPocketOn)T.scrT=setInterval(()=>{if(T.dead)return;let h=null; // phones only: whoever has the Table open gets a copy of this (hidden) TV screen
     for(const id in T.cl){const c=T.cl[id];if(!c.tbl||c.bot||c.via||!T.alive(id))continue;if(h==null)h=T.stage.innerHTML;if(T.scr[id]!==h){T.scr[id]=h;T.send({type:'scr',to:id,cls:T.box.className,h})}}},800);
   T.beat=setInterval(()=>{T.send({type:'tv',all:true,room:T.room,from:'tv',now:Date.now(),game:T.kind,title:T.title,pocket:netPocketOn?1:0});
-    for(const id in T.cl)if(!T.alive(id)&&Date.now()-T.cl[id].last>60000)delete T.cl[id];
-    if(T.host&&!T.alive(T.host)){T.host=null;const k=(T.hostPick&&T.hostPick())||Object.keys(T.cl).find(id=>T.alive(id)&&!T.cl[id].bot);if(k)T.host=k}
+    for(const id in T.cl)if(!T.alive(id)&&Date.now()-T.cl[id].last>60000&&!(id==T.host&&T.holdHost()))delete T.cl[id];
+    if(T.host&&!T.alive(T.host)&&!T.holdHost()){T.host=null;const k=(T.hostPick&&T.hostPick())||Object.keys(T.cl).find(id=>T.alive(id)&&!T.cl[id].bot);if(k)T.host=k}
     T.push(!T.tr.reliable&&++T.n%4==0)},1500);
   // the screen: laid out at 1280×720 and scaled to fit
   root.innerHTML=`<div class="ntv ${cls||''}"><div class="ntvin"><div class="ntvc"></div><div class="npl"></div></div></div>`;
   T.box=root.firstChild;T.stage=T.box.firstChild;T.inn=T.stage.firstChild;T.popL=T.stage.lastChild;
   const fit=()=>{const w=T.box.clientWidth,h=T.box.clientHeight,k=Math.min(w/1280,h/720);T.stage.style.transform=`translate(${(w-1280*k)/2}px,${(h-720*k)/2}px) scale(${k})`};
   T.ro=new ResizeObserver(fit);T.ro.observe(T.box);setTimeout(fit,0);
-  T.paint=h=>{if(h!=T.last){T.last=h;if(T.morph&&T.inn.firstChild){const t=document.createElement('div');t.innerHTML=h;netMorph(T.inn,t)}else T.inn.innerHTML=h;return true}};
+  T.mq=[];T.mirT=setInterval(()=>netSceneSend(T),100); // for another house's TV
+  T.paint=h=>{if(netLinked(T)&&(T.phase=='lobby'))h=h.replace(`Room ${T.room}`,`Room ${T.room} · ${netHLine(T)}`);if(h!=T.last){T.last=h;if(T.morph&&T.inn.firstChild){const t=document.createElement('div');t.innerHTML=h;netMorph(T.inn,t)}else T.inn.innerHTML=h;return true}};
   T.lays={};T.layer=(name,h)=>{let e=T.lays[name];if(!e){e=T.lays[name]=document.createElement('div');e.className='nlay';T.stage.insertBefore(e,T.popL)}if(e._h!==h){e._h=h;e.innerHTML=h}};
-  T.flash=h=>{let w=T.lays._flash;if(!w){w=T.lays._flash=document.createElement('div');w.className='nflash';T.stage.insertBefore(w,T.popL)}const e=document.createElement('span');e.innerHTML=h;w.appendChild(e);while(w.children.length>5)w.firstChild.remove();setTimeout(()=>e.remove(),3600)};
+  T.flash=h=>{netTap(['flash',h]);let w=T.lays._flash;if(!w){w=T.lays._flash=document.createElement('div');w.className='nflash';T.stage.insertBefore(w,T.popL)}const e=document.createElement('span');e.innerHTML=h;w.appendChild(e);while(w.children.length>5)w.firstChild.remove();setTimeout(()=>e.remove(),3600)};
   T.banner=()=>D.set.sfx!==false&&(!actx||actx.state!='running')?`<div class="nsnd">Click or press OK on the remote to turn on the table's sound</div>`:'';
-  T.qrBlock=()=>{const web=netWeb(),url=web?location.origin+location.pathname+'?table='+T.room:T.url||location.origin+'/';let qr='';try{qr=qrSvg(url,5)}catch(e){}
-    return `<div class="nqr">${qr}<div>${web?`<p>Scan with your phone’s camera to join.</p><p class="nwifi">Or open the Games app, go to Games → Game Night, and type <b>${T.room}</b></p>`:`<p>Scan with your phone’s camera, then tap <b>TV table · Join</b>.</p><p class="nwifi">Your phone must be on the home Wi‑Fi.</p>`}${web?'':`<p class="nsmall">${url.replace(/^https?:\/\//,'').replace(/\/$/,'')}</p>`}${netSrv.v==1?'<p class="nsmall nold">The Pi is running the old server.py. Copy the new one over and restart it.</p>':''}</div></div>`};
+  T.qrBlock=()=>{const web=netWeb(),code=T.qrCode?T.qrCode():T.room,url=web?location.origin+location.pathname+'?table='+code:T.url||location.origin+'/';let qr='';try{qr=qrSvg(url,5)}catch(e){}
+    return `<!--qr--><div class="nqr">${qr}<div>${web?`<p>Scan with your phone’s camera to join.</p><p class="nwifi">Or open the Games app, go to Games → Game Night, and type <b>${code}</b></p>`:`<p>Scan with your phone’s camera, then tap <b>TV table · Join</b>.</p><p class="nwifi">Your phone must be on the home Wi‑Fi.</p>`}${web?'':`<p class="nsmall">${url.replace(/^https?:\/\//,'').replace(/\/$/,'')}</p>`}${netSrv.v==1?'<p class="nsmall nold">The Pi is running the old server.py. Copy the new one over and restart it.</p>':''}</div></div><!--/qr-->`};
   T.later=(f,ms)=>{const k=T.tok;setTimeout(()=>{if(k==T.tok&&!T.dead)T.wrap(()=>{f();T.push()})},ms)};
   T.isKid=id=>!!(id!=null&&T.cl[id]&&T.cl[id].kid);
   T.clockSet=sec=>{if(sec&&Object.keys(T.cl).some(id=>T.cl[id].kid&&T.alive(id)))sec=Math.round(sec*1.5); // a kid at the table: 50% more time
@@ -93,9 +100,9 @@ function netBase(root,tr,carry,kind,title,cls){
   root.addEventListener('pointerdown',unlock);addEventListener('keydown',unlock);
   T.redraw=()=>{T.last='';T.wrap(()=>T.draw&&T.draw())};T.busy=()=>T.kind!='menu'&&T.phase!='lobby';
   // the table is saved on the Pi as it goes, so a TV that reloads (or a Fire Stick that naps) picks up where it left off
-  T.autosave=()=>{if((netSrv.v<2&&!netWeb())||T.dead)return;const s=JSON.stringify({kind:T.kind,room:T.room,host:T.host,bots:Object.keys(T.cl).filter(T.isBot).map(id=>[id,T.cl[id].name]),state:T.phase!='lobby'&&T.snap?T.snap():null});
-    if(s==T.saved)return;T.saved=s;clearTimeout(T.svT);T.svT=setTimeout(()=>netStore.put('tables/tv',Object.assign(JSON.parse(s),{at:Date.now()})),800)};
-  T.pause=()=>{T.dead=true;T.tok++;clearInterval(T.beat);clearInterval(T.scrT);clearInterval(T.clk);clearTimeout(T.svT);T.ro.disconnect();T.onPause&&T.onPause();root.removeEventListener('pointerdown',unlock);removeEventListener('keydown',unlock)};
+  T.autosave=()=>{if((netSrv.v<2&&!netWeb())||T.dead)return;const s=JSON.stringify({kind:T.kind,room:T.room,host:T.host||T.hostWas,bots:Object.keys(T.cl).filter(T.isBot).map(id=>[id,T.cl[id].name]),mir:Object.fromEntries(Object.entries(T.tr.mir||{}).map(([i,m])=>[i,{h:m.h,name:m.name}])),state:T.phase!='lobby'&&T.snap?T.snap():null});
+    if(s==T.saved)return;T.saved=s;if(!T.svT)T.svT=setTimeout(()=>{T.svT=0;netStore.put('tables/tv',Object.assign(JSON.parse(T.saved),{at:Date.now()}))},800)}; // at most every 0.8 seconds, however busy it gets
+  T.pause=()=>{T.dead=true;T.tok++;clearInterval(T.beat);clearInterval(T.mirT);clearInterval(T.scrT);clearInterval(T.clk);clearTimeout(T.svT);T.ro.disconnect();T.onPause&&T.onPause();root.removeEventListener('pointerdown',unlock);removeEventListener('keydown',unlock)};
   T.stop=()=>{T.pause();T.tr.close&&T.tr.close()};
   netInfo().then(()=>{if(netSrv.ip)T.url=`http://${netSrv.ip}:${netSrv.port}/`;T.last='';T.wrap(()=>T.draw&&T.draw())});
   return T;
@@ -172,6 +179,7 @@ function netPhoneBase(P,kind,onView){ // what every phone shares: talking to the
   P.seats=()=>[{id:P.id,name:P.getName(),kid:!!D.set.netKid},...(P.seatsOK?netSeats().map((n,k)=>({id:P.id+'~'+(k+1),name:n,kid:!!(D.set.netKids||{})[n]})):[])];
   P.tr.on=m=>{if(P.dead||m._server)return;if(m.type=='tv'){if(m.now&&(!P.room||m.room==P.room)){P.off=m.now-Date.now();{const pk=!!m.pocket&&!(netGame(m.game)||{}).ownTable;P.pocket=pk;if(pk!==netTbl.shown||netTbl.P!==P){netTbl.shown=pk;netTblBtn(P)}}}return}
     if(m.to!=P.id||P.room&&m.room&&m.room!=P.room)return;if(m.for&&m.for!=P.id&&!P.multi)return; // only game screens that can switch between people take the others' screens
+    if(m.type=='moved')return netMoved(P,m);
     if(m.type=='scr'){netTbl.h=m.h;netTbl.cls=m.cls;netTblPaint();return}
     if(m.type=='view'&&(!m.for||m.for==P.id))netGearSet(P,m.tbl||null);
     if(m.type=='kicked'){const sub=m.for&&m.for!=P.id?+String(m.for).split('~')[1]:0;
@@ -179,7 +187,7 @@ function netPhoneBase(P,kind,onView){ // what every phone shares: talking to the
       const L=netSeats(),last=L.length,n=L[sub-1];if(n==null)return;L.splice(sub-1,1);D.set.netSeats=L;save(false);L.forEach((x,k)=>P.send({type:'ping',from:P.id+'~'+(k+1),name:x}));if(last>L.length)P.send({type:'leave',from:P.id+'~'+last});toast(`The host took ${n} off the table`);P.vk='';return}
     if((m.kind||'dom')!=kind){const g=NET_GAMES.find(x=>x.id==m.kind);if(g)netSwapPhone(P,g.phone(),m);return}
     onView(m)};
-  const beat=t=>P.seats().forEach(x=>P.send({type:t,from:x.id,name:x.name,kid:x.kid?1:0}));P.ping=setInterval(()=>beat('ping'),2000);beat('hello');
+  const beat=t=>P.seats().forEach(x=>P.send({type:t,from:x.id,name:x.name,kid:x.kid?1:0,h:netHouse}));P.ping=setInterval(()=>beat('ping'),2000);beat('hello');
 }
 const netChooser=cur=>`<button class="nback" data-game="menu">← All games</button>`;
 const NSEAT=['South','West','North','East'],NTEAM=['North & South','East & West'],NCOL=['#5aa9ff','#ff9f43'];
@@ -197,6 +205,7 @@ function nXs(score,color){ // all fives X scoring: each line is 5; big X first, 
 
 
 function tvSound(kind,n=0){ // the table's sounds: a clack for every tile, chimes for points (more and higher for bigger scores), a cracker for a win
+  if(kind!='tick')netTap(['snd',kind,n]);
   if(D.set.sfx===false)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state=='suspended')actx.resume()}catch(e){return}
   const t0=actx.currentTime,out=actx.createGain();out.gain.value=.8;out.connect(actx.destination);
   const noise=(t,dur,f,q,vol,type='bandpass')=>{const len=Math.ceil(actx.sampleRate*dur),b=actx.createBuffer(1,len,actx.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
@@ -215,6 +224,7 @@ function tvSound(kind,n=0){ // the table's sounds: a clack for every tile, chime
     const notes=kind=='big'?[523,659,784,1047,784,1047]:[523,659,784,1047];notes.forEach((f,i)=>tone(t0+.35+i*.13,f,.45,.25,'triangle'))}
 }
 function tvConfetti(layer,count=110){ // paper bits bursting from the middle of the table and fluttering down
+  netTap(['conf',count]);
   const C=['#ffd75e','#ff5a4e','#3d8bff','#6fd16a','#c86bff','#ff9f43','#fff'];
   for(let i=0;i<count;i++){const e=document.createElement('i');e.className='ncf';const a=Math.random()*Math.PI*2,sp=200+Math.random()*420,dx=Math.cos(a)*sp,dy=Math.sin(a)*sp*.6-200;
     e.style.cssText=`left:640px;top:330px;background:${C[i%C.length]};width:${6+Math.random()*8}px;height:${10+Math.random()*10}px;--dx:${dx}px;--dy:${dy}px;--r:${Math.random()*900-450}deg;animation-duration:${2.4+Math.random()*1.6}s;animation-delay:${Math.random()*.15}s`;

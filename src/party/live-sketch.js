@@ -2,6 +2,13 @@
 const LSK={choose:12,draw:75,who:20,reveal:6,piece:10,guess:12,ink:300,pieces:5,rounds:6};
 function netTeams(T,ids){const g={};dtShuf(ids.map((x,j)=>j)).forEach(j=>{const k=(T.cl[ids[j]]&&T.cl[ids[j]].via)||ids[j];(g[k]=g[k]||[]).push(j)});
   const t=[[],[]];Object.values(g).sort((a,b)=>b.length-a.length).forEach(x=>{(t[0].length<=t[1].length?t[0]:t[1]).push(...x)});return t}
+function skSeg(x,k,i){const p=k.pts;if(k.fill){if(i==0&&p.length>=2)dtFlood(x,Math.round(p[0]),Math.round(p[1]),k.col);return}x.strokeStyle=x.fillStyle=k.col;x.lineWidth=k.sz;x.lineCap=x.lineJoin='round';
+  if(i==0){x.beginPath();x.arc(p[0],p[1],k.sz/2,0,7);x.fill();i=2}
+  for(;i<p.length;i+=2){x.beginPath();x.moveTo(p[i-2],p[i-1]);x.lineTo(p[i],p[i+1]);x.stroke()}}
+/* the drawing board on another house's TV: the same strokes, added as they come */
+function skCopy(T){const box=document.createElement('div'),c=document.createElement('canvas'),x=c.getContext('2d');box.className='skcv';c.width=c.height=400;box.appendChild(c);T.stage.insertBefore(box,T.popL);let had=[];const blank=()=>{x.fillStyle='#fff';x.fillRect(0,0,400,400);had=[]};blank();
+  return{sk:1,box,draw(o){if(!o)return;box.style.cssText=o.b;c.style.cssText=o.c;c.className=o.k;const L=o.s,same=had.length<=L.length&&had.every((h,i)=>L[i][0]==h[0]&&L[i][4].length>=h[1]);if(!same)blank();
+    L.forEach(([id,col,sz,fill,pts],i)=>{const from=had[i]?had[i][1]:0;if(from<pts.length)skSeg(x,{col,sz,fill,pts},from);had[i]=[id,pts.length]})}}}
 function NetSketchTV(root,tr,carry){
   const T=netBase(root,tr,carry,'sketch','Live Sketch','pty sk');Object.assign(T,{G:null});T.opts={mode:'loud'};
   netPartyKit(T,2,'One person draws on their phone and it appears here as they draw. Guess out loud, type your guesses, or play in two teams that take turns drawing a little at a time.');
@@ -12,9 +19,7 @@ function NetSketchTV(root,tr,carry){
   const cvBox=document.createElement('div');cvBox.className='skcv';T.stage.insertBefore(cvBox,T.popL);const cvs={};
   function slot(s){if(!cvs[s]){const c=document.createElement('canvas');c.width=c.height=400;if(s!='W')cvBox.appendChild(c);cvs[s]=c}return cvs[s]} // W: the hidden board with the turn in progress
   function wipe(s){const x=slot(s).getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,400,400)}
-  function seg(s,k,i){const x=slot(s).getContext('2d'),p=k.pts;if(k.fill){if(i==0&&p.length>=2)dtFlood(x,Math.round(p[0]),Math.round(p[1]),k.col);return}x.strokeStyle=x.fillStyle=k.col;x.lineWidth=k.sz;x.lineCap=x.lineJoin='round';
-    if(i==0){x.beginPath();x.arc(p[0],p[1],k.sz/2,0,7);x.fill();i=2}
-    for(;i<p.length;i+=2){x.beginPath();x.moveTo(p[i-2],p[i-1]);x.lineTo(p[i],p[i+1]);x.stroke()}}
+  const seg=(s,k,i)=>skSeg(slot(s).getContext('2d'),k,i);
   function repaint(s,cid){wipe(s);(T.G.st[cid]||[]).forEach(k=>seg(s,k,0))}
   const slotOf=cid=>'M';
   function layout(){const G=T.G,on=G&&(T.phase=='draw'||T.phase=='teams'||T.phase=='reveal'),tm=G&&G.mode=='teams';
@@ -22,6 +27,9 @@ function NetSketchTV(root,tr,carry){
     const pos={M:tm?[350,92,560]:[320,96,560],L:[60,150,500],R:[720,150,500]};
     for(const s of ['M','L','R']){const c=slot(s),use=on&&s=='M';c.style.display=use?'block':'none';
       if(use){const [x,y,w]=pos[s];Object.assign(c.style,{left:x+'px',top:y+'px',width:w+'px',height:w+'px'});c.classList.toggle('act',tm&&T.phase=='teams'&&G.step=='piece');c.style.setProperty('--tc',tm&&G.tt!=null?TC[G.tt]:'#ffd75e')}}}
+  const shown=()=>{T.mst=JSON.parse(JSON.stringify(T.G.st[T.G.cids[0]]||[]))}; // teams: what the board on the TV shows, which is only the finished turns
+  T.mx=()=>{const G=T.G,c=cvs.M;if(!G||!c)return{};if(cvBox.style.display=='none')return{sk:JSON.stringify({b:'display:none',c:'',k:'',s:[]})};const L=G.mode=='teams'?T.mst||[]:G.st[G.cid]||[];
+    return{sk:JSON.stringify({b:cvBox.style.cssText,c:c.style.cssText,k:c.className,s:L.map(k=>[k.by+'/'+k.sid,k.col,k.sz,k.fill,k.pts])})}};
   T.handle=m=>{const host=m.from==T.host,G=T.G;
     if(m.type=='opt'&&host&&T.phase=='lobby'&&m.id=='mode'&&MODES.some(x=>x[0]==m.val)){T.opts.mode=m.val;return}
     if(m.type=='start'&&host&&T.phase=='lobby')return start();
@@ -75,7 +83,7 @@ function NetSketchTV(root,tr,carry){
   function nextRound(){const G=T.G;G.r++;if(G.r>=LSK.rounds)return fin();G.t=G.r;
     if(G.trio){G.gs=G.o[G.r%3];G.drawers=G.o.filter(x=>x!=G.gs);if(G.r%2)G.drawers.reverse();G.gain=null}
     else G.drawers=[0,1].map(t=>G.teams[t][G.rot[t]++%G.teams[t].length]);G.won=null;G.word=null;G.choices=dtShuf(DTW.slice()).slice(0,2);
-    G.cids=[G.r+'-s',G.r+'-s'];G.st[G.cids[0]]=[];wipe('M');wipe('W');T.bg=null;G.lastBy=null;G.shown=0;
+    G.cids=[G.r+'-s',G.r+'-s'];G.st[G.cids[0]]=[];wipe('M');wipe('W');T.mst=[];T.bg=null;G.lastBy=null;G.shown=0;
     T.phase='pick';T.clockSet(LSK.choose);const r=G.r;T.later(()=>{if(T.G&&T.G.r==r&&T.phase=='pick')teamWord(0)},LSK.choose*1000+1500)}
   function teamWord(k){const G=T.G;G.word=G.choices[k==1?1:0];G.tt=G.r%2;G.pc=[0,0];G.piece=0;T.phase='teams';piece()}
   // the artists take turns on one picture. The TV shows each turn only once it's finished, so while one artist draws,
@@ -84,9 +92,9 @@ function NetSketchTV(root,tr,carry){
     if(G.pc[0]>=LSK.pieces&&G.pc[1]>=LSK.pieces){G.step='last';T.clockSet(LSK.guess);const r=G.r;T.later(()=>{if(T.G&&T.G.r==r&&T.phase=='teams'&&G.step=='last'){G.won=-1;teamReveal()}},LSK.guess*1000+800);return}
     G.step='piece';G.piece++;G.pc[G.tt]++;try{T.bg=slot('W').toDataURL('image/png')}catch(e){T.bg=null} // the artist's phone starts from the whole picture so far
     T.clockSet(LSK.piece);tvSound('play');const p=G.piece;T.later(()=>{if(T.G&&T.G.piece==p&&G.step=='piece'&&T.phase=='teams')endPiece()},LSK.piece*1000+800)}
-  function endPiece(){const G=T.G;const m=slot('M').getContext('2d');m.drawImage(slot('W'),0,0);G.lastBy=G.tt;G.shown=G.piece;tvSound('splat');
+  function endPiece(){const G=T.G;const m=slot('M').getContext('2d');m.drawImage(slot('W'),0,0);shown();G.lastBy=G.tt;G.shown=G.piece;tvSound('splat');
     G.tt=1-G.tt;if(G.pc[G.tt]>=LSK.pieces)G.tt=1-G.tt;piece()}
-  function teamReveal(){const G=T.G;try{slot('M').getContext('2d').drawImage(slot('W'),0,0)}catch(e){}T.phase='reveal';T.clockSet(0);if(G.won<0)tvSound('pass');const r=G.r;T.later(()=>{if(T.G&&T.G.r==r&&T.phase=='reveal')nextRound()},LSK.reveal*1000+2000)}
+  function teamReveal(){const G=T.G;shown();try{slot('M').getContext('2d').drawImage(slot('W'),0,0)}catch(e){}T.phase='reveal';T.clockSet(0);if(G.won<0)tvSound('pass');const r=G.r;T.later(()=>{if(T.G&&T.G.r==r&&T.phase=='reveal')nextRound()},LSK.reveal*1000+2000)}
   function fin(){T.phase='final';T.clockSet(0);layout();tvSound('big');setTimeout(()=>tvConfetti(T.popL,200),250)}
   // ---- each phone's screen ----
   T.view=id=>{const G=T.G,i=G?G.players.indexOf(id):-1,host=T.host==id;
@@ -147,7 +155,7 @@ function NetSketchTV(root,tr,carry){
   T.snap=()=>({phase:T.phase,G:T.G,opts:T.opts});
   const st=carry&&carry.state;
   if(st&&st.G){T.phase=st.phase;T.G=st.G;T.opts=st.opts||T.opts;const G=T.G;
-    if(G.mode=='teams'){repaint('W',G.cids[0]);repaint('M',G.cids[0]);if(T.phase=='teams'){if(G.step=='piece')endPiece();else piece()}else if(T.phase=='pick')teamWord(0);else if(T.phase=='reveal')teamReveal()}
+    if(G.mode=='teams'){repaint('W',G.cids[0]);repaint('M',G.cids[0]);shown();if(T.phase=='teams'){if(G.step=='piece')endPiece();else piece()}else if(T.phase=='pick')teamWord(0);else if(T.phase=='reveal')teamReveal()}
     else{if(G.cid)repaint('M',G.cid);if(T.phase=='draw'){T.clockSet(LSK.draw);const t=G.t;T.later(()=>{if(T.G&&T.G.t==t&&T.phase=='draw')endTurn()},LSK.draw*1000)}else if(T.phase=='choose')chosen(0);else if(T.phase=='who'||T.phase=='reveal'){T.phase='draw';endTurn()}}}
   T.push(true);return T;
 }

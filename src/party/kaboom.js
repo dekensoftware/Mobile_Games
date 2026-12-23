@@ -68,7 +68,7 @@ function NetKaboomTV(root,tr,carry){
     if(!G.players.some((x,j)=>!G.out[j]&&G.hands[j].some(c=>kind(c)=='noway'))){p.until=0;return resolve()}
     p.until=Date.now()+KB_T.noway*1000;T.clockSet(KB_T.noway);const tk=++G.tk;T.later(()=>{if(T.G===G&&G.tk==tk&&G.pend===p)resolve()},KB_T.noway*1000+100)}
   function noway(i){const G=T.G,p=G.pend;const c=G.hands[i].find(c=>kind(c)=='noway');G.hands[i].splice(G.hands[i].indexOf(c),1);G.disc.push(c);
-    p.nopes++;p.who.push(i);tvSound('pass');try{T.inn.classList.remove('kbjolt');void T.inn.offsetWidth;T.inn.classList.add('kbjolt')}catch(e){}window_()}
+    p.nopes++;p.who.push(i);tvSound('pass');try{T.inn.classList.remove('kbjolt');void T.inn.offsetWidth;T.inn.classList.add('kbjolt');netTap(['cls','kbjolt'])}catch(e){}window_()}
   function resolve(){const G=T.G,p=G.pend,i=p.by,K=KB[p.k=='pair'?kind(p.cards[0]):p.k];G.pend=null;T.clockSet(0);
     if(p.nopes%2){say(`${nm(i)}’s ${K[1]} was cancelled ✋`);tvSound('pass');return turnClock()}
     if(p.k=='skip'){say(`${nm(i)} skipped ⏭️`);return endTurn()}
@@ -93,7 +93,7 @@ function NetKaboomTV(root,tr,carry){
   function hide(w){const G=T.G,L=G.deck.length,n=parseInt(w),pos=n>=1?Math.max(0,L-(Math.min(n,L+1)-1)):{top:L,middle:Math.floor(L/2),bottom:0}[w]; // n: 1 = on top, L+1 = at the bottom
     G.deck.splice(pos==null?Math.floor(Math.random()*(L+1)):pos,0,G.bomb);G.bomb=null;G.step='play';endTurn()}
   function explode(){const G=T.G,i=G.turn;G.out[i]=true;G.disc.push(...G.hands[i]);G.hands[i]=[];G.boomAt=Date.now();G.bomb=null;
-    tvSound('win');say(`💥 ${nm(i)} went KABOOM!`);try{T.inn.classList.remove('kbshake');void T.inn.offsetWidth;T.inn.classList.add('kbshake')}catch(e){}
+    tvSound('win');say(`💥 ${nm(i)} went KABOOM!`);try{T.inn.classList.remove('kbshake');void T.inn.offsetWidth;T.inn.classList.add('kbshake');netTap(['cls','kbshake'])}catch(e){}
     const L=live();if(L.length<=1){G.winner=L[0];T.phase='final';T.clockSet(0);const id=G.players[G.winner];T.stars[id]=(T.stars[id]||0)+1;setTimeout(()=>{tvSound('big');tvConfetti(T.popL,220)},900);return}
     G.step='play';G.left=0;nextPlayer(1)}
   function endTurn(){const G=T.G;G.left--;if(G.left>0){G.step='play';turnClock()}else nextPlayer(1)}
