@@ -511,6 +511,7 @@ body:has(#em:not([hidden])){background:#0a0e18}
 .agsave{color:#2f7d3b;font-weight:600}
 #ag .agwarn.trip{background:#fff3cd;color:#6b4a00}
 #ag em{font-style:normal;font-weight:600;color:#b3501a}
+#ag .agpick button.on{background:#fff3b8;box-shadow:inset 0 0 0 2px #22301d}
 /* ---- multiplayer: TV table and phone controller ---- */
 #netTV,#netPh{position:fixed;inset:0;z-index:100}
 .ntv{position:absolute;inset:0;overflow:hidden;background:radial-gradient(120% 90% at 50% 45%,#11693f,#0a3f25)}
@@ -1145,6 +1146,7 @@ const board=$('board'),els=[],P=[],KEY='solitaire2';
    tap(e) msgClick(b) hint() alt() again() kick()   touches, buttons, and getting the computer players going
    points() line() pic() mini() close()   how a finished daily scores and what gets shared
    noDaily   there is no daily of this game
+   keeps(st)   a finished game worth coming back to (it can be carried on), so opening it doesn't deal a new one
    undo, solitaire, view, settings, words   what the shared screen should offer
    Anything left out gets the ordinary behavior. */
 const GAMES=[],NAMES={},MODES=[],FAM=[],SVGI={},VIEWS=['ms','ng','wd','wg','fr','em','ag'],BY_MODE={};
@@ -1387,7 +1389,7 @@ function newGame(mode,num,seq){
 function resume(mode,daily){
   const key=daily?mode+'@d':mode,g=D.saves[key];
   hhTok++;
-  if(g&&g.S&&g.S.mode==mode&&!g.won&&!g.S.over&&!(gameOf(mode).stale&&gameOf(mode).stale(g.S))&&(!daily||g.S.daily==today())){
+  if(g&&g.S&&g.S.mode==mode&&(!g.won&&!g.S.over||gameOf(mode).keeps&&gameOf(mode).keeps(g.S))&&!(gameOf(mode).stale&&gameOf(mode).stale(g.S))&&(!daily||g.S.daily==today())){
     stopTimer();stopFin();S=g.S;S0=g.S0||encS(g.S);moves=g.moves||0;secs=g.secs||0;won=false;$('win').hidden=true;
     hist=gm().undo?savedHist(key,g):[];
     if(gm().clockOn&&gm().clockOn())startTimer();
@@ -5684,7 +5686,7 @@ const AG_DIALS=[
   ['Hands and money',[['wage','A hired hand’s pay each season',1.4,.2,8,.1],['scarce','Extra pay for each hand already working in the county, %',9,0,40,1],['pool','Hands for hire in the county',10,0,30,1],['living','What a family lives on each season',9.7,0,15,.5],['tax','Tax on a square each season',.9,0,3,.1],['mach','Cost of machinery, %',100,20,300,10],['bank','Bank interest each season, %',2,0,8,.5]]],
   ['Land',[['land','What a good square is worth',42,10,120,2],['kin','How much a seller’s friendship counts, %',25,0,100,5]]],
   ['Weather and trouble',[['dry','Chance of a dry year, %',22,0,100,2],['wet','Chance of a wet year, %',16,0,100,2],['pest','Chance of pests for each touching square, %',5,0,20,1],['bite','Crop lost to pests left alone, %',45,0,100,5]]],
-  ['The company',[['goal','Squares that win it the county',18,12,30,1],['csquares','Squares it starts with',6,0,12,1],['cgrow','Money it’s sent each season',13,0,40,1],['cper','Money it makes from each square a season',2,0,8,.1],['greed','What it will pay for land, %',118,50,250,2],['squeeze','What its grain elevator takes off prices, %',14,0,50,2],['coop','Cost of building the co-op',150,20,400,10]]],
+  ['The company',[['goal','Squares that win it the county',18,12,30,1],['csquares','Squares it starts with',6,0,12,1],['cgrow','Money it’s sent each season',13,0,40,1],['cper','Money it makes from each square a season',2,0,8,.1],['greed','What it will pay for land, %',118,50,250,2],['squeeze','What its grain elevator takes off prices, %',14,0,50,2],['bulk','To buy it all out: price of its land, % of what it’s worth',125,50,300,5],['hqask','To buy it all out: extra for the headquarters, times its worth',1,0,8,.1],['fee','The elevator’s fee, % of all the grain grown in the county',2,0,10,.5],['coop','Cost of building the co-op',150,20,400,10]]],
   ['Neighbors',[['skill','Neighbors’ harvests, %',100,50,200,5]]]
 ];
 const AG_DEF={};AG_DIALS.forEach(g=>g[1].forEach(d=>AG_DEF[d[0]]=d[2]));
@@ -5727,7 +5729,7 @@ const agMine=(G,p)=>G.sq.reduce((a,s,i)=>(s.o==p&&a.push(i),a),[]),agCount=(G,p)
 const agR1=n=>Math.round(n*10)/10,agM=n=>{n=agR1(n);if(!n)return'$0';return(n<0?'−':'')+'$'+(Math.abs(n)%1&&Math.abs(n)<20?Math.abs(n).toFixed(1):Math.round(Math.abs(n)).toLocaleString('en-US'))+'k'};
 const agHasB=(P,b)=>((P.bld||{})[b]||0)>=AG_BLD[b].o,agBldCost=(G,b)=>agR1(AG_BLD[b].cost/AG_BLD[b].o*(G.R.build??100)/100),agBins=(G,p)=>G.R.bins*(agHasB(G.P[p],'bins')?2:1),agKinds=(G,p)=>new Set(agMine(G,p).map(i=>G.sq[i].c).filter(c=>c)).size;
 const agDigCost=(G,i)=>agR1((G.sq[i].t=='hill'?2:1)*(G.R.build??100)/100),agCanDig=s=>s.t=='hill'||s.t=='bottom'&&!s.dr; // hill ground becomes upland, bottomland gets drained: three orders each
-const agWhoN=p=>AG_WHO[p].n,agPct=x=>Math.round(x*100)+'%',agLow=s=>s[0].toLowerCase()+s.slice(1),agThe=p=>p?p==AG_CO?'the company':'the '+agWhoN(p).slice(4):'you';
+const agWhoN=p=>AG_WHO[p].n,agWho1=p=>agWhoN(p).replace(/^The/,'the')+'’',agPct=x=>Math.round(x*100)+'%',agLow=s=>s[0].toLowerCase()+s.slice(1),agThe=p=>p?p==AG_CO?'the company':'the '+agWhoN(p).slice(4):'you';
 const agValue=(G,i)=>{const s=G.sq[i];return G.R.land*AG_LAND[s.t].v*(.6+.4*s.h/75)}; // what a square is worth today
 const agBlock=(G,p)=>AG_MACH[G.P[p].mach].b,agOrders=(G,p)=>G.R.orders+G.P[p].hands*G.R.perhand+(G.P[p].extra||0);
 const agHired=G=>G.P.reduce((n,P)=>n+P.hands,0),agPool=G=>Math.max(0,G.R.pool-(agCount(G,AG_CO)>=AG_HANDS?4:0));
@@ -5750,7 +5752,7 @@ function agYield(G,i,c,sure){const s=G.sq[i],R=G.R,C=AG_CROP[c],w=G.wx;let y=R[C
   if(s.tr)y*=1-(s.fix?.1:R.bite/100);if(s.late)y*=.75;if(s.hail)y*=.5;return y}
 /* ---- a new game ---- */
 function agNew(mode,o={}){
-  const R=Object.assign({},AG_DEF,AG_LEVEL[mode]||{},o.rules||{}),G={mode,seed:o.seed||Math.floor(Math.random()*2e9)+1,R,year:1,q:0,sq:[],P:[],C:{cash:20},old:[],rel:{},loans:[],lots:[],offers:[],needs:[],inbox:[],news:[],hist:[],wx:'',price:{corn:1,soy:1,wheat:1,cattle:1,hay:1},v:2,coop:0,built:false,left:R.orders};
+  const R=Object.assign({},AG_DEF,AG_LEVEL[mode]||{},o.rules||{}),G={mode,seed:o.seed||Math.floor(Math.random()*2e9)+1,R,year:1,q:0,sq:[],P:[],C:{cash:20},old:[],rel:{},loans:[],lots:[],offers:[],needs:[],inbox:[],news:[],hist:[],wx:'',price:{corn:1,soy:1,wheat:1,cattle:1,hay:1},v:3,coop:0,built:false,left:R.orders};
   G.rs=G.seed;const rnd=()=>agRnd(G),mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   // the creek wanders from the top to the bottom; bottomland lies along it
   let cx=1+Math.floor(rnd()*4);const creek=[];for(let y=0;y<6;y++){creek.push(cx);if(rnd()<.45&&y<5)cx=Math.max(1,Math.min(4,cx+(rnd()<.5?1:-1)))}G.creek=creek;
@@ -5760,7 +5762,7 @@ function agNew(mode,o={}){
   const homes=mix([[0,1,6,7],[4,5,10,11],[24,25,30,31],[28,29,34,35]]);
   homes.forEach((h,p)=>{const kinds=mix(['bottom','prairie','prairie','upland']);h.forEach((i,k)=>{Object.assign(G.sq[i],{o:p,t:kinds[k],h:75})});G.sq[[0,5,30,35].find(i=>h.includes(i))].home=1});
   const mid=mix([14,15,20,21]),rest=mix(G.sq.map((s,i)=>i).filter(i=>G.sq[i].o<0&&!mid.includes(i)));
-  mid.slice(0,Math.min(3,R.csquares)).concat(rest).slice(0,R.csquares).forEach((i,k)=>{G.sq[i].o=AG_CO;if(!k)G.sq[i].hq=1});
+  mid.slice(0,Math.min(3,R.csquares)).concat(rest).slice(0,R.csquares).forEach((i,k)=>{G.sq[i].o=AG_CO;if(!k)G.sq[i].hq=G.sq[i].el=1});
   // the rest belongs to older farmers, two squares or so each, who will retire one by one
   const free=mix(G.sq.map((s,i)=>i).filter(i=>G.sq[i].o<0)),n=Math.ceil(free.length/2),yrs=mix([...Array(n)].map((_,k)=>1+Math.floor(k*(R.years*.62)/n)));
   mix(AG_OLD.slice()).concat(mix(['Clyde Rusk','Ida Fenn','Roy Sutter','Bess Harlan','Amos Pike','Nell Tobin'])).slice(0,n).forEach((nm,k)=>G.old.push({n:nm,like:[0,0,0,0],yr:yrs[k]}));
@@ -5810,13 +5812,18 @@ function agDo(G,p,o){
   }else if(o.k=='mend'){
     if(!P.ruin)return'It doesn’t need fixing.';if((e=pay(agMendCost(G))))return e;P.ruin=0;P.shop=G.year-1;
   }else if(o.k=='bid'){
-    const l=G.lots.find(x=>x.i==o.i);if(!l||G.q)return'That isn’t for sale.';const old=l.bids[p]||0;if(o.amt>P.cash+old)return`You have ${agM(P.cash+old)} to bid with.`;P.cash+=old-o.amt;l.bids[p]=o.amt;
+    const l=G.lots.find(x=>x.i==o.i);if(!l||G.q)return'That isn’t for sale.';if(l.p===p)return'You’re the one selling it.';const old=l.bids[p]||0;if(o.amt>P.cash+old)return`You have ${agM(P.cash+old)} to bid with.`;P.cash+=old-o.amt;l.bids[p]=o.amt;
+  }else if(o.k=='auction'){
+    if(G.q)return'Land is auctioned in winter.';if(s.o!=p)return'That isn’t yours to sell.';if(s.home)return'Nobody sells the home place.';if(G.lots.some(l=>l.p===p))return'You can put one square a winter up for auction.';G.lots.push({i:o.i,p,nb:o.nb?1:0,bids:{}});
+  }else if(o.k=='buyco'){
+    if(!agCount(G,AG_CO)||!G.sq.some(x=>x.hq))return'There’s no company to buy.';const b=agBuyPlan(G,p);if(b.short>0)return`You’re ${agM(b.short)} short, even with a loan.`;agBuyout(G,p);
   }else if(o.k=='offer'){
+    if(s.hq&&s.o==AG_CO)return'The headquarters only comes with the whole company.';
     if(s.o==p)return'That’s already yours.';if(!G.q&&G.lots.some(x=>x.i==o.i))return'It’s up for sale. Put in a bid instead.';if(s.home)return'Nobody sells the home place.';if(G.offers.some(x=>x.p==p&&x.i==o.i))return'You already have an offer in on that.';if((e=pay(o.amt)))return e;G.offers.push({p,i:o.i,amt:o.amt});
   }else if(o.k=='help'){
     const n=G.needs[o.n];if(!n||n.done!=null)return'Somebody already took care of it.';n.done=p;if(n.f!=null)G.old[n.f].like[p]=Math.min(100,G.old[n.f].like[p]+30);else agBond(G,p,n.p,22);
   }else if(o.k=='coop'){
-    if(G.built)return'The co-op is already built.';const a=Math.min(o.amt,G.R.coop-G.coop);if((e=pay(a)))return e;P.coop+=a;G.coop+=a;if(p==0)for(let q=1;q<4;q++)agBond(G,0,q,4);
+    if(G.built)return'The co-op is already built.';if(G.C.gone)return'There’s no need for one now.';const a=Math.min(o.amt,G.R.coop-G.coop);if((e=pay(a)))return e;P.coop+=a;G.coop+=a;if(p==0)for(let q=1;q<4;q++)agBond(G,0,q,4);
   }else if(o.k=='hire'){
     if(G.q)return'Hands are hired in winter, for the whole year.';if(agHired(G)>=agPool(G))return'There’s nobody left to hire.';P.hands++;if(me)G.left+=G.R.perhand;else P.left+=G.R.perhand;
   }else if(o.k=='fire'){
@@ -5843,7 +5850,27 @@ const agSeedSides=(G,c,q)=>agSides(G,q,j=>{const x=G.sq[j];return x.o==G.sq[q[0]
 /* a herd is bought at today's cattle price and sells back for a little less. seed for cattle is the fencing, which isn't got back */
 const agHerd=G=>(G.R.herd??10)*G.price.cattle,agHerdSale=(G,n)=>agR1(n*agHerd(G)*(G.R.resale??90)/100),agHerds=(G,p,i,max)=>agTouch(G,i,j=>G.sq[j].o==p&&G.sq[j].c=='cattle',max);
 /* land changing hands goes without its cattle: whoever owned them sells them */
-function agDeed(G,i,o){const s=G.sq[i];if(s.c=='cattle'&&s.o!=o){if(s.o>=0&&s.o<4)G.P[s.o].cash+=agHerdSale(G,1);s.c='';s.tr=s.fix=s.done=0}s.o=o}
+function agDeed(G,i,o){const s=G.sq[i];if(s.c=='cattle'&&s.o!=o){if(s.o>=0&&s.o<4)G.P[s.o].cash+=agHerdSale(G,1);s.c='';s.tr=s.fix=s.done=0}const was=s.o;s.o=o;if(was==AG_CO&&o!=AG_CO)s.hq=0;}
+/* buying the headquarters buys the whole company: every square it has left, for less than they'd cost one at a time.
+   The bank will lend against the land being bought. The grain elevator stands on the headquarters square and earns its owner a fee */
+const agElev=G=>{const s=G.sq.find(x=>x.el);return s?s.o:AG_CO},agSqueezed=G=>agCount(G,AG_CO)>=AG_ELEV&&!G.built&&agElev(G)==AG_CO;
+const agBuyCost=G=>{const n=Math.max(0,agCount(G,AG_CO)-G.R.goal+3)*.04;return Math.ceil(agMine(G,AG_CO).reduce((t,i)=>t+agValue(G,i)*((G.R.bulk??125)/100+n+(G.sq[i].hq?G.R.hqask??1:0)),0))};
+function agBuyPlan(G,p){const P=G.P[p],cost=agBuyCost(G),most=agCredit(G,p)+agLandWorth(G,AG_CO)*.5,keep=Math.min(P.cash,agBills(G,p)),loan=Math.max(0,Math.min(cost,Math.max(cost-P.cash+keep,0)));
+  const l=Math.min(loan,most);return{cost,loan:Math.ceil(l*10)/10,short:Math.max(0,cost-l-P.cash),n:agCount(G,AG_CO)}}
+function agBuyout(G,p){
+  const P=G.P[p],b=agBuyPlan(G,p);P.debt+=b.loan;P.cash=Math.max(0,P.cash+b.loan-b.cost);
+  G.offers=G.offers.filter(o=>{if(G.sq[o.i].o!=AG_CO)return true;G.P[o.p].cash+=o.amt;return false});agMine(G,AG_CO).forEach(i=>{agDeed(G,i,p);G.sq[i].f=-1});
+  G.C.gone=1;G.C.cash=0;G.P.forEach(x=>{x.cdebt=0;x.con=null;if(!G.built){x.cash+=x.coop;x.coop=0}});if(!G.built)G.coop=0; // nobody needs a co-op now, so everyone gets back what they put in
+ G.inbox=G.inbox.filter(m=>m.done||!['buyout','contract','cloan'].includes(m.k));
+  G.old.forEach(f=>f.like[p]=Math.min(100,f.like[p]+20));for(let q=0;q<4;q++)if(q!=p)agBond(G,p,q,20);G.C.sold={p,n:b.n};if(!p&&!P.ai)agSoldNews(G);
+}
+function agSoldNews(G){const{p,n}=G.C.sold,i=G.sq.findIndex(s=>s.el);G.C.sold=null;
+  agNews(G,'hq',`${p?agWhoN(p)+' have':'You'} bought out Consolidated Harvest: the headquarters, the grain elevator and ${n==1?'its last square':`all ${n} squares`}. Half the county came to watch the sign come down. ${p?'Prices are fair again, and':'Prices are fair again, every harvest will earn you a fee on the county’s grain, and'} whatever anyone owed the company is forgotten.`,{i,p,big:1})}
+/* with the company gone, a family that can't pay sells to whichever neighbor has the most money. If there's nobody, a retired farmer takes it on for a couple of years */
+function agForced(G,i,p,v){
+  const q=G.C.gone?[1,2,3].filter(x=>x!=p&&G.P[x].alive&&G.P[x].cash>=v*.6).sort((a,b)=>G.P[b].cash-G.P[a].cash)[0]:null;
+  if(!G.C.gone){agDeed(G,i,AG_CO);return AG_CO}
+  if(q==null){const k=Math.max(0,G.old.findIndex(f=>f.gone));Object.assign(G.old[k],{gone:0,yr:G.year+2});agDeed(G,i,-1);G.sq[i].f=k;return-1}const Q=G.P[q],x=Math.max(0,v-Q.cash);Q.cash+=x-v;Q.debt+=x;agDeed(G,i,q);return q}
 const agSeedCost=(G,c,n)=>agR1(n*(AG_CROP[c].seed*G.R.seed/100+(c=='cattle'?agHerd(G):0)));
 const agSeed=(G,c,q)=>{q=q.filter(i=>!(c=='cattle'&&G.sq[i].c=='cattle'));if(!q.length)return 0;const o=G.sq[q[0]].o;return agR1((c=='cattle'?q.length*agHerd(G):0)+agJob(G,AG_CROP[c].seed*G.R.seed/100,q,j=>{const x=G.sq[j];return x.o==o&&x.c==c&&(x.done||c=='cattle')}))};
 const agTreatCost=(G,p,q,w)=>agJob(G,w?1.5:1.2,q,j=>G.sq[j].o==p&&!!G.sq[j][w?'wat':'fix']),agCoverCost=(G,p,q)=>agJob(G,1,q,j=>G.sq[j].o==p&&!!G.sq[j].cov);
@@ -5860,8 +5887,9 @@ const agScoutable=s=>(s.c=='corn'||s.c=='soy')&&!s.sc;
 function agReap(G,p,i,on){ // bring in one square. Late, it's lost some
   const s=G.sq[i],P=G.P[p],y=agYield(G,i,s.c)*(on?1:1-(G.R.stand??25)/100);s.got=1;if(P.con&&s.c=='corn'){P.cash+=y*P.con.price;P.con.got=(P.con.got||0)+y}else P.grain[s.c]+=y}
 function agMarket(G,cs){ // the price is set by how much of it there is
-  const R=G.R,co=agCount(G,AG_CO),sq=co>=AG_ELEV&&!G.built?1-R.squeeze/100:1;G.supply=G.supply||{};
-  for(const c of cs){let t=0;G.sq.forEach((s,i)=>{if(s.c==c)t+=agYield(G,i,c)});const norm=AG_CROP[c].norm*R[AG_CROP[c].dial]/AG_DEF[AG_CROP[c].dial],k=c=='cattle'?.5:1,p=Math.pow(norm/Math.max(norm*.2,t),R.glut/100*k)*(1+(agRnd(G)-.5)*2*R.noise/100*1.5)*sq;G.supply[c]=t/norm;G.price[c]=Math.round(Math.max(.5,Math.min(1.8,p))*100)/100}}
+  const R=G.R,co=agCount(G,AG_CO),sq=agSqueezed(G)?1-R.squeeze/100:1;G.supply=G.supply||{};
+  for(const c of cs){let t=0;G.sq.forEach((s,i)=>{if(s.c==c)t+=agYield(G,i,c)});const norm=AG_CROP[c].norm*R[AG_CROP[c].dial]/AG_DEF[AG_CROP[c].dial],k=c=='cattle'?.5:1,p=Math.pow(norm/Math.max(norm*.2,t),R.glut/100*k)*(1+(agRnd(G)-.5)*2*R.noise/100*1.5)*sq;G.supply[c]=t/norm;G.price[c]=Math.round(Math.max(.5,Math.min(1.8,p))*100)/100}
+  const e=agElev(G);if(e>=0&&e<4&&G.P[e].alive){const v=cs.filter(c=>c!='cattle').reduce((n,c)=>n+G.sq.reduce((m,s,i)=>m+(s.c==c?agYield(G,i,c):0),0)*G.price[c],0)*(R.fee??2)/100;G.P[e].cash+=v;if(!e&&v>.3)agNews(G,'fee',`Your grain elevator took in ${agM(v)} in fees.`,{p:0})}}
 
 /* ---- a season begins ---- */
 function agBegin(G){
@@ -5870,6 +5898,8 @@ function agBegin(G){
   if(G.q==0){ // who's retiring
     G.lots=G.lots.filter(l=>l.keep&&G.sq[l.i].o==-1);G.lots.forEach(l=>{l.bids={};l.keep=0});
     G.old.forEach((f,k)=>{if(!f.gone&&f.yr<=G.year){f.gone=1;const l=G.sq.map((s,i)=>i).filter(i=>G.sq[i].o==-1&&G.sq[i].f==k);l.forEach(i=>G.lots.push({i,f:k,bids:{}}));if(l.length)agNews(G,'sale',`${f.n} is retiring and selling ${l.length==1?'the last square':'both squares'}.`,{i:l[0],big:1})}});
+    // now and then a family that's stretched thin sells some land
+    for(let q=0;q<4;q++){const Q=G.P[q];if(!Q.ai||!Q.alive||Q.cash-Q.debt>-agLandWorth(G,q)*.3||rnd()>.2||G.lots.length>1)continue;const m=agMine(G,q).filter(i=>!G.sq[i].home).sort((a,b)=>agValue(G,a)-agValue(G,b));if(m.length<3)continue;G.lots.push({i:m[0],p:q,bids:{}});agNews(G,'sale',`${agWhoN(q)} are short of money and auctioning a square. There’s no minimum, so it goes to whoever bids the most.`,{i:m[0],p:q,big:1})}
     const P=G.P[0];if(!P.ai&&P.alive&&co&&rnd()<.4){const m=agMine(G,0).filter(i=>!G.sq[i].home);if(m.length>1){const i=pick(m);G.inbox.push({k:'buyout',i,amt:Math.round(agValue(G,i)*(1.25+rnd()*.35))})}}
     if(!P.ai&&P.alive&&G.P[2].alive&&G.P[2].cash>70&&rnd()<.35){const m=agMine(G,0).filter(i=>!G.sq[i].home&&agNear(i).some(j=>G.sq[j].o==2));if(m.length)G.inbox.push({k:'jones',i:m[0],amt:Math.round(agValue(G,m[0])*(1.1+rnd()*.2))})}
   }
@@ -5895,13 +5925,16 @@ function agBegin(G){
     if(P.ai){for(let q=1;q<4&&P.short>0;q++)if(q!=p&&G.P[q].ai&&G.P[q].alive&&G.P[q].cash>P.short+25&&rnd()<.35*AG_WHO[q].w.help+agRel(G,p,q)/200)agLend(G,q,p,Math.ceil(P.short));
       if(P.short>0&&!G.P[0].ai&&G.P[0].alive)G.inbox.push({k:'lend',p,amt:Math.ceil(P.short)+3})}
     else{for(let q=1;q<4;q++)if(G.P[q].alive&&agRel(G,0,q)>=20&&G.P[q].cash>P.short+20){agLend(G,q,0,Math.ceil(P.short));agNews(G,'friend',`${agWhoN(q)} heard you were short and lent you ${agM(Math.ceil(P.short+0))} to get by.`,{p:q,big:1});break}
-      if(P.short>0){agNews(G,'short',`You’re ${agM(P.short)} behind on your bills. Find the money this season or the company will take a square and pay them for you.`,{big:1});if(!P.cdebt)G.inbox.push({k:'cloan',amt:Math.ceil(P.short+25)})}}});
-  if(!G.P[0].ai&&G.P[0].alive&&rnd()*100<R.events){const ks=Object.keys(AG_EV).filter(k=>k!=G.lastEv&&(AG_EV[k].q==null||AG_EV[k].q.includes(G.q)));G.lastEv=pick(ks);G.inbox.push({k:'ev',ev:G.lastEv})}
+      if(P.short>0){agNews(G,'short',`You’re ${agM(P.short)} behind on your bills. Find the money this season or ${G.C.gone?'you’ll have to sell a square cheaply':'the company will take a square and pay them for you'}.`,{big:1});if(!P.cdebt&&!G.C.gone)G.inbox.push({k:'cloan',amt:Math.ceil(P.short+25)})}}});
+  if(!G.P[0].ai&&G.P[0].alive&&rnd()*100<R.events){const ks=Object.keys(AG_EV).filter(k=>k!=G.lastEv&&!(AG_EV[k].co&&G.C.gone)&&(AG_EV[k].q==null||AG_EV[k].q.includes(G.q)));G.lastEv=pick(ks);G.inbox.push({k:'ev',ev:G.lastEv})}
 }
 /* a second wave of pests at the end of summer. Scouted fields are caught in time */
 function agLate(G){const seen=new Set();G.sq.forEach((s,i)=>{if(seen.has(i)||s.c!='corn'&&s.c!='soy')return;const g=agTouch(G,i,j=>G.sq[j].c==s.c,99);g.forEach(j=>seen.add(j));if(agRnd(G)*100<Math.min(60,g.length*(G.R.late??3)))g.forEach(j=>{const x=G.sq[j];if(!x.sc&&agRnd(G)<.75)x.late=1})})}
 /* games saved before there was work for every season */
-function agUpgrade(G){if(G.v==2)return G;G.v=2;G.R=Object.assign({},AG_DEF,G.R);G.price.hay=G.price.hay||1;G.P.forEach(P=>{P.bld=P.bld||{};P.grain.hay=P.grain.hay||0});G.sq.forEach(s=>{if(G.q==3&&s.c!='cattle')s.got=s.c?1:0;if(G.q==2&&s.c=='wheat')s.done=1});return G}
+function agUpgrade(G){if(G.v==3)return G;if(G.v==2){agUpgrade3(G);return G}G.v=2;G.R=Object.assign({},AG_DEF,G.R);G.price.hay=G.price.hay||1;G.P.forEach(P=>{P.bld=P.bld||{};P.grain.hay=P.grain.hay||0});G.sq.forEach(s=>{if(G.q==3&&s.c!='cattle')s.got=s.c?1:0;if(G.q==2&&s.c=='wheat')s.done=1});agUpgrade3(G);return G}
+function agUpgrade3(G){G.v=3;const i=G.sq.findIndex(s=>s.hq);if(i<0)return;const s=G.sq[i];s.el=1;if(s.o==AG_CO)return;
+  // it used to be possible to buy the headquarters by itself. Whoever did keeps the elevator, and the office is somewhere else now
+  s.hq=0;const l=agMine(G,AG_CO).sort((a,b)=>agValue(G,b)-agValue(G,a));if(l.length)G.sq[l[0]].hq=1;else G.C.gone=1;if(s.o==0)agNews(G,'fee',`The grain elevator came with the headquarters you bought. The company can’t push prices down any more, and every harvest you’ll earn ${G.R.fee??2}% of all the grain grown in the county.${l.length?' Its office moved to another square. Buy that, and you buy the whole company.':''}`,{i,p:0,big:1})}
 function agLend(G,a,b,amt){const A=G.P[a],B=G.P[b];A.cash-=amt;B.cash+=amt;const l=G.loans.find(x=>x.a==a&&x.b==b);if(l)l.amt+=amt;else G.loans.push({a,b,amt});const pay=Math.min(B.short,B.cash);B.short-=pay;B.cash-=pay;agBond(G,a,b,25)}
 /* fall: corn and beans are ready, prices are set, and the cattle go to the sale barn */
 function agFall(G){
@@ -5917,7 +5950,7 @@ function agFall(G){
 function agNext(G){
   const R=G.R,rnd=()=>agRnd(G);G.inbox.forEach((m,i)=>{if(!m.done)agAnswer(G,i,false)});
   for(let p=0;p<4;p++)if(G.P[p].ai&&G.P[p].alive)agThink(G,p);
-  G.news=[];G.P.forEach((P,p)=>{if(P.alive)P.cash+=(p==0&&!P.ai?G.left:P.left)*(G.q?.3:G.R.town??2);
+  G.news=[];if(G.C.sold)agSoldNews(G);G.P.forEach((P,p)=>{if(P.alive)P.cash+=(p==0&&!P.ai?G.left:P.left)*(G.q?.3:G.R.town??2);
     if(!P.alive)return;if(agHasB(P,'glass')&&G.q<2)P.cash+=2}); // odd jobs, or work in town over the winter
   if(!G.P[0].ai&&G.P[0].alive&&!G.q&&G.left)agNews(G,'town',`You spent the slow days working in town and brought home ${agM(G.left*(G.R.town??2))}.`,{p:0});
   if(G.q==0)agAuction(G);agOffers(G);
@@ -5934,15 +5967,15 @@ function agNext(G){
   if(G.q==1)G.sq.forEach((s,i)=>{if(s.c=='wheat')return;if(s.o==-1)s.c=s.t=='hill'?'cattle':['corn','soy'][(s.look+G.year)%2];else if(s.o==AG_CO)s.c=s.pc=='corn'&&rnd()<.35?'soy':'corn'});
   // bills
   G.P.forEach((P,p)=>{if(!P.alive)return;const b=agBills(G,p);P.bill=b;P.cash-=b;G.loans.forEach(l=>{if(l.b==p){const x=l.amt*.02;P.cash-=x;G.P[l.a].cash+=x}});if(P.short>0){P.cash-=P.short;P.late=1;P.short=0}else P.late=0});
-  const co0=agCount(G,AG_CO);G.C.cash+=R.cgrow+co0*R.cper;
+  const co0=agCount(G,AG_CO);if(!G.C.gone)G.C.cash+=R.cgrow+co0*R.cper;
   G.P.forEach((P,p)=>{if(!P.alive)return;
     if(P.cdebt&&G.q==0&&G.year>=P.due){P.cash-=P.cdebt;P.cdebt=0;P.late=1;if(!p)agNews(G,'due','The company’s loan came due today.',{big:1})}
     if(P.cash<0){const g=['corn','soy','wheat'].sort((a,c)=>G.price[c]-G.price[a]);for(const c of g)if(P.cash<0&&P.grain[c]>0){const a=Math.min(P.grain[c],-P.cash/G.price[c]);P.grain[c]-=a;P.cash+=a*G.price[c]}}
     if(P.cash<0){const a=Math.min(-P.cash,agCredit(G,p));if(a>0){P.debt+=a;P.cash+=a;if(!p&&a>.5)agNews(G,'bank',`You were short, so the bank covered ${agM(a)} of your bills.`,{big:1})}}
     while(P.cash<-.01){const i=agMine(G,p).find(i=>G.sq[i].c=='cattle');if(i==null)break;P.cash+=agHerdSale(G,1);Object.assign(G.sq[i],{c:'',pc:'cattle',tr:0,fix:0});if(!p)agNews(G,'bank','You had to sell a field of cattle to pay the bills.',{i,big:1})}
     while(P.cash<-.01&&P.mach){P.cash+=agMachCost(G,P.mach)*.6;P.mach--;if(!p)agNews(G,'bank','You had to sell machinery to pay the bills.',{big:1})}
-    if(P.cash<-.01){if(!P.late){P.short=-P.cash;P.cash=0;if(p)agNews(G,'short',`${agWhoN(p)} can’t pay their bills. If nobody helps, the company will take a square.`,{p,big:1})}
-      else while(P.cash<-.01){const m=agMine(G,p);if(!m.length)break;const i=m.sort((a,b)=>(G.sq[a].home||0)-(G.sq[b].home||0)||agValue(G,b)-agValue(G,a))[0],v=agValue(G,i)*.75;agDeed(G,i,AG_CO);P.cash+=v;const d=Math.min(P.debt,Math.max(0,P.debt+P.cdebt-agLandWorth(G,p)*.5));P.debt-=d;P.cash-=d;agNews(G,'taken',p?`The company paid off ${agThe(p)}’ bills and took a square for it.`:'The company paid your bills and took a square for it.',{i,p,big:1})}}
+    if(P.cash<-.01){if(!P.late){P.short=-P.cash;P.cash=0;if(p)agNews(G,'short',`${agWhoN(p)} can’t pay their bills. If nobody helps, ${G.C.gone?'they’ll have to sell':'the company will take'} a square.`,{p,big:1})}
+      else while(P.cash<-.01){const m=agMine(G,p);if(!m.length)break;const i=m.sort((a,b)=>(G.sq[a].home||0)-(G.sq[b].home||0)||agValue(G,b)-agValue(G,a))[0],v=agValue(G,i)*.75,to=agForced(G,i,p,v);P.cash+=v;const d=Math.min(P.debt,Math.max(0,P.debt+P.cdebt-agLandWorth(G,p)*.5));P.debt-=d;P.cash-=d;agNews(G,'taken',to!=AG_CO?`${p?agWhoN(p):'You'} had to sell a square to ${to<0?G.old[G.sq[i].f].n:agThe(to)} to pay the bills.`:p?`The company paid off ${agThe(p)}’ bills and took a square for it.`:'The company paid your bills and took a square for it.',{i,p,big:1})}}
     P.cash=Math.max(0,P.cash);
     if(!agCount(G,p)){P.alive=false;P.cash=0;P.hands=0;P.short=0;G.loans=G.loans.filter(l=>l.a!=p&&l.b!=p);agNews(G,'gone',p?`${agWhoN(p)} have sold up and moved to town.`:'Your last square is gone.',{p,big:1})}
     // stored grain
@@ -5954,7 +5987,7 @@ function agNext(G){
   if(G.q!=3)for(const c of ['corn','soy','wheat'])G.price[c]=Math.round(Math.max(.5,Math.min(1.8,G.price[c]+(1-G.price[c])*.3+(rnd()-.5)*2*R.noise/100))*100)/100;
   for(const k in G.rel)G.rel[k]*=.985;
   const co=agCount(G,AG_CO);
-  if(co0<AG_ELEV&&co>=AG_ELEV&&!G.built)agNews(G,'elev',`The company has bought the grain elevator. Every price in the county just dropped ${R.squeeze}%. A co-op of your own would put a stop to it.`,{big:1});
+  if(co0<AG_ELEV&&co>=AG_ELEV&&agSqueezed(G))agNews(G,'elev',`The company handles most of the county’s grain now, and its elevator pays what it likes. Every price in the county just dropped ${R.squeeze}%. A farmers’ co-op would put a stop to it. So would buying the company out.`,{big:1});
   if(co0<AG_HANDS&&co>=AG_HANDS)agNews(G,'elev','The company is hiring every hand it can find. Wages are going up.',{big:1});
   if(co>=R.goal&&G.q!=3)agNews(G,'elev',`The company holds ${co} squares. If it still has ${R.goal} after the harvest, it’s over for everyone. Somebody has to buy land back.`,{big:1});
   if(G.q==3){agTally(G);agWin(G)}
@@ -5962,41 +5995,47 @@ function agNext(G){
   if(G.over){G.inbox=[];return G}
   G.q=(G.q+1)%4;if(!G.q)G.year++;agBegin(G);return G;
 }
+/* after the last year, for anyone who isn't ready to stop. Only the company taking the county, or losing the farm, ends it now */
+const agCanGoOn=G=>!!G.over&&G.how=='best'&&G.P[0].alive;
+function agGoOn(G){if(!agCanGoOn(G))return false;G.over=0;G.more=1;G.first=G.win;G.how='';G.q=0;G.year++;agBegin(G);return true}
+const agYearsLeft=G=>G.more?8:G.R.years-G.year;
 function agWin(G){
   const al=[0,1,2,3].filter(p=>G.P[p].alive);
   if(agCount(G,AG_CO)>=G.R.goal||!al.length){G.over=1;G.win=AG_CO;G.how='company'}
-  else if(G.year>=G.R.years){G.over=1;G.win=al.sort((a,b)=>agWorth(G,b)-agWorth(G,a))[0];G.how='best'}
+  else if(G.year>=G.R.years&&!G.more){G.over=1;G.win=al.sort((a,b)=>agWorth(G,b)-agWorth(G,a))[0];G.how='best'}
 }
 /* sealed bids. A seller who likes you will take less from you */
-const agPull=(G,l,p)=>p==AG_CO?.9:l.f!=null?1+G.old[l.f].like[p]/100*G.R.kin/100:1+agRel(G,p,l.p)/100*G.R.kin/100;
+const agPull=(G,l,p)=>l.p===0?1:p==AG_CO?.9:l.f!=null?1+G.old[l.f].like[p]/100*G.R.kin/100:1+agRel(G,p,l.p)/100*G.R.kin/100;
 function agAuction(G){
-  const R=G.R;G.lots.forEach(l=>{const v=agValue(G,l.i),c=Math.min(G.C.cash,Math.round(v*(R.greed/100)*(.72+agRnd(G)*.5)*(1+G.year*.012)));if(c>=v*.6)l.bids[AG_CO]=c;
-    const b=Object.entries(l.bids).map(([p,a])=>({p:+p,a})).filter(x=>x.a>=v*.55).sort((x,y)=>y.a*agPull(G,l,y.p)-x.a*agPull(G,l,x.p));
+  const R=G.R;G.lots.forEach(l=>{const v=agValue(G,l.i),c=Math.min(G.C.cash,Math.round(v*(R.greed/100)*(.72+agRnd(G)*.5)*(1+G.year*.012)));if(c>=(l.p!=null?1:v*.6)&&!G.C.gone&&!l.nb)l.bids[AG_CO]=c;
+    // an auction has no minimum, so everybody with a little money tries for a bargain
+    if(l.p!=null)for(let p=0;p<4;p++){const P=G.P[p];if(!P.ai||!P.alive||p==l.p||l.bids[p])continue;const a=Math.floor(Math.min(P.cash-agBills(G,p)*1.5,v*(.25+agRnd(G)*.35)));if(a>=1){P.cash-=a;l.bids[p]=a}}
+    const b=Object.entries(l.bids).map(([p,a])=>({p:+p,a})).filter(x=>x.a>=(l.p!=null?1:v*.55)).sort((x,y)=>y.a*agPull(G,l,y.p)-x.a*agPull(G,l,x.p));
     const w=b[0];for(const p in l.bids)if(+p!=AG_CO&&(!w||+p!=w.p))G.P[p].cash+=l.bids[p];
-    if(!w){l.keep=1;return agNews(G,'sale',`Nobody offered enough for ${l.f!=null?G.old[l.f].n+'’s':'the'} square. It will be back next winter.`,{i:l.i})}
-    if(w.p==AG_CO)G.C.cash-=w.a;agDeed(G,l.i,w.p);G.sq[l.i].f=-1;const mine=l.bids[0],top=b[1];
-    agNews(G,w.p==0?'won':w.p==AG_CO?'colost':'sold',w.p==0?`Sold! The square is yours for ${agM(w.a)}.${top?` The next best offer was ${agM(top.a)}.`:''}`:`${agWhoN(w.p)} bought ${l.f!=null?G.old[l.f].n+'’s':'a'} square for ${agM(w.a)}.${mine?w.a<mine?' You bid more, but the seller liked them better.':` You bid ${agM(mine)}.`:''}`,{i:l.i,p:w.p,big:!w.p||!!mine});});
+    if(!w){if(l.p!=null){if(!l.p)agNews(G,'sale','Nobody had any money to bid with, so your square is still yours.',{i:l.i,big:1});return}l.keep=1;return agNews(G,'sale',`Nobody offered enough for ${l.f!=null?G.old[l.f].n+'’s':'the'} square. It will be back next winter.`,{i:l.i})}
+    if(w.p==AG_CO)G.C.cash-=w.a;if(l.p!=null)G.P[l.p].cash+=w.a;agDeed(G,l.i,w.p);G.sq[l.i].f=-1;if(l.nb)G.sq[l.i].nb=G.year;const mine=l.bids[0],top=b[1];if(l.p===0){if(w.p==AG_CO){G.old.forEach(f=>f.like[0]-=5);for(let q=1;q<4;q++)agBond(G,0,q,-4)}else agBond(G,0,w.p,6);return agNews(G,w.p==AG_CO?'colost':'sold',`Your square sold for ${agM(w.a)} to ${agThe(w.p)}.${top?` The next best bid was ${agM(top.a)}.`:' It was the only bid.'}${w.p==AG_CO?' The neighbors aren’t happy about who got it.':''}`,{i:l.i,p:w.p,big:1})}const from=l.p!=null?agWho1(l.p):l.f!=null?G.old[l.f].n+'’s':'a';
+    agNews(G,w.p==0?'won':w.p==AG_CO?'colost':'sold',w.p==0?`Sold! The square is yours for ${agM(w.a)}.${top?` The next best offer was ${agM(top.a)}.`:''}`:`${agWhoN(w.p)} bought ${from} square for ${agM(w.a)}.${mine?w.a<mine?' You bid more, but the seller liked them better.':` You bid ${agM(mine)}.`:''}`,{i:l.i,p:w.p,big:!w.p||!!mine});});
   G.lots=G.lots.filter(l=>l.keep);
 }
 function agAsk(G,i,p){ // the least the owner would take from p for a square
   const s=G.sq[i],v=agValue(G,i);if(s.o==AG_CO)return v*(2.1+Math.max(0,agCount(G,AG_CO)-G.R.goal+3)*.06);
   if(s.o==-1)return p==AG_CO?v*2:v*(1.75-G.old[s.f].like[p]*.006);const P=G.P[s.o];return v*(AG_WHO[s.o].w.sell-(P.cash<12?.25:0)-(P.debt>agLandWorth(G,s.o)*.35?.15:0)-(p<4?agRel(G,p,s.o)*.002:0)+(agCount(G,s.o)<4?.25:0))}
 function agOffers(G){
-  G.offers.forEach(o=>{const s=G.sq[o.i],own=s.o,P=G.P[o.p],ok=own!=o.p&&!(own==0&&!G.P[0].ai)&&o.amt>=agAsk(G,o.i,o.p);
+  G.offers.forEach(o=>{const s=G.sq[o.i],own=s.o,P=G.P[o.p],ok=own!=o.p&&!(s.hq&&own==AG_CO)&&!(own==0&&!G.P[0].ai)&&o.amt>=agAsk(G,o.i,o.p);
     if(!ok){P.cash+=o.amt;if(!o.p)agNews(G,'no',`${own==-1?G.old[s.f].n:agWhoN(own)} turned down your ${agM(o.amt)}.${own==AG_CO?' A lawyer sent the letter.':''}`,{i:o.i,p:own,big:1});return}
     agDeed(G,o.i,o.p);s.f=-1;if(own==AG_CO)G.C.cash+=o.amt*.5;else if(own>=0)G.P[own].cash+=o.amt;agNews(G,o.p?'sold':'won',o.p?`${agWhoN(o.p)} bought a square from ${own==-1?'one of the old farmers':agThe(own)}.`:`${own==-1?G.old[s.f>=0?s.f:0].n&&'They':agWhoN(own)} took your ${agM(o.amt)}. The square is yours.`,{i:o.i,p:o.p,big:!o.p||own==AG_CO})});G.offers=[];
   // the company goes door to door too
-  if(G.q==0&&G.C.cash>30)for(let p=1;p<4;p++){const P=G.P[p];if(!P.alive)continue;const m=agMine(G,p).filter(i=>!G.sq[i].home).sort((a,b)=>agValue(G,a)-agValue(G,b));if(m.length<2)continue;const i=m[0],amt=agValue(G,i)*(1+agRnd(G)*.5)*G.R.greed/118;if(amt<=G.C.cash&&amt>=agAsk(G,i,AG_CO)&&agRnd(G)<.5){G.C.cash-=amt;P.cash+=amt;agDeed(G,i,AG_CO);agNews(G,'colost',`${agWhoN(p)} sold a square to the company for ${agM(amt)}.`,{i,p,big:1})}}
+  if(G.q==0&&G.C.cash>30&&!G.C.gone)for(let p=1;p<4;p++){const P=G.P[p];if(!P.alive)continue;const m=agMine(G,p).filter(i=>!G.sq[i].home&&G.sq[i].nb!=G.year).sort((a,b)=>agValue(G,a)-agValue(G,b));if(m.length<2)continue;const i=m[0],amt=agValue(G,i)*(1+agRnd(G)*.5)*G.R.greed/118;if(amt<=G.C.cash&&amt>=agAsk(G,i,AG_CO)&&agRnd(G)<.5){G.C.cash-=amt;P.cash+=amt;agDeed(G,i,AG_CO);agNews(G,'colost',`${agWhoN(p)} sold a square to the company for ${agM(amt)}.`,{i,p,big:1})}}
 }
 /* ---- a hand for a neighbor ---- */
 const AG_NEED=[['The barn roof came down in the snow.','The water pump froze solid.','The firewood is gone and it’s only January.','There’s a calf coming the hard way.'],['The tractor won’t start and there’s seed in the shed.','A quarter mile of fence washed out.','There’s a stump in the new field the size of a car.','The planter broke on the first row.'],['The hay is down and rain is coming.','The cows are out on the road.','The well has gone dry.','There are weeds as high as the porch.'],['The combine is on fire. Again.','There’s frost tonight and beans still in the field.','The grain truck is in the ditch.','Apples are rotting on the ground faster than anyone can pick.']];
 /* ---- mail, offers and things that happen. What's ignored gets the second answer ---- */
 const AG_EV={
   college:{t:'Your oldest got into the state university. They could also stay and work the farm.',a:['Pay for college ($12k)',(G,P)=>{if(P.cash<12)return'There wasn’t enough in the bank this time. They said they understood.';P.cash-=12;P.kid=G.year+3;return'You drove them up in the pickup. They’ll be home in three years, full of ideas.'}],b:['Keep them home',(G,P)=>{G.left+=2;return'They were up before you this morning. Two extra orders this season.'}]},
-  fair:{q:[2,3],t:'The county fair needs a sponsor. It’s $6k, and your name would be on the tent.',a:['Sponsor it ($6k)',(G,P)=>{if(P.cash<6)return'You couldn’t spare it. They used a bedsheet for the sign.';P.cash-=6;G.old.forEach(f=>f.like[0]=Math.min(100,f.like[0]+14));for(let q=1;q<4;q++)agBond(G,0,q,8);return'Your pie took second. Everybody in the county shook your hand.'}],b:['Not this year',()=>'The company sponsored it instead. The balloons had a logo on them.']},
+  fair:{q:[2,3],t:'The county fair needs a sponsor. It’s $6k, and your name would be on the tent.',a:['Sponsor it ($6k)',(G,P)=>{if(P.cash<6)return'You couldn’t spare it. They used a bedsheet for the sign.';P.cash-=6;G.old.forEach(f=>f.like[0]=Math.min(100,f.like[0]+14));for(let q=1;q<4;q++)agBond(G,0,q,8);return'Your pie took second. Everybody in the county shook your hand.'}],b:['Not this year',G=>G.C.gone?'The feed store sponsored it instead.':'The company sponsored it instead. The balloons had a logo on them.']},
   drifter:{t:'A man with a toolbox says he can make your tractor run like new for $5k. He won’t say where he learned.',a:['Let him try ($5k)',(G,P)=>{if(P.cash<5)return'You had to say no. He tipped his hat.';P.cash-=5;if(agRnd(G)<.6){G.left+=3;return'It purrs. Three extra orders this season.'}return'It ran like new for an hour. He was gone by then.'}],b:['Send him on',()=>'He walked off toward the Smiths’ place.']},
   manure:{q:[0,3],t:'The stockyard in town has a mountain of manure and will truck it out for $4k.',a:['Spread it on your fields ($4k)',(G,P)=>{if(P.cash<4)return'You couldn’t cover the trucking.';P.cash-=4;agMine(G,0).forEach(i=>G.sq[i].h=Math.min(100,G.sq[i].h+6));return'The smell will pass by April. The soil is better on every square.'}],b:['No, thank you',()=>'The wind shifted. You think you made the right call.']},
-  reporter:{t:'A reporter from the city is writing about the company and wants you on the record.',a:['Tell her everything',(G)=>{G.C.cash*=.6;return'It ran on the front page. The company spent the season talking to lawyers instead of buying land.'}],b:['Say nothing',(G)=>{const P=G.P[0];P.cash+=6;return'An envelope with $6k came in the mail. No return address.'}]},
+  reporter:{co:1,t:'A reporter from the city is writing about the company and wants you on the record.',a:['Tell her everything',(G)=>{G.C.cash*=.6;return'It ran on the front page. The company spent the season talking to lawyers instead of buying land.'}],b:['Say nothing',(G)=>{const P=G.P[0];P.cash+=6;return'An envelope with $6k came in the mail. No return address.'}]},
   storm:{q:[1,2],t:'The sky has gone green. You can move the cattle and equipment under cover, but it’ll take the whole day.',a:['Get everything inside (2 orders)',(G)=>{G.left=Math.max(0,G.left-2);return'The barn held. Everything in it is fine.'}],b:['It’ll blow over',(G,P)=>{if(agRnd(G)<.5){P.cash=Math.max(0,P.cash-11);return'It did not blow over. Repairs cost $11k.'}return'It blew over.'}]},
   heir:{q:[0,3],t:'You find your grandfather’s coin collection behind the furnace. A dealer offers $9k.',a:['Sell it ($9k)',(G,P)=>{P.cash+=9;return'It paid for the seed. You kept one silver dollar.'}],b:['Keep it',(G)=>{agMine(G,0).forEach(i=>G.sq[i].h=Math.min(100,G.sq[i].h+2));return'His old notebook was underneath, with thirty years of notes on every field. You learned something.'}]}
 };
@@ -6018,7 +6057,7 @@ function agAnswer(G,i,yes){
    They play by the same rules as the person: they can see the land and the prices, but not anyone's bids, bank balance or planting plans.
    Their leanings are the w numbers in AG_WHO. agAdvice uses the same thinking for the player's Advisor button. */
 function agCropVal(G,p,i,c){ // what planting c here is worth to p, counting what it does to the ground
-  const R=G.R,s=G.sq[i],C=AG_CROP[c],rem=G.R.years-G.year,pr=c=='cattle'?.5+.5*G.price.cattle:G.price[c]*.55+.45,wx=G.hint=='dry'?.6+.4*C.dry:G.hint=='wet'&&s.t=='bottom'?.85:1;
+  const R=G.R,s=G.sq[i],C=AG_CROP[c],rem=agYearsLeft(G),pr=c=='cattle'?.5+.5*G.price.cattle:G.price[c]*.55+.45,wx=G.hint=='dry'?.6+.4*C.dry:G.hint=='wet'&&s.t=='bottom'?.85:1;
   return agYield(G,i,c,1)*pr*wx-(c=='cattle'&&s.c=='cattle'?0:C.seed*R.seed/100+(c=='cattle'?agHerd(G)*.15:0))+C.soil*(C.soil<0?R.wear/100:1)*(R.land*.4/75+Math.min(rem,5)*.055)+(c=='cattle'?Math.min(rem,2)*1.4+1.5:0)}
 function agPlan(G,p,max){ // the best next blocks to plant
   const R=G.R,mine=agMine(G,p),home=agHomeFarm(G,p),b=agBlock(G,p),used=new Set(mine.filter(i=>G.sq[i].done||G.sq[i].c=='cattle')),val={},out=[];
@@ -6034,7 +6073,7 @@ function agPlan(G,p,max){ // the best next blocks to plant
 }
 /* everything p could sensibly do this season, best first */
 function agIdeas(G,p){
-  const P=G.P[p],W=AG_WHO[p].w,R=G.R,out=[],put=(v,o,why)=>{if(v>0)out.push({v,o,why})},rem=R.years-G.year,co=agCount(G,AG_CO),mine=agMine(G,p),b=agBlock(G,p),bills=agBills(G,p),row=mine.filter(i=>G.sq[i].c!='cattle'&&G.sq[i].t!='hill').length;
+  const P=G.P[p],W=AG_WHO[p].w,R=G.R,out=[],put=(v,o,why)=>{if(v>0)out.push({v,o,why})},rem=agYearsLeft(G),co=agCount(G,AG_CO),mine=agMine(G,p),b=agBlock(G,p),bills=agBills(G,p),row=mine.filter(i=>G.sq[i].c!='cattle'&&G.sq[i].t!='hill').length;
   const me=p==0&&!P.ai,left=me?G.left:P.left;
   if(G.q==0){
     const need=Math.ceil(row/b*(b>1?1.12:1)),have=R.orders+P.hands*R.perhand,w=agWage(G)*4;
@@ -6042,7 +6081,7 @@ function agIdeas(G,p){
     if(P.hands&&need<=have-R.perhand&&left>=R.perhand)put(28,{k:'fire'},'You’re paying for more help than you need.');
     if(P.mach<3&&rem>4&&need>have+(P.mach?1:0)&&P.cash>agMachCost(G,P.mach+1)+bills+12)put(40,{k:'mach'},'Better machinery plants more with each order.');
     const room=()=>P.cash-bills*2-12-row*3+agCredit(G,p)*W.debt*.6,urgent=co>=R.goal-5?1.3:co>=AG_ELEV-1?1.12:1;
-    G.lots.forEach(l=>{if(l.bids[p])return;const v=agValue(G,l.i),adj=agNear(l.i).some(j=>G.sq[j].o==p),amt=Math.round(Math.min(room(),v*(.8+.42*agTaste(G,p,l.i))*W.land*urgent*(1+Math.min(3,agNear(l.i).filter(j=>G.sq[j].o==p).length)*.06-Math.min(4,agGap(agHomeFarm(G,p),[l.i]))*.05*(R.travel??1))*(rem>5?1.12:1)));if(amt>=v*.72)put(20+v*.2+(adj?6:0),{k:'bid',i:l.i,amt},adj?'This square touches your land.':'Land doesn’t come up often.')});
+    G.lots.forEach(l=>{if(l.bids[p]||l.p===p)return;const v=agValue(G,l.i),adj=agNear(l.i).some(j=>G.sq[j].o==p),amt=Math.round(Math.min(room(),v*(.8+.42*agTaste(G,p,l.i))*W.land*urgent*(1+Math.min(3,agNear(l.i).filter(j=>G.sq[j].o==p).length)*.06-Math.min(4,agGap(agHomeFarm(G,p),[l.i]))*.05*(R.travel??1))*(rem>5?1.12:1)));if(amt>=v*.72)put(20+v*.2+(adj?6:0),{k:'bid',i:l.i,amt},adj?'This square touches your land.':'Land doesn’t come up often.')});
     if(P.debt>5&&P.cash>bills*3+30&&!G.lots.length)put(8,{k:'repay',amt:Math.floor(P.cash-bills*3-20)},'You’re paying interest you don’t need to.');
   }
   if(!G.q){const town=R.town??2,add=(g,n,o,w)=>{const v=g/n;if(v>town+.8)put(3+v*.5,o,w)};
@@ -6066,13 +6105,14 @@ function agIdeas(G,p){
   if(G.q==3){const t=new Set();mine.forEach(i=>{if(G.sq[i].h>62||!agCoverOK(G,p,i)||rem<2||P.cash<b+bills+4)return;put(3+(62-G.sq[i].h)*.2-agTrip(G,p,[i])*1.5,{k:'cover',i},'That ground is wearing thin.')})}
   // sell high, wait when low
   {const g=(P.grain.hay||0)-(agHasB(P,'barn')?mine.filter(i=>G.sq[i].c=='cattle').length*2:0);if(g>.5&&(G.q!=1||G.price.hay>1.1))put(25,{k:'sell',c:'hay',amt:agR1(g)},'Hay sells better than it keeps.')}
-  if(G.q==3||G.q<3)['corn','soy','wheat'].forEach(c=>{const g=P.grain[c];if(g<.5)return;const pr=G.price[c],late=G.year==R.years&&G.q==3;if(late||pr>=.97||G.q==2||G.q==1&&pr>.9||P.cash<bills*2+(G.q==0?16:8)||G.q>1&&agGrain(G,p)>agBins(G,p))put(26,{k:'sell',c,amt:Math.ceil(g*10)/10},pr>=1?`${AG_CROP[c].n} ${c=='soy'?'are':'is'} bringing a good price.`:'You need the money, and it won’t keep.')});
+  if(G.q==3||G.q<3)['corn','soy','wheat'].forEach(c=>{const g=P.grain[c];if(g<.5)return;const pr=G.price[c],late=!G.more&&G.year==R.years&&G.q==3;if(late||pr>=.97||G.q==2||G.q==1&&pr>.9||P.cash<bills*2+(G.q==0?16:8)||G.q>1&&agGrain(G,p)>agBins(G,p))put(26,{k:'sell',c,amt:Math.ceil(g*10)/10},pr>=1?`${AG_CROP[c].n} ${c=='soy'?'are':'is'} bringing a good price.`:'You need the money, and it won’t keep.')});
   G.needs.forEach((n,k)=>{if(n.done!=null||n.p===p)return;put((G.q?0:-.9)+(n.f!=null?2.4+(G.old[n.f].yr-G.year<4?2:0):1.8)*W.help,{k:'help',n:k},n.f!=null?`${G.old[n.f].n} will be selling one day, and will remember who came.`:'Good neighbors come back around.')});
   if(!G.built&&P.cash>bills*3+(G.q==0?45:30)&&rem>2&&(co>=AG_ELEV?1:W.help>1.2&&co>=9))put(co>=AG_ELEV?9:4,{k:'coop',amt:10},'The co-op would break the company’s hold on prices.');
   // buying out a neighbor, or the company, when there's money lying idle
-  if(rem>3&&G.q!=1&&P.cash>70&&!G.lots.length&&!G.offers.some(o=>o.p==p)){let bi=-1,bv=0,ba=0;for(const i of new Set(mine.flatMap(agNear))){const s=G.sq[i];if(s.o==p||s.home)continue;const v=agValue(G,i),k=s.o==AG_CO?2.3:s.o<0?1.75-G.old[s.f].like[p]*.006:AG_WHO[s.o].w.sell+.05,a=Math.ceil(v*k),g=v+Math.min(rem,9)*13*AG_LAND[s.t].v*W.land-a+(s.o==AG_CO?(co-6)*4:0);if(a<P.cash-bills*2-10&&g>bv){bv=g;bi=i;ba=a}}
+  if(rem>3&&G.q!=1&&P.cash>70&&!G.lots.length&&!G.offers.some(o=>o.p==p)){let bi=-1,bv=0,ba=0;for(const i of new Set(mine.flatMap(agNear))){const s=G.sq[i];if(s.o==p||s.home||s.hq)continue;const v=agValue(G,i),k=s.o==AG_CO?2.3:s.o<0?1.75-G.old[s.f].like[p]*.006:AG_WHO[s.o].w.sell+.05,a=Math.ceil(v*k),g=v+Math.min(rem,9)*13*AG_LAND[s.t].v*W.land-a+(s.o==AG_CO?(co-6)*4:0);if(a<P.cash-bills*2-10&&g>bv){bv=g;bi=i;ba=a}}
     if(bi>=0&&bv>12)put(6+bv*.1,{k:'offer',i:bi,amt:ba},'You have money lying idle, and that square touches yours.')}
-  if(co>=R.goal-1&&G.q!=1){const i=G.sq.map((s,j)=>j).filter(j=>G.sq[j].o==AG_CO&&!G.offers.some(o=>o.i==j)).sort((x,y)=>agAsk(G,x,p)-agAsk(G,y,p))[0],need=i!=null?Math.ceil(agValue(G,i)*2.35):1e9;
+  if(co&&rem>4&&P.cash>60){const b=agBuyPlan(G,p);if(b.n&&!b.short&&P.cash+b.loan-b.cost>=bills&&P.debt+b.loan<(agLandWorth(G,p)+agLandWorth(G,AG_CO))*.38&&G.sq.some(x=>x.hq))put(58,{k:'buyco'},'You can afford to be rid of the company for good.')}
+  if(co>=R.goal-1&&G.q!=1){const i=G.sq.map((s,j)=>j).filter(j=>G.sq[j].o==AG_CO&&!G.sq[j].hq&&!G.offers.some(o=>o.i==j)).sort((x,y)=>agAsk(G,x,p)-agAsk(G,y,p))[0],need=i!=null?Math.ceil(agValue(G,i)*2.35):1e9;
     if(P.cash+agCredit(G,p)*.8>need+bills&&!G.offers.some(o=>o.p==p)){if(P.cash<need)put(60,{k:'borrow',amt:Math.ceil(need-P.cash+3)},'Somebody has to stop the company.');else put(55,{k:'offer',i,amt:need},'If nobody buys land back, the company wins.')}}
   return out.sort((x,y)=>y.v-x.v);
 }
@@ -6117,8 +6157,10 @@ function agBarn(g,x,y,s,roof){g.fillStyle='rgba(20,30,10,.3)';g.beginPath();g.el
   g.fillStyle='#f3efe4';g.fillRect(x+s*.28,y-s*.42,s*.44,s*.42);g.fillStyle=roof;g.beginPath();g.moveTo(x+s*.2,y-s*.4);g.lineTo(x+s*.5,y-s*.72);g.lineTo(x+s*.8,y-s*.4);g.fill();g.fillStyle='#5b7fa6';g.fillRect(x+s*.36,y-s*.3,s*.1,s*.12);g.fillRect(x+s*.54,y-s*.3,s*.1,s*.12);
   g.fillStyle='#b3362a';g.beginPath();g.moveTo(x-s*.7,y);g.lineTo(x-s*.7,y-s*.5);g.lineTo(x-s*.6,y-s*.76);g.lineTo(x-s*.36,y-s*.92);g.lineTo(x-s*.12,y-s*.76);g.lineTo(x-s*.02,y-s*.5);g.lineTo(x-s*.02,y);g.fill();g.strokeStyle='#fff';g.lineWidth=s*.05;g.strokeRect(x-s*.5,y-s*.4,s*.28,s*.4);g.beginPath();g.moveTo(x-s*.5,y-s*.4);g.lineTo(x-s*.22,y);g.moveTo(x-s*.22,y-s*.4);g.lineTo(x-s*.5,y);g.stroke();
   g.strokeStyle=roof;g.lineWidth=s*.09;g.beginPath();g.moveTo(x-s*.75,y-s*.48);g.lineTo(x-s*.62,y-s*.78);g.lineTo(x-s*.36,y-s*.95);g.lineTo(x-s*.1,y-s*.78);g.lineTo(x+s*.03,y-s*.48);g.stroke()}
-function agWorks(g,x,y,s){g.fillStyle='rgba(10,15,20,.35)';g.beginPath();g.ellipse(x,y+s*.05,s*.9,s*.2,0,0,7);g.fill();for(let i=0;i<3;i++){const X=x-s*.62+i*s*.34,G=g.createLinearGradient(X-s*.15,0,X+s*.15,0);G.addColorStop(0,'#8c949d');G.addColorStop(.4,'#dfe4e8');G.addColorStop(1,'#7a828b');g.fillStyle=G;g.fillRect(X-s*.15,y-s*.85,s*.3,s*.85);g.fillStyle='#69717a';g.beginPath();g.moveTo(X-s*.17,y-s*.84);g.lineTo(X,y-s*1.05);g.lineTo(X+s*.17,y-s*.84);g.fill()}
-  g.fillStyle='#2f353d';g.fillRect(x+s*.34,y-s*.6,s*.46,s*.6);g.fillStyle='#8fc7e0';for(let i=0;i<3;i++)g.fillRect(x+s*.39,y-s*.52+i*s*.17,s*.36,s*.07);g.strokeStyle='#2f353d';g.lineWidth=s*.04;g.beginPath();g.moveTo(x+s*.57,y-s*.6);g.lineTo(x+s*.57,y-s*.95);g.stroke();g.fillStyle='#ff4b3a';g.beginPath();g.arc(x+s*.57,y-s*.97,s*.05,0,7);g.fill()}
+function agWorks(g,x,y,s,p){g.fillStyle='rgba(10,15,20,.35)';g.beginPath();g.ellipse(x,y+s*.05,s*.9,s*.2,0,0,7);g.fill();for(let i=0;i<3;i++){const X=x-s*.62+i*s*.34,G=g.createLinearGradient(X-s*.15,0,X+s*.15,0);G.addColorStop(0,'#8c949d');G.addColorStop(.4,'#dfe4e8');G.addColorStop(1,'#7a828b');g.fillStyle=G;g.fillRect(X-s*.15,y-s*.85,s*.3,s*.85);g.fillStyle='#69717a';g.beginPath();g.moveTo(X-s*.17,y-s*.84);g.lineTo(X,y-s*1.05);g.lineTo(X+s*.17,y-s*.84);g.fill()}
+  if(p!=null&&p<4){g.fillStyle=AG_COL[p]||'#777';g.fillRect(x-s*.78,y-s*.62,s*1.02,s*.15);g.fillStyle='#8a5a34';g.fillRect(x+s*.32,y-s*.42,s*.46,s*.42);g.fillStyle=AG_COL[p]||'#777';g.beginPath();g.moveTo(x+s*.26,y-s*.4);g.lineTo(x+s*.55,y-s*.68);g.lineTo(x+s*.84,y-s*.4);g.fill();g.fillStyle='#ffe9b0';g.fillRect(x+s*.46,y-s*.28,s*.17,s*.28);return}
+  agOffice(g,x,y,s)}
+function agOffice(g,x,y,s){g.fillStyle='#2f353d';g.fillRect(x+s*.34,y-s*.6,s*.46,s*.6);g.fillStyle='#8fc7e0';for(let i=0;i<3;i++)g.fillRect(x+s*.39,y-s*.52+i*s*.17,s*.36,s*.07);g.strokeStyle='#2f353d';g.lineWidth=s*.04;g.beginPath();g.moveTo(x+s*.57,y-s*.6);g.lineTo(x+s*.57,y-s*.95);g.stroke();g.fillStyle='#ff4b3a';g.beginPath();g.arc(x+s*.57,y-s*.97,s*.05,0,7);g.fill()}
 
 /* what's been put up around the home place */
 function agYardArt(g,x,y,s,P){if(agHasB(P,'bins')){for(const k of [0,.2]){g.fillStyle='#cfd6da';g.fillRect(x-s*1.12+k*s,y-s*.52,s*.17,s*.5);g.fillStyle='#8d979d';g.beginPath();g.moveTo(x-s*1.14+k*s,y-s*.5);g.lineTo(x-s*1.035+k*s,y-s*.64);g.lineTo(x-s*.93+k*s,y-s*.5);g.fill()}}
@@ -6132,7 +6174,8 @@ function agScene(cv,G,k,p){
   g.fillStyle=dark?'rgba(60,68,76,.6)':'rgba(255,255,255,.72)';for(let i=0;i<4;i++){const x=r()*W,y=hz*(.12+r()*.4),z=(9+r()*9)*u;for(let j=0;j<4;j++){g.beginPath();g.ellipse(x+j*z*.75,y+(j%2)*z*.2,z*.8,z*.42,0,0,7);g.fill()}}
   const hills=q==0?['#c6d2d8','#dbe3e6']:q==3?['#a9793e','#c08d45']:['#5f9560','#7bb060'];hills.forEach((c,i)=>{g.fillStyle=c;g.beginPath();g.moveTo(0,hz+2);for(let x=0;x<=W;x+=W/24)g.lineTo(x,hz-(10-i*5)*u-Math.sin(x/W*(5+i*3)+G.year+i*2)*7*u);g.lineTo(W,hz+2);g.fill()});
   const gr=[['#f1f5f6','#dfe7ea'],['#8a6440','#744f30'],['#3d8a3a','#2c6f30'],['#d9ad49','#b98a33']][q];g.fillStyle=gr[0];g.fillRect(0,hz,W,H-hz);const vx=W*.36;g.fillStyle=gr[1];for(let i=-16;i<22;i++){g.beginPath();g.moveTo(vx+i*2.2*u,hz);g.lineTo(vx+i*34*u,H);g.lineTo(vx+(i+.45)*34*u,H);g.lineTo(vx+(i+.45)*2.2*u,hz);g.fill()}
-  if(k=='elev'||k=='colost'||k=='taken'||k=='company'||k=='buyout'||k=='contract'||k=='cloan'){agWorks(g,W*.7,hz+20*u,54*u);g.fillStyle='#6b4a2f';g.fillRect(W*.2,hz-6*u,3*u,46*u);g.fillRect(W*.36,hz-6*u,3*u,46*u);g.fillStyle='#30363f';g.fillRect(W*.17,hz-22*u,W*.23,32*u);g.fillStyle='#fff';g.font=`700 ${11*u}px Barlow,sans-serif`;g.textAlign='center';g.fillText(k=='buyout'||k=='contract'||k=='cloan'?'WE CAN HELP':'PROPERTY OF',W*.285,hz-9*u);g.fillText('CONSOLIDATED',W*.285,hz+4*u,W*.21)}
+  if(k=='hq'||k=='fee'){agWorks(g,W*.7,hz+20*u,56*u,p>=0&&p<4?p:0);if(k=='hq'){g.save();g.translate(W*.3,hz+24*u);g.rotate(-.42);g.fillStyle='#30363f';g.fillRect(-52*u,-13*u,104*u,26*u);g.fillStyle='#fff';g.font=`700 ${13*u}px Barlow,sans-serif`;g.textAlign='center';g.fillText('CONSOLIDATED',0,5*u,96*u);g.restore();for(let i=0;i<7;i++){const x=W*(.1+i*.055),y=hz+(40+r()*10)*u;g.fillStyle=['#2b4d73','#7a3b2e','#3f5a34','#6a5a3a'][i%4];g.beginPath();g.ellipse(x,y,5*u,9*u,0,0,7);g.fill();g.fillStyle='#d9a883';g.beginPath();g.arc(x,y-11*u,3.6*u,0,7);g.fill();g.fillStyle='#8a6a3a';g.fillRect(x-5.4*u,y-14*u,10.8*u,1.8*u)}}}
+  else if(k=='elev'||k=='colost'||k=='taken'||k=='company'||k=='buyout'||k=='contract'||k=='cloan'){agWorks(g,W*.7,hz+20*u,54*u);g.fillStyle='#6b4a2f';g.fillRect(W*.2,hz-6*u,3*u,46*u);g.fillRect(W*.36,hz-6*u,3*u,46*u);g.fillStyle='#30363f';g.fillRect(W*.17,hz-22*u,W*.23,32*u);g.fillStyle='#fff';g.font=`700 ${11*u}px Barlow,sans-serif`;g.textAlign='center';g.fillText(k=='buyout'||k=='contract'||k=='cloan'?'WE CAN HELP':'PROPERTY OF',W*.285,hz-9*u);g.fillText('CONSOLIDATED',W*.285,hz+4*u,W*.21)}
   else if(k=='coop'){g.save();agWorks(g,W*.66,hz+22*u,60*u);g.restore();g.fillStyle='#b3362a';g.fillRect(W*.2,hz-14*u,W*.24,20*u);g.fillStyle='#fff';g.font=`700 ${13*u}px Barlow,sans-serif`;g.textAlign='center';g.fillText('FARMERS CO-OP',W*.32,hz+1*u,W*.22)}
   else{agBarn(g,W*.72,hz+17*u,44*u,AG_COL[p>0&&p<4?p:0]);if(q)agTree(g,W*.93,hz+14*u,34*u,q);agTree(g,W*.08,hz+9*u,26*u,q);
     if(k=='sale'||k=='won'||k=='sold'){g.fillStyle='#6b4a2f';g.fillRect(W*.27,hz-4*u,3*u,46*u);g.save();g.translate(W*.27,hz-8*u);g.rotate(-.05);g.fillStyle='#fff';g.fillRect(-32*u,-13*u,66*u,27*u);g.fillStyle='#b3362a';g.font=`700 ${(k=='sale'?14:19)*u}px Barlow,sans-serif`;g.textAlign='center';g.fillText(k=='sale'?'FOR SALE':'SOLD',0,6*u);g.restore();if(k!='sale')for(let i=0;i<6;i++){const x=W*(.42+i*.032),y=hz+(22+r()*8)*u;g.fillStyle=['#2b4d73','#7a3b2e','#3f5a34','#6a5a3a'][i%4];g.beginPath();g.ellipse(x,y,5*u,9*u,0,0,7);g.fill();g.fillStyle='#d9a883';g.beginPath();g.arc(x,y-11*u,3.6*u,0,7);g.fill();g.fillStyle='#8a6a3a';g.fillRect(x-5.4*u,y-14*u,10.8*u,1.8*u);g.fillRect(x-3*u,y-17.4*u,6*u,3.6*u)}}
@@ -6175,7 +6218,7 @@ function agDraw(){
   for(const [w,col] of [[m.h*(G.wx=='wet'&&G.q==2?.42:.17),G.q?'#3d86b8':'#a9c9d8'],[m.h*(G.wx=='wet'&&G.q==2?.28:.08),G.q?'#6fb4dc':'#dcebf1']]){g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(...P[0]);for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],my=(a[1]+b[1])/2;g.bezierCurveTo(a[0],my,b[0],my,b[0],b[1])}g.stroke()}
   G.sq.forEach((s,i)=>{const [x,y]=at(i),X=x+gap,Y=y+gap;
     if(s.o>=0){g.strokeStyle=AG_COL[s.o];g.lineWidth=3;g.strokeRect(X+1.5,Y+1.5,tw-3,th-3);g.fillStyle=AG_COL[s.o];g.beginPath();g.moveTo(X,Y);g.lineTo(X+th*.3,Y);g.lineTo(X,Y+th*.3);g.fill()}
-    if(s.home&&s.o>=0&&s.o<4){agBarn(g,x+m.w*.55,y+m.h*.72,m.h*(agHasB(G.P[s.o],'barn')?.64:.54),AG_COL[s.o]);agYardArt(g,x+m.w*.55,y+m.h*.7,m.h*.48,G.P[s.o])}if(s.hq&&s.o==AG_CO)agWorks(g,x+m.w*.5,y+m.h*.84,m.h*.52);
+    if(s.home&&s.o>=0&&s.o<4){agBarn(g,x+m.w*.55,y+m.h*.72,m.h*(agHasB(G.P[s.o],'barn')?.64:.54),AG_COL[s.o]);agYardArt(g,x+m.w*.55,y+m.h*.7,m.h*.48,G.P[s.o])}if(s.el)agWorks(g,x+m.w*.5,y+m.h*.84,m.h*.52,s.o);else if(s.hq&&s.o==AG_CO)agOffice(g,x+m.w*.5-m.h*.42,y+m.h*.86,m.h*.74);
     const badge=(t,bg,fg)=>{const R=m.h*.2,bx=x+m.w-R-4,by=y+R+4;g.fillStyle=bg;g.beginPath();g.arc(bx,by,R,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=1.6;g.stroke();g.fillStyle=fg||'#fff';g.font=`700 ${R*1.4}px Barlow,sans-serif`;g.textAlign='center';g.fillText(t,bx,by+R*.5)};
     if(lots.has(i)&&!G.q)badge('$','#c0392b');else if(G.q==2&&s.tr&&s.c&&!s.got&&!(s.fix&&agRipe(G,0,i)))badge(s.fix?'✓':'!',s.fix?'#3c8c40':'#e0731d');else if(agRipe(G,0,i))agSheaf(g,x+m.w-m.h*.2-4,y+m.h*.2+4,m.h*.2);else if(s.o==0&&G.q==1&&!s.done&&s.c!='cattle'&&!(pl&&pl.sq.includes(i)))badge('+','#2f7d3b');
     if(G.offers.some(o=>o.p==0&&o.i==i))badge('?','#d33a2c');
@@ -6185,10 +6228,10 @@ function agDraw(){
 
 /* ---- panel pieces ---- */
 function agTop(){const G=S,P=G.P[0],co=agCount(G,AG_CO),v=['corn','soy','wheat','hay'].reduce((n,c)=>n+(P.grain[c]||0)*G.price[c],0),owe=P.debt+P.cdebt+G.loans.reduce((n,l)=>n+(l.b?0:l.amt),0),it=(t,x,c='')=>`<div class="${c}"><small>${t}</small><b>${x}</b></div>`;
-  return it('Cash',agM(P.cash),P.cash<agBills(G,0)?'low':'')+it('In store',agM(v))+it('Owed',agM(owe))+it('Your land',agCount(G,0))+`<div class="co ${co>=G.R.goal-4?'low':''}"><small>The company</small><b>${co}<i> of ${G.R.goal}</i></b>${agBar(co/G.R.goal*100,co>=AG_HANDS?'#d33a2c':'#30363f')}</div>`}
+  return it('Cash',agM(P.cash),P.cash<agBills(G,0)?'low':'')+it('In store',agM(v))+it('Owed',agM(owe))+it('Your land',agCount(G,0))+`<div class="co ${co>=G.R.goal-4?'low':''}"><small>The company</small><b>${G.C.gone?'Gone':`${co}<i> of ${G.R.goal}</i>`}</b>${agBar(co/G.R.goal*100,co>=AG_HANDS?'#d33a2c':'#30363f')}</div>`}
 const AG_TIP=['Look over any land for sale, but keep enough back for spring seed and your bills. Winter is also the time to build and improve land. Any orders you don’t use earn money in town. The green square is wheat, planted last fall.','Tap each square marked + and choose what to plant. Corn pays best but wears out the soil. Beans rebuild it. If everybody plants the same thing, the price will drop.','Your wheat is ripe: bring it in before anything else. An orange mark means trouble, and treating it saves most of the crop. If you have orders left, scout your biggest field or lend a neighbor a hand.','Bring the crop in first. Whatever you don’t have the hands for comes in late and loses a quarter. Then sell what you need to, and put in wheat for next summer if there’s time.'];
 function agNewsPanel(){
-  const G=S,rank=['taken','elev','coop','colost','won','due','short','wx','pest','con','sale','sold','friend','beef','price','bank','almanac'],nw=G.news.slice().sort((a,b)=>!!b.big-!!a.big||(rank.indexOf(a.k)+50)%50-(rank.indexOf(b.k)+50)%50),L=nw[0],m0=G.inbox.find(m=>!m.done&&m.k!='ev');agU.scene=[m0?m0.k=='jones'||m0.k=='lend'?'friend':m0.k:G.inbox.some(m=>m.ev=='storm'&&!m.done)?'storm':L?L.k:'',L?L.p:0];
+  const G=S,rank=['hq','coout','taken','elev','coop','colost','won','due','short','wx','pest','con','sale','sold','friend','beef','price','bank','almanac'],nw=G.news.slice().sort((a,b)=>!!b.big-!!a.big||(rank.indexOf(a.k)+50)%50-(rank.indexOf(b.k)+50)%50),L=nw[0],m0=G.inbox.find(m=>!m.done&&m.k!='ev');agU.scene=[m0?m0.k=='jones'||m0.k=='lend'?'friend':m0.k:G.inbox.some(m=>m.ev=='storm'&&!m.done)?'storm':L?L.k:'',L?L.p:0];
   let h=`<canvas id="agsc" class="agscene"></canvas><h2 class="agh">${G.over?'After the harvest':AG_Q[G.q]+', year '+G.year}</h2>`;
   G.inbox.forEach((m,i)=>{const x=agMail(G,m);h+=`<div class="agcard ask">${x.p?agFace(x.p):''}<div><p>${x.t}</p>${m.done?`<p class="agans">${m.res}</p>`:`<div class="agrow">${agBtn('yes',x.a,'',`data-n="${i}"`)}${agBtn('no',x.b,'',`data-n="${i}"`)}</div>`}</div></div>`});
   if(G.year==1&&!G.over)h+=`<div class="agcard tip"><div><b>Your first ${AG_Q[G.q].toLowerCase()}</b><p>${AG_TIP[G.q]}</p></div></div>`;
@@ -6197,11 +6240,11 @@ function agNewsPanel(){
 function agStand(){const w=[0,1,2,3].map(p=>agWorth(S,p)),mx=Math.max(...w,1);return`<div class="agstand">${[0,1,2,3].sort((a,b)=>w[b]-w[a]).map(p=>`<div><span>${p?agFam(p):'You'}</span>${agBar(w[p]/mx*100,AG_COL[p])}<b>${S.P[p].alive?agM(w[p]):'gone'}</b></div>`).join('')}</div>`}
 function agPriceTxt(c){const p=S.price[c];return`${agPc(p)} of normal${p>=1.12?', high':p<=.88?', low':''}`}
 function agNeeds(){const G=S;return G.needs.length?`<h3>Neighbors who could use a hand</h3>${G.needs.map((n,k)=>{const nm=n.f!=null?G.old[n.f].n:agWhoN(n.p);return`<div class="agline"><div><b>${nm}</b><p>${n.t}</p></div>${n.done===0?'<span class="agdone">You went</span>':n.done!=null?`<span class="agdone">${AG_WHO[n.done].s} went</span>`:agBtn('help','Go help<small>1 order</small>','',`data-n="${k}"`)}</div>`}).join('')}<p class="agnote">${G.needs.some(n=>n.f!=null)?'Older farmers sell to people they like, sometimes for less. ':''}Families you help will sometimes come and help you.</p>`:''}
-function agLots(){const G=S,P=G.P[0];return G.lots.map(l=>{const s=G.sq[l.i],v=agValue(G,l.i),lk=l.f!=null?G.old[l.f].like[0]:agRel(G,0,l.p),b=l.bids[0]||0,tl=agTrip(G,0,[l.i]),amt=agU.bid&&agU.bid[l.i]!=null?agU.bid[l.i]:Math.round(b||v),mx=Math.floor(P.cash+b);
-  return`<div class="agcard"><div><b>${AG_LAND[s.t].n}, ${agSoil(s.h)} soil</b> ${agBtn('see','Show me','aglink',`data-i="${l.i}"`)}<p class="agnote">${l.f!=null?G.old[l.f].n+(lk>=30?' thinks well of you, so your bid will count for extra.':lk<0?' has heard you deal with the company.':' hardly knows you.'):''} It’s worth about ${agM(v)}.${(k=>k?` It touches ${agS(k,'square')} of yours.`:tl?` It’s apart from your farm, so every job there would cost ${agM(tl)} for the trip.`:'')(agNear(l.i).filter(j=>G.sq[j].o==0).length)}</p><div class="agstep">${agBtn('bdn','−','',`data-i="${l.i}" aria-label="Lower"`)}<b>${agM(Math.min(amt,Math.max(mx,0)))}</b>${agBtn('bup','+','',`data-i="${l.i}" aria-label="Higher"`)}${agBtn('bid',b?(b==amt?'Bid is in':'Change bid'):'Bid<small>1 order</small>',b&&b==amt?'':'go',`data-i="${l.i}" ${b&&b==amt||mx<1?'disabled':''}`)}</div></div></div>`}).join('')}
+function agLots(){const G=S,P=G.P[0];return G.lots.filter(l=>l.p!==0).map(l=>{const s=G.sq[l.i],v=agValue(G,l.i),lk=l.f!=null?G.old[l.f].like[0]:agRel(G,0,l.p),b=l.bids[0]||0,tl=agTrip(G,0,[l.i]),amt=agU.bid&&agU.bid[l.i]!=null?agU.bid[l.i]:Math.round(b||v),mx=Math.floor(P.cash+b);
+  return`<div class="agcard"><div><b>${AG_LAND[s.t].n}, ${agSoil(s.h)} soil</b> ${agBtn('see','Show me','aglink',`data-i="${l.i}"`)}<p class="agnote">${l.f!=null?G.old[l.f].n+(lk>=30?' thinks well of you, so your bid will count for extra.':lk<0?' has heard you deal with the company.':' hardly knows you.'):`${agWhoN(l.p)} are auctioning it to pay their bills. There’s no minimum.`} It’s worth about ${agM(v)}.${(k=>k?` It touches ${agS(k,'square')} of yours.`:tl?` It’s apart from your farm, so every job there would cost ${agM(tl)} for the trip.`:'')(agNear(l.i).filter(j=>G.sq[j].o==0).length)}</p><div class="agstep">${agBtn('bdn','−','',`data-i="${l.i}" aria-label="Lower"`)}<b>${agM(Math.min(amt,Math.max(mx,0)))}</b>${agBtn('bup','+','',`data-i="${l.i}" aria-label="Higher"`)}${agBtn('bid',b?(b==amt?'Bid is in':'Change bid'):'Bid<small>1 order</small>',b&&b==amt?'':'go',`data-i="${l.i}" ${b&&b==amt||mx<1?'disabled':''}`)}</div></div></div>`}).join('')}
 function agWorkPanel(){
   const G=S,P=G.P[0],q=G.q;let h=`<h2 class="agh">This ${AG_Q[q].toLowerCase()}</h2>`;
-  if(q==0){h+=G.lots.length?`<h3>Land for sale</h3>${agLots()}<p class="agnote">Bids are sealed and settled when winter ends. The winner pays what they bid, and everyone else gets their money back.</p>`:'<p>No land is for sale this winter. You can still make an offer on any square: tap it on the map.</p>';h+=`<p class="agcard tip"><span>Orders you don’t use this winter go to work in town, for ${agM(G.R.town??2)} each.</span></p>`+agBuilds()+agDigs()+agHands()+agMachine()}
+  if(q==0){const my=G.lots.find(l=>l.p===0);if(my)h+=`<p class="agcard tip"><span>Your ${AG_LAND[G.sq[my.i].t].n.toLowerCase()} is up for auction${my.nb?' to neighbors only':''}. The highest bid takes it.</span></p>`;h+=G.lots.some(l=>l.p!==0)?`<h3>Land for sale</h3>${agLots()}<p class="agnote">Bids are sealed and settled when winter ends. The winner pays what they bid, and everyone else gets their money back.</p>`:'<p>No land is for sale this winter. You can still make an offer on any square: tap it on the map.</p>';h+=`<p class="agcard tip"><span>Orders you don’t use this winter go to work in town, for ${agM(G.R.town??2)} each.</span></p>`+agBuilds()+agDigs()+agHands()+agMachine()}
   if(q==1){const m=agMine(G,0).filter(i=>!G.sq[i].done&&G.sq[i].c!='cattle'),b=agBlock(G,0);h+=`<p>${m.length?`${agS(m.length,'square')} still to plant. Tap one marked <b>+</b> on the map.`:'Everything is planted.'} One order plants ${b==1?'one square':`up to ${b} touching squares of the same crop`}.</p><h3>What crops are bringing now</h3>${['corn','soy','cattle'].map(c=>`<div class="agline">${agIco(c)}<div><b>${AG_CROP[c].n}</b><p>${agPriceTxt(c)}</p></div></div>`).join('')}<p class="agnote">Prices are set again at harvest by how much the whole county grew. Anything you leave empty rests, and its soil recovers. Wheat is planted in fall.${agMine(G,0).some(i=>G.sq[i].c=='cattle')?' To plant where cattle are, tap the field and sell the herd first.':''}</p>`}
   if(q>1)h+=agReady();
   if(q==2){const seen=new Set(),b=agBlock(G,0),rows=[];agMine(G,0).forEach(i=>{const s=G.sq[i];if(!s.c)return;if(agSick(s)&&!seen.has(i)){const g=agTouch(G,i,j=>{const x=G.sq[j];return x.o==0&&agSick(x)},b);g.forEach(j=>seen.add(j));rows.push(`<div class="agline">${agIco(s.c)}<div><b>${AG_CROP[s.c].n} in trouble</b><p>${agS(g.length,'square')}. Losing about ${G.R.bite}% if left alone.</p></div>${agBtn('treat',`Treat it<small>${agM(agR1(agTreatCost(G,0,g)+agTrip(G,0,g)))}</small>`,'go',`data-i="${i}"`)}</div>`)}});
@@ -6226,32 +6269,41 @@ function agHands(){const G=S,P=G.P[0],w=agWage(G),left=agPool(G)-agHired(G); ret
 function agMachine(){const G=S,P=G.P[0],n=AG_MACH[P.mach+1];return`<h3>Machinery</h3><div class="agline"><div><b>${AG_MACH[P.mach].n}</b><p>One order plants, treats or waters ${P.mach?`up to ${agBlock(G,0)} touching squares`:'one square'}.</p></div></div>${n?`<div class="agrow">${agBtn('mach',`Buy ${agLow(n.n)}<small>${agM(agMachCost(G,P.mach+1))}, up to ${n.b} squares an order</small>`)}</div>`:''}`}
 function agMoneyPanel(){
   const G=S,P=G.P[0],cr=agCredit(G,0),w=agWage(G),n=agCount(G,0),row=(t,v)=>v?`<div>${t} <b>${agM(v)}</b></div>`:'',bl=agBills(G,0)+G.loans.reduce((x,l)=>x+(l.b==0?l.amt*.02:0),0);
-  let h=`<h2 class="agh">Your farm is worth ${agM(agWorth(G,0))}</h2><h3>Bills when ${AG_Q[G.q].toLowerCase()} ends: ${agM(bl)}</h3><div class="agfacts">${row('Living',G.R.living)}${row('Hired hands',P.hands*w)}${row('Land tax',n*G.R.tax)}${row('Machinery',P.mach*.8)}${row('Bank interest',P.debt*G.R.bank/100)}${row('Company interest',P.cdebt*.04)}</div>${P.cash<bl?`<p class="agwarn">You have ${agM(P.cash)}. ${cr>bl-P.cash?'The bank will lend you the rest, at interest.':'If you can’t pay, the company will come for a square.'}</p>`:''}`;
+  let h=`<h2 class="agh">Your farm is worth ${agM(agWorth(G,0))}</h2><h3>Bills when ${AG_Q[G.q].toLowerCase()} ends: ${agM(bl)}</h3><div class="agfacts">${row('Living',G.R.living)}${row('Hired hands',P.hands*w)}${row('Land tax',n*G.R.tax)}${row('Machinery',P.mach*.8)}${row('Bank interest',P.debt*G.R.bank/100)}${row('Company interest',P.cdebt*.04)}</div>${P.cash<bl?`<p class="agwarn">You have ${agM(P.cash)}. ${cr>bl-P.cash?'The bank will lend you the rest, at interest.':'If you can’t pay, '+(G.C.gone?'you’ll have to sell a square.':'the company will come for a square.')}</p>`:''}`;
   h+=`<h3>The bank</h3><p>You owe ${agM(P.debt)}. You can borrow ${agM(cr)} more against your land, at ${G.R.bank}% a season.</p><div class="agrow">${agBtn('borrow','Borrow $10k','',cr<1?'disabled':'')}${agBtn('repay',`Pay back ${agM(Math.min(10,P.debt||10))}`,'',P.debt>0&&P.cash>0?'':'disabled')}</div>`;
   if(P.cdebt)h+=`<p class="agwarn">You owe the company ${agM(P.cdebt)}. It’s due in the winter of year ${P.due}. If you can’t pay, it takes land.</p><div class="agrow">${agBtn('crepay','Pay the company','go')}</div>`;
   G.loans.forEach(l=>{if(l.a==0)h+=`<p>${agWhoN(l.b)} owe you ${agM(l.amt)}.</p>`;if(l.b==0)h+=`<p>You owe ${agThe(l.a)} ${agM(l.amt)}. It comes out of your cash when you have more than $40k.</p>`});
   return h+agGrainList()+agHands()+agMachine()+(G.q?'':agBuilds())}
 function agMood(r){return r>45?'like family':r>18?'good friends':r>-10?'friendly enough':r>-35?'not speaking much':'not speaking'}
 function agCountyPanel(){
-  const G=S,co=agCount(G,AG_CO),P=G.P[0];let h=`<div class="agriv" style="--o:${AG_COL[4]}">${agFace(4)}<div><h2 class="agh">Consolidated Harvest</h2><p class="agnote">${AG_WHO[4].d}</p>${agBar(co/G.R.goal*100,'#30363f')}<p><b>${co} squares.</b> At ${G.R.goal} after a harvest, every family loses.${co<AG_ELEV?` At ${AG_ELEV} it buys the grain elevator, and prices drop ${G.R.squeeze}%.`:G.built?' It owns the old elevator, but the co-op sets its own prices.':` It owns the grain elevator, and takes ${G.R.squeeze}% off every price.`}${co<AG_HANDS?` At ${AG_HANDS} it starts hiring everyone away.`:' It’s hiring everyone it can, so wages are high.'}</p></div></div>`;
-  h+=`<div class="agcard"><div><b>${G.built?'The farmers’ co-op is open':'Build a farmers’ co-op'}</b>${G.built?`<p>The company can’t touch your prices. Your share is ${agM(P.coop)}, and it pays 2% every season.</p>`:`${agBar(G.coop/G.R.coop*100,'#2f7d3b')}<p>${agM(G.coop)} of ${agM(G.R.coop)} raised. You’ve put in ${agM(P.coop)}. Once it’s built, the company can’t push prices down, and everyone who paid earns 2% a season on their share.</p>${agBtn('coop','Put in $10k<small>1 order</small>','',P.cash<1?'disabled':'')}`}</div></div>`;
+  const G=S,co=agCount(G,AG_CO),P=G.P[0];let h=`<div class="agriv" style="--o:${AG_COL[4]}">${agFace(4)}<div><h2 class="agh">Consolidated Harvest</h2><p class="agnote">${AG_WHO[4].d}</p>${agBar(co/G.R.goal*100,'#30363f')}${!co?'<p><b>It’s gone.</b> It sold everything and left the county.</p>':`<p><b>${co} squares.</b> At ${G.R.goal} after a harvest, every family loses.${agElev(G)!=AG_CO?` ${agElev(G)?agWhoN(agElev(G))+' own':'You own'} the grain elevator now, so it can’t touch prices.`:co<AG_ELEV?` At ${AG_ELEV} its grain elevator starts setting prices, and they drop ${G.R.squeeze}%.`:G.built?' It has the grain elevator, but the co-op sets its own prices.':` It has the only grain elevator, and takes ${G.R.squeeze}% off every price.`}${co<AG_HANDS?` At ${AG_HANDS} it starts hiring everyone away.`:' It’s hiring everyone it can, so wages are high.'}</p>`}</div></div>`;
+  if(G.built||!G.C.gone)h+=`<div class="agcard"><div><b>${G.built?'The farmers’ co-op is open':'Build a farmers’ co-op'}</b>${G.built?`<p>${G.C.gone?'':'The company can’t touch your prices. '}Your share is ${agM(P.coop)}, and it pays 2% every season.</p>`:`${agBar(G.coop/G.R.coop*100,'#2f7d3b')}<p>${agM(G.coop)} of ${agM(G.R.coop)} raised. You’ve put in ${agM(P.coop)}. Once it’s built, the company can’t push prices down, and everyone who paid earns 2% a season on their share.</p>${agBtn('coop','Put in $10k<small>1 order</small>','',P.cash<1?'disabled':'')}`}</div></div>`;
   h+=[1,2,3].map(q=>{const Q=G.P[q],r=agRel(G,0,q);return Q.alive?`<div class="agriv" style="--o:${AG_COL[q]}">${agFace(q)}<div><h2 class="agh">${agWhoN(q)}</h2><p class="agnote">${AG_WHO[q].d}</p><p><b>${agS(agCount(G,q),'square')}</b>, ${Q.hands?agS(Q.hands,'hired hand'):'no hired hands'}. You’re <b>${agMood(r)}</b>.</p></div></div>`:`<div class="agriv gone">${agFace(q)}<div><h2 class="agh">${agWhoN(q)}</h2><p>They lost the farm and moved to town.</p></div></div>`}).join('');
   const o=G.old.map((f,k)=>({f,k,n:G.sq.filter(s=>s.o==-1&&s.f==k).length})).filter(x=>x.n&&!x.f.gone);if(o.length)h+=`<h3>Older farmers</h3><p class="agnote">They’ll retire one by one, and nobody knows when. They remember who helped.</p>${o.map(x=>`<div class="agline"><div><b>${x.f.n}</b><p>${agS(x.n,'square')}</p></div><span class="agwide">${x.f.like[0]>=30?'Thinks well of you':x.f.like[0]<0?'Wary of you':x.f.like[0]>8?'Knows your name':'Hardly knows you'}</span></div>`).join('')}`;return h}
+/* the company, lock, stock and grain elevator */
+function agBuyCard(){const G=S,P=G.P[0],b=agBuyPlan(G,0),each=agMine(G,AG_CO).reduce((n,i)=>n+agAsk(G,i,0),0);
+  return`<h3>Buy the company out</h3><p>For <b>${agM(b.cost)}</b> you get the headquarters${agElev(G)==AG_CO?', the grain elevator':''} and all ${b.n} of its squares. One at a time, that land would cost about ${agM(each)}. The company leaves the county, nobody can hold prices down, and whatever you owe it is forgotten.</p><p class="agnote">${agElev(G)==AG_CO?`The elevator earns ${G.R.fee??2}% of all the grain grown in the county. `:''}${b.short?`You have ${agM(P.cash)}, and the bank would lend you ${agM(b.loan)} against the land. You’re ${agM(b.short)} short.`:b.loan?`You’d pay ${agM(b.cost-b.loan)} now and owe the bank ${agM(b.loan)}, at ${G.R.bank}% a season.${P.cash+b.loan-b.cost<agBills(G,0)?' That wouldn’t leave enough for this season’s bills.':''}`:'You have the money.'}</p><div class="agrow">${agBtn('buyco',`Buy the company for ${agM(b.cost)}<small>1 order</small>`,'go',b.short?'disabled':'')}</div>`}
+/* selling one of your own squares: name the least you'd take, and whether the company may bid */
+function agAucCard(i){const G=S,l=G.lots.find(x=>x.p===0),v=agValue(G,i);if(l)return l.i==i?`<h3>Up for auction</h3><p>It goes to the highest bidder when winter ends, however low the bid${l.nb?'. Only neighbors can bid':''}.</p>`:'';
+  if(agU.auc!=i)return`<div class="agrow">${agBtn('auc','Auction this square')}</div>`;
+  return`<h3>Auction this square</h3><p>Everyone bids in secret, and the highest bid wins when winter ends. <b>There’s no minimum.</b> It’s worth ${agM(v)}, but it sells for whatever the top bid is.</p>${G.C.gone?'':`<div class="agrow agpick">${agBtn('anb','Anyone can bid',agU.anb?'':'on','data-n="0"')}${agBtn('anb','Neighbors only',agU.anb?'on':'','data-n="1"')}</div><p class="agnote">The company often pays the most, but the neighbors won’t like it if it wins. Without it, you could get very little.</p>`}<div class="agrow">${agBtn('auction','Put it up for auction<small>1 order</small>','go')}</div>`}
 function agSquarePanel(i){
-  const G=S,s=G.sq[i],T=AG_LAND[s.t],lot=!G.q&&G.lots.find(l=>l.i==i),v=agValue(G,i);let h=`<div class="agsqh"><canvas id="agpl" width="220" height="170"></canvas><div><h2 class="agh">${T.n}</h2><p><b style="color:${AG_COL[s.o]||'#5d6b52'}">${agOwn(G,s)}</b>${s.home?', home place':''}${s.dr?', drained':''}</p><p class="agnote">${T.d}</p></div></div>`;
+  const G=S,s=G.sq[i],T=AG_LAND[s.t],lot=!G.q&&G.lots.find(l=>l.i==i),v=agValue(G,i);let h=`<div class="agsqh"><canvas id="agpl" width="220" height="170"></canvas><div><h2 class="agh">${T.n}</h2><p><b style="color:${AG_COL[s.o]||'#5d6b52'}">${agOwn(G,s)}</b>${s.home?', home place':''}${s.hq&&s.o==AG_CO?', headquarters':s.el?', grain elevator':''}${s.dr?', drained':''}</p><p class="agnote">${T.d}</p></div></div>`;
   {const tr=agTrip(G,0,[i]);if(s.o==0&&tr)h+=`<p class="agwarn trip">This land is apart from your home farm. Each order you give here costs ${agM(tr)} for the trip.</p>`}
   if(s.o==0&&s.c=='cattle'){const n=agHerds(G,0,i,agBlock(G,0)).length,pr=G.price.cattle;h+=`<h3>The herd</h3><div class="agrow">${agBtn('cull',`Sell this herd for ${agM(agHerdSale(G,1))}<small>1 order</small>`,'','data-n="1"')}${n>1?agBtn('cull',`Sell ${n} fields for ${agM(agHerdSale(G,n))}<small>1 order</small>`,'',`data-n="${n}"`):''}</div><p>${G.q==1?'To plant here, sell the cattle first. ':''}Cattle are bringing ${agPriceTxt('cattle')}. Selling clears the field for something else${G.q&&G.q<3?', but you give up this year’s earnings from it':''}.</p>`}
   else if(s.o==0&&G.q==1&&!s.done){h+=`<h3>What should it grow?</h3>${agCropBtns(i)}<p class="agnote">What it would earn in an ordinary summer at today’s prices, after seed. The arrows show what it does to the soil. Planting beside your own field of the same crop saves on seed. Cattle stay from year to year, and you can sell the herd back later for a little less than it cost.</p>`}
   h+=`<div class="agfacts"><div>Soil: ${agSoil(s.h)} ${agBar(s.h,s.h>60?'#3f8f3a':s.h>40?'#d9a326':'#c0562a')}</div><div>Worth <b>${agM(v)}</b></div><div>${s.got?'Brought in':s.c?'Growing':'Last year'} <b>${s.c||s.pc?AG_CROP[s.c||s.pc].n.toLowerCase():'nothing'}</b></div>${s.nx?'<div>Next <b>winter wheat</b></div>':''}</div>`;
   if(s.o==0&&G.q==2&&s.c&&(agSick(s)||G.wx=='dry'&&agThirsty(s)))h+=`<div class="agrow">${agSick(s)?agBtn('treat','Treat it<small>1 order</small>','go',`data-i="${i}"`):''}${G.wx=='dry'&&agThirsty(s)?agBtn('water','Water it<small>1 order</small>','go',`data-i="${i}"`):''}</div>`;
   if(s.o==0){const b=[],x=`data-i="${i}"`;if(agRipe(G,0,i))b.push(agBtn('harvest',`Bring in the ${AG_CROP[s.c].n.toLowerCase()}<small>1 order</small>`,'go',x));if(agHayOK(G,0,i))b.push(agBtn('hayc','Cut hay<small>1 order</small>','',x));if(G.q==2&&agScoutable(s))b.push(agBtn('scout','Scout for pests<small>1 order</small>','',x));if(agWheatOK(G,0,i))b.push(agBtn('wheat',`Plant winter wheat<small>1 order, ${agM(agR1(agWheatCost(G,0,[i])+agTrip(G,0,[i])))}</small>`,'',x));if(agCoverOK(G,0,i))b.push(agBtn('cover','Plant a cover crop<small>1 order</small>','',x));if(!G.q&&agCanDig(s))b.push(agBtn('dig',`${s.t=='hill'?'Terrace it into upland':'Drain it'}<small>${agS(3-(s.dig||0),'order')} to go, ${agM(agR1(agDigCost(G,i)+agTrip(G,0,[i])))} each</small>`,'',x));if(b.length)h+=`<div class="agrow">${b.join('')}</div>`}
-  if(lot)h+=`<h3>For sale</h3>${agLots()}`;
+  if(s.o==0&&!s.home&&!G.q)h+=agAucCard(i);
+  if(lot&&lot.p!==0)h+=`<h3>For sale</h3>${agLots()}`;
   else if(s.o!=0&&s.o!=null){const tr=agTrip(G,0,[i]);if(tr&&!s.home)h+=`<p class="agnote">It’s apart from your farm. If it were yours, each order here would cost ${agM(tr)} for the trip.</p>`;const mine=G.offers.find(o=>o.p==0&&o.i==i);if(s.home)h+='<p>Nobody sells the home place.</p>';else if(mine)h+=`<p>You’ve offered ${agM(mine.amt)}. You’ll hear back when ${AG_Q[G.q].toLowerCase()} ends.</p>`;
-    else{const amt=agU.off&&agU.off.i==i?agU.off.amt:Math.round(v*(s.o==AG_CO?2.2:1.6));if(!agU.off||agU.off.i!=i)agU.off={i,amt};h+=`<h3>Make an offer</h3><p>${s.o==AG_CO?'The company does sell, for more than twice what land is worth.':s.o<0?'They aren’t ready to sell, so it’ll take a good price.':`It will take well over what it’s worth${s.o==3?', though the Millers can be tempted':''}.`}</p><div class="agstep">${agBtn('odn','−','','aria-label="Lower"')}<b>${agM(amt)}</b>${agBtn('oup','+','','aria-label="Higher"')}${agBtn('offer','Offer<small>1 order</small>','go',G.P[0].cash<amt?'disabled':'')}</div>${G.P[0].cash<amt?`<p class="agnote">You have ${agM(G.P[0].cash)}.</p>`:''}`}}
+    else if(s.hq&&s.o==AG_CO)h+=agBuyCard();
+    else{const amt=agU.off&&agU.off.i==i?agU.off.amt:Math.ceil(v*(s.o==AG_CO?2.2:1.6));if(!agU.off||agU.off.i!=i)agU.off={i,amt};h+=`<h3>Make an offer</h3><p>${s.o==AG_CO?'The company does sell, for more than twice what land is worth.':s.o<0?'They aren’t ready to sell, so it’ll take a good price.':`It will take well over what it’s worth${s.o==3?', though the Millers can be tempted':''}.`}</p><div class="agstep">${agBtn('odn','−','','aria-label="Lower"')}<b>${agM(amt)}</b>${agBtn('oup','+','','aria-label="Higher"')}${agBtn('offer','Offer<small>1 order</small>','go',G.P[0].cash<amt?'disabled':'')}</div>${G.P[0].cash<amt?`<p class="agnote">You have ${agM(G.P[0].cash)}.</p>`:''}`}}
   return h}
 function agCropBtns(i,on){const G=S,s=G.sq[i];return`<div class="agcrops">${['corn','soy','cattle'].map(c=>{const y=agYield(G,i,c,1)*G.price[c]-agSeed(G,c,[i])+(c=='cattle'?agHerd(G):0)-agTrip(G,0,[i]),d=AG_CROP[c].soil,sd=agSeedSides(G,c,[i]);return agBtn('crop',`${agIco(c)}<b>${AG_CROP[c].n}</b><small>${agM(y)}</small>${sd?`<small class="up">saves ${agM(agR1(agSeedCost(G,c,1)-agSeed(G,c,[i])))}</small>`:''}${c=='cattle'?`<small>herd costs ${agM(agHerd(G))}</small>`:''}<small class="${d<0?'dn':'up'}">${d<-8?'▼▼':d<0?'▼':'▲'} soil</small>`,on==c?'on':'',`data-c="${c}"`)}).join('')}</div>`}
 function agPlantPanel(){const G=S,p=agU.pl,b=agBlock(G,0),y=p.sq.reduce((n,i)=>n+agYield(G,i,p.c,1)*G.price[p.c],0),c=agSeed(G,p.c,p.sq),full=agSeedCost(G,p.c,p.sq.length),tr=agTrip(G,0,p.sq);return`<h2 class="agh">${agS(p.sq.length,'square')} of ${AG_CROP[p.c].n.toLowerCase()}</h2><p>Tap touching squares on the map to add them or take them out. One order plants up to ${b}.</p>${agCropBtns(p.sq[0],p.c)}<div class="agfacts"><div>${p.c=='cattle'?'Herd and fencing':'Seed'} <b>${agM(c)}</b>${full>c+.05?` <span class="agsave">saves ${agM(full-c)}</span>`:''}</div>${tr?`<div>The trip there <b>${agM(tr)}</b></div>`:''}<div>Likely to bring <b>${agM(y)}</b>${p.c=='cattle'?' a year':''}</div></div>${p.sq.length>3?'<p class="agnote">Big fields of one crop draw more pests.</p>':''}<div class="agrow">${agBtn('x','Cancel')}${agBtn('plant','Plant it · 1 order','go')}</div>`}
-function agAdvPanel(){const a=agU.adv,o=a.o,G=S,sq=o.i!=null?AG_LAND[G.sq[o.i].t].n.toLowerCase():'',t={cull:()=>`Sell the cattle off ${agS(o.sq.length,'field')} to make room for crops.`,plant:()=>`Plant ${AG_CROP[o.c].n.toLowerCase()} on ${agS((o.sq||[]).length,'square')}.`,treat:()=>'Treat the field in trouble.',water:()=>'Water the driest field.',harvest:()=>`Bring in your ${AG_CROP[G.sq[o.i].c].n.toLowerCase()}.`,wheat:()=>'Plant winter wheat on the ground you just cleared.',hayc:()=>'Cut some hay.',scout:()=>`Scout your ${AG_CROP[G.sq[o.i].c].n.toLowerCase()} for pests.`,dig:()=>G.sq[o.i].t=='hill'?'Work on terracing the hill ground.':'Work on draining the bottomland.',build:()=>`Work on building ${agLow(AG_BLD[o.b].n)}.`,open:()=>'Open the farm stand.',mend:()=>'Fix up the farm stand.',cover:()=>'Put a cover crop on your thinnest ground.',bid:()=>`Bid ${agM(o.amt)} on the ${sq} for sale.`,offer:()=>`Offer ${agM(o.amt)} for the square marked on the map.`,help:()=>`Lend ${G.needs[o.n].f!=null?G.old[G.needs[o.n].f].n:agThe(G.needs[o.n].p)} a hand.`,coop:()=>'Put $10k toward the co-op.',hire:()=>'Hire a hand for the year.',fire:()=>'Let a hired hand go.',mach:()=>`Buy ${agLow(AG_MACH[G.P[0].mach+1].n)}.`,borrow:()=>`Borrow ${agM(o.amt)} from the bank.`,repay:()=>`Pay back ${agM(o.amt)} to the bank.`,sell:()=>`Sell your ${o.c=='hay'?'hay':AG_CROP[o.c].n.toLowerCase()}.`}[o.k]();
+function agAdvPanel(){const a=agU.adv,o=a.o,G=S,sq=o.i!=null?AG_LAND[G.sq[o.i].t].n.toLowerCase():'',t={cull:()=>`Sell the cattle off ${agS(o.sq.length,'field')} to make room for crops.`,plant:()=>`Plant ${AG_CROP[o.c].n.toLowerCase()} on ${agS((o.sq||[]).length,'square')}.`,treat:()=>'Treat the field in trouble.',water:()=>'Water the driest field.',harvest:()=>`Bring in your ${AG_CROP[G.sq[o.i].c].n.toLowerCase()}.`,wheat:()=>'Plant winter wheat on the ground you just cleared.',hayc:()=>'Cut some hay.',scout:()=>`Scout your ${AG_CROP[G.sq[o.i].c].n.toLowerCase()} for pests.`,dig:()=>G.sq[o.i].t=='hill'?'Work on terracing the hill ground.':'Work on draining the bottomland.',build:()=>`Work on building ${agLow(AG_BLD[o.b].n)}.`,open:()=>'Open the farm stand.',mend:()=>'Fix up the farm stand.',cover:()=>'Put a cover crop on your thinnest ground.',bid:()=>`Bid ${agM(o.amt)} on the ${sq} for sale.`,offer:()=>`Offer ${agM(o.amt)} for the square marked on the map.`,buyco:()=>`Buy the whole company out for ${agM(agBuyCost(G))}, most of it borrowed if need be.`,help:()=>`Lend ${G.needs[o.n].f!=null?G.old[G.needs[o.n].f].n:agThe(G.needs[o.n].p)} a hand.`,coop:()=>'Put $10k toward the co-op.',hire:()=>'Hire a hand for the year.',fire:()=>'Let a hired hand go.',mach:()=>`Buy ${agLow(AG_MACH[G.P[0].mach+1].n)}.`,borrow:()=>`Borrow ${agM(o.amt)} from the bank.`,repay:()=>`Pay back ${agM(o.amt)} to the bank.`,sell:()=>`Sell your ${o.c=='hay'?'hay':AG_CROP[o.c].n.toLowerCase()}.`}[o.k]();
   return`<div class="agcard ask"><div><b>Your grandfather would say</b><p>${t} ${a.why}</p><div class="agrow">${agBtn('advgo','Do it','go')}${agBtn('advno','Something else')}${agBtn('advx','Close')}</div></div></div>`}
 
 /* ---- the whole screen ---- */
@@ -6262,8 +6314,8 @@ function agRender(){
   $('agtabs').innerHTML=[['news','News',G.inbox.some(m=>!m.done)],['work',AG_Q[G.q],G.left>0&&!G.over&&(G.lots.length&&!G.q||G.q==1&&agMine(G,0).some(i=>!G.sq[i].done&&G.sq[i].c!='cattle')||G.q==2&&agMine(G,0).some(i=>agSick(G.sq[i]))||agMine(G,0).some(i=>agRipe(G,0,i)))],['money','Money',G.P[0].short>0],['county','County']].map(([k,t,dot])=>agBtn('tab',t+(dot?'<i></i>':''),U.tab==k&&U.w<0&&!U.pl?'on':'',`data-t="${k}"`)).join('');
   const key=U.pl?'pl':U.w>=0?'w'+U.w:U.tab,b=$('agbody'),top=U.key==key?b.scrollTop:0;U.key=key;
   b.innerHTML=(U.adv?agAdvPanel():'')+(U.pl?agPlantPanel():U.w>=0?agBtn('x','‹ Back','agback')+agSquarePanel(U.w):U.tab=='work'?agWorkPanel():U.tab=='money'?agMoneyPanel():U.tab=='county'?agCountyPanel():agNewsPanel());b.scrollTop=top;
-  const n=Math.max(agOrders(G,0),G.left);$('agend').innerHTML=G.over?agBtn('over','How it ended','go'):`<div class="agpips"><span>${n>12?'':[...Array(n)].map((x,i)=>`<i class="${i<G.left?'on':''}"></i>`).join('')}</span><small>${G.left?agS(G.left,'order')+' left':'No orders left'}</small></div>${agBtn('undo','Undo','',U.undo.length&&!U.busy?'':'disabled')}${agBtn('end','End '+AG_Q[G.q].toLowerCase(),'go',U.busy?'disabled':'')}`;
-  if($('agpl')){const c=$('agpl').getContext('2d');agTile(c,220,170,G.sq[U.w],G.q,G.wx);if(G.sq[U.w].home&&G.sq[U.w].o>=0)agBarn(c,110,140,90,AG_COL[G.sq[U.w].o]||'#777');if(G.sq[U.w].hq)agWorks(c,110,140,80)}
+  const n=Math.max(agOrders(G,0),G.left);$('agend').innerHTML=G.over?agBtn('over','How it ended')+agBtn('again','New game','',)+(agCanGoOn(G)?agBtn('goon','Keep farming','go'):''):`<div class="agpips"><span>${n>12?'':[...Array(n)].map((x,i)=>`<i class="${i<G.left?'on':''}"></i>`).join('')}</span><small>${G.left?agS(G.left,'order')+' left':'No orders left'}</small></div>${agBtn('undo','Undo','',U.undo.length&&!U.busy?'':'disabled')}${agBtn('end','End '+AG_Q[G.q].toLowerCase(),'go',U.busy?'disabled':'')}`;
+  if($('agpl')){const c=$('agpl').getContext('2d');agTile(c,220,170,G.sq[U.w],G.q,G.wx);if(G.sq[U.w].home&&G.sq[U.w].o>=0)agBarn(c,110,140,90,AG_COL[G.sq[U.w].o]||'#777');if(G.sq[U.w].el)agWorks(c,110,140,80,G.sq[U.w].o);else if(G.sq[U.w].hq)agOffice(c,50,145,105)}
   if($('agsc'))agScene($('agsc'),G,...U.scene);agDraw();
 }
 function agEnd(){
@@ -6274,10 +6326,11 @@ function agEnd(){
   agNext(G);touched=true;moves++;Object.assign(U,{undo:[],w:-1,pl:null,adv:null,tab:'news',key:'',busy:1,bid:null,off:null});save();render();$('agbody').scrollTop=0;void f.offsetWidth;f.className='go';
   setTimeout(()=>{f.hidden=true;f.className='';U.busy=0;if(S!==G)return;render();if(S.over)agOver()},650)}
 function agChart(){const h=S.hist,W=300,H=110,mx=Math.max(...h.map(a=>Math.max(...a.slice(0,4))),1),ln=(f,c,w,x='')=>`<polyline points="${h.map((a,i)=>`${(i/(h.length-1||1)*(W-4)+2).toFixed(1)},${(H-f(a)*(H-6)).toFixed(1)}`).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" ${x}/>`;return`<svg viewBox="0 0 ${W} ${H+14}" class="agchart">${ln(a=>a[4]/S.R.goal,AG_COL[4],2,'stroke-dasharray="4 4"')}${[3,2,1,0].map(p=>ln(a=>Math.max(0,a[p])/mx,AG_COL[p],p?2:3.4)).join('')}<text x="2" y="${H+12}" font-size="10" fill="currentColor">Start</text><text x="${W-2}" y="${H+12}" font-size="10" text-anchor="end" fill="currentColor">Year ${S.year}</text></svg><p class="agnote">What each farm was worth. The dashed line is the company’s land, and it wins at the top.</p>`}
+function agKeepOn(){if(!agGoOn(S))return false;won=false;touched=true;$('win').hidden=true;Object.assign(agU,{undo:[],w:-1,pl:null,adv:null,tab:'news',key:'',busy:0});render();save();toast('No finish line now. Farm as long as you like.');return true}
 function agOver(){
-  const G=S,win=G.win==0;if(!won){won=true;D.played=D.played||{};D.played[G.mode]=(D.played[G.mode]||0)+1;if(win)D.wins[G.mode]=(D.wins[G.mode]||0)+1;save()}
-  const t=G.how=='company'?['The company wins',`Consolidated Harvest owns ${agCount(G,AG_CO)} squares. The families stayed on for a while as employees. The mailboxes all have the same name on them now.`]:G.how=='gone'?['You lost the farm','You kept the silver dollar and the kitchen table. The rest of the county goes on without you.']:win?['The best farm in the county',`${G.R.years} years, and the farm is worth ${agM(agWorth(G,0))}. Your grandfather would have pretended not to be impressed.`]:[agWhoN(G.win)+' have the best farm','You still have your land, and the company didn’t get the county. There’s always next year.'];
-  const show=()=>{$('wttl').textContent=t[0];$('wtxt').innerHTML=`<p>${t[1]}</p><div class="agwin">${agChart()}${agStand()}</div>`;$('bAgain').textContent='New game';$('bRetry').hidden=true;$('win').hidden=false};render();if(win&&!agU.party){agU.party=1;celebrate('confetti',show)}else show()}
+  const G=S,win=G.win==0;if(!won&&G.more){won=true;save()}else if(!won){won=true;D.played=D.played||{};D.played[G.mode]=(D.played[G.mode]||0)+1;if(win)D.wins[G.mode]=(D.wins[G.mode]||0)+1;save()}
+  const t=G.how=='company'?['The company wins',`Consolidated Harvest owns ${agCount(G,AG_CO)} squares. The families stayed on for a while as employees. The mailboxes all have the same name on them now.${G.more&&G.first==0?` You still had the best farm back in year ${G.R.years}.`:''}`]:G.how=='gone'?['You lost the farm',`You kept the silver dollar and the kitchen table. The rest of the county goes on without you.${G.more&&G.first==0?` You still had the best farm back in year ${G.R.years}.`:''}`]:win?['The best farm in the county',`${G.R.years} years, and the farm is worth ${agM(agWorth(G,0))}. Your grandfather would have pretended not to be impressed.`]:[agWhoN(G.win)+' have the best farm','You still have your land, and the company didn’t get the county. There’s always next year.'];
+  const show=()=>{$('wttl').textContent=t[0];$('wtxt').innerHTML=`<p>${t[1]}</p><div class="agwin">${agChart()}${agStand()}</div>`;$('bAgain').textContent='New game';$('bRetry').textContent='Keep farming';$('bRetry').hidden=!agCanGoOn(G);$('win').hidden=false};render();if(win&&!agU.party){agU.party=1;celebrate('confetti',show)}else show()}
 function agShowAdv(){if(!agU.adv){toast(S.left?'Your grandfather has nothing to add':'No orders left. End the season.');return render()}agU.w=-1;agU.pl=null;render();$('agbody').scrollTop=0}
 function agStart(i,c){const G=S,b=agBlock(G,0),ok=j=>G.sq[j].o==0&&!G.sq[j].done&&(j==i||G.sq[j].c!='cattle'&&agCropVal(G,0,j,c)>agCropVal(G,0,j,['corn','soy','cattle'].sort((x,y)=>agCropVal(G,0,j,y)-agCropVal(G,0,j,x))[0])-7);return agTouch(G,i,ok,b)}
 function agNextField(){const m=agMine(S,0).filter(i=>!S.sq[i].done&&S.sq[i].c!='cattle');agU.w=S.left&&m.length?m[0]:-1;if(agU.w<0)agU.tab='work';render()}
@@ -6299,6 +6352,10 @@ function agClick(e){
     case'bid':{const l=G.lots.find(x=>x.i==i),mx=Math.floor(G.P[0].cash+(l.bids[0]||0)),v=Math.min(mx,U.bid&&U.bid[i]!=null?U.bid[i]:Math.round(agValue(G,i)));(U.bid=U.bid||{})[i]=v;return void agOrder({k:'bid',i,amt:v})}
     case'odn':case'oup':U.off.amt=step(U.off.amt,d.a.slice(1));break;
     case'offer':return void agOrder({k:'offer',i:U.off.i,amt:U.off.amt});
+    case'buyco':if(agOrder({k:'buyco'})){U.tab='news';U.w=-1;render();celebrate('confetti',()=>{})}return;
+    case'auc':U.auc=i;U.anb=0;break;
+    case'anb':U.anb=+d.n;break;
+    case'auction':if(agOrder({k:'auction',i,nb:U.anb})){U.auc=-1;render()}return;
     case'help':return void agOrder({k:'help',n:+d.n});
     case'coop':return void agOrder({k:'coop',amt:Math.min(10,Math.floor(G.P[0].cash))});
     case'hire':case'fire':case'mach':return void agOrder({k:d.a});
@@ -6307,7 +6364,7 @@ function agClick(e){
     case'sell':return void agOrder({k:'sell',c:d.c,amt:G.P[0].grain[d.c]*(d.h?.5:1)});
     case'yes':case'no':agAnswer(G,+d.n,d.a=='yes');if(G.inbox[+d.n].res&&!G.inbox[+d.n].done)toast(G.inbox[+d.n].res);U.undo=[];touched=true;render();save();return;
     case'undo':if(U.undo.length){S=U.st=JSON.parse(U.undo.pop());U.adv=null;U.pl=null;render();save()}return;
-    case'end':return agEnd();case'over':return agOver();
+    case'end':return agEnd();case'over':return agOver();case'goon':return agKeepOn();case'again':touched=true;return newGame(G.mode);
     case'advgo':{const o=U.adv.o;return void agOrder(o)}
     case'advno':U.skip.push(JSON.stringify(U.adv.o));U.adv=agAdvice(G,U.skip);return agShowAdv();
     case'advx':U.adv=null;break}
@@ -6355,9 +6412,11 @@ addGame({
   deal(mode){return agNew(mode,{rules:D.set.farm||{}})},
   layout(){if($('aglab'))$('aglab').hidden=true},
   render(){agRender()},
-  head(B){$('ttl').textContent='Family Farm';$('stat').textContent=`${AG_Q[S.q]}, year ${S.year} of ${S.R.years}`;B('bHint',!S.over,'Advisor');B('bAlt',true,'Balance')},
+  head(B){$('ttl').textContent='Family Farm';$('stat').textContent=`${AG_Q[S.q]}, year ${S.year}${S.more?'':' of '+S.R.years}`;B('bHint',!S.over,'Advisor');B('bAlt',true,'Balance')},
   hint(){if(S.over||agU.busy)return;agU.skip=[];agU.adv=agAdvice(S);agShowAdv()},
   alt(){agLab.msg='';$('aglab').hidden=false;agLabDraw()},
+  retry(){return agKeepOn()},
+  keeps(st){return !!st.over&&st.how=='best'},
   freshStart(){return false},
   begun(x){return !x.over&&(x.year>1||x.q>0||x.left<x.R.orders)},
   busy(){return !S.over&&(S.year>1||S.q>0)},
@@ -6379,7 +6438,10 @@ addGame({
       '<b>Pests</b> run through touching squares of one crop, no matter whose they are.',
       '<b>Land.</b> Older farmers retire and sell to the best sealed bid, and like to sell to people they like. You can also make an offer on any square.',
       '<b>Bills</b> come every season. If you can’t pay for two seasons running, the company takes a square and pays them.',
-      `<b>The company</b> buys the grain elevator at ${AG_ELEV} squares, which cuts everyone’s prices, and starts hiring workers away at ${AG_HANDS}. A farmers’ co-op protects your prices.`,
+      `<b>The company</b> starts setting prices at its grain elevator when it has ${AG_ELEV} squares, which cuts what everyone earns, and starts hiring workers away at ${AG_HANDS}. A farmers’ co-op protects your prices.`,
+      '<b>Buying the company out:</b> tap its headquarters on the map. You get all its land for much less than buying each square, and the grain elevator, which earns a fee on all the county’s grain. The bank will lend you part of it.',
+      '<b>Selling land:</b> in winter you can put one of your squares up for auction. Tap it on the map. There’s no minimum, so it sells for whatever the top bid is.',
+      '<b>After the last year</b> you can keep farming for as long as you like.',
       '<b>Neighbors</b> you help or lend to will help you back. A neighbor who goes under makes the company bigger.'],
     ui:['Tap any square on the map to see it. Colored borders show who owns it.','In spring, tap a square marked + and pick a crop. A sheaf of wheat on the map means a crop is ready to bring in.','<b>Undo</b> takes back orders, one at a time, until you end the season.','<b>Advisor</b> suggests an order. <b>Balance</b> lets you change any number in the game and test it.','If you leave a question in the news unanswered, the second answer is used.']})
 });

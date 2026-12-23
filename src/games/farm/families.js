@@ -2,7 +2,7 @@
    They play by the same rules as the person: they can see the land and the prices, but not anyone's bids, bank balance or planting plans.
    Their leanings are the w numbers in AG_WHO. agAdvice uses the same thinking for the player's Advisor button. */
 function agCropVal(G,p,i,c){ // what planting c here is worth to p, counting what it does to the ground
-  const R=G.R,s=G.sq[i],C=AG_CROP[c],rem=G.R.years-G.year,pr=c=='cattle'?.5+.5*G.price.cattle:G.price[c]*.55+.45,wx=G.hint=='dry'?.6+.4*C.dry:G.hint=='wet'&&s.t=='bottom'?.85:1;
+  const R=G.R,s=G.sq[i],C=AG_CROP[c],rem=agYearsLeft(G),pr=c=='cattle'?.5+.5*G.price.cattle:G.price[c]*.55+.45,wx=G.hint=='dry'?.6+.4*C.dry:G.hint=='wet'&&s.t=='bottom'?.85:1;
   return agYield(G,i,c,1)*pr*wx-(c=='cattle'&&s.c=='cattle'?0:C.seed*R.seed/100+(c=='cattle'?agHerd(G)*.15:0))+C.soil*(C.soil<0?R.wear/100:1)*(R.land*.4/75+Math.min(rem,5)*.055)+(c=='cattle'?Math.min(rem,2)*1.4+1.5:0)}
 function agPlan(G,p,max){ // the best next blocks to plant
   const R=G.R,mine=agMine(G,p),home=agHomeFarm(G,p),b=agBlock(G,p),used=new Set(mine.filter(i=>G.sq[i].done||G.sq[i].c=='cattle')),val={},out=[];
@@ -18,7 +18,7 @@ function agPlan(G,p,max){ // the best next blocks to plant
 }
 /* everything p could sensibly do this season, best first */
 function agIdeas(G,p){
-  const P=G.P[p],W=AG_WHO[p].w,R=G.R,out=[],put=(v,o,why)=>{if(v>0)out.push({v,o,why})},rem=R.years-G.year,co=agCount(G,AG_CO),mine=agMine(G,p),b=agBlock(G,p),bills=agBills(G,p),row=mine.filter(i=>G.sq[i].c!='cattle'&&G.sq[i].t!='hill').length;
+  const P=G.P[p],W=AG_WHO[p].w,R=G.R,out=[],put=(v,o,why)=>{if(v>0)out.push({v,o,why})},rem=agYearsLeft(G),co=agCount(G,AG_CO),mine=agMine(G,p),b=agBlock(G,p),bills=agBills(G,p),row=mine.filter(i=>G.sq[i].c!='cattle'&&G.sq[i].t!='hill').length;
   const me=p==0&&!P.ai,left=me?G.left:P.left;
   if(G.q==0){
     const need=Math.ceil(row/b*(b>1?1.12:1)),have=R.orders+P.hands*R.perhand,w=agWage(G)*4;
@@ -26,7 +26,7 @@ function agIdeas(G,p){
     if(P.hands&&need<=have-R.perhand&&left>=R.perhand)put(28,{k:'fire'},'You’re paying for more help than you need.');
     if(P.mach<3&&rem>4&&need>have+(P.mach?1:0)&&P.cash>agMachCost(G,P.mach+1)+bills+12)put(40,{k:'mach'},'Better machinery plants more with each order.');
     const room=()=>P.cash-bills*2-12-row*3+agCredit(G,p)*W.debt*.6,urgent=co>=R.goal-5?1.3:co>=AG_ELEV-1?1.12:1;
-    G.lots.forEach(l=>{if(l.bids[p])return;const v=agValue(G,l.i),adj=agNear(l.i).some(j=>G.sq[j].o==p),amt=Math.round(Math.min(room(),v*(.8+.42*agTaste(G,p,l.i))*W.land*urgent*(1+Math.min(3,agNear(l.i).filter(j=>G.sq[j].o==p).length)*.06-Math.min(4,agGap(agHomeFarm(G,p),[l.i]))*.05*(R.travel??1))*(rem>5?1.12:1)));if(amt>=v*.72)put(20+v*.2+(adj?6:0),{k:'bid',i:l.i,amt},adj?'This square touches your land.':'Land doesn’t come up often.')});
+    G.lots.forEach(l=>{if(l.bids[p]||l.p===p)return;const v=agValue(G,l.i),adj=agNear(l.i).some(j=>G.sq[j].o==p),amt=Math.round(Math.min(room(),v*(.8+.42*agTaste(G,p,l.i))*W.land*urgent*(1+Math.min(3,agNear(l.i).filter(j=>G.sq[j].o==p).length)*.06-Math.min(4,agGap(agHomeFarm(G,p),[l.i]))*.05*(R.travel??1))*(rem>5?1.12:1)));if(amt>=v*.72)put(20+v*.2+(adj?6:0),{k:'bid',i:l.i,amt},adj?'This square touches your land.':'Land doesn’t come up often.')});
     if(P.debt>5&&P.cash>bills*3+30&&!G.lots.length)put(8,{k:'repay',amt:Math.floor(P.cash-bills*3-20)},'You’re paying interest you don’t need to.');
   }
   if(!G.q){const town=R.town??2,add=(g,n,o,w)=>{const v=g/n;if(v>town+.8)put(3+v*.5,o,w)};
@@ -50,13 +50,14 @@ function agIdeas(G,p){
   if(G.q==3){const t=new Set();mine.forEach(i=>{if(G.sq[i].h>62||!agCoverOK(G,p,i)||rem<2||P.cash<b+bills+4)return;put(3+(62-G.sq[i].h)*.2-agTrip(G,p,[i])*1.5,{k:'cover',i},'That ground is wearing thin.')})}
   // sell high, wait when low
   {const g=(P.grain.hay||0)-(agHasB(P,'barn')?mine.filter(i=>G.sq[i].c=='cattle').length*2:0);if(g>.5&&(G.q!=1||G.price.hay>1.1))put(25,{k:'sell',c:'hay',amt:agR1(g)},'Hay sells better than it keeps.')}
-  if(G.q==3||G.q<3)['corn','soy','wheat'].forEach(c=>{const g=P.grain[c];if(g<.5)return;const pr=G.price[c],late=G.year==R.years&&G.q==3;if(late||pr>=.97||G.q==2||G.q==1&&pr>.9||P.cash<bills*2+(G.q==0?16:8)||G.q>1&&agGrain(G,p)>agBins(G,p))put(26,{k:'sell',c,amt:Math.ceil(g*10)/10},pr>=1?`${AG_CROP[c].n} ${c=='soy'?'are':'is'} bringing a good price.`:'You need the money, and it won’t keep.')});
+  if(G.q==3||G.q<3)['corn','soy','wheat'].forEach(c=>{const g=P.grain[c];if(g<.5)return;const pr=G.price[c],late=!G.more&&G.year==R.years&&G.q==3;if(late||pr>=.97||G.q==2||G.q==1&&pr>.9||P.cash<bills*2+(G.q==0?16:8)||G.q>1&&agGrain(G,p)>agBins(G,p))put(26,{k:'sell',c,amt:Math.ceil(g*10)/10},pr>=1?`${AG_CROP[c].n} ${c=='soy'?'are':'is'} bringing a good price.`:'You need the money, and it won’t keep.')});
   G.needs.forEach((n,k)=>{if(n.done!=null||n.p===p)return;put((G.q?0:-.9)+(n.f!=null?2.4+(G.old[n.f].yr-G.year<4?2:0):1.8)*W.help,{k:'help',n:k},n.f!=null?`${G.old[n.f].n} will be selling one day, and will remember who came.`:'Good neighbors come back around.')});
   if(!G.built&&P.cash>bills*3+(G.q==0?45:30)&&rem>2&&(co>=AG_ELEV?1:W.help>1.2&&co>=9))put(co>=AG_ELEV?9:4,{k:'coop',amt:10},'The co-op would break the company’s hold on prices.');
   // buying out a neighbor, or the company, when there's money lying idle
-  if(rem>3&&G.q!=1&&P.cash>70&&!G.lots.length&&!G.offers.some(o=>o.p==p)){let bi=-1,bv=0,ba=0;for(const i of new Set(mine.flatMap(agNear))){const s=G.sq[i];if(s.o==p||s.home)continue;const v=agValue(G,i),k=s.o==AG_CO?2.3:s.o<0?1.75-G.old[s.f].like[p]*.006:AG_WHO[s.o].w.sell+.05,a=Math.ceil(v*k),g=v+Math.min(rem,9)*13*AG_LAND[s.t].v*W.land-a+(s.o==AG_CO?(co-6)*4:0);if(a<P.cash-bills*2-10&&g>bv){bv=g;bi=i;ba=a}}
+  if(rem>3&&G.q!=1&&P.cash>70&&!G.lots.length&&!G.offers.some(o=>o.p==p)){let bi=-1,bv=0,ba=0;for(const i of new Set(mine.flatMap(agNear))){const s=G.sq[i];if(s.o==p||s.home||s.hq)continue;const v=agValue(G,i),k=s.o==AG_CO?2.3:s.o<0?1.75-G.old[s.f].like[p]*.006:AG_WHO[s.o].w.sell+.05,a=Math.ceil(v*k),g=v+Math.min(rem,9)*13*AG_LAND[s.t].v*W.land-a+(s.o==AG_CO?(co-6)*4:0);if(a<P.cash-bills*2-10&&g>bv){bv=g;bi=i;ba=a}}
     if(bi>=0&&bv>12)put(6+bv*.1,{k:'offer',i:bi,amt:ba},'You have money lying idle, and that square touches yours.')}
-  if(co>=R.goal-1&&G.q!=1){const i=G.sq.map((s,j)=>j).filter(j=>G.sq[j].o==AG_CO&&!G.offers.some(o=>o.i==j)).sort((x,y)=>agAsk(G,x,p)-agAsk(G,y,p))[0],need=i!=null?Math.ceil(agValue(G,i)*2.35):1e9;
+  if(co&&rem>4&&P.cash>60){const b=agBuyPlan(G,p);if(b.n&&!b.short&&P.cash+b.loan-b.cost>=bills&&P.debt+b.loan<(agLandWorth(G,p)+agLandWorth(G,AG_CO))*.38&&G.sq.some(x=>x.hq))put(58,{k:'buyco'},'You can afford to be rid of the company for good.')}
+  if(co>=R.goal-1&&G.q!=1){const i=G.sq.map((s,j)=>j).filter(j=>G.sq[j].o==AG_CO&&!G.sq[j].hq&&!G.offers.some(o=>o.i==j)).sort((x,y)=>agAsk(G,x,p)-agAsk(G,y,p))[0],need=i!=null?Math.ceil(agValue(G,i)*2.35):1e9;
     if(P.cash+agCredit(G,p)*.8>need+bills&&!G.offers.some(o=>o.p==p)){if(P.cash<need)put(60,{k:'borrow',amt:Math.ceil(need-P.cash+3)},'Somebody has to stop the company.');else put(55,{k:'offer',i,amt:need},'If nobody buys land back, the company wins.')}}
   return out.sort((x,y)=>y.v-x.v);
 }

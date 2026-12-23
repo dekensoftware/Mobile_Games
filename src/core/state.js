@@ -11,6 +11,7 @@ const board=$('board'),els=[],P=[],KEY='solitaire2';
    tap(e) msgClick(b) hint() alt() again() kick()   touches, buttons, and getting the computer players going
    points() line() pic() mini() close()   how a finished daily scores and what gets shared
    noDaily   there is no daily of this game
+   keeps(st)   a finished game worth coming back to (it can be carried on), so opening it doesn't deal a new one
    undo, solitaire, view, settings, words   what the shared screen should offer
    Anything left out gets the ordinary behavior. */
 const GAMES=[],NAMES={},MODES=[],FAM=[],SVGI={},VIEWS=['ms','ng','wd','wg','fr','em','ag'],BY_MODE={};

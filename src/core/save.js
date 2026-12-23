@@ -92,7 +92,7 @@ function newGame(mode,num,seq){
 function resume(mode,daily){
   const key=daily?mode+'@d':mode,g=D.saves[key];
   hhTok++;
-  if(g&&g.S&&g.S.mode==mode&&!g.won&&!g.S.over&&!(gameOf(mode).stale&&gameOf(mode).stale(g.S))&&(!daily||g.S.daily==today())){
+  if(g&&g.S&&g.S.mode==mode&&(!g.won&&!g.S.over||gameOf(mode).keeps&&gameOf(mode).keeps(g.S))&&!(gameOf(mode).stale&&gameOf(mode).stale(g.S))&&(!daily||g.S.daily==today())){
     stopTimer();stopFin();S=g.S;S0=g.S0||encS(g.S);moves=g.moves||0;secs=g.secs||0;won=false;$('win').hidden=true;
     hist=gm().undo?savedHist(key,g):[];
     if(gm().clockOn&&gm().clockOn())startTimer();
