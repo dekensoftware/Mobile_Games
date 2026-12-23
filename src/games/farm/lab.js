@@ -27,7 +27,7 @@ function agLabClick(d){const a=d.a.slice(2),set=agLabSet();
   agLabDraw()}
 
 addGame({
-  id:'farm',name:'Family Farm',cat:'Strategy',
+  id:'farm',name:'Family Farm',cat:'Arcade and Strategy',
   modes:{a1:['Family Farm · Good neighbors','Easy'],a2:['Family Farm · Hard times','Normal'],a3:['Family Farm · Company town','Hard']},
   view:'ag',plainSave:true,noDaily:true,
   svg:'<svg viewBox="0 0 44 44"><rect x="2" y="2" width="40" height="40" rx="8" fill="#8fd0f2"/><circle cx="34" cy="10" r="4" fill="#ffe27a"/><path d="M2 27h40v7a8 8 0 0 1-8 8H10a8 8 0 0 1-8-8z" fill="#5fa845"/><path d="M14 27L4 42M20 27l-6 15M26 27l2 15M32 27l9 13" stroke="#3b7f33" stroke-width="2.4"/><path d="M11 30V18l3-6 7-4 7 4 3 6v12z" fill="#c0392b"/><path d="M9.6 18.6L13 11.4 21 6.8l8 4.6 3.4 7.2" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M17 20h8v10h-8zM17 20l8 10M25 20l-8 10" fill="none" stroke="#fff" stroke-width="1.6"/></svg>',

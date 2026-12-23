@@ -6325,7 +6325,7 @@ function emLabClick(d){const a=d.e.slice(2),set=emLabSet();
   emLabDraw()}
 
 addGame({
-  id:'embers',name:'Embers',cat:'Strategy',
+  id:'embers',name:'Embers',cat:'Arcade and Strategy',
   modes:{e0:['Embers · Learn to play','Learn to play'],e1:['Embers · Settler','Settler (easy)'],e2:['Embers · Governor','Governor'],e3:['Embers · Emperor','Emperor (hard)']},
   view:'em',plainSave:true,noDaily:true,
   svg:'<svg viewBox="0 0 44 44"><defs><radialGradient id="emig" cx=".32" cy=".3" r=".85"><stop offset="0" stop-color="#ffd08a"/><stop offset=".45" stop-color="#d9602c"/><stop offset="1" stop-color="#2a0f18"/></radialGradient></defs><circle cx="22" cy="22" r="19" fill="#0d1424"/><circle cx="21" cy="23" r="10.5" fill="url(#emig)"/><path d="M4 27c8 6 27 1 36-10" fill="none" stroke="#ffd98a" stroke-width="2" stroke-linecap="round"/><g fill="#fff"><circle cx="34" cy="10" r="1.1"/><circle cx="10" cy="10" r=".9"/><circle cx="36" cy="30" r=".9"/></g><path d="M36 14l-8 1.5 2.5 1.6.3 3z" fill="#4fd6c2"/></svg>',
@@ -7133,7 +7133,7 @@ function agLabClick(d){const a=d.a.slice(2),set=agLabSet();
   agLabDraw()}
 
 addGame({
-  id:'farm',name:'Family Farm',cat:'Strategy',
+  id:'farm',name:'Family Farm',cat:'Arcade and Strategy',
   modes:{a1:['Family Farm · Good neighbors','Easy'],a2:['Family Farm · Hard times','Normal'],a3:['Family Farm · Company town','Hard']},
   view:'ag',plainSave:true,noDaily:true,
   svg:'<svg viewBox="0 0 44 44"><rect x="2" y="2" width="40" height="40" rx="8" fill="#8fd0f2"/><circle cx="34" cy="10" r="4" fill="#ffe27a"/><path d="M2 27h40v7a8 8 0 0 1-8 8H10a8 8 0 0 1-8-8z" fill="#5fa845"/><path d="M14 27L4 42M20 27l-6 15M26 27l2 15M32 27l9 13" stroke="#3b7f33" stroke-width="2.4"/><path d="M11 30V18l3-6 7-4 7 4 3 6v12z" fill="#c0392b"/><path d="M9.6 18.6L13 11.4 21 6.8l8 4.6 3.4 7.2" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M17 20h8v10h-8zM17 20l8 10M25 20l-8 10" fill="none" stroke="#fff" stroke-width="1.6"/></svg>',
@@ -7471,7 +7471,9 @@ function lwFx(dt){const U=lwU;U.fx=U.fx.filter(f=>{f.t+=dt;if(f.vx!=null){f.x+=f
 /* ---- drawing a frame ---- */
 function lwSize(){const w=$('lwcvw'),c=$('lwcv');if(!w||!w.clientWidth)return;const dpr=Math.min(2,window.devicePixelRatio||1),W=w.clientWidth,H=w.clientHeight;if(c.width!=Math.round(W*dpr)||c.height!=Math.round(H*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}
   const porch=Math.max(50,Math.min(96,H*.13)),top=Math.max(30,H*.055),ch=(H-porch-top)/LW_R,cw=Math.min(W/LW_L,ch*1.5);lwU.g={W,H,dpr,ch,cw,x:(W-cw*LW_L)/2,y:top,py:top+ch*LW_R,u:Math.min(cw*.92,ch*1.14)/100};lwU.bk=''}
-function lwDraw(t){const g=lwU.g,G=S.G,cv=$('lwcv');if(!g||!G||!cv)return;const c=cv.getContext('2d'),key=[g.W,g.H,G.yard,G.lv,JSON.stringify(G.pool)].join();
+/* the cards and the top line change how much room is left, so the yard is measured again whenever its space changes. Otherwise the picture is stretched and taps land in the wrong square */
+function lwFit(){const w=$('lwcvw');if(w&&w.clientWidth&&(!lwU.g||lwU.g.W!=w.clientWidth||lwU.g.H!=w.clientHeight))lwSize()}
+function lwDraw(t){lwFit();const g=lwU.g,G=S.G,cv=$('lwcv');if(!g||!G||!cv)return;const c=cv.getContext('2d'),key=[g.W,g.H,G.yard,G.lv,JSON.stringify(G.pool)].join();
   if(lwU.bk!=key){lwU.bk=key;const b=lwU.bg=lwU.bg||document.createElement('canvas');b.width=cv.width;b.height=cv.height;const x=b.getContext('2d');x.setTransform(g.dpr,0,0,g.dpr,0,0);lwYardArt(x,G,g)}
   c.setTransform(1,0,0,1,0,0);c.drawImage(lwU.bg,0,0);const sh=lwU.shake>0?lwU.shake*9:0;c.setTransform(g.dpr,0,0,g.dpr,sh?Math.sin(t*70)*sh*g.dpr:0,sh?Math.cos(t*61)*sh*g.dpr*.6:0);c.lineJoin=c.lineCap='round';lwC=c;
   const X=x=>g.x+x*g.cw,Y=y=>g.y+y*g.ch,at=(x,y,z,f,al=1)=>{c.save();c.translate(X(x),Y(y));c.scale(g.u*z,g.u*z);if(al!=1)c.globalAlpha=al;f();c.restore()};
@@ -7560,10 +7562,10 @@ function lwPage(){const p=$('lwpg'),P=lwP(),y=p.scrollTop,was=p.dataset.s;let h=
     <h3>${own.length>S.n?`Bring ${S.n} things <em>${S.deck.length} of ${S.n}</em>`:'What you’ve got'}</h3><div class="ds">${own.map(k=>`<button data-w="${own.length>S.n?'card':''}" data-k="${k}" class="${S.deck.includes(k)?'on':''}">${lwCv(k)}<div><b>${LW_DEF[k].n} <em>${lwM(LW_DEF[k].cost)}</em></b><span>${LW_DEF[k].w}</span></div></button>`).join('')}</div><div class="ft"><button class="go" data-w="go">Start</button></div>`}
   p.innerHTML=h;const k=S.phase+S.lv+(S.who||'');p.dataset.s=k;p.scrollTop=k==was?y:0;lwPics();const gp=$('lwgp');if(gp){const d=Math.min(2.5,window.devicePixelRatio||1);gp.width=120*d;gp.height=132*d;const c=gp.getContext('2d');c.setTransform(d*1.12,0,0,d*1.12,60*d,130*d);c.lineJoin=c.lineCap='round';lwC=c;lwGramps(1,{yell:1})}
   if(S.phase=='map'&&!S.who&&k!=was){const n=p.querySelector('.nx');if(n&&P.top>7)n.scrollIntoView({block:'center'})}}
-function lwRender(){lwBuild();const pg=S.phase=='map'||S.phase=='pick';$('lwpg').hidden=!pg;$('lwtop').hidden=$('lwcvw').hidden=$('lwbar').hidden=pg;if(pg)lwPage();else{if(!lwU.g||lwU.g.W!=$('lwcvw').clientWidth||lwU.g.H!=$('lwcvw').clientHeight)lwSize();lwU.barK='';lwBarUp();lwOver();lwTip();lwTick()}}
+function lwRender(){lwBuild();const pg=S.phase=='map'||S.phase=='pick';$('lwpg').hidden=!pg;$('lwtop').hidden=$('lwcvw').hidden=$('lwbar').hidden=pg;if(pg)lwPage();else{lwU.barK='';lwBarUp();lwFit();lwOver();lwTip();lwTick()}}
 addEventListener('visibilitychange',()=>{if(document.hidden&&S&&S.mode[0]=='l'&&S.phase=='play'&&!lwU.pause){lwU.pause=1;stopTimer();lwOver()}});
 addGame({
-  id:'lawn',name:'Get Off My Lawn',cat:'Strategy',
+  id:'lawn',name:'Get Off My Lawn',cat:'Arcade and Strategy',
   modes:{l1:['Get Off My Lawn','20 levels'],l2:['Get Off My Lawn · Endless','Endless yard']},
   view:'lw',plainSave:true,noDaily:true,
   svg:'<svg viewBox="0 0 44 44"><rect x="2" y="2" width="40" height="40" rx="8" fill="#82c24e"/><path d="M2 32h40v2a8 8 0 0 1-8 8H10a8 8 0 0 1-8-8z" fill="#b98a5c"/><g stroke="#2b2320" stroke-width="1.6"><circle cx="13" cy="17" r="4" fill="#fff"/><circle cx="31" cy="17" r="4" fill="#fff"/><ellipse cx="22" cy="20" rx="10" ry="11" fill="#f0c6a4"/><circle cx="17.800" cy="18" r="3.600" fill="#fff"/><circle cx="26.200" cy="18" r="3.600" fill="#fff"/><path d="M13.500 12.500l6 2.300M30.500 12.500l-6 2.300" stroke-width="2.200"/><ellipse cx="22" cy="27" rx="4.500" ry="3" fill="#7a2230"/></g><circle cx="18" cy="18.500" r="1.200" fill="#2b2320"/><circle cx="26" cy="18.500" r="1.200" fill="#2b2320"/></svg>',
@@ -7587,7 +7589,7 @@ let acRaf=0,acLast=0,acPause=false,acG=null,acFx=[],acKey='';const acSn={};
 const acEl=()=>$(gm().view),acCovered=()=>document.hidden||[...document.querySelectorAll('.ov,.sheet,#pick,#today')].some(x=>!x.hidden);
 function acTick(){if(!acRaf){acLast=0;acRaf=requestAnimationFrame(acLoop)}}
 function acLoop(ts){acRaf=0;const a=S&&gm().arcade;if(!a||acEl().hidden)return;acRaf=requestAnimationFrame(acLoop);const dt=Math.min(.05,(ts-(acLast||ts))/1000);acLast=ts;const on=!acPause&&!acCovered();
-  if(on&&S.phase=='play')a.step(dt);if(on||S.phase!='play')acFx=acFx.filter(f=>(f.t+=dt)<f.life);const cv=acEl().querySelector('canvas');if(!acG||!cv||S.phase=='ready'&&!acG)return;
+  if(on&&S.phase=='play')a.step(dt);if(on||S.phase!='play')acFx=acFx.filter(f=>(f.t+=dt)<f.life);const cv=acEl().querySelector('canvas'),w=cv&&cv.parentNode;if(!cv)return;if(w.clientWidth&&(!acG||acG.W!=w.clientWidth||acG.H!=w.clientHeight))acSize();if(!acG)return;
   const c=cv.getContext('2d');c.setTransform(acG.dpr,0,0,acG.dpr,0,0);c.lineCap=c.lineJoin='round';a.draw(c,acG,ts/1000);const k=a.bar();if(k!=acKey){acKey=k;acEl().querySelector('.act').innerHTML=k}}
 function acSize(){const el=acEl(),w=el.querySelector('.acw'),c=el.querySelector('canvas');if(!w.clientWidth)return;const dpr=Math.min(2,window.devicePixelRatio||1),W=w.clientWidth,H=w.clientHeight;c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);acG={W,H,dpr}}
 function acShell(id,extra=''){const el=$(id);if(!el.querySelector('canvas'))el.innerHTML=`<div class="act"></div><div class="acw"><canvas></canvas><div class="aco" hidden></div></div>${extra}`;return el}
@@ -7652,7 +7654,7 @@ function hrDraw(c,g,t){const G=S.G;c.fillStyle='#2f4a3a';c.fillRect(0,0,g.W,g.H)
   c.restore();for(const b of G.balls){if(b.hit){b.hit=0;acTone('t',[[520+b.c*60,420,.03,'sine',.035]],120)}hrBall(c,b.x*s,b.y*s,HR_R*s*1.12,b,acPause?0:t)}
   for(const f of acFx)if(f.k=='txt'){c.font=`800 ${s*1.6}px "Barlow Condensed",sans-serif`;c.textAlign='center';c.lineWidth=5;c.strokeStyle='#2b2320';c.fillStyle=f.c;const x=Math.max(s*4,Math.min(s*(G.w-4),f.x*s)),y=Math.max(s*2,f.y*s-s-f.t*s*2);c.strokeText(f.s,x,y);c.fillText(f.s,x,y)}c.restore()}
 addGame({
-  id:'hamster',name:'Hamster Roundup',cat:'Arcade',
+  id:'hamster',name:'Hamster Roundup',cat:'Arcade and Strategy',
   modes:{j1:['Hamster Roundup · Easy','Sleepy'],j2:['Hamster Roundup · Normal','Classic'],j3:['Hamster Roundup · Hard','Too much sugar']},
   view:'jz',plainSave:true,noDaily:true,
   svg:'<svg viewBox="0 0 44 44"><rect x="3" y="3" width="38" height="38" rx="6" fill="#e9cfa2" stroke="#6b4a2a" stroke-width="2.500"/><path d="M4 9a5 5 0 0 1 5-5h9v36H9a5 5 0 0 1-5-5z" fill="#4f9a4a"/><path d="M18 4v36" stroke="#fff" stroke-width="2.500"/><circle cx="29.500" cy="24" r="9" fill="#cdeeff" stroke="#3b88b5" stroke-width="1.800"/><ellipse cx="29.500" cy="25" rx="5.800" ry="5.200" fill="#e8a55a"/><circle cx="25.500" cy="20.500" r="1.700" fill="#e8a55a"/><circle cx="33.500" cy="20.500" r="1.700" fill="#e8a55a"/><circle cx="27.600" cy="23.500" r="1" fill="#1c1410"/><circle cx="31.400" cy="23.500" r="1" fill="#1c1410"/><ellipse cx="29.500" cy="26" rx="1" ry=".700" fill="#e0716c"/></svg>',
@@ -7738,7 +7740,7 @@ function ppDraw(c,g,t){const G=S.G;c.fillStyle='#24506b';c.fillRect(0,0,g.W,g.H)
     if(f.k=='splash')at(f.x,()=>{const [ox,oy]=S.phase=='over'&&G.leak?PP_SD[G.leak]:[0,0];if(S.phase=='over'){c.beginPath();c.ellipse(ox*s,oy*s+s*.1,s*Math.min(2.6,.3+f.t*1.3),s*Math.min(1.9,.2+f.t),0,0,7);c.fillStyle='rgba(56,167,234,.45)';c.fill()}for(let i=0;i<14;i++){const a=i*.449+(i%3),u=(f.t*1.4+i*.13)%1;if(S.phase!='over'&&q>.7)continue;c.globalAlpha=1-u;c.beginPath();c.arc(ox*s+Math.cos(a)*u*s*1.3,oy*s+Math.sin(a)*u*s*1.1-Math.sin(u*3.1)*s*.7,s*.09,0,7);c.fillStyle='#7fd0ff';c.fill()}});
     if(f.k=='msg'){const z=q<.12?q/.12:q>.85?(1-q)/.15:1,h=Math.min(34,g.W/12);c.save();c.translate(g.W/2,o.y+s*2);c.scale(z,z);c.fillStyle='#0b8a4b';c.fillRect(-g.W,-h*.95,g.W*2,h*1.9);c.font=`800 ${h}px "Barlow Condensed",sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.fillText(f.s,0,1);c.restore()}}c.globalAlpha=1}
 addGame({
-  id:'pipepanic',name:'Pipe Panic',cat:'Arcade',
+  id:'pipepanic',name:'Pipe Panic',cat:'Arcade and Strategy',
   modes:{v1:['Pipe Panic · Easy','Trickle'],v2:['Pipe Panic · Normal','Classic'],v3:['Pipe Panic · Hard','Fire hose']},
   view:'pp',plainSave:true,noDaily:true,
   svg:'<svg viewBox="0 0 44 44"><rect x="2" y="2" width="40" height="40" rx="8" fill="#d9c7a3"/><path d="M2 14h18a8 8 0 0 1 8 8v20" fill="none" stroke="#33414d" stroke-width="15"/><path d="M2 14h18a8 8 0 0 1 8 8v20" fill="none" stroke="#e7f1f7" stroke-width="10"/><path d="M2 14h18a8 8 0 0 1 8 8v4" fill="none" stroke="#38a7ea" stroke-width="10"/><g stroke="#5a3a00" stroke-width="1.200"><ellipse cx="27" cy="27" rx="7" ry="5" fill="#ffd42e"/><circle cx="31" cy="21" r="4.500" fill="#ffd42e"/><path d="M34.500 20l5 1.500-5 1.800z" fill="#ff8a1f"/></g><circle cx="32" cy="20" r="1" fill="#1c1410"/></svg>',
@@ -8261,7 +8263,7 @@ function openPicker(){
   if(!rec.some(unfin)){const ip=[...(D.recent||[]),...MODES].find(m=>m!=cur&&NAMES[m]&&unfin(m));if(ip)rec=[...rec.slice(0,3),ip]}
   let h='';
   if(rec.length)h+=`<h3>Jump back in</h3><div class="rgrid">${rec.map(m=>`<button class="rtile" data-m="${m}">${SVGI[fam(m).icon]}<span><b>${fam(m).name}</b><small>${lvl(m)}${unfin(m)?`${lvl(m)?' · ':''}<em>Unfinished</em>`:''}</small></span></button>`).join('')}</div>`;
-  h+=['Solitaire','Words and Puzzles','Arcade','Against the computer','Strategy'].map(c=>`<h3>${c}</h3><div class="igrid">`+
+  h+=['Solitaire','Words and Puzzles','Against the computer','Arcade and Strategy'].map(c=>`<h3>${c}</h3><div class="igrid">`+
     FAM.map((f,i)=>[f,i]).filter(([f])=>f.cat==c).map(([f,i])=>`<button class="itile${f.modes.some(m=>m[0]==cur)?' cur':''}" data-f="${i}">${SVGI[f.icon]}<b>${f.name}</b>${f.modes.some(m=>unfin(m[0]))?'<i title="Unfinished"></i>':''}</button>`).join('')+'</div>').join('');
   if(netWeb())h+=`<h3>Game Night</h3><div class="pgn"><p>Party games on a TV for 2 to 8 people, with everyone playing on their own phone, from anywhere.</p><p class="pgnstep"><b>1 · The TV.</b> In the TV’s web browser (or on a computer or tablet), go to<br><b class="pgnurl">dekensoftware.github.io/Mobile_Games/tv</b></p><div class="pbtns"><button class="tbtn" id="pGnTV">📺 Or use this screen as the TV</button></div><div class="pbtns"><button class="tbtn" id="pGnPocket">📱 No TV? Play with phones only</button></div><p class="pgnstep"><b>2 · The phones.</b> Scan the code on the TV, or type the 4-letter code here:</p><div class="pgnj"><input id="pGnCode" maxlength="4" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false"><button class="tbtn" id="pGnJoin">📱 Join a table</button></div></div>`;
   else if(NET_BETA)h='<div class="pbtns" style="margin:4px 0 8px"><button class="tbtn" id="pNetTest">Multiplayer test table (dominoes)</button></div>'+h;

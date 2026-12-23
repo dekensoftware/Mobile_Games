@@ -4,7 +4,7 @@ let acRaf=0,acLast=0,acPause=false,acG=null,acFx=[],acKey='';const acSn={};
 const acEl=()=>$(gm().view),acCovered=()=>document.hidden||[...document.querySelectorAll('.ov,.sheet,#pick,#today')].some(x=>!x.hidden);
 function acTick(){if(!acRaf){acLast=0;acRaf=requestAnimationFrame(acLoop)}}
 function acLoop(ts){acRaf=0;const a=S&&gm().arcade;if(!a||acEl().hidden)return;acRaf=requestAnimationFrame(acLoop);const dt=Math.min(.05,(ts-(acLast||ts))/1000);acLast=ts;const on=!acPause&&!acCovered();
-  if(on&&S.phase=='play')a.step(dt);if(on||S.phase!='play')acFx=acFx.filter(f=>(f.t+=dt)<f.life);const cv=acEl().querySelector('canvas');if(!acG||!cv||S.phase=='ready'&&!acG)return;
+  if(on&&S.phase=='play')a.step(dt);if(on||S.phase!='play')acFx=acFx.filter(f=>(f.t+=dt)<f.life);const cv=acEl().querySelector('canvas'),w=cv&&cv.parentNode;if(!cv)return;if(w.clientWidth&&(!acG||acG.W!=w.clientWidth||acG.H!=w.clientHeight))acSize();if(!acG)return;
   const c=cv.getContext('2d');c.setTransform(acG.dpr,0,0,acG.dpr,0,0);c.lineCap=c.lineJoin='round';a.draw(c,acG,ts/1000);const k=a.bar();if(k!=acKey){acKey=k;acEl().querySelector('.act').innerHTML=k}}
 function acSize(){const el=acEl(),w=el.querySelector('.acw'),c=el.querySelector('canvas');if(!w.clientWidth)return;const dpr=Math.min(2,window.devicePixelRatio||1),W=w.clientWidth,H=w.clientHeight;c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);acG={W,H,dpr}}
 function acShell(id,extra=''){const el=$(id);if(!el.querySelector('canvas'))el.innerHTML=`<div class="act"></div><div class="acw"><canvas></canvas><div class="aco" hidden></div></div>${extra}`;return el}

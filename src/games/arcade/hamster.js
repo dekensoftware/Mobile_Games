@@ -26,7 +26,7 @@ function hrDraw(c,g,t){const G=S.G;c.fillStyle='#2f4a3a';c.fillRect(0,0,g.W,g.H)
   c.restore();for(const b of G.balls){if(b.hit){b.hit=0;acTone('t',[[520+b.c*60,420,.03,'sine',.035]],120)}hrBall(c,b.x*s,b.y*s,HR_R*s*1.12,b,acPause?0:t)}
   for(const f of acFx)if(f.k=='txt'){c.font=`800 ${s*1.6}px "Barlow Condensed",sans-serif`;c.textAlign='center';c.lineWidth=5;c.strokeStyle='#2b2320';c.fillStyle=f.c;const x=Math.max(s*4,Math.min(s*(G.w-4),f.x*s)),y=Math.max(s*2,f.y*s-s-f.t*s*2);c.strokeText(f.s,x,y);c.fillText(f.s,x,y)}c.restore()}
 addGame({
-  id:'hamster',name:'Hamster Roundup',cat:'Arcade',
+  id:'hamster',name:'Hamster Roundup',cat:'Arcade and Strategy',
   modes:{j1:['Hamster Roundup · Easy','Sleepy'],j2:['Hamster Roundup · Normal','Classic'],j3:['Hamster Roundup · Hard','Too much sugar']},
   view:'jz',plainSave:true,noDaily:true,
   svg:'<svg viewBox="0 0 44 44"><rect x="3" y="3" width="38" height="38" rx="6" fill="#e9cfa2" stroke="#6b4a2a" stroke-width="2.500"/><path d="M4 9a5 5 0 0 1 5-5h9v36H9a5 5 0 0 1-5-5z" fill="#4f9a4a"/><path d="M18 4v36" stroke="#fff" stroke-width="2.500"/><circle cx="29.500" cy="24" r="9" fill="#cdeeff" stroke="#3b88b5" stroke-width="1.800"/><ellipse cx="29.500" cy="25" rx="5.800" ry="5.200" fill="#e8a55a"/><circle cx="25.500" cy="20.500" r="1.700" fill="#e8a55a"/><circle cx="33.500" cy="20.500" r="1.700" fill="#e8a55a"/><circle cx="27.600" cy="23.500" r="1" fill="#1c1410"/><circle cx="31.400" cy="23.500" r="1" fill="#1c1410"/><ellipse cx="29.500" cy="26" rx="1" ry=".700" fill="#e0716c"/></svg>',

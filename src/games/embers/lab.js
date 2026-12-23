@@ -36,7 +36,7 @@ function emLabClick(d){const a=d.e.slice(2),set=emLabSet();
   emLabDraw()}
 
 addGame({
-  id:'embers',name:'Embers',cat:'Strategy',
+  id:'embers',name:'Embers',cat:'Arcade and Strategy',
   modes:{e0:['Embers · Learn to play','Learn to play'],e1:['Embers · Settler','Settler (easy)'],e2:['Embers · Governor','Governor'],e3:['Embers · Emperor','Emperor (hard)']},
   view:'em',plainSave:true,noDaily:true,
   svg:'<svg viewBox="0 0 44 44"><defs><radialGradient id="emig" cx=".32" cy=".3" r=".85"><stop offset="0" stop-color="#ffd08a"/><stop offset=".45" stop-color="#d9602c"/><stop offset="1" stop-color="#2a0f18"/></radialGradient></defs><circle cx="22" cy="22" r="19" fill="#0d1424"/><circle cx="21" cy="23" r="10.5" fill="url(#emig)"/><path d="M4 27c8 6 27 1 36-10" fill="none" stroke="#ffd98a" stroke-width="2" stroke-linecap="round"/><g fill="#fff"><circle cx="34" cy="10" r="1.1"/><circle cx="10" cy="10" r=".9"/><circle cx="36" cy="30" r=".9"/></g><path d="M36 14l-8 1.5 2.5 1.6.3 3z" fill="#4fd6c2"/></svg>',

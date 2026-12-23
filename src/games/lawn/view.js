@@ -59,7 +59,9 @@ function lwFx(dt){const U=lwU;U.fx=U.fx.filter(f=>{f.t+=dt;if(f.vx!=null){f.x+=f
 /* ---- drawing a frame ---- */
 function lwSize(){const w=$('lwcvw'),c=$('lwcv');if(!w||!w.clientWidth)return;const dpr=Math.min(2,window.devicePixelRatio||1),W=w.clientWidth,H=w.clientHeight;if(c.width!=Math.round(W*dpr)||c.height!=Math.round(H*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}
   const porch=Math.max(50,Math.min(96,H*.13)),top=Math.max(30,H*.055),ch=(H-porch-top)/LW_R,cw=Math.min(W/LW_L,ch*1.5);lwU.g={W,H,dpr,ch,cw,x:(W-cw*LW_L)/2,y:top,py:top+ch*LW_R,u:Math.min(cw*.92,ch*1.14)/100};lwU.bk=''}
-function lwDraw(t){const g=lwU.g,G=S.G,cv=$('lwcv');if(!g||!G||!cv)return;const c=cv.getContext('2d'),key=[g.W,g.H,G.yard,G.lv,JSON.stringify(G.pool)].join();
+/* the cards and the top line change how much room is left, so the yard is measured again whenever its space changes. Otherwise the picture is stretched and taps land in the wrong square */
+function lwFit(){const w=$('lwcvw');if(w&&w.clientWidth&&(!lwU.g||lwU.g.W!=w.clientWidth||lwU.g.H!=w.clientHeight))lwSize()}
+function lwDraw(t){lwFit();const g=lwU.g,G=S.G,cv=$('lwcv');if(!g||!G||!cv)return;const c=cv.getContext('2d'),key=[g.W,g.H,G.yard,G.lv,JSON.stringify(G.pool)].join();
   if(lwU.bk!=key){lwU.bk=key;const b=lwU.bg=lwU.bg||document.createElement('canvas');b.width=cv.width;b.height=cv.height;const x=b.getContext('2d');x.setTransform(g.dpr,0,0,g.dpr,0,0);lwYardArt(x,G,g)}
   c.setTransform(1,0,0,1,0,0);c.drawImage(lwU.bg,0,0);const sh=lwU.shake>0?lwU.shake*9:0;c.setTransform(g.dpr,0,0,g.dpr,sh?Math.sin(t*70)*sh*g.dpr:0,sh?Math.cos(t*61)*sh*g.dpr*.6:0);c.lineJoin=c.lineCap='round';lwC=c;
   const X=x=>g.x+x*g.cw,Y=y=>g.y+y*g.ch,at=(x,y,z,f,al=1)=>{c.save();c.translate(X(x),Y(y));c.scale(g.u*z,g.u*z);if(al!=1)c.globalAlpha=al;f();c.restore()};
@@ -148,10 +150,10 @@ function lwPage(){const p=$('lwpg'),P=lwP(),y=p.scrollTop,was=p.dataset.s;let h=
     <h3>${own.length>S.n?`Bring ${S.n} things <em>${S.deck.length} of ${S.n}</em>`:'What you’ve got'}</h3><div class="ds">${own.map(k=>`<button data-w="${own.length>S.n?'card':''}" data-k="${k}" class="${S.deck.includes(k)?'on':''}">${lwCv(k)}<div><b>${LW_DEF[k].n} <em>${lwM(LW_DEF[k].cost)}</em></b><span>${LW_DEF[k].w}</span></div></button>`).join('')}</div><div class="ft"><button class="go" data-w="go">Start</button></div>`}
   p.innerHTML=h;const k=S.phase+S.lv+(S.who||'');p.dataset.s=k;p.scrollTop=k==was?y:0;lwPics();const gp=$('lwgp');if(gp){const d=Math.min(2.5,window.devicePixelRatio||1);gp.width=120*d;gp.height=132*d;const c=gp.getContext('2d');c.setTransform(d*1.12,0,0,d*1.12,60*d,130*d);c.lineJoin=c.lineCap='round';lwC=c;lwGramps(1,{yell:1})}
   if(S.phase=='map'&&!S.who&&k!=was){const n=p.querySelector('.nx');if(n&&P.top>7)n.scrollIntoView({block:'center'})}}
-function lwRender(){lwBuild();const pg=S.phase=='map'||S.phase=='pick';$('lwpg').hidden=!pg;$('lwtop').hidden=$('lwcvw').hidden=$('lwbar').hidden=pg;if(pg)lwPage();else{if(!lwU.g||lwU.g.W!=$('lwcvw').clientWidth||lwU.g.H!=$('lwcvw').clientHeight)lwSize();lwU.barK='';lwBarUp();lwOver();lwTip();lwTick()}}
+function lwRender(){lwBuild();const pg=S.phase=='map'||S.phase=='pick';$('lwpg').hidden=!pg;$('lwtop').hidden=$('lwcvw').hidden=$('lwbar').hidden=pg;if(pg)lwPage();else{lwU.barK='';lwBarUp();lwFit();lwOver();lwTip();lwTick()}}
 addEventListener('visibilitychange',()=>{if(document.hidden&&S&&S.mode[0]=='l'&&S.phase=='play'&&!lwU.pause){lwU.pause=1;stopTimer();lwOver()}});
 addGame({
-  id:'lawn',name:'Get Off My Lawn',cat:'Strategy',
+  id:'lawn',name:'Get Off My Lawn',cat:'Arcade and Strategy',
   modes:{l1:['Get Off My Lawn','20 levels'],l2:['Get Off My Lawn · Endless','Endless yard']},
   view:'lw',plainSave:true,noDaily:true,
   svg:'<svg viewBox="0 0 44 44"><rect x="2" y="2" width="40" height="40" rx="8" fill="#82c24e"/><path d="M2 32h40v2a8 8 0 0 1-8 8H10a8 8 0 0 1-8-8z" fill="#b98a5c"/><g stroke="#2b2320" stroke-width="1.6"><circle cx="13" cy="17" r="4" fill="#fff"/><circle cx="31" cy="17" r="4" fill="#fff"/><ellipse cx="22" cy="20" rx="10" ry="11" fill="#f0c6a4"/><circle cx="17.800" cy="18" r="3.600" fill="#fff"/><circle cx="26.200" cy="18" r="3.600" fill="#fff"/><path d="M13.500 12.500l6 2.300M30.500 12.500l-6 2.300" stroke-width="2.200"/><ellipse cx="22" cy="27" rx="4.500" ry="3" fill="#7a2230"/></g><circle cx="18" cy="18.500" r="1.200" fill="#2b2320"/><circle cx="26" cy="18.500" r="1.200" fill="#2b2320"/></svg>',
