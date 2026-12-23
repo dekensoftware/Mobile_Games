@@ -151,7 +151,7 @@ function wgEnd(win){
     $('wtxt').innerHTML+=`<div style="margin-top:10px;font-weight:600">Your games by number of guesses</div>`+wgDistHTML(S.mode,win?g:'X');
     $('bAgain').textContent='Next: puzzle #'+wgNext(S.mode);$('bRetry').hidden=true;$('win').hidden=false;
   };
-  if(win)setTimeout(()=>celebrate('confetti',show),600);else setTimeout(show,900);
+  if(win)endLater(()=>celebrate('confetti',show),600);else endLater(show,900);
 }
 $('wgk').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)wgKey(b.dataset.k)});
 document.addEventListener('keydown',e=>{

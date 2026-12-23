@@ -57,6 +57,7 @@ function tossFx(ids){if(netHL)return;
 }
 /* Minesweeper: the mine you hit goes off, and sets off the rest */
 function msBoom(done){
+  done=ending(done);
   let rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
   const ctx=fxC.getContext&&fxC.getContext('2d'),cell=mcs[S.boom];
   sfx('boom');if(navigator.vibrate)try{navigator.vibrate([60,40,200])}catch(e){}
@@ -76,8 +77,8 @@ function msBoom(done){
     for(let i=0;i<(k?3:14);i++)parts.push({b,x:b.x+(Math.random()-.5)*b.R*.6,y:b.y+(Math.random()-.5)*b.R*.4,vx:(Math.random()-.5)*.6,vy:-.4-Math.random()*.8,s:b.R*(.25+Math.random()*.3),kind:'smoke',life:1400+Math.random()*900})});
   const ms=$('ms');if(ms.animate)ms.animate([0,1,2,3,4,5,6,7].map(i=>({transform:i==7?'none':`translate(${(Math.random()-.5)*18*(1-i/7)}px,${(Math.random()-.5)*18*(1-i/7)}px)`})),{duration:450});
   const t0=performance.now(),last=350+Math.min(30,others.length)*step+2300;let raf=0,ended=false,popped=new Set([0]);
-  const finish=()=>{if(ended)return;ended=true;cancelAnimationFrame(raf);fxC.onclick=null;fxC.style.opacity=0;setTimeout(()=>{fxC.hidden=true;ctx.clearRect(0,0,W,H)},420);done()};
-  fxC.onclick=finish;
+  const finish=()=>{if(ended)return;ended=true;fxStop=null;cancelAnimationFrame(raf);fxC.onclick=null;fxC.style.opacity=0;setTimeout(()=>{fxC.hidden=true;ctx.clearRect(0,0,W,H)},420);done()};
+  fxC.onclick=fxStop=finish;
   const frame=now=>{const T=now-t0;ctx.clearRect(0,0,W,H);
     if(T<120){ctx.fillStyle=`rgba(255,250,220,${.85*(1-T/120)})`;ctx.fillRect(0,0,W,H)}
     parts.forEach(p=>{if(p.kind!='smoke')return;const t=T-p.b.t-220;if(t<0||t>p.life)return;const q=t/p.life;p.x+=p.vx;p.y+=p.vy;const R=p.s*(1+q*1.5);ctx.fillStyle=`rgba(50,45,40,${.3*(1-q)*Math.min(1,t/300)})`;ctx.beginPath();ctx.arc(p.x,p.y,R,0,6.28);ctx.fill()});
@@ -95,6 +96,7 @@ function msBoom(done){
   raf=requestAnimationFrame(frame);
 }
 function celebrate(kind,done){if(netHL)return;
+  done=ending(done);
   let rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
   const ctx=fxC.getContext&&fxC.getContext('2d');
   if(rm||!ctx)return setTimeout(done,450);
@@ -102,8 +104,8 @@ function celebrate(kind,done){if(netHL)return;
   fxC.width=W*dpr;fxC.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
   fxC.hidden=false;fxC.style.opacity=1;
   let raf=0,ended=false;const t0=performance.now();
-  const finish=()=>{if(ended)return;ended=true;cancelAnimationFrame(raf);fxC.onclick=null;fxC.style.opacity=0;setTimeout(()=>{fxC.hidden=true;ctx.clearRect(0,0,W,H)},420);done()};
-  fxC.onclick=finish;
+  const finish=()=>{if(ended)return;ended=true;fxStop=null;cancelAnimationFrame(raf);fxC.onclick=null;fxC.style.opacity=0;setTimeout(()=>{fxC.hidden=true;ctx.clearRect(0,0,W,H)},420);done()};
+  fxC.onclick=fxStop=finish;
   if(kind=='cards'&&L&&L.cw&&S&&S.found){
     // the classic bouncing-card cascade off the foundations, leaving trails
     const br=board.getBoundingClientRect(),cw=L.cw,ch=L.ch,piles=S.found.map(p=>p.slice()),queue=[],act=[];

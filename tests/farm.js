@@ -5,7 +5,7 @@ const M=new Function(['rules','families'].map(f=>fs.readFileSync(d+f+'.js','utf8
 const N=+process.argv[3]||40,rules=JSON.parse(process.argv[4]||'{}'),mode=process.argv[5]||'a2',more=process.argv[6];let bad=0;const fail=(...a)=>{if(bad++<6)console.log('FAIL',...a)};
 const num=x=>typeof x=='number'&&isFinite(x);
 function check(G,at){const e=[];G.P.forEach((P,p)=>{['cash','debt','cdebt','coop','short','hands','mach'].forEach(k=>{if(!num(P[k])||P[k]<-1e-6)e.push(`family ${p} ${k}=${P[k]}`)});for(const c in P.grain)if(!num(P.grain[c])||P.grain[c]<-1e-6)e.push('grain '+P.grain[c]);if(!num(M.agWorth(G,p)))e.push('worth');if(P.alive!=(M.agCount(G,p)>0))e.push(`family ${p} alive ${P.alive} with ${M.agCount(G,p)} squares`)});
-  G.sq.forEach((s,i)=>{if(s.o<-1||s.o>4||!num(s.h)||s.h<0||s.h>100||(s.c&&!M.AG_CROP[s.c]))e.push(`square ${i} ${JSON.stringify(s)}`)});for(const c in G.price)if(!num(G.price[c]))e.push('price');if(!num(G.C.cash)||G.C.cash<-1e-6)e.push('company cash '+G.C.cash);
+  G.sq.forEach((s,i)=>{if(s.o<-2||s.o>4||!num(s.h)||s.h<0||s.h>100||(s.c&&!M.AG_CROP[s.c]))e.push(`square ${i} ${JSON.stringify(s)}`)});for(const c in G.price)if(!num(G.price[c]))e.push('price');if(!num(G.C.cash)||G.C.cash<-1e-6)e.push('company cash '+G.C.cash);
   const t=G.news.map(n=>n.t).concat(G.inbox.map(m=>M.agMail(G,m).t+(m.res||''))).join(' | ');if(/undefined|NaN|\[object|null/.test(t))e.push('words: '+t);if(e.length)fail(at,e.slice(0,3).join('\n  '))}
 for(const who of ['computers only','a person following the advisor','a person who does nothing']){
   const win=[0,0,0,0,0],how={},news={},yr=[],at={},end=[0,0,0,0,0],pr={corn:0,soy:0,wheat:0,cattle:0},pl={corn:0,soy:0,wheat:0,cattle:0,'':0};let np=0,gone=[0,0,0,0],lon=0,built=0;

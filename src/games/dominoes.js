@@ -155,7 +155,9 @@ function doTap(e){
   const l=dLegal(0);
   if(!l.includes(id)){dNope(id);toast(!S.c&&S.must!=null?'Lead with your highest tile, the one that isn’t dimmed':l.length?'That tile doesn’t match an open end':S.bone.length?'Nothing fits. Draw from the boneyard.':'Nothing fits. Tap Pass.');return}
   if(!S.net){touched=true;startTimer()}
-  const f=dFits(id);
+  const f=dFits(id),c=S.c,o=dOpenS(S);
+  // no need to ask which end when it makes no difference: a double by itself on the table, or the same number at both ends (All Fives counts the tiles on the ends, so there it can matter)
+  if(f.length>1&&(c.a==c.b&&!S.br.L.length&&!S.br.R.length||!dFive()&&o[0].v==o[1].v))return dGo(id,f[0]);
   if(f.length>1){S.pick=S.pick==id?null:id;render();if(S.pick!=null)toast('Tap the end you want to play it on');return}
   dGo(id,f[0]);
 }

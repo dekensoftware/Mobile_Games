@@ -74,7 +74,7 @@ function netStatsShow(){const el=$('stNet');el.innerHTML='';if(!netWeb())return;
 function viewDaily(m){
   const g=D.saves[m+'@d'];
   if(!g||!g.S||g.S.daily!=today())return toast('That board wasn’t saved');
-  $('today').hidden=true;$('dpop').hidden=true;$('win').hidden=true;stopTimer();stopFin();hhTok++;
+  $('today').hidden=true;$('dpop').hidden=true;endNow();$('win').hidden=true;stopTimer();stopFin();hhTok++;
   S=g.S;S0=g.S0||encS(g.S);moves=g.moves||0;secs=g.secs||0;won=true;hist=[];
   layout();render();ui();toast('Your finished daily');
 }
@@ -120,11 +120,11 @@ function giveUp(){
   if(gm().giveUp)gm().giveUp();
   won=true;render();save();
   const wait=revealAnim(snap)+(gm().solitaire?300:1100); // a moment to look at the finished board
-  if(daily)return setTimeout(()=>dailyFinish(false),wait);
+  if(daily)return endLater(()=>dailyFinish(false),wait);
   if(gm().solitaire){$('wttl').textContent='Game over';$('wtxt').textContent='This one’s done. Deal a new game, or try the same deal again.';$('bAgain').textContent='New game';$('bRetry').textContent='Try this deal again';$('bRetry').hidden=false;$('win').hidden=false;return}
   $('wttl').textContent='Here’s the answer';
   $('wtxt').textContent=gm().answerText();
-  $('bAgain').textContent='Next puzzle';$('bRetry').hidden=true;setTimeout(()=>$('win').hidden=false,wait);
+  $('bAgain').textContent='Next puzzle';$('bRetry').hidden=true;endLater(()=>$('win').hidden=false,wait);
 }
 function dailyScore(win){ // roughly 0-1000 for a typical result; faster and cleaner scores higher
   if(S.gaveUp&&S.gaveScore!=null)return S.gaveScore;

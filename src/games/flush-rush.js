@@ -54,7 +54,7 @@ function frEnd(win){const st=S;won=true;st.phase='over';st.result=win?'win':'los
     const rec=`Won ${D.wins[st.mode]||0} of ${Math.max(D.played[st.mode],D.wins[st.mode]||0)} on ${NAMES[st.mode].split(' · ')[1]}.`;
     $('wttl').textContent=win?'Squeaky clean!':'The pipes overflowed!';$('wtxt').textContent=win?`Every drain is hooked up, with ${st.len-st.poops} poop${st.len-st.poops==1?'':'s'} to spare. ${rec}`:`${frDrains(st).filter(j=>frConn(st.cells).has(j)).length} of 4 drains were hooked up. ${rec}`;
     $('bAgain').textContent='New game';$('bRetry').hidden=true;$('win').hidden=false};
-  if(win)setTimeout(()=>celebrate('confetti',show),2200);else setTimeout(show,3000)}
+  if(win)endLater(()=>celebrate('confetti',show),2200);else endLater(show,3000)}
 function frRender(){
   const st=S,r=$('fr');if(!$('frm'))r.innerHTML='<div id="frm"></div><div id="frx"></div>';
   const W=r.clientWidth||360,H=r.clientHeight||600,land=W>H*1.15;r.style.setProperty('--fs',Math.min(1,Math.min(W,H*1.2)/700).toFixed(3));

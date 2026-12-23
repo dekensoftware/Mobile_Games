@@ -67,10 +67,10 @@ async function connectCloud(){
     cloud=ref;cloudBase=db.collection('data/users/'+uid);fetchHist(S.mode);if((D.at||0)>((snap.exists&&snap.data().at)||0))cloudDirty=true;pushCloud();
   }catch(e){}
 }
-document.addEventListener('visibilitychange',()=>{if(document.hidden){save(false);clearTimeout(cloudT);pushCloud()}else if(D.daily&&D.daily.date!=today()){ensureDay();save(false);openToday()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){endNow(true);save(false);clearTimeout(cloudT);pushCloud()}else if(D.daily&&D.daily.date!=today()){ensureDay();save(false);openToday()}});
 
 function start(state,animate){
-  hhTok++;stopTimer();stopFin();S=state;state.w0=D.wins[state.mode]||0;S0=gm().plainSave?JSON.stringify(state):encS(state);secs=0;moves=0;hist=[];won=false;$('win').hidden=true;
+  endNow();hhTok++;stopTimer();stopFin();S=state;state.w0=D.wins[state.mode]||0;S0=gm().plainSave?JSON.stringify(state):encS(state);secs=0;moves=0;hist=[];won=false;$('win').hidden=true;
   layout();
   if(animate&&gm().solitaire){
     const sx=colX(gm().stockCol||0);
@@ -90,6 +90,7 @@ function newGame(mode,num,seq){
   if(seq){S.seq=true;S0=encS(S);save()}
 }
 function resume(mode,daily){
+  endNow();
   const key=daily?mode+'@d':mode,g=D.saves[key];
   hhTok++;
   if(g&&g.S&&g.S.mode==mode&&(!g.won&&!g.S.over||gameOf(mode).keeps&&gameOf(mode).keeps(g.S))&&!(gameOf(mode).stale&&gameOf(mode).stale(g.S))&&(!daily||g.S.daily==today())){
