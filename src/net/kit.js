@@ -133,15 +133,15 @@ function netCardsShow(P,sp){const first=!netCards.on;netCards.P=P;
   S=Object.assign(sp,{sel:sp.phase=='pass'||sp.phase=='bx'||(sp.mode=='hb'&&sp.phase=='play'&&sp.turn==0)||(sp.mine&&same&&same.mine)?keep.filter(id=>sp.hands[0].some(c=>c.id==id)):[]});won=false;
   sp.names.forEach((n,k)=>SEAT[k]=n);$('win').hidden=true;
   if(first||netCards.mode!=sp.mode){netCards.mode=sp.mode;layout()}else if(sp.mode[0]!='d')paintFaces();
-  render();$('ttl').textContent=sp.mode=='ho'?'Oh Hell · '+(sp.trump<0?'no trump':SU[sp.trump]+' trump'):sp.title;$('stat').textContent=sp.mode=='hb'?`Room ${sp.room} · ${BSR[sp.rank]} · pile ${sp.pile.length}`:sp.mode=='ho'?`Room ${sp.room} · Round ${sp.handNo+1}/25 · ${sp.n} card${sp.n>1?'s':''}`:`Room ${sp.room} · Hand ${sp.handNo+1}`;
+  render();if(!gm().netHead)$('ttl').textContent=sp.mode=='ho'?'Oh Hell · '+(sp.trump<0?'no trump':SU[sp.trump]+' trump'):sp.title;if(!gm().netHead)$('stat').textContent=sp.mode=='hb'?`Room ${sp.room} · ${BSR[sp.rank]} · pile ${sp.pile.length}`:sp.mode=='ho'?`Room ${sp.room} · Round ${sp.handNo+1}/25 · ${sp.n} card${sp.n>1?'s':''}`:`Room ${sp.room} · Hand ${sp.handNo+1}`;
   if(sp.mode[0]=='d'){$('ttl').textContent='Dominoes';$('stat').textContent=`Room ${sp.room} · Game ${sp.game} · ${sp.scores[0]}–${sp.scores[1]}`;
     if(prev&&sp.round==prev.round){ // what just happened, the same way the single-player game shows it
       for(let t=0;t<2;t++){const d=sp.scores[t]-prev.scores[t];if(d>0&&sp.phase=='play')dPop(t,d,`${dName(sp.lastP)} · ${dEndVals(sp).join(' + ')} = ${d}`)}
       for(let q=0;q<4;q++)if(sp.pass[q]&&!(prev.pass||[])[q])dPassPop(q);
       if(sp.phase=='done'&&prev.phase!='done'&&sp.last&&sp.last.pts)dPop(sp.last.tw,sp.last.pts,`${dTeamName(sp.last.tw)} · pips left over`)}
     if(sp.phase=='done')setTimeout(()=>{if(S===sp)dShowEnd()},prev&&prev.phase=='done'?0:1300)}
-  const EN={hr:ruShowEnd,hq:ruShowEnd,hk:caShowEnd,hn:caShowEnd,hm:smShowEnd,hj:smShowEnd}[sp.mode];
-  if(EN&&sp.phase=='done')setTimeout(()=>{if(S===sp)EN()},prev&&prev.phase=='done'?0:1300);
+  const EN={hr:ruShowEnd,hq:ruShowEnd,hk:caShowEnd,hn:caShowEnd,hm:smShowEnd,hj:smShowEnd}[sp.mode]||gm().handEnd;
+  if(EN&&sp.phase=='done')setTimeout(()=>{if(S===sp)EN()},prev&&prev.phase=='done'?0:gm().endWait||1300);
   const mine=sp.mine!=null?sp.mine:(sp.phase=='play'&&sp.turn==0)||(sp.phase=='bid'&&sp.turn==0)||sp.phase=='pass';
   if(mine&&!netCards.myTurn){try{navigator.vibrate&&navigator.vibrate([120,80,120])}catch(e){}if(sp.phase=='play'||sp.mine)toast('Your turn')}netCards.myTurn=mine}
 function netCardsHide(){if(!netCards.on)return;netCards.on=false;S=netCards.prev;netCards.seat.forEach((n,k)=>SEAT[k]=n);window.netBlock=netCards.blk;document.body.classList.remove('netcards');

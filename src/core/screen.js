@@ -5,8 +5,8 @@ function allCards(){return piles().flatMap(q=>q.p)}
 function paintFaces(){if(netHL)return;
   const seen=new Set();
   allCards().forEach(c=>{
-    seen.add(c.id);const e=els[c.id],key=c.s+'-'+c.r;
-    if(e.dataset.f!=key){e.dataset.f=key;e.innerHTML=c.r==0?`<div class="face jk"><span class="rk">★</span><span class="st">JKR</span><span class="big">🃏</span></div><div class="back"></div>`:`<div class="face${red(c.s)?' r':''}"><span class="rk">${RK[c.r]}</span><span class="st">${SU[c.s]}</span><span class="big">${SU[c.s]}</span></div><div class="back"></div>`}
+    seen.add(c.id);const e=els[c.id],key=c.s+'-'+c.r+(c.hi==null?'':'-'+c.hi);
+    if(e.dataset.f!=key){e.dataset.f=key;e.innerHTML=c.r==0?`<div class="face jk"><span class="rk">★</span><span class="st">${c.hi==null?'JKR':c.hi?'HIGH':'LOW'}</span><span class="big">🃏</span></div><div class="back"></div>`:`<div class="face${red(c.s)?' r':''}"><span class="rk">${RK[c.r]}</span><span class="st">${SU[c.s]}</span><span class="big">${SU[c.s]}</span></div><div class="back"></div>`}
   });
   els.forEach((e,i)=>{e.classList.toggle('gone',!seen.has(i));e.classList.remove('dim','hint','tr')});
 }

@@ -306,6 +306,7 @@ addGame({
   id:'hearts',name:'Hearts',cat:'Against the computer',
   modes:{hh:["Hearts · To 100","To 100"],h4:["Hearts · 4 hands","4 hands"]},
   svg:'<svg viewBox="0 0 44 44"><rect x="10" y="5" width="24" height="34" rx="4" fill="#fff"/><text x="22" y="31" font-size="20" text-anchor="middle" fill="#c8102e">♥︎</text></svg>',
+  plainSave:true, // jokers don't survive the one-character card packing
   deal(mode,num){return hhNew(undefined,mode);},
   daily(mode,{seed,rnd,dn}){return hhNew(seed,mode);},
   layout(){hhLayout()},

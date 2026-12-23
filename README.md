@@ -32,6 +32,7 @@ Needs Node and [Playwright](https://playwright.dev).
     python3 tests/run.py tables       # just one: solo, tables, online or web
 
 * **solo** opens and plays all the single-player games at high speed.
+* **lawn** has a computer player try every level of Get Off My Lawn many times.
 * **tables** plays every Game Night game with random people, watching for crashes, stuck games, lost pennies and cards shown to the wrong person.
 * **online** joins two phones by code over a stand-in for Firebase.
 * **web** checks that the web copy works offline and that an update downloads only what changed.
@@ -46,5 +47,9 @@ Needs Node and [Playwright](https://playwright.dev).
 **Family Farm** is built the same way: `src/games/farm/rules.js` has its numbers in `AG_DIALS`, `families.js` is how the other families think, and `node tests/farm.js x 100 '{"cgrow":20}' a2 more` plays 100 games and shows how the farms grew. The county is 7 by 7; `G.w` holds the size, so games saved on the old 6 by 6 map keep it.
 
 `node tests/deep.js page.html 20` plays every single-player game for 20 seconds each at high speed, looking for lost cards, bad scores, freezes, and saves that come back different. When a game ends with an animation, use `celebrate(...)` or `endLater(...)` (in `src/core/flow.js`) for the result, never a bare `setTimeout`, or it can land on whatever game is opened next.
+
+**Get Off My Lawn** keeps its rules in `src/games/lawn/rules.js`: `LW_DEF` is what you can put out, `LW_FOE` is who comes, and `LW_LV` is the 20 levels. `art.js` has the drawings and `view.js` the screens and the jokes. After changing a number, `node tests/lawn.js x 40` shows how often a decent player wins each level.
+
+**Hamster Roundup and Pipe Panic** (`src/games/arcade`) share `kit.js`: the clock, canvas, sounds and the boxes between levels. Their rules are in files of their own so `tests/arcade.js` can play them without a screen.
 
 **Game Night:** write `src/party/my-game.js`, end it with `addPartyGame({...})` (described at the top of `src/net/kit.js`), and add it to `ORDER`. `src/party/great-minds.js` is a short example. For a card game that already exists as a single-player game, `src/party/rummy.js` shows how little is needed.

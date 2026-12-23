@@ -15,21 +15,24 @@ const [,,file,...only]=process.argv;
    const root=document.createElement('div');document.body.appendChild(root);const views={};
    const tr={reliable:true,on:null,close(){},send(m){if(m.type=='view')views[m.to]=JSON.parse(JSON.stringify(m))}};
    const T=(useEng?NetEngTV(game):X.games().find(g=>g.id==game).tv())(root,tr,null),ids=['aa','bb','cc','dd'],send=m=>tr.on(Object.assign({to:'tv',room:T.room},m));
-   if(useEng&&game!='sarge')ids.length=3; // leave a chair for the computer
+   if(useEng&&game!='sarge')ids.length=game=='gin'?2:3; // leave a chair for the computer
    ids.forEach((x,i)=>send({from:x,type:'hello',name:['Ann','Ben','Cat','Dan'][i]}));if(useEng)send({from:'aa',type:'opt_'+v});
-   const R=n=>Math.floor(Math.random()*n),N=c=>c.s+'/'+c.r,enc=c=>({cid:c.id}),words=['dog','pizza','red','moon','cat'],bad={},phases=new Set();let acts=0,ends=0,last='',since=performance.now(),stuck='';
+   const R=n=>Math.floor(Math.random()*n),N=c=>c.s+'/'+c.r+(c.hi==null?'':'h'+c.hi),enc=c=>({cid:c.id}),words=['dog','pizza','red','moon','cat'],bad={},phases=new Set();let acts=0,ends=0,last='',since=performance.now(),stuck='';
    const pokeEng=()=>{const G=T.G,st=G.st;G.ids.forEach((id,q)=>{if(!id||T.phase!='play')return;let a=null;const o=X.S();X.setS(st);try{
       if(game=='rummy'&&st.turn==q){if(st.phase=='draw')a=['ruDraw',[ruWantsDisc(q)]];else if(st.phase=='play'){const m=ruBest(st.hands[q]),ok=x=>ruIsSet(x)||!!ruRun(x);let lo=null;st.hands[q].forEach(c=>{const i=st.melds.findIndex(z=>ok([...z.cs,c]));if(i>=0&&!lo)lo=['ruLayOff',[[enc(c)],i]]});a=m.length?['ruMeld',[m[0].map(enc)]]:lo||['ruDiscard',[enc(ruPickDiscard(q))]]}}
       if(game=='canasta'&&st.turn==q){if(st.phase=='draw'){const tk=caTakeWith(st,q);a=tk.groups?['caTake',[tk.groups.map(g=>({r:g.r,cs:g.cs.map(enc)}))]]:['caDraw',[]]}else if(st.phase=='play'){const g=caPlan(st,q,false);if(st._m!=st.trickNo+'/'+q&&g.length&&!caCheck(st,q,g)&&st.hands[q].length-g.reduce((n,x)=>n+x.cs.length,0)>1){st._m=st.trickNo+'/'+q;a=['caPut',[g.map(g=>({r:g.r,cs:g.cs.map(enc)}))]]}else a=['caDiscard',[enc(caPickDiscard(q))]]}}
       if(game=='sarge'){if(st.phase=='give'&&st.ex[0].from==q)a=['smGive',[smPickGive(q,st.ex[0].n).map(enc)]];else if(st.phase=='trump'&&st.dealer==q)a=['smTrump',[smPickTrump(q)]];else if(st.phase=='discard'&&st.dealer==q)a=['smDiscard',[smPickDiscard(q).map(enc)]];else if(st.phase=='play'&&st.turn==q)a=['smPlay',[enc(smPick(q))]]}
       if(game=='poker'&&st.turn==q){if(st.phase=='draw')a=['pkDraw',[pkDrawPick(q)]];else if(st.phase=='bet'&&st.need.includes(q)){const c=st.cur-st.rb[q],x=Math.random();a=['pkAct',x<.12&&c?['fold']:x<.35?['raise',5]:[c?'call':'check']]}}
+      if(game=='euchre'&&st.turn==q){if(st.phase=='order'||st.phase=='name'){const d=euDecide(q,4);a=['euCall',d?[d.s,d.alone]:[null,false]]}else if(st.phase=='toss')a=['euToss',[enc(euPickToss(q))]];else if(st.phase=='play')a=['euPlay',[enc(euPick(q,3))]]}
+      if(game=='pitch'&&st.turn==q){if(st.phase=='bid')a=['pnBid',[pnBidPick(q,4)]];else if(st.phase=='trump')a=['pnTrump',[pnPlan(q,3).s]];else if(st.phase=='play')a=['pnPlay',[enc(pnPick(q,3))]]}
+      if(game=='gin'&&st.turn==q){if(st.phase=='first')a=giWants(q)?['giDraw',[true]]:['giPass',[]];else if(st.phase=='draw')a=['giDraw',[!st.only&&giWants(q)]];else if(st.phase=='play'){const x=giPickToss(q);a=['giToss',[enc(x.c),giShouldKnock(q,x.d)]]}}
       if(game=='tri'&&st.turn==q){if(st.phase=='dead')a=['trDeadChoice',[Math.random()<.5]];else if(st.phase=='sell')a=['trBid',[Math.random()<.3?st.bid.hi+1:0]];else if(st.phase=='pbet')a=['trPbAct',[Math.random()<.2?'raise':'call',3]];else if(st.phase=='play'){if(st.waitId!=null){const c=st.hands[q].find(c=>c.id==st.waitId);if(c)a=['trPlay',[enc(c)]]}else if(!st.cont&&trLegal(q).length)a=['trLead',[trPickSuit(q)]]}}
      }finally{X.setS(o)}if(a){acts++;send({from:id,type:'act',fn:a[0],args:a[1]})}})};
    const checkEng=()=>{const st=T.G.st;if(T.phase!='play')return;
      if(game=='poker'){const t=st.stacks.reduce((a,b)=>a+b,0)+(st.phase=='done'||st.phase=='over'?0:st.tot.reduce((a,b)=>a+b,0));if(t!=2000)bad['pennies: '+t]=1}
      if(game=='tri'){const t=st.stacks.reduce((a,b)=>a+b,0)+Object.values(st.pots).reduce((a,b)=>a+b,0);if(t!=400)bad['pennies: '+t]=1}
      T.G.ids.forEach((id,q)=>{if(!id)return;const sp=T.view(id).sp;if(!sp)return;const hid={},add=c=>{hid[N(c)]=(hid[N(c)]||0)+1};
-       st.hands.forEach((h,k)=>{if(k!=q)h.forEach(c=>{if(game=='poker'?(!(st.show&&st.in[k])&&!(c.up&&!c.mine)):!c.shown)add(c)})});['deck','kitty','stock','dead'].forEach(f=>(st[f]||[]).forEach(add));
+       st.hands.forEach((h,k)=>{if(k!=q)h.forEach(c=>{if(game=='poker'?(!(st.show&&st.in[k])&&!(c.up&&!c.mine)):!c.shown)add(c)})});['deck','kitty','stock','dead',...(game=='pitch'?['disc']:[])].forEach(f=>(st[f]||[]).forEach(add));
        // Canasta has two decks, so count: a face may only show as often as it is really out in the open
        const seen={},walk=x=>{if(!x||typeof x!='object')return;if('s' in x&&'r' in x&&'id' in x){if(x.up)(seen[N(x)]=seen[N(x)]||new Set()).add(x.id);return}for(const k in x)walk(x[k])};walk(sp);
        const copies=c=>game=='canasta'?(c[0]=='4'?4:2):1;for(const c in hid)if(seen[c]&&seen[c].size+hid[c]>copies(c))bad['saw a hidden card']=1;

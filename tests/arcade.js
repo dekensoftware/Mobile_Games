@@ -1,0 +1,25 @@
+// The Windows-classics games without a screen: computer players try them, and the rules are checked as they go.
+// node tests/arcade.js [page.html, ignored] [games]
+const fs=require('fs'),src=f=>fs.readFileSync(__dirname+'/../src/games/'+f+'.js','utf8');const N=+process.argv[3]||30;let bad=0;const fail=(...a)=>{if(bad++<8)console.log('FAIL',...a)};
+const pre=`const top=p=>p[p.length-1],$=()=>({}),addGame=()=>{};function prng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(d,rnd=Math.random){for(let i=d.length-1;i>0;i--){const j=rnd()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]]}return d}`;
+const M=new Function(pre+src('tripeaks')+src('arcade/hamster-rules')+src('arcade/pipe-rules')+';return{tpNew,tpSolve,tpOpen,tpNext,hrLevel,hrBuild,hrStep,HR_SP,ppLevel,ppPut,ppStep,ppTip,ppFree,ppNb,ppOut,prng}')();
+// TriPeaks: every deal has a way to win, and following it really does clear the board
+for(const m of ['t1','t2']){let mx=0,t0=Date.now(),tot=0;for(let k=1;k<=N*3;k++){const t=Date.now(),g=M.tpNew(m,k*17);mx=Math.max(mx,Date.now()-t);const R=g.tab.map(c=>c.r),K=g.stock.slice().reverse().map(c=>c.r),ids=new Set([...g.tab,...g.stock,...g.waste].map(c=>c.id));if(ids.size!=52)fail(m,k,'cards');
+  const p=M.tpSolve(R,K,0,0,g.waste[0].r,m=='t1');if(!p){fail(m,k,'cannot be won');continue}let out=0,at=0,top=g.waste[0].r;for(const i of p){if(i<0)top=K[at++];else{if(!M.tpOpen(out,i)||!M.tpNext(R[i],top,m=='t1'))fail(m,k,'bad step');out|=1<<i;top=R[i]}}if(out!=(1<<28)-1)fail(m,k,'left cards')}console.log(`TriPeaks ${m}: ${N*3} deals can all be won, slowest to deal ${mx} ms`)}
+// Hamster Roundup: tries walls in its head and builds the best one, a little late
+function hr(mode,seed,slow){const R=M.prng(seed),G={mode};let lv=1;for(;lv<=14;lv++){M.hrLevel(G,lv,seed%2,R);let nx=.6;while(!G.out){if(G.t>nx&&!G.wall){nx=G.t+slow;let best=null;for(let i=0;i<14;i++){const x=Math.floor(R()*G.w),y=Math.floor(R()*G.h),d=R()<.5?'v':'h';const H=JSON.parse(JSON.stringify(G));H.ev=[];for(let k=0;k<4;k++)M.hrStep(H,.04);if(!M.hrBuild(H,x,y,d))continue;const p0=H.pct,l0=H.lives;let n=0;while(H.wall&&!H.out&&n++<80)M.hrStep(H,.04);const v=H.pct-p0-(l0-H.lives)*25;if(!best||v>best.v)best={v,x,y,d}}
+      if(best&&best.v>0){for(let k=0;k<4+Math.floor(R()*3);k++)M.hrStep(G,.04);M.hrBuild(G,best.x,best.y,best.d)}}
+      M.hrStep(G,.04);G.ev=[];for(const b of G.balls)if(!(b.x>.6&&b.y>.6&&b.x<G.w-.6&&b.y<G.h-.6)||G.cells[Math.floor(b.y)*G.w+Math.floor(b.x)])return fail('hamster out of bounds',mode,seed,lv),lv;if(G.cells.reduce((a,c)=>a+c,0)/G.cells.length*100<G.pct)fail('percent')}
+    if(G.out!='clear')break}return lv}
+for(const m of ['j1','j2','j3']){const a=[];for(let i=0;i<Math.max(6,N/3);i++)a.push(hr(m,i+1,.9));console.log(`Hamster Roundup ${m}: got to level`,a.sort((x,y)=>x-y).join(' '))}
+// Pipe Panic: a player who lays the next pipe on the end when it fits, and otherwise parks it
+function pp(mode,seed,pace){const R=M.prng(seed),G={mode};let lv=1;for(;lv<=20;lv++){M.ppLevel(G,lv,R);let nx=1.5;while(!G.out){if(G.t>nx){nx=G.t+pace*(.7+R()*.6);const t=M.ppTip(G),m=G.next[0];if(t&&t.done)G.fast=true;else if(!t){ // the pipe laid so far runs into something: swap out its last loose piece
+        let k=G.at,i=G.inn,last=-1;const F={1:4,2:8,4:1,8:2};for(let q=0;q<99;q++){const o=i?M.ppOut(G.c[k].m,i):G.c[k].m,j=M.ppNb(k,o);if(j<0||!(G.c[j].m&F[o])||G.c[j].w||G.c[j].t=='block')break;k=j;i=F[o];if(M.ppFree(G,k))last=k}if(last>=0){M.ppPut(G,last,R);G.c[last].used=1}}else{
+        const room=(k,sk)=>{const s=new Set([k]),q=[k];while(q.length){const a=q.pop();for(const b of [1,2,4,8]){const j=M.ppNb(a,b);if(j>=0&&j!=sk&&!s.has(j)&&(M.ppFree(G,j)&&!G.c[j].used||j==G.end)){s.add(j);q.push(j)}}}return s};
+        let ok=false;if(m&t.i){const o=M.ppOut(m,t.i),j=M.ppNb(t.k,o),far=k=>Math.abs(k%7-G.end%7)+Math.abs((k/7|0)-(G.end/7|0));if(j>=0&&(M.ppFree(G,j)||G.c[j].t=='tank'&&G.c[j].m&({1:4,2:8,4:1,8:2})[o]||j==G.end&&G.c[j].m==({1:4,2:8,4:1,8:2})[o]&&G.n+t.left+1>=G.need)){const s=room(j,t.k);ok=s.size>=Math.min(12,G.need-G.n-t.left)&&(G.end<0||s.has(G.end)||j==G.end)&&!(G.end>=0&&G.n+t.left>G.need&&far(j)>far(t.k)+1&&R()<.6)}}
+        if(ok){M.ppPut(G,t.k,R);G.c[t.k].used=1}else{let best=-1,bs=-9;for(let k=0;k<63;k++)if(M.ppFree(G,k)&&!G.c[k].used&&k!=t.k){const v=(G.c[k].m?-6:0)+Math.min(5,Math.abs(k%7-t.k%7)+Math.abs((k/7|0)-(t.k/7|0)))+R();if(v>bs){bs=v;best=k}}if(best>=0)M.ppPut(G,best,R)}}}
+      M.ppStep(G,.05);G.ev=[];if(G.next.length!=5||G.next.some(x=>!x))fail('queue');if(G.t>900){fail('pipe level never ended',mode,seed,lv);return lv}}
+    if(G.out!='clear')break}return lv}
+for(const m of ['v1','v2','v3']){const a=[];for(let i=0;i<N;i++)a.push(pp(m,i+1,.85));console.log(`Pipe Panic ${m}: got to level`,a.sort((x,y)=>x-y).join(' '))}
+console.log(bad?`Arcade: ${bad} problems`:'ok   TriPeaks, Hamster Roundup and Pipe Panic rules');process.exitCode=bad?1:0;

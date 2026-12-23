@@ -1,0 +1,5 @@
+/* Euchre and Pitch: rows of buttons for bids and suits */
+.hmsg .eus{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%}.hmsg .eus.four{grid-template-columns:repeat(4,1fr)}.hmsg .eus.bidn{grid-template-columns:repeat(auto-fit,minmax(44px,1fr))}
+.hmsg.ru .eus button{font-size:26px;padding:6px 4px;min-height:44px;width:100%}.hmsg.ru .eus.al button{font-size:15px;min-height:38px;background:#fff3c4;color:#16181d}.hmsg.ru .eus.al button.rs{color:#c8102e}
+.hmsg button:disabled{opacity:.35}
+.ecpile.gin{left:200px;top:60px;gap:8px 30px}.ecpile.gin .ec{width:98px;height:140px;font-size:42px}.ecpile.gin .ec i{font-size:36px}.ecpile.gin small{font-size:18px}

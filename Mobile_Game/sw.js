@@ -1,7 +1,7 @@
 // Offline copy of the game. Written by build.py from src/sw.js.txt; don't edit the built one.
 // VERSION changes with every published update: phones then download the new page and offer "New version available · tap to update".
 // ASSETS (the TV pictures and the word list) are kept from one version to the next and only downloaded when their fingerprint changes.
-const VERSION = 'games-20261222-203217', KEEP = 'games-assets';
+const VERSION = 'games-20261223-061946', KEEP = 'games-assets';
 const PAGE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 const ASSETS = {
   "img/tv/blank.jpg": "22e9984f03",
@@ -11,13 +11,16 @@ const ASSETS = {
   "img/tv/critter.jpg": "06d704a57e",
   "img/tv/dom.jpg": "5f21ec729f",
   "img/tv/draw.jpg": "a93345138f",
+  "img/tv/euchre.jpg": "11049e18bc",
   "img/tv/flush.jpg": "b01748ce3d",
+  "img/tv/gin.jpg": "33fbaee99b",
   "img/tv/hearts.jpg": "2e041b9e9b",
   "img/tv/kaboom.jpg": "439e7aae3f",
   "img/tv/likely.jpg": "0398fc77a9",
   "img/tv/mind.jpg": "a1fa1d4b6a",
   "img/tv/ohell.jpg": "836023a7f6",
   "img/tv/peek.jpg": "5a4c716c79",
+  "img/tv/pitch.jpg": "c80c1a0a8d",
   "img/tv/poker.jpg": "e52b74f9f3",
   "img/tv/rummy.jpg": "d4dcac20c9",
   "img/tv/sarge.jpg": "5caa680882",
