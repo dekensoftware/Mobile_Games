@@ -166,7 +166,7 @@ function caRender(){const st=S,{cw,ch,sp,BW,BH,cx}=L,W=Math.min(BW,560),seats=ca
   // the piles in the middle, melds above (theirs) and below (yours)
   const lblTop=ch*.28+8,box=L.caBox||(L.caBox=(()=>{const d=document.createElement('div');d.className='cabox';board.appendChild(d);slots.push(d);return d})());
   const myTop=y0-16-mh,chipH=Math.max(44,Math.min(58,cw*.8)),gap=6,cols=Math.max(4,Math.floor((W-16)/(chipH*1.1+gap))),rowsOf=k=>Math.max(1,Math.ceil(k/cols));
-  const myH=rowsOf(st.melds[t0].length+ (st.red3[t0].length?1:0))*(chipH+gap),pileY=myTop-myH-8-ch,oppTop=lblTop+(st.n==4?50:40);
+  const myH=rowsOf(st.melds[t0].length+ (st.red3[t0].length?1:0))*(chipH+gap),pileY=myTop-myH-8-ch,oppTop=lblTop+50;
   st.stock.forEach((c,i)=>{c.up=false;put(c,cx-cw*1.25-Math.min(i,8)*.4,pileY-Math.min(i,8)*.4,10+i,'')});
   st.disc.forEach((c,i)=>{c.up=true;const last=i==st.disc.length-1,j=last?0:((c.id*37)%9-4);put(c,cx+cw*.25+j,pileY+((c.id*13)%5-2),10+i,last?'full':'');els[c.id].style.transform+=last||!caWild(c)?'':' rotate(90deg)'});
   const chips=(t,y,click)=>{const ms=st.melds[t],r3=st.red3[t];return `<div class="carow" style="top:${y}px;width:${W-16}px;left:${cx-(W-16)/2}px">${ms.map(m=>{const w=m.cs.filter(caWild).length,c=caCanasta(m),nat=c&&caNatural(m);

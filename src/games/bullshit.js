@@ -128,7 +128,7 @@ function bsRender(){
   if(S.phase=='play'&&S.turn==0)m.innerHTML=`<span>Your turn: play 1–4 cards as ${need}${S.hands[0].some(c=>c.r==S.rank)?'':' (you have none, so bluff)'}</span><button data-a="bsplay" ${S.sel.length?'':'disabled'}>${S.sel.length?`Play ${S.sel.length} as ${BSR[S.rank]}`:'Tap cards to pick them'}</button>`;
   else if(S.phase=='play')m.innerHTML=`<span>${SEAT[S.turn]} is playing ${need}…</span>`;
   else if(S.phase=='call')m.innerHTML=S.last.p==0?`<span>You played ${S.last.n} as ${BSR[S.last.rank]}… will anyone call it?</span><div class="bsbarw"><i class="bsbar"></i></div>`:
-    `<span>${SEAT[S.last.p]} says: <b>${S.last.n} ${S.last.n==1?BSR[S.last.rank].replace(/s$/,''):BSR[S.last.rank]}</b></span><button data-a="bscall" class="bsno">Bullshit!</button><div class="bsbarw"><i class="bsbar"></i></div>`;
+    `<span>${SEAT[S.last.p]} says: <b>${['','one','two','three','four'][S.last.n]||S.last.n} ${S.last.n==1?BSR[S.last.rank].replace(/s$/,''):BSR[S.last.rank]}</b></span><button data-a="bscall" class="bsno">Bullshit!</button><div class="bsbarw"><i class="bsbar"></i></div>`;
   else m.innerHTML=`<span>${S.msg}</span>`;
   if(S.phase=='over'&&!S.msg)m.hidden=true;
   requestAnimationFrame(bsTick);

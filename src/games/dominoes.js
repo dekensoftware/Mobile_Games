@@ -186,7 +186,7 @@ function doRender(){
   const {BW,BH}=L,W=Math.min(BW,640),ox=(BW-W)/2,n=dN(),hand=S.hands[0];
   dEls.forEach(e=>{e.className='dom gone';e.dataset.dir=''});
   // other players along the top
-  const pill=p=>{const my=S.phase=='play'&&S.turn==p,ps=S.pass&&S.pass[p]&&!my,sc=!ps&&!my&&S.sc&&S.sc[p];return `<span class="seat${my?' on':''}${ps?' pass':''}${sc?' scored':''}">${dName(p)} · ${S.hands[p].length}${ps?' · passed':''}${sc?' · +'+sc:''}</span>`};
+  const pill=p=>{const my=S.phase=='play'&&S.turn==p,ps=S.pass&&S.pass[p]&&!my,sc=!ps&&!my&&S.sc&&S.sc[p];return `<span class="seat${dN()==4?' q4':''}${my?' on':''}${ps?' pass':''}${sc?' scored':''}">${dN()==4&&p==2&&!(S&&S.net)?'Partner':dName(p)} · ${S.hands[p].length}${ps?' · passed':''}${sc?' · +'+sc:''}</span>`};
   L.top.innerHTML=n==4?pill(1)+pill(2)+pill(3):pill(1)+`<span class="seat">Boneyard ${S.bone.length}</span>`;
   // your hand along the bottom
   const hu=Math.max(20,Math.min(34,Math.floor((W-16)/Math.max(7,Math.min(hand.length,10))-6)));

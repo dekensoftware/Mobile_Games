@@ -17,7 +17,7 @@ const secs=+process.argv[3]||12,only=process.argv[4]&&process.argv[4].split(',')
    const vis=q=>[...document.querySelectorAll(q)].filter(e=>e.offsetParent!==null&&!e.disabled);
    const walk=(o,at)=>{if(typeof o=='number'&&!isFinite(o))say('not a number',at);else if(o&&typeof o=='object')for(const k in o)walk(o[k],at+'.'+k)};
    const PILES=['hands','deck','stock','waste','tab','cells','found','discard','bone','trick','todo','pile','board'];
-   const cards=()=>{const S=__t.S(),out=[];const dig=o=>{if(o&&typeof o=='object'){if(o.id!=null&&o.r!=null)out.push(o.id);else for(const k in o)dig(o[k])}};PILES.forEach(k=>S[k]&&dig(S[k]));return out};
+   const cards=()=>{const S=__t.S(),out=[];const dig=o=>{if(o&&typeof o=='object'){if(o.id!=null&&o.r!=null)out.push(o.id);else for(const k in o)dig(o[k])}};PILES.forEach(k=>S[k]&&dig(k=='tab'&&S.out!=null&&!Array.isArray(S.out)&&m[0]=='t'?S.tab.filter((c,i)=>!(S.out>>i&1)):S[k]));return out};
    while(performance.now()-t0<secs*1000){n++;const now=performance.now(),S=__t.S();
      if(!$('win').hidden){ends++;const t=$('wttl').textContent;titles[t]=(titles[t]||0)+1;if(/undefined|NaN|null|\[object/.test($('win').textContent))say('words on the result',$('win').textContent.slice(0,160));tap($('bAgain'));await wait(8);if(!$('win').hidden&&$('wttl').textContent==t&&ends>400)say('result won’t go away',t);last='';lastT=now;continue}
      // puzzles are solved the way someone who knew the answer would

@@ -133,7 +133,7 @@ function trShowdown(){
   S.pots.poker=0;const each=Math.floor(won/ws.length);S.pots.poker=won-each*ws.length;
   ws.forEach(p=>{S.stacks[p]+=each;S.gain[p]+=each;trPourJar('poker',p,each,300)});
   back.forEach((x,q)=>{if(x){S.stacks[q]+=x;pkFly(trJarXY('poker'),pkSeatXY(q),Math.min(5,x),500)}});
-  const cat=live.length>1?pkCat(top_).toLowerCase():'';S.pokerWin={ws,cat,amt:each};S.phase='poker';S.turn=-1;
+  const cat=live.length>1?pkCatA(top_):'';S.pokerWin={ws,cat,amt:each};S.phase='poker';S.turn=-1;
   S.msg=`${ws.map(p=>p?SEAT[p]:'You').join(' and ')} ${ws.length>1?'split':ws[0]?'wins':'win'} the Pot (${money(each)}${ws.length>1?' each':''})${cat?' with '+cat+(ws.length>1?'; the winners show their hands':ws[0]?' and must show it':', shown to the table'):', everyone else folded'}.`;
   S.say=['','','',''];if(live.length>1)ws.forEach(p=>{const five=trBest5(S.hands[p]);five.forEach(c=>{c.shown=true;if(p)c.up=true});S.say[p]='showed '+cat});
   render();save();trKick();
@@ -231,7 +231,7 @@ function trRender(){
   els.forEach(e=>e.classList.remove('dim','tr','mini','hint'));
   // names first, so cards and piles can sit under them
   L.lab.forEach((e,p)=>{const k=S.hands[p].length,tag=[p==S.dealer?'dealer':'',S.say[p]].filter(Boolean).join(', ');
-    e.textContent=trIn(p)?`${p?SEAT[p]:'You'} · ${money(S.stacks[p])}${p?(p%2?'\n':' · ')+k+' cards':''}${tag?(p?' · ':' · ')+tag:''}`:`${p?SEAT[p]:'You'} · out`;
+    e.textContent=trIn(p)?`${p?SEAT[p]:'You'} · ${money(S.stacks[p])}${p?(p%2?'\n':' · ')+k+(k==1?' card':' cards'):''}${tag?(p?' · ':' · ')+tag:''}`:`${p?SEAT[p]:'You'} · out`;
     e.classList.toggle('on',S.turn==p&&S.phase!='done'&&S.phase!='over');e.classList.toggle('pts',(S.phase=='done'||S.phase=='over')&&S.gain[p]>0)});
   L.lab[2].style.cssText=`left:50%;transform:translateX(-50%);top:${ch*.28+4}px;max-width:${BW-2*(mw+22)}px;white-space:normal;text-align:center;font-size:13px;border-radius:12px;padding:4px 10px`;
   const ny=Math.max(ch*.28+40,L.lab[2].offsetTop+L.lab[2].offsetHeight+4); // North's cards sit under its name, however many lines it takes
@@ -275,7 +275,7 @@ function trRender(){
       m.innerHTML=`<span>${SEAT[S.dealer]} is selling the dead hand. ${S.bid.who!=null?`High bid: ${money(S.bid.hi)} (${S.bid.who?SEAT[S.bid.who]:'you'}).`:'No bids yet.'} Bidding goes around until nobody tops the high bid.</span>${S.bid.hi<cap?`<div class="pkrow"><button data-a="tdn" class="sq">−</button><button data-a="tbid">Bid ${money(S.amt)} / ${money(cap)}</button><button data-a="tup" class="sq">+</button></div>`:''}<button data-a="tpass" class="alt">Pass</button>`}
     else m.innerHTML=`<span>${S.dealer?SEAT[S.dealer]+' is':'You are'} selling the dead hand. ${S.bid.who!=null?`High bid ${money(S.bid.hi)} (${S.bid.who?SEAT[S.bid.who]:'you'}).`:''} ${SEAT[S.turn]} is thinking…</span>`}
   else if(S.phase=='pwait')m.innerHTML=`<span>${S.msg}</span><small class="trn">${(S.pb.log||[]).slice(-4).join(' · ')}</small>`;
-  else if(S.phase=='pbet'){const b=S.pb,pt=`Pot ${money(S.pots.poker)}.`,cat=pkCat(trBest(S.hands[0])).toLowerCase(),lg=(b.log||[]).length?`<small class="trn">${b.log.slice(-4).join(' · ')}</small>`:'';
+  else if(S.phase=='pbet'){const b=S.pb,pt=`Pot ${money(S.pots.poker)}.`,cat=pkCatA(trBest(S.hands[0])),lg=(b.log||[]).length?`<small class="trn">${b.log.slice(-4).join(' · ')}</small>`:'';
     if(S.turn==0){const owe=b.hi-b.bet[0],cap=Math.min(pkSet().max||Infinity,S.stacks[0]-owe);S.amt=Math.max(1,Math.min(S.want??lastAmt('trb',trUnit()),cap));
       m.innerHTML=`<span>Poker: you have ${cat}. ${pt}${owe?` ${money(owe)} to call.`:''}</span>${lg}<div class="pkrow">${owe?'<button data-a="pfold" class="alt">Fold</button>':''}<button data-a="pcall">${owe?(owe>=S.stacks[0]?'All in':'Call '+money(owe)):'Check'}</button></div>${cap>=1?`<div class="pkrow"><button data-a="tdn" class="sq">−</button><button data-a="praise">${b.hi?'Raise':'Bet'} ${money(S.amt)} / ${money(cap)}</button><button data-a="tup" class="sq">+</button></div>`:''}`}
     else m.innerHTML=`<span>Poker: you have ${cat}. ${pt} ${b.fold[0]?'You folded. ':''}${SEAT[S.turn]} is thinking…</span>${lg}`}

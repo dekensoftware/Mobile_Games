@@ -17,7 +17,7 @@ function pkPart(cs){ // fewer than five cards (stud up-cards): pairs and high ca
   const g=Object.entries(cnt).map(([x,n])=>[n,+x]).sort((a,b)=>b[0]-a[0]||b[1]-a[1]);
   const cat=g[0][0]==4?7:g[0][0]==3?3:g[0][0]==2&&g[1]&&g[1][0]==2?2:g[0][0]==2?1:0;let k=cat;for(let i=0;i<5;i++)k=k*15+((g[i]&&g[i][1])||0);return k;
 }
-const pkCat=k=>PKN[Math.floor(k/759375)];
+const pkCat=k=>PKN[Math.floor(k/759375)],pkCatA=k=>pkCat(k).toLowerCase().replace(/^(?!two|three|four)/,'a '); // “a straight”, but “two pair”
 const PKV={pt:{rounds:4,hole:2,mid:2},pd:{rounds:2,hole:5,mid:1},ps:{rounds:6,hole:2,mid:3}};
 const PKP={rock:{raise:2.1,call:1.25,bluff:.03},shark:{raise:1.6,call:1,bluff:.12},loose:{raise:1.9,call:.7,bluff:.08},maniac:{raise:1.3,call:.8,bluff:.3}};
 const lastAmt=(k,d)=>{const v=D.lastAmt&&D.lastAmt[k];return v>0?v:d};const keepAmt=(k,v)=>{D.lastAmt=D.lastAmt||{};D.lastAmt[k]=v};
@@ -144,7 +144,7 @@ function pkEndHand(){
   S.win=got;S.phase='done';S.handNo++;stopTimer();
   const ws=[0,1,2,3].filter(q=>got[q]>0),wn=ws.map(q=>q?SEAT[q]:'You');
   S.msg=live.length==1?`${wn[0]} ${ws[0]?'takes':'take'} the pot (${money(got[ws[0]])}). Everyone else folded.`:
-    `${wn.join(' and ')} ${ws.length>1?'split':ws[0]?'wins':'win'} ${money(got.reduce((a,b)=>a+b,0))} with ${pkCat(val[ws[0]]).toLowerCase()}.`;
+    `${wn.join(' and ')} ${ws.length>1?'split':ws[0]?'wins':'win'} ${money(got.reduce((a,b)=>a+b,0))} with ${pkCatA(val[ws[0]])}.`;
   S.hx.push(S.stacks[0]-S.start[0]);
   const out=!netHL&&S.stacks[0]<=0,all=S.stacks.filter(x=>x>0).length==1,daily=S.daily&&S.handNo>=5;
   if(out||all||daily){S.phase='over';if(!netHL){won=true;D.played=D.played||{};D.played[S.mode]=(D.played[S.mode]||0)+1;const win=S.stacks[0]>=500;if(win)D.wins[S.mode]=(D.wins[S.mode]||0)+1}}
@@ -167,7 +167,7 @@ function clink(n=1){if(netHL)return;
     [1550+Math.random()*600,3400+Math.random()*650].forEach((f,k)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;
       g.gain.setValueAtTime(k?.05:.12,t);g.gain.exponentialRampToValueAtTime(.0005,t+(k?.08:.18));o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.2)})}
 }
-function pkSeatXY(p){const {cx,cy,BW,ya}=L;return [[cx,ya-10],[46,cy-L.ch*.3],[cx,L.ch*.28+20],[BW-46,cy-L.ch*.3]][p]}
+function pkSeatXY(p){const {cx,cy,BW,ya}=L;return [[cx,ya-10],[46,S.mode=='pt'?L.ch*.28+70:cy-L.ch*.3],[cx,L.ch*.28+20],[BW-46,S.mode=='pt'?L.ch*.28+70:cy-L.ch*.3]][p]}
 function pkFly(from,to,n,delay=0){if(netHL)return;
   for(let i=0;i<n;i++){const c=document.createElement('div');c.className='coin';c.style.left=from[0]+'px';c.style.top=from[1]+'px';board.appendChild(c);
     const dx=to[0]-from[0]+(Math.random()-.5)*18,dy=to[1]-from[1]+(Math.random()-.5)*10,d=delay+i*70;if(!c.animate){c.remove&&c.remove();continue}
@@ -182,11 +182,13 @@ function pkRender(){
     L.logo.innerHTML='<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="10 8"/><circle cx="50" cy="50" r="26" fill="none" stroke="#fff" stroke-width="4"/></svg>'}
   els.forEach(e=>{e.classList.remove('dim','tr','mini','hint')});
   // everyone's cards
-  const fy=cy-ch*.5+46,fan=[null,[8,fy,1],[cx,ch*.28+44,0],[BW-8,fy,-1]];
+  // in Hold'em the shared cards run nearly the whole width, so West and East move up out of their way
+  const pt=S.mode=='pt',ly=ch*.28+34;if(pt)[1,3].forEach(p=>{const e=L.lab[p];e.style.top=ly+'px';e.style.transform='none'});
+  const fy=pt?ly+46:cy-ch*.5+46,fan=[null,[8,fy,1],[cx,ch*.28+44,0],[BW-8,fy,-1]];
   for(let p=1;p<4;p++){const h=S.hands[p],n=h.length,gap=mw*(S.mode=='ps'?.5:.3),w=mw+(n-1)*gap,[ax,ay,dir]=fan[p];
     const x0=dir==1?ax:dir==-1?ax-w:ax-w/2;
     h.forEach((c,i)=>{put(c,x0+i*gap,ay,20+i,'');const e=els[c.id];e.classList.add('mini');e.style.transform+=` scale(${mini})`;if(!S.in[p])e.classList.add('dim')})}
-  const B=S.board,by=cy-ch*.05,bw=cw*.98;B.forEach((c,i)=>put(c,cx-(5*bw)/2+i*bw+(bw-cw)/2,by,40+i,''));
+  const B=S.board,by=pt&&BH<600?Math.min(cy-ch*.05,fy+ch*mini+34):cy-ch*.05,bw=cw*.98;B.forEach((c,i)=>put(c,cx-(5*bw)/2+i*bw+(bw-cw)/2,by,40+i,''));
   const h=S.hands[0],n=h.length,sp=Math.min(L.sp*1.25,(Math.min(BW,560)-24-cw)/Math.max(1,n-1)),x0=cx-((n-1)*sp+cw)/2;
   h.forEach((c,i)=>{c.up=true;const sel=S.sel.includes(c.id);put(c,x0+i*sp,yb-(sel?ch*.22:0)+(c.mine&&S.mode=='ps'?ch*.12:0),60+i,'');if(!S.in[0])els[c.id].classList.add('dim')});
   S.deck.forEach(c=>{put(c,cx-cw/2,-ch*2,1,'');c.up=false});
@@ -210,6 +212,8 @@ function pkRender(){
   else if(S.phase=='done')m.innerHTML=`<span>${S.msg}</span><button data-a="pnext">Next hand</button>`;
   else if(S.phase=='over')m.innerHTML=`<span>${S.msg}</span>`;
   else m.innerHTML=`<span>${S.phase=='draw'?`${SEAT[S.turn]} is drawing…`:`${SEAT[S.turn]} is thinking…`}</span>`;
+  // your own money stays in view: it sits just above your cards, and the controls stop above it
+  const ly0=yb-34-(S.phase=='draw'&&S.sel.length?ch*.22:0),mh=m.offsetHeight;L.lab[0].style.top=ly0+'px';if(mh)m.style.top=Math.min(parseFloat(m.style.top),ly0-6-mh*.78)+'px';
 }
 function pkTap(e){
   const ce=e.target.closest('.card');if(!ce)return;const id=+ce.dataset.id;

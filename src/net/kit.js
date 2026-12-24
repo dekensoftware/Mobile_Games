@@ -216,6 +216,19 @@ function tvSound(kind,n=0){ // the table's sounds: a clack for every tile, chime
   if(kind=='play'){noise(t0,.07,2200+Math.random()*500,2.5,.9);noise(t0+.012,.05,900,1.5,.5);tone(t0,140,.08,.25,'triangle')}
   else if(kind=='tick'){tone(t0,880,.06,.12,'triangle')}
   else if(kind=='kaboomin'){noise(t0,1.2,120,.6,1.2,'lowpass');[0,.25,.5,.75].forEach(d=>tone(t0+d,1400,.05,.15,'square'))}
+  else if(kind=='honk'){ // ah-oo-ga
+    const o=actx.createOscillator(),o2=actx.createOscillator(),g=actx.createGain(),f=actx.createBiquadFilter();o.type='sawtooth';o2.type='square';f.type='bandpass';f.frequency.value=900;f.Q.value=.7;
+    [o,o2].forEach((x,i)=>{const m=i?1.5:1,q=x.frequency;q.setValueAtTime(190*m,t0);q.linearRampToValueAtTime(260*m,t0+.2);q.setValueAtTime(260*m,t0+.26);q.exponentialRampToValueAtTime(560*m,t0+.72);q.setValueAtTime(330*m,t0+.78);q.exponentialRampToValueAtTime(170*m,t0+1.15);x.connect(f);x.start(t0);x.stop(t0+1.25)});
+    [[0,.0001],[.03,.55],[.2,.5],[.24,.08],[.3,.6],[.72,.65],[.76,.08],[.82,.6],[1.05,.45],[1.2,.0001]].forEach(([d,v])=>g.gain.linearRampToValueAtTime(v,t0+d));f.connect(g).connect(out)}
+  else if(kind=='meow'){ // a voice sliding up and down, with the mouth opening and closing
+    const f0=560+Math.random()*160;[[1,.5],[2,.22],[3,.1]].forEach(([m,v])=>{const o=actx.createOscillator(),g=actx.createGain(),f=actx.createBiquadFilter();o.type=m==1?'triangle':'sawtooth';o.frequency.setValueAtTime(f0*m*.8,t0);o.frequency.linearRampToValueAtTime(f0*m*1.35,t0+.18);o.frequency.linearRampToValueAtTime(f0*m*.75,t0+.62);
+      f.type='bandpass';f.Q.value=1.6;f.frequency.setValueAtTime(700,t0);f.frequency.linearRampToValueAtTime(2300,t0+.2);f.frequency.linearRampToValueAtTime(750,t0+.6);g.gain.setValueAtTime(.0001,t0);g.gain.linearRampToValueAtTime(v,t0+.07);g.gain.linearRampToValueAtTime(v*.8,t0+.35);g.gain.linearRampToValueAtTime(.0001,t0+.66);o.connect(f).connect(g).connect(out);o.start(t0);o.stop(t0+.7)})}
+  else if(kind=='gong'){[[98,1,4],[147,.5,3.4],[196.5,.45,3],[262,.3,2.4],[371,.22,1.8],[523,.12,1.2]].forEach(([f,v,d])=>tone(t0,f,d,v*.5));noise(t0,.5,420,.5,.7,'lowpass')}
+  else if(kind=='knock'){[0,.17,.34].forEach(d=>{noise(t0+d,.09,260,1.4,1.6);tone(t0+d,150,.09,.5,'triangle')})}
+  else if(kind=='disco'){[0,.45,.9,1.35].forEach(d=>{tone(t0+d,62,.16,.8);noise(t0+d+.225,.05,7000,1,.3,'highpass')});[[0,220],[.225,440],[.45,262],[.675,523],[.9,294],[1.125,587],[1.35,330],[1.575,659]].forEach(([d,f])=>tone(t0+d,f,.18,.16,'sawtooth'))}
+  else if(kind=='conf'){noise(t0,.3,900,.6,1.6,'lowpass');noise(t0+.03,.5,5000,.8,.35,'highpass');[880,1175,1568,2093].forEach((f,i)=>tone(t0+.12+i*.06,f,.25,.12,'triangle'))}
+  else if(kind=='pen'){tone(t0,294,.2,.22,'sawtooth');tone(t0+.2,208,.38,.22,'sawtooth')}
+  else if(kind=='swoosh'){[0,.12,.24].forEach((d,i)=>noise(t0+d,.3,700+i*500,1.2,.6))}
   else if(kind=='boing'){[260,330,420,520].forEach((f,i)=>tone(t0+i*.035,f,.12,.14,'triangle'))}
   else if(kind=='splat'){noise(t0,.28,500,.7,1.5,'lowpass');noise(t0+.01,.12,2400,1.2,.5);tone(t0,75,.16,.4,'sine')}
   else if(kind=='ding'){tone(t0,1320,.3,.1,'sine');tone(t0+.06,1760,.3,.06,'sine')}

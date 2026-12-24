@@ -1,0 +1,18 @@
+// Little Monster without a screen: raises monsters under different kinds of care, weeks at a time, and checks every number stays sane.
+// node tests/pet.js [page.html, ignored] [how many]
+const fs=require('fs'),N=+process.argv[3]||60;const M=new Function(fs.readFileSync(__dirname+'/../src/games/pet/rules.js','utf8')+';return{petEgg,petCatch,petDo,petNo,petPlayed,petCare,petSets,petReady,petMole,petSwap,petSpare,petBuy,ptAge,PT_H,PT_FORM,PT_TR,PT_HAT,PT_ROOM,PT_FOOD}')();
+let bad=0;const fail=(...a)=>{if(bad++<10)console.log('FAIL',...a)},H=M.PT_H,D0=new Date(2026,11,1,8).getTime();
+const sane=P=>{for(const k of ['food','fun','rest','clean','coins','care'])if(!(P[k]>=0)||k!='coins'&&k!='care'&&P[k]>100)fail('a number went wrong',k,P[k]);if(P.poo.length>5)fail('poo');for(const i in P.bag)if(!(P.bag[i]>0)||!M.PT_TR[i])fail('bag',i,P.bag[i])};
+const HR={often:[8,10,12,14,16,18,20],three:[8,13,19],once:[18],weekend:[10]},food=['drum','carrot','cake'];
+function raise(kind,lean,days){let now=D0+Math.random()*H;const P=M.petEgg(Math.floor(Math.random()*4),'Pip',now),e={sick:0,gone:0,poo:0,home:0};let low=0,n=0;now+=200e3;M.petCatch(P,now);if(P.stage!=1)fail('did not hatch');
+  for(let d=0;d<days;d++)for(const h of HR[kind]){if(kind=='weekend'&&d%7>1)continue;const t=new Date(D0+d*24*H).setHours(h,Math.random()*50);if(t<now)continue;now=t;M.petCatch(P,now).forEach(x=>{if(x[0] in e)e[x[0]]++});sane(P);low+=Math.min(P.food,P.fun);n++;
+    if(P.gone)M.petDo(P,'sorry',0,now);if(P.asleep)M.petDo(P,'bed',0,now);while(P.sick)M.petDo(P,'med',0,now);if(P.poo.length||P.clean<60)M.petDo(P,'clean',0,now);for(let k=0;k<5&&P.food<80;k++)M.petDo(P,'feed',P.coins>=5?food[lean]:'porridge',now);
+    for(let k=0;k<4&&P.fun<75;k++)if(!M.petNo(P,'play'))M.petPlayed(P,Math.random()<.7?lean:Math.floor(Math.random()*3),Math.random());if(!M.petNo(P,'walk')&&P.rest>40)M.petDo(P,'walk',15,now);now+=60e3;M.petCatch(P,now);M.petSets(P)}
+  return{P,e,low:low/n}}
+for(const kind of Object.keys(HR)){let star=0,right=0,gone=0,sick=0,care=0,coins=0,tr=0,low=0;for(let i=0;i<N;i++){const r=raise(kind,i%3,14);if(r.P.stage!=4)fail(kind,'not grown in 14 days',r.P.stage,M.ptAge(r.P));star+=r.P.star;right+=r.P.form==i%3;gone+=r.e.gone;sick+=r.e.sick;care+=M.petCare(r.P);coins+=r.P.coins;tr+=Object.keys(r.P.bag).length;low+=r.low}
+  const p=x=>Math.round(x/N*100)+'%',a=x=>(x/N).toFixed(1);console.log(`${kind.padEnd(8)} care ${a(care)}, gold star ${p(star)}, grew the way it was raised ${p(right)}, sick ${a(sick)} times, Grandma’s ${a(gone)}, ${a(coins)} coins, ${a(tr)} of 24 trinkets, lowest need when you look in ${a(low)}`);
+  if((kind=='often'||kind=='three')&&(star/N<.8||gone))fail(kind,'should do well');if(kind=='weekend'&&!gone)fail('five days alone should mean Grandma’s')}
+{const P=M.petEgg(0,'Pip',D0);P.stage=2;P.bag={3:2,7:1};if(M.petSwap(P,9,1))fail('swapped something it did not have');M.petSwap(P,7,1);if(P.bag[7]||P.bag[1]!=1||P.bag[3]!=2)fail('swap');const a=M.petMole(P,'2026-12-24'),b=M.petMole(P,'2026-12-24');if(a.length!=3||JSON.stringify(a)!=JSON.stringify(b))fail('Mole changed his mind');
+ M.petCatch(P,D0-5*H);if(P.t!=D0-5*H)fail('the clock going back');const c=P.coins;M.petBuy(P,'hat',7);if(P.hat||P.coins!=c)fail('bought a crown for nothing');for(let i=0;i<6;i++)P.bag[i]=1;if(M.petSets(P).join()!='0'||M.petSets(P).length||P.coins!=c+60)fail('a finished set pays once')
+ const Q=M.petEgg(1,'Old',D0);M.petCatch(Q,D0+H);const s=JSON.stringify(Q);M.petCatch(Q,D0+400*24*H);sane(Q);if(!Q.gone)fail('a year away');if(M.ptAge(Q)>8*24)fail('a year away should not age it a year',M.ptAge(Q))}
+console.log(bad?`Little Monster: ${bad} problems`:'ok   Little Monster rules');process.exitCode=bad?1:0;

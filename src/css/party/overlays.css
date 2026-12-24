@@ -9,7 +9,7 @@
 .prange b{display:block;font:700 22px "Barlow Condensed",sans-serif;text-align:center;margin-bottom:8px;color:#ffd75e}
 .prange input{width:100%;height:44px;accent-color:#ffd75e}
 .prends{display:flex;justify-content:space-between;font-size:14px;opacity:.75}
-.nph button.nend{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,160,160,.55);color:#ffc2c2;font-size:15px;min-height:42px;margin-top:14px}
+.nph button.nend{flex:none;background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,160,160,.55);color:#ffc2c2;font-size:15px;min-height:42px;margin-top:14px}
 .mnph>*{flex:0 0 auto}.mnph>button{min-height:54px}
 .nph button.nback{flex:0 0 auto;box-shadow:none;border:0;height:auto;background:transparent;color:#9fd0ff;text-align:left;padding:0 2px;min-height:40px;width:auto;align-self:flex-start;font-size:17px}
 .mlleast{color:#ff7b7b;text-transform:uppercase}

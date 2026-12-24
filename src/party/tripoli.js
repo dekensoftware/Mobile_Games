@@ -64,7 +64,7 @@ function NetTriTV(root,tr,carry){
     const base=G.pots.poker-b.bet.reduce((a,x)=>a+x,0),mx=Math.max(...ws.map(p=>b.bet[p]));let won=base;
     G.players.forEach((p,q)=>{const take=Math.min(b.bet[q],mx);won+=take;const back=b.bet[q]-take;if(back)G.stacks[q]+=back});
     const each=Math.floor(won/ws.length);G.pots.poker=won-each*ws.length;ws.forEach(p=>{G.stacks[p]+=each;G.gain[p]+=each});
-    const cat=l.length>1?pkCat(tp).toLowerCase():'';G.pokerWin={ws,cat,amt:each,show:l.length>1?ws.map(p=>trBest5(G.hands[p]).map(c=>c.id)):[]};
+    const cat=l.length>1?pkCatA(tp):'';G.pokerWin={ws,cat,amt:each,show:l.length>1?ws.map(p=>trBest5(G.hands[p]).map(c=>c.id)):[]};
     G.msg=`${ws.map(p=>G.names[p]).join(' and ')} ${ws.length>1?'split':'wins'} the Pot (${mc(each)}${ws.length>1?' each':''})${cat?' with '+cat:', everyone else folded'}.`;
     G.say=G.players.map(()=>'');T.phase='pshow';G.turn=-1;T.clockSet(8);tvSound('score',15);const h=G.hand;T.later(()=>{if(T.G&&T.G.hand==h&&T.phase=='pshow')startPlay()},8800)}
   // ---- the runs ----

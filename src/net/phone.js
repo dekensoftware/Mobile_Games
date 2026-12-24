@@ -50,13 +50,15 @@ function NetUIPhone(root,tr,id,getName,room,kind){
     o.innerHTML=`<div class="pinfoc k-${k}"><span>${e}</span><h2>${dtEsc(n)}</h2>${d?`<p class="s">${dtEsc(d)}</p>`:''}${more?`<p>${dtEsc(more)}</p>`:''}<small>Tap anywhere to close</small></div>`;
     o.addEventListener('click',ev=>{ev.stopPropagation();o.remove()});root.querySelectorAll('.pinfo').forEach(x=>x.remove());root.appendChild(o);try{navigator.vibrate&&navigator.vibrate(20)}catch(z){}}
   root.addEventListener('pointerdown',e=>{const b=e.target.closest('.phc');if(!b)return;clearTimeout(P.lpT);P.lp=false;P.lpT=setTimeout(()=>{P.lp=true;showInfo(b)},450)});
+  // buttons where a moment matters (class "now") go off when touched, not when let go, so a screen that changes under your finger can't eat the tap
+  root.addEventListener('pointerdown',e=>{const b=e.target.closest('button.now');if(!b||P.dead)return;b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');try{navigator.vibrate&&navigator.vibrate(25)}catch(z){}send({type:b.dataset.a,val:b.dataset.val})});
   ['pointerup','pointercancel','pointerleave'].forEach(t=>root.addEventListener(t,()=>clearTimeout(P.lpT)));
   root.addEventListener('contextmenu',e=>{if(e.target.closest('.phc'))e.preventDefault()});
   function showCover(){root.innerHTML=`<div class="nph ncover"><p>📱 Pass the phone to</p><h1>${dtEsc(P.cover)}</h1><button class="gold" data-a="uncover">I’m ${dtEsc(P.cover)}. Show me!</button></div>`}
   const myName=()=>P.asName||getName();
   const ui=()=>P.v&&P.v.ui;
   function update(){const u=ui();if(!u||P.cover)return;
-    if(u.key!=P.key){const t=isTurn(u),nw=t&&!P.wasTurn;P.wasTurn=t;if(u.buzz||nw)try{navigator.vibrate&&navigator.vibrate(nw?[120,80,120]:150)}catch(e){}const ae=document.activeElement,foc=ae&&root.contains(ae)&&ae.dataset&&ae.dataset.in;if(foc&&P.carry)P.carry[foc]=ae.value;P.key=u.key;P.vals=P.carry||{};P.carry=null;P.sent=null;full();if(nw)turnBanner();
+    if(u.key!=P.key){const t=isTurn(u),nw=t&&!P.wasTurn;P.wasTurn=t;if(u.buzz||nw)try{navigator.vibrate&&navigator.vibrate(nw?[120,80,120]:150)}catch(e){}const ae=document.activeElement,foc=ae&&root.contains(ae)&&ae.dataset&&ae.dataset.in;if(foc&&P.carry)P.carry[foc]=ae.value;P.key=u.key;P.vals=P.carry||{};P.carry=null;P.sent=null;full();if(nw&&!u.calm)turnBanner();
       if(foc){const x=root.querySelector(`input[data-in="${foc}"]`);if(x&&x.value){x.focus();try{x.setSelectionRange(x.value.length,x.value.length)}catch(e){}}}}
     else if(root.querySelectorAll('[data-b]').length!=u.blocks.length)full();
     else u.blocks.forEach((b,i)=>{const el=root.querySelector(`[data-b="${i}"]`);if(b.t=='gs')return gsMount(el,b);if(!el||b.t=='canvas'||b.t=='text'||b.t=='range'||b.t=='name'||(b.t=='sling'&&P.slDrag))return;const h=block(b,i);if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}});
@@ -194,7 +196,7 @@ function NetUIPhone(root,tr,id,getName,room,kind){
     const m={type:'answer',k:u.k,vals};if(u.again){if(auto&&!Object.values(vals).some(v=>v))return;send(m);if(auto){P.carry={...P.vals};return} // out of time: keep their letters, they may still be typing
       P.vals={};root.querySelectorAll('input[data-in]').forEach(x=>{x.value='';x.focus()});return}
     const b=root.querySelector('[data-a="submit"]');P.sent={m,at:Date.now(),t0:Date.now(),label:b&&b.textContent};send(m);if(b){b.disabled=true;b.textContent='Sending…'}}
-  root.addEventListener('click',e=>{if(P.dead)return;const b=e.target.closest('button');if(!b||b.disabled)return;const a=b.dataset.a;
+  root.addEventListener('click',e=>{if(P.dead)return;const b=e.target.closest('button');if(!b||b.disabled||b.classList.contains('now')&&e.detail)return;const a=b.dataset.a;
     if(a=='uncover'){P.cover=null;P.vk='';P.key='';pickSeat();return}
     if(a=='kick'){if(confirm(`Take ${b.dataset.n} off the table?`))send({type:'kick',id:b.dataset.id});return}
     if(a=='kid'){D.set.netKid=!D.set.netKid;save(false);P.send({type:'ping',kid:D.set.netKid?1:0});b.classList.toggle('on',!!D.set.netKid);b.textContent=D.set.netKid?'🧒 Kid mode is on: more time, easier spelling':'🧒 I’m a kid';return toast(D.set.netKid?'Kid mode on: more time, and close spelling counts':'Kid mode off')}

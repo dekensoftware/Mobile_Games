@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Build both copies and run every test (about twenty minutes).   python3 tests/run.py [embers farm lawn arcade shows taps solo tables online showsnet door houses family study import web]"""
+"""Build both copies and run every test (about twenty minutes).   python3 tests/run.py [embers farm lawn arcade shows mao meow pet cards monster taps solo tables online showsnet door houses family study import web]"""
 import os, subprocess, sys, tempfile
 here = os.path.dirname(os.path.abspath(__file__))
 root = os.path.dirname(here)
-want = sys.argv[1:] or ['embers', 'farm', 'lawn', 'arcade', 'shows', 'taps', 'solo', 'tables', 'online', 'showsnet', 'door', 'houses', 'family', 'study', 'import', 'web']
+want = sys.argv[1:] or ['embers', 'farm', 'lawn', 'arcade', 'shows', 'mao', 'meow', 'pet', 'cards', 'monster', 'taps', 'solo', 'tables', 'online', 'showsnet', 'door', 'houses', 'family', 'study', 'import', 'web']
 tmp = tempfile.mkdtemp()
 subprocess.run([sys.executable, os.path.join(root, 'build.py'), '--pi', tmp], check=True)
 subprocess.run([sys.executable, os.path.join(root, 'build.py')], check=True)

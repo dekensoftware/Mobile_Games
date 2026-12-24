@@ -34,7 +34,7 @@ function dtShifts(n){ // who handles each step of a chain: step k of chain c goe
       if(sc<bs-1e-9){bs=sc;best=[seq.slice()]}else if(Math.abs(sc-bs)<1e-9)best.push(seq.slice());return}
     for(let s=0;s<n;s++){if(k<6&&s==seq[k-1])continue;if(k==6&&(s==0||s==seq[4]))continue;seq[k]=s;go(k+1)}})(1);
   return best[Math.floor(Math.random()*best.length)]}
-function netRoom(){const c='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<4;i++)s+=c[Math.floor(Math.random()*c.length)];return s}
+function netRoom(){const c='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<4;i++)s+=c[Math.floor(Math.random()*c.length)];return s=='PETS'?netRoom():s} // PETS is the monsters' trading post
 
 /* the reveal: a drawing starts as big as the screen is tall, holds, then shrinks into its place in the chain */
 function dtZoom(T,n){const card=T.inn.querySelectorAll('.dtc')[n],im=card&&card.querySelector('img,.dtnone');if(!im||!card.classList.contains('dtd'))return;

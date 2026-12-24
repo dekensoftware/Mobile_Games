@@ -22,7 +22,7 @@ function wGen(mode,num){ // puzzle #num is always the same: a long word, one of 
   const lv=WLV[mode],fr=wFree(mode),R_=prng(num*104729+lv.L*7919+(fr?31:0)),seeds=WCOM.filter(w=>w.length==lv.L);
   for(let t=0;t<800;t++){
     const seed=seeds[Math.floor(R_()*seeds.length)],c=wCnt(seed);
-    const pool=WCOM.filter(w=>w.length>=lv.min&&w.length<=lv.L&&wFits(w,c));
+    const pool=WCOM.filter(w=>w!='lewis'&&w.length>=lv.min&&w.length<=lv.L&&wFits(w,c));
     const ls=Object.keys(c);for(let i=ls.length-1;i>0;i--){const j=Math.floor(R_()*(i+1));[ls[i],ls[j]]=[ls[j],ls[i]]}
     for(const ctr of ls){
       const tg=wPick(fr?pool:pool.filter(w=>w.includes(ctr)),lv,R_,[seed]);
