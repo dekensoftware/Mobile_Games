@@ -13,3 +13,7 @@
 .mnph>*{flex:0 0 auto}.mnph>button{min-height:54px}
 .nph button.nback{flex:0 0 auto;box-shadow:none;border:0;height:auto;background:transparent;color:#9fd0ff;text-align:left;padding:0 2px;min-height:40px;width:auto;align-self:flex-start;font-size:17px}
 .mlleast{color:#ff7b7b;text-transform:uppercase}
+
+.nmsgs{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:30}.nmsgs>div{position:absolute;left:40px;right:40px;bottom:0;text-align:center;color:#fff;animation:nmsg 8s linear both;text-shadow:0 0 6px #000,0 4px 0 rgba(0,0,0,.75),0 0 34px rgba(0,0,0,.95)}
+.nmsgs i{display:block;font:normal 96px/1.1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;text-shadow:none}.nmsgs p{margin:0;font:800 104px/1.02 "Barlow Condensed",sans-serif;-webkit-text-stroke:10px rgba(0,0,0,.72);paint-order:stroke fill;overflow-wrap:anywhere}.nmsgs p.lg{font-size:70px}.nmsgs small{display:inline-block;margin-top:12px;font:700 34px/1.2 Barlow,sans-serif;color:#1b1d22;background:#ffd75e;border-radius:99px;padding:4px 26px;text-shadow:none}
+@keyframes nmsg{0%{opacity:0;transform:translateY(60%)}8%{opacity:1}72%{opacity:1}100%{opacity:0;transform:translateY(-560px)}}

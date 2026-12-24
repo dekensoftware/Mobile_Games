@@ -13,6 +13,20 @@ const netHTagged=(T,c)=>{const n=c.nm||c.name;return netLinked(T)&&!c.bot?NET_HM
 const netHList=T=>[[1,netHName(T,1)],...netMirs(T).map(m=>[m.h,netHName(T,m.h)]).sort((a,b)=>a[0]-b[0])];
 const netHLine=T=>netHList(T).map(([h,n])=>`${NET_HM[h]} ${dtEsc(n)}`).join(' &amp; ');
 function netRetag(T){for(const id in T.cl){const c=T.cl[id];if(!c.bot&&c.nm)c.name=netHTagged(T,c)}T.last='';T.push(true)}
+/* ---- a message from a phone to every TV: it floats up across the table and away, with a sound if they picked one. The 💬 button is on every phone while two or more TVs are playing together ---- */
+const NET_SND=[['say-tick','⏰','Tick tock'],['say-laugh','😂','Laugh'],['say-huh','🤔','Huh?'],['say-horn','🎺','Ta-da!']],NET_SAY=[['Good game!'],['Nice one!'],['Hurry up!','say-tick'],['Is everybody ready?'],['Be right back'],['One more game?'],['Snack break 🍿'],['Merry Christmas! 🎄']].filter(x=>!/Christmas/.test(x[0])||gsSeason().includes('xmas'));
+function netMsgShow(T,h,snd){const now=Date.now(),at=Math.max(now,(T.msgAt||0)+2600);T.msgAt=at;setTimeout(()=>{if(T.dead)return;let w=T.lays._msg;if(!w||!w.isConnected){w=T.lays._msg=document.createElement('div');w.className='nmsgs';T.stage.appendChild(w)}const e=document.createElement('div');e.innerHTML=h;w.appendChild(e);setTimeout(()=>e.remove(),8000);tvSoundHere(snd||'ding')},at-now)} // two at once: the second waits, so they don't cover each other
+function netMsgGot(T,m){const c=T.cl[m.from],s=NET_SND.find(x=>x[0]==m.snd),t=String(m.text||'').trim().slice(0,90),now=Date.now();if(!c||!t&&!s||!netLinked(T)||now-(c.sayT||0)<1500||(T.msgAt||0)-now>12000)return;c.sayT=now;
+  const h=`${s?`<i>${s[1]}</i>`:''}${t?`<p${t.length>34?' class="lg"':''}>${dtEsc(t)}</p>`:''}<small>${dtEsc(c.name)} · ${dtEsc(netHName(T,c.h||1))}</small>`;T.mq.push(['msg',h,s?s[0]:'']);netMsgShow(T,h,s&&s[0])}
+const netSay={P:null,snd:''};
+function netSaySet(P,l){netSay.P=P;let b=document.getElementById('nsayb');document.body.classList.toggle('nsayon',!!l);if(!l){if(b)b.hidden=true;const s=document.getElementById('nsays');if(s)s.remove();return}
+  if(!b){b=document.createElement('button');b.id='nsayb';b.setAttribute('aria-label','Send a message to the TVs');b.textContent='💬';b.onclick=netSayOpen;document.body.appendChild(b);setInterval(()=>{if(!document.getElementById('netPh'))netSaySet(null,null)},1000)}b.hidden=false}
+function netSayOpen(){if(!netSay.P||document.getElementById('nsays'))return;netSay.snd='';const s=document.createElement('div');s.id='nsays';document.body.appendChild(s);
+  s.innerHTML=`<div class="ngbox"><div class="nghd"><b>💬 Message every TV</b><button data-s="close">Close</button></div><h4>Add a sound</h4><div class="nsaysnd">${NET_SND.map(([k,e,n])=>`<button data-snd="${k}" aria-pressed="false"><i>${e}</i>${n}</button>`).join('')}</div><div class="nname"><input id="nsayi" maxlength="90" placeholder="Type a message" autocomplete="off" enterkeyhint="send"><button data-s="send">Send</button></div><div class="nsayq">${NET_SAY.map(([t],i)=>`<button data-q="${i}">${dtEsc(t)}</button>`).join('')}</div></div>`;
+  const send=(t,snd)=>{t=String(t||'').trim();if(!t&&!snd)return s.querySelector('input').focus();if(netSay.P)netSay.P.send({type:'tmsg',from:netSay.P.id,name:netSay.P.getName(),text:t,snd});s.remove();toast('Sent to every TV')};
+  s.addEventListener('click',e=>{if(e.target==s)return s.remove();const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.s=='close')return s.remove();if(d.s=='send')return send(s.querySelector('input').value,netSay.snd);if(d.q)return send(NET_SAY[d.q][0],netSay.snd||NET_SAY[d.q][1]||'');
+    if(d.snd){netSay.snd=netSay.snd==d.snd?'':d.snd;s.querySelectorAll('[data-snd]').forEach(x=>{const on=x.dataset.snd==netSay.snd;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})}});
+  s.querySelector('input').addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();send(e.target.value,netSay.snd)}})}
 /* ---- the lead ---- */
 function netHouseMsg(T,m){const M=T.tr.mir=T.tr.mir||{},id=m.from;
   if(m.mr=='bye'){if(M[id]){const h=M[id].h;delete M[id];for(const x in T.cl)if(T.cl[x].h==h){T.cl[x].last=0;T.onLeft&&T.onLeft(x)}T.flash(`<b>${NET_HM[h]} ${dtEsc(m.name||'The other house')}</b> went back to their own table`);netRetag(T)}return}
@@ -23,7 +37,7 @@ function netHouseMsg(T,m){const M=T.tr.mir=T.tr.mir||{},id=m.from;
 const NET_NOTE=/<div class="nsnd">.*?<\/div>/,NET_QR=/<!--qr-->[\s\S]*?<!--\/qr-->/g;
 function netParts(T){const p={k:T.kind,c:T.box.className,o:T.morph?'1':'',w:JSON.stringify(netHList(T))};
   if(T.mgs)p.g=T.mgs;else{if(T.mlast!==T.last){T.mlast=T.last;T.mh=(T.last||'').replace(NET_NOTE,'').replace(NET_QR,'<!--qr--><!--/qr-->')}p.h=T.mh}
-  for(const n in T.lays)if(n!='_flash')p['L'+n]=T.lays[n]._h||'';
+  for(const n in T.lays)if(n!='_flash'&&n!='_msg')p['L'+n]=T.lays[n]._h||'';
   const ck=T.mck?T.mck():T.ck;p.t=ck&&ck.end?JSON.stringify([ck.end,ck.dur]):'';if(T.mx)Object.assign(p,T.mx());return p}
 function netCut(a,b){ // what turns text a into text b: how much of the start and the end to keep, and what goes between
   if(a==null||b.length<200)return b;const n=Math.min(a.length,b.length);let i=0,j=0;while(i<n&&a.charCodeAt(i)==b.charCodeAt(i))i++;while(j<n-i&&a.charCodeAt(a.length-1-j)==b.charCodeAt(b.length-1-j))j++;return[i,j,b.slice(i,b.length-j),b.length]}
@@ -47,12 +61,12 @@ function netMirrorTV(root,tr,o){ // o: {room, id, name, first: the message that 
   const local=h=>pic(h).replace(NET_QR,()=>T.qrBlock()).split(`Room ${o.room}`).join(`Room ${o.room}${house}`);
   T.qrCode=()=>o.room+house;
   T.draw=()=>{if(T.dead||P.k==null)return;if(T.lead!=P.k)reset();if(T.box.className!=P.c)T.box.className=P.c;T.morph=!!P.o;T.lob=!P.g&&/class="nlob/.test(P.h||'');
-    for(const k in P)if(k[0]=='L')T.layer(k.slice(1),pic(P[k]||''));for(const k in T.lays)if(k!='_flash'&&P['L'+k]==null)T.layer(k,'');
+    for(const k in P)if(k[0]=='L')T.layer(k.slice(1),pic(P[k]||''));for(const k in T.lays)if(k!='_flash'&&k!='_msg'&&P['L'+k]==null)T.layer(k,'');
     const gk=P.k=='study'?'quiz':P.k;if(GS[gk]&&!T.bgl)gsLights(T,gk);
     if(P.g){const v=JSON.parse(P.g);T.inn.dataset.gsroot='1';T.inn._now=now;T.paint(`<div class="gsroom">Room ${o.room}${house}</div>`+T.banner()+gsHtml(v,'tv'));gsAfter(T.inn);gsShow(v,'tv',T.inn,'tv',{bed:.75,lights:T.bgl,chk:()=>!T.dead&&!document.hidden&&!!P.g})}
     else{if(T.bgl)T.bgl.className='gsbg '+GS_LOOK[gk]+' open';T.paint(local(P.h||'')+T.banner())}
     if(P.sk&&(!bd||!bd.sk)){bd=skCopy(T)}if(P.pk&&(!bd||!bd.pk)){bd=pkCopy(T)}if(bd)bd.draw(JSON.parse(P.sk||P.pk||'null'))};
-  const once=([k,a,b])=>{if(k=='forget'){const all=Object.values(P).join(' ');for(const h in im)if(!all.includes(`~img:${h}~`))delete im[h];return}if(k=='snd')tvSound(a,b);else if(k=='conf')tvConfetti(T.popL,a);else if(k=='flash')T.flash(a);
+  const once=([k,a,b])=>{if(k=='forget'){const all=Object.values(P).join(' ');for(const h in im)if(!all.includes(`~img:${h}~`))delete im[h];return}if(k=='snd')tvSound(a,b);else if(k=='conf')tvConfetti(T.popL,a);else if(k=='flash')T.flash(a);else if(k=='msg')netMsgShow(T,a,b);
     else if(k=='pop'){const w=document.createElement('div');w.innerHTML=a;const e=w.firstChild;if(e){T.popL.appendChild(e);setTimeout(()=>e.remove(),b||2300)}}
     else if(k=='cls'){T.inn.classList.remove(a);void T.inn.offsetWidth;T.inn.classList.add(a)}else if(k=='zoom')dtZoom(T,a)};
   const got=m=>{if(T.dead)return;if(m.type=='tv'){seen=Date.now();wait(0);return}if(m.to!=o.id)return;
@@ -84,7 +98,7 @@ function netMoved(P,m){if(P.dead||!P.onLeave)return;netCardsHide();P.onLeave();n
 /* the card on the phone's game list */
 function netHouseCard(v,ph){const s=v.hs;if(!s)return '';
   if(!s.web)return v.host?'<div class="ncard"><b>🏠 Playing with another house</b><p class="nnote">Both TVs need to open the games at the web address for that. This one is running from the home server.</p></div>':'';
-  if(s.on)return `<div class="ncard"><b>🏠 Houses at this table</b><div class="dtlist">${s.l.map(([h,n,c])=>`<span>${NET_HM[h]} ${dtEsc(n)} · ${c}</span>`).join('')}</div><label for="nmHn"><small>${NET_HM[s.me]} What to call your house</small></label><div class="nname"><input id="nmHn" maxlength="16" value="${dtEsc((s.l.find(x=>x[0]==s.me)||[])[1]||'')}" autocomplete="off"><button data-a="hname">Save</button></div>${s.me>1?'<button class="nhun" data-a="unlink">Take our TV back to its own table</button>':v.host?s.l.filter(x=>x[0]>1).map(([h,n])=>`<button class="nhun" data-a="unlink" data-h="${h}">Stop playing with ${dtEsc(n)}</button>`).join(''):''}</div>`;
+  if(s.on)return `<div class="ncard"><b>🏠 Houses at this table</b><div class="dtlist">${s.l.map(([h,n,c])=>`<span>${NET_HM[h]} ${dtEsc(n)} · ${c}</span>`).join('')}</div><p class="nnote">Tap 💬 at the top to send a message to every TV.</p><label for="nmHn"><small>${NET_HM[s.me]} What to call your house</small></label><div class="nname"><input id="nmHn" maxlength="16" value="${dtEsc((s.l.find(x=>x[0]==s.me)||[])[1]||'')}" autocomplete="off"><button data-a="hname">Save</button></div>${s.me>1?'<button class="nhun" data-a="unlink">Take our TV back to its own table</button>':v.host?s.l.filter(x=>x[0]>1).map(([h,n])=>`<button class="nhun" data-a="unlink" data-h="${h}">Stop playing with ${dtEsc(n)}</button>`).join(''):''}</div>`;
   if(!v.host)return '';const op=ph.hOpen;return `<div class="ncard"><b>🏠 Play with another house</b>${op?`<p class="nnote">Two TVs in two homes show the same game. One house joins the other. A video call on the side makes it better.</p>
       <label for="nmHn"><small>What to call your house</small></label><div class="nname"><input id="nmHn" maxlength="16" value="${dtEsc(s.nm)}" placeholder="The Smiths" autocomplete="off"></div>
       <p class="nnote"><b>They join you:</b> give them your code, <b class="nhc">${s.room}</b>. They type it here, on their phone.</p>

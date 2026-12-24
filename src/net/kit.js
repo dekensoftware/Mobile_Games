@@ -44,6 +44,7 @@ function netBase(root,tr,carry,kind,title,cls){if(carry&&carry.solo)return ctBas
     const c=T.cl[m.from]=T.cl[m.from]||{name:'Player',last:0};c.last=Date.now();if(m.h)c.h=+m.h||1;if(m.name){c.nm=String(m.name).slice(0,16);c.name=netHTagged(T,c)}if(m.kid!=null)c.kid=!!m.kid;if(String(m.from).includes('~'))c.via=String(m.from).split('~')[0];
     if(m.type=='hello')T.sent[m.from]=null;
     if((!T.host||!T.alive(T.host)&&!T.holdHost())&&!c.bot&&!c.via&&!saved(m.from)){T.host=m.from;T.hostWas=null}
+    if(m.type=='tmsg'){c.via||netMsgGot(T,m);return}
     if(m.type=='tbl'){c.tbl=!!m.open;T.scr[m.from]='';return}
     if(m.type=='game'&&m.from==T.host&&T.phase=='lobby'&&m.game!=T.kind&&T.switchTo&&(!netPocketOn||netPhonesOnly(m.game))&&!(netClass()&&CLASS_NO.includes(m.game)))return T.switchTo(m.game);
     if(m.type=='endgame'&&m.from==T.host&&T.kind!='menu'&&T.switchTo)return T.switchTo('menu');
@@ -63,7 +64,8 @@ function netBase(root,tr,carry,kind,title,cls){if(carry&&carry.solo)return ctBas
     if(T.kind!='menu'&&T.phase!=T.lastPh){if(T.lastPh=='lobby'&&T.phase!='lobby'&&T.tr.stat){const hu=Object.keys(T.cl).filter(x=>T.alive(x)&&!T.cl[x].bot);
       T.tr.stat({g:T.kind,n:hu.length,k:hu.filter(x=>T.cl[x].kid).length,b:(T.G&&T.G.ids?T.G.ids.filter(x=>!x).length:0)+Object.keys(T.cl).filter(x=>T.alive(x)&&T.cl[x].bot).length,m:netPocketOn?'phones':'tv'})}T.lastPh=T.phase}
     const tbl={pl:Object.keys(T.cl).filter(T.alive).map(x=>[x,T.cl[x].name,T.cl[x].bot?1:0,T.cl[x].kid?1:0,T.cl[x].via?1:0]),game:T.kind=='menu'?'':T.title};
-    for(const id in T.cl)if(T.alive(id)&&!T.cl[id].bot){const v=Object.assign(T.imp?T.imp.view(id,T.view(id)):T.view(id),{type:'view',to:id,kind:T.kind,room:T.room},id==T.host?{tbl}:{});
+    const lk=netLinked(T)?1:0; // more than one TV: phones can send the others a message
+    for(const id in T.cl)if(T.alive(id)&&!T.cl[id].bot){const v=Object.assign(T.imp?T.imp.view(id,T.view(id)):T.view(id),{type:'view',to:id,kind:T.kind,room:T.room},id==T.host?{tbl}:{},lk?{lk}:{});
       if(v.ui&&id==T.host&&T.kind!='menu'&&T.phase!='lobby'&&(T.isBreak?T.isBreak():/^(show|reveal|final)$/.test(T.phase)))v.ui=Object.assign({},v.ui,{blocks:[...v.ui.blocks,{t:'btn',a:'endgame',label:'End game · back to the game list',end:1}]});
       const k=JSON.stringify(v);if(force||T.sent[id]!=k){T.sent[id]=k;T.send(v)}}
     if(T.bot)for(const id in T.cl)if(T.cl[id].bot&&!T.botT[id]){const r=T.bot(id);if(r)T.botT[id]=setTimeout(()=>{T.botT[id]=0;if(T.dead||!T.cl[id])return; // a computer player "thinks" a moment, then looks again before it acts
@@ -183,7 +185,7 @@ function netPhoneBase(P,kind,onView){ // what every phone shares: talking to the
     if(m.type=='setdata'){if(Array.isArray(m.rows)&&m.rows.length){kaKeep({n:String(m.n||'Class questions').slice(0,40),rows:m.rows});gsOpt().set=String(m.n||'Class questions').slice(0,40);save(false);toast('Saved. To study, open Games → Know It All')}return}
     if(m.type=='moved')return netMoved(P,m);
     if(m.type=='scr'){netTbl.h=m.h;netTbl.cls=m.cls;netTblPaint();return}
-    if(m.type=='view'&&(!m.for||m.for==P.id))netGearSet(P,m.tbl||null);
+    if(m.type=='view'&&(!m.for||m.for==P.id)){netGearSet(P,m.tbl||null);netSaySet(P,m.lk||null)}
     if(m.type=='kicked'){const sub=m.for&&m.for!=P.id?+String(m.for).split('~')[1]:0;
       if(!sub){toast('The host took you off the TV table');return P.onLeave&&P.onLeave()}
       const L=netSeats(),last=L.length,n=L[sub-1];if(n==null)return;L.splice(sub-1,1);D.set.netSeats=L;save(false);L.forEach((x,k)=>P.send({type:'ping',from:P.id+'~'+(k+1),name:x}));if(last>L.length)P.send({type:'leave',from:P.id+'~'+last});toast(`The host took ${n} off the table`);P.vk='';return}
@@ -206,8 +208,9 @@ function nXs(score,color){ // all fives X scoring: each line is 5; big X first, 
 }
 
 
+let tvHere=0;const tvSoundHere=k=>{tvHere=1;try{tvSound(k)}finally{tvHere=0}}; // on this TV alone
 function tvSound(kind,n=0){ // the table's sounds: a clack for every tile, chimes for points (more and higher for bigger scores), a cracker for a win
-  if(kind!='tick')netTap(['snd',kind,n]);
+  if(kind!='tick'&&!tvHere)netTap(['snd',kind,n]);
   if(D.set.sfx===false)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state=='suspended')actx.resume()}catch(e){return}
   const t0=actx.currentTime,out=actx.createGain();out.gain.value=.8;out.connect(actx.destination);
   const noise=(t,dur,f,q,vol,type='bandpass')=>{const len=Math.ceil(actx.sampleRate*dur),b=actx.createBuffer(1,len,actx.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
@@ -231,6 +234,15 @@ function tvSound(kind,n=0){ // the table's sounds: a clack for every tile, chime
   else if(kind=='swoosh'){[0,.12,.24].forEach((d,i)=>noise(t0+d,.3,700+i*500,1.2,.6))}
   else if(kind=='boing'){[260,330,420,520].forEach((f,i)=>tone(t0+i*.035,f,.12,.14,'triangle'))}
   else if(kind=='splat'){noise(t0,.28,500,.7,1.5,'lowpass');noise(t0+.01,.12,2400,1.2,.5);tone(t0,75,.16,.4,'sine')}
+  // the ones that go with a message. vox is a voice: a buzz through two filters shaped like a mouth
+  else if(kind=='say-tick'){for(let i=0;i<8;i++){const t=t0+i*.42,hi=i%2==0;noise(t,.05,hi?2600:1700,6,2.2);tone(t,hi?1250:830,.07,.4,'triangle')}[0,.09,.18,.27,.36,.45].forEach(d=>{tone(t0+3.45+d,1976,.08,.22,'square');tone(t0+3.45+d,2637,.08,.12,'square')})}
+  else if(kind=='say-laugh'||kind=='say-huh'){const vox=(t,d,f,F1,F2,v,air)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sawtooth';f.forEach(([x,q])=>x?o.frequency.linearRampToValueAtTime(q,t+x*d):o.frequency.setValueAtTime(q,t));g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+Math.min(.04,d*.25));g.gain.setValueAtTime(v,t+d*.55);g.gain.linearRampToValueAtTime(.0001,t+d);
+      [[F1,5,1],[F2,8,.6],[2600,8,.25]].forEach(([q,Q,w])=>{const b=actx.createBiquadFilter(),k=actx.createGain();b.type='bandpass';b.Q.value=Q;b.frequency.setValueAtTime(q[0]||q,t);b.frequency.linearRampToValueAtTime(q[1]||q,t+d);k.gain.value=w*3;o.connect(b).connect(k).connect(g)});g.connect(out);o.start(t);o.stop(t+d+.02);if(air)noise(t-.03<t0?t0:t-.03,.09,1500,.8,air)};
+    if(kind=='say-laugh')[[0,250],[.2,300],[.39,285],[.57,265],[.75,245],[.93,225],[1.13,205],[1.36,185]].forEach(([d,f],i)=>vox(t0+.03+d,.15+(i==7?.12:0),[[0,f*1.1],[1,f*.86]],[820,700],[1250,1150],.6-i*.035,.35));
+    else{vox(t0+.03,.42,[[0,150],[.4,138],[1,255]],[560,680],[1150,1250],.7,.4);[[.62,440],[.78,415],[.94,392],[1.1,370]].forEach(([d,f])=>tone(t0+d,f,.14,.2,'triangle'));tone(t0+1.36,587,.32,.26,'triangle');tone(t0+1.36,880,.28,.1,'triangle')}}
+  else if(kind=='say-horn'){const br=(t,f,d,v)=>[1,1.004,.5].forEach((m,i)=>{const o=actx.createOscillator(),g=actx.createGain(),l=actx.createBiquadFilter();o.type='sawtooth';o.frequency.setValueAtTime(f*m*.97,t);o.frequency.linearRampToValueAtTime(f*m,t+.04);l.type='lowpass';l.Q.value=1;l.frequency.setValueAtTime(500,t);l.frequency.linearRampToValueAtTime(3600,t+.07);l.frequency.linearRampToValueAtTime(1700,t+d);
+      const w=i==2?v*.7:v;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(w,t+.03);g.gain.setValueAtTime(w,t+d*.7);g.gain.linearRampToValueAtTime(.0001,t+d);o.connect(l).connect(g).connect(out);o.start(t);o.stop(t+d+.02)});
+    [[0,392,.13],[.15,392,.13],[.3,392,.13],[.45,523,.42],[.9,392,.2],[1.12,523,1.25]].forEach(([d,f,l])=>br(t0+d,f,l,.15));[659,784].forEach(f=>br(t0+1.12,f,1.25,.12));noise(t0+1.12,.9,6000,.6,.25,'highpass')}
   else if(kind=='ding'){tone(t0,1320,.3,.1,'sine');tone(t0+.06,1760,.3,.06,'sine')}
   else if(kind=='pass'){tone(t0,330,.18,.18,'triangle');tone(t0+.16,247,.25,.16,'triangle')}
   else if(kind=='score'){const k=Math.min(6,Math.max(1,Math.round(n/5))),base=523*Math.pow(1.06,Math.min(12,k*2)),steps=[0,4,7,12,16,19];
