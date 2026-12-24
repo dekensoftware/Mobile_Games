@@ -12,6 +12,7 @@ function skCopy(T){const box=document.createElement('div'),c=document.createElem
 function NetSketchTV(root,tr,carry){
   const T=netBase(root,tr,carry,'sketch','Live Sketch','pty sk');Object.assign(T,{G:null});T.opts={mode:'loud'};
   netPartyKit(T,2,'One person draws on their phone and it appears here as they draw. Guess out loud, type your guesses, or play in two teams that take turns drawing a little at a time.');
+  netImport(T,'words');
   const alive=T.alive,MODES=[['loud','Out loud'],['typed','Typed'],['teams','Teams']],TN=['Blue team','Orange team'],TC=['#5aa9ff','#ff9f43'];
   const minFor=()=>T.opts.mode=='teams'?3:2;
   const DN=t=>T.G.trio?T.G.names[T.G.drawers[t]]+'’s board':TN[t]; // with three players there are no teams: two artists and one guesser
@@ -64,7 +65,7 @@ function NetSketchTV(root,tr,carry){
     if(m.type=='next'&&T.phase=='reveal')nextTurn();
   };
   function start(){const ids=T.players();if(ids.length<minFor())return;
-    const mode=T.opts.mode,G=T.G={mode,players:ids,names:ids.map(x=>T.cl[x].name),score:ids.map(()=>0),st:{},t:-1};
+    const mode=T.opts.mode,own=T.got(),G=T.G={mode,W:own&&own.map(x=>x.w),players:ids,names:ids.map(x=>T.cl[x].name),score:ids.map(()=>0),st:{},t:-1};
     if(mode=='teams'&&ids.length==3){G.trio=1;G.o=dtShuf([0,1,2]);G.tscore=[0,0];G.r=-1}
     else if(mode=='teams'){G.teams=netTeams(T,ids);G.tscore=[0,0];G.rot=[0,0];G.r=-1}
     else{const o=dtShuf(ids.map((x,j)=>j));G.order=ids.length<=3?[...o,...o]:o}
@@ -72,7 +73,7 @@ function NetSketchTV(root,tr,carry){
   // ---- everyone-for-themselves turns ----
   function nextTurn(){const G=T.G;if(G.mode=='teams')return nextRound();G.t++;
     if(G.t>=G.order.length)return fin();
-    G.dr=G.order[G.t];G.got=[];G.feed=[];G.gain=null;G.word=null;const w=dtShuf(DTW.slice()).slice(0,2);G.choices=w;
+    G.dr=G.order[G.t];G.got=[];G.feed=[];G.gain=null;G.word=null;const w=dtShuf((G.W||DTW).slice()).slice(0,2);G.choices=w;
     T.phase='choose';T.clockSet(LSK.choose);const t=G.t;T.later(()=>{if(T.G&&T.G.t==t&&T.phase=='choose')chosen(0)},LSK.choose*1000+1500)}
   function chosen(k){const G=T.G;G.word=G.choices[k==1?1:0];G.cid=G.t+'-m';G.st[G.cid]=[];wipe('M');
     T.phase='draw';T.clockSet(LSK.draw);tvSound('play');const t=G.t;T.later(()=>{if(T.G&&T.G.t==t&&T.phase=='draw')endTurn()},LSK.draw*1000+1500)}
@@ -82,7 +83,7 @@ function NetSketchTV(root,tr,carry){
   // ---- teams: both teams draw the same thing, a little at a time ----
   function nextRound(){const G=T.G;G.r++;if(G.r>=LSK.rounds)return fin();G.t=G.r;
     if(G.trio){G.gs=G.o[G.r%3];G.drawers=G.o.filter(x=>x!=G.gs);if(G.r%2)G.drawers.reverse();G.gain=null}
-    else G.drawers=[0,1].map(t=>G.teams[t][G.rot[t]++%G.teams[t].length]);G.won=null;G.word=null;G.choices=dtShuf(DTW.slice()).slice(0,2);
+    else G.drawers=[0,1].map(t=>G.teams[t][G.rot[t]++%G.teams[t].length]);G.won=null;G.word=null;G.choices=dtShuf((G.W||DTW).slice()).slice(0,2);
     G.cids=[G.r+'-s',G.r+'-s'];G.st[G.cids[0]]=[];wipe('M');wipe('W');T.mst=[];T.bg=null;G.lastBy=null;G.shown=0;
     T.phase='pick';T.clockSet(LSK.choose);const r=G.r;T.later(()=>{if(T.G&&T.G.r==r&&T.phase=='pick')teamWord(0)},LSK.choose*1000+1500)}
   function teamWord(k){const G=T.G;G.word=G.choices[k==1?1:0];G.tt=G.r%2;G.pc=[0,0];G.piece=0;T.phase='teams';piece()}

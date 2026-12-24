@@ -6,12 +6,14 @@ const FB={family:{q:['The secret ingredient in Grandma’s cookies is ____.','My
 function NetBlankTV(root,tr,carry){
   const T=netBase(root,tr,carry,'blank','Fill the Blank','pty fb');Object.assign(T,{G:null,morph:1,fs:{}});T.opts={deck:'family',nm:'on'};
   netPartyKit(T,3,'Each round a sentence with a blank shows up. Finish it with the funniest card in your hand. The judge picks a favorite. First to 5 points wins.');
+  netImport(T,'blank',{hide:['deck','nm']});
   const alive=T.alive,CLS=netClass(),DECKS=[['family','Family'],['adult','Adults only (18+)']],WIN=5,HAND=7,PICK=60,JUDGE=45;
   T.isBreak=()=>T.phase=='show'||T.phase=='final';
   // cards past the end of the deck are this game's own: the ones with players' names on them
-  const cA=(G,c)=>{const l=FB[G.deck].a;return c<l.length?l[c]:G.xa[c-l.length]},cQ=(G,c)=>{const l=FB[G.deck].q;return c<l.length?l[c]:G.xq[c-l.length]},
+  const PK=G=>G.own||FB[G.deck];
+  const cA=(G,c)=>{const l=PK(G).a;return c<l.length?l[c]:G.xa[c-l.length]},cQ=(G,c)=>{const l=PK(G).q;return c<l.length?l[c]:G.xq[c-l.length]},
     mixed=(base,ex,share)=>{const a=dtShuf([...Array(base).keys()]),b=dtShuf([...Array(ex).keys()].map(k=>k+base)),o=[];while(a.length||b.length)o.push(b.length&&(!a.length||Math.random()<share)?b.pop():a.pop());return o.reverse()}; // name cards come up often while they last
-  const card=(G,c)=>[c,'',cA(G,c),'',c<FB[G.deck].a.length?'fb':'fb fbn'],fill=(q,a)=>dtEsc(q).replace('____',`<b>${dtEsc(a.replace(/\.$/,''))}</b>`);
+  const card=(G,c)=>[c,'',cA(G,c),'',c<PK(G).a.length?'fb':'fb fbn'],fill=(q,a)=>dtEsc(q).replace('____',`<b>${dtEsc(a.replace(/\.$/,''))}</b>`);
   T.handle=m=>{const host=m.from==T.host,G=T.G;
     if(m.type=='opt'&&host&&T.phase=='lobby'&&m.id=='nm'&&['on','off'].includes(m.val)){T.opts.nm=m.val;return}
     if(m.type=='opt'&&host&&T.phase=='lobby'&&m.id=='deck'&&DECKS.some(x=>x[0]==m.val)){T.opts.deck=m.val;return}
@@ -24,14 +26,16 @@ function NetBlankTV(root,tr,carry){
     if(m.type=='answer'&&T.phase=='judge'&&m.k==G.r&&i==G.judge){const k=parseInt(m.vals&&m.vals.w);if(k>=0&&k<G.ord.length)return win(k);return}
     if(m.type=='next'&&T.phase=='show')next()};
   T.onLeft=()=>{const G=T.G;if(G&&T.phase=='pick'&&G.players.every((p,j)=>j==G.judge||G.subs[j]!=null||!alive(p)))T.later(judge,700)};
-  function draw(G){if(!G.ad.length)G.ad=mixed(FB[G.deck].a.length,G.xa.length,.3).filter(k=>!G.hands.some(h=>h.includes(k)));return G.ad.pop()}
-  function start(){const ids=T.players();if(ids.length<3)return;const deck=CLS?'class':T.opts.deck;
-    const fill_=nameDealer(ids.filter(x=>!T.isBot(x)).map(x=>T.cl[x].nm||T.cl[x].name)),nx=T.opts.nm=='on',G=T.G={deck,xq:nx?dtShuf(FB[deck].nq.slice()).map(fill_):[],xa:nx?dtShuf(FB[deck].na.slice()).map(fill_):[],players:ids,names:ids.map(x=>T.cl[x].name),score:ids.map(()=>0),qd:mixed(FB[deck].q.length,nx?FB[deck].nq.length:0,.35),ad:mixed(FB[deck].a.length,nx?FB[deck].na.length:0,.3),hands:ids.map(()=>[]),judge:Math.floor(Math.random()*ids.length)-1,r:-1};
-    G.hs=Math.max(3,Math.min(HAND,Math.floor((FB[deck].a.length+G.xa.length)*.8/ids.length)));G.hands.forEach(h=>{while(h.length<G.hs)h.push(draw(G))});tvSound('play');next()} // a whole classroom gets smaller hands, so the deck goes around
+  function draw(G){if(!G.ad.length)G.ad=mixed(PK(G).a.length,G.xa.length,.3).filter(k=>!G.hands.some(h=>h.includes(k)));return G.ad.pop()}
+  // imported cards. The ones with {A} in them are name cards. When there aren't enough to go around, regular ones fill in
+  const ownPack=(l,n)=>{const B=FB[CLS?'class':'family'],nm=/\{[AB]\}/,q=l.filter(x=>x.q).map(x=>x.q),a=l.filter(x=>x.a).map(x=>x.a);return{q:impShort(q.filter(x=>!nm.test(x)),Math.max(1,15-q.filter(x=>nm.test(x)).length),B.q),a:impShort(a.filter(x=>!nm.test(x)),Math.min(B.a.length,Math.max(40,n*6)),B.a),nq:q.filter(x=>nm.test(x)),na:a.filter(x=>nm.test(x))}};
+  function start(){const ids=T.players();if(ids.length<3)return;const got=T.got(),deck=got?'own':CLS?'class':T.opts.deck,F=got?ownPack(got,ids.length):FB[deck];
+    const fill_=nameDealer(ids.filter(x=>!T.isBot(x)).map(x=>T.cl[x].nm||T.cl[x].name)),nx=!!got||T.opts.nm=='on',G=T.G={deck,own:got?F:null,xq:nx?dtShuf(F.nq.slice()).map(fill_):[],xa:nx?dtShuf(F.na.slice()).map(fill_):[],players:ids,names:ids.map(x=>T.cl[x].name),score:ids.map(()=>0),qd:mixed(F.q.length,nx?F.nq.length:0,.35),ad:mixed(F.a.length,nx?F.na.length:0,.3),hands:ids.map(()=>[]),judge:Math.floor(Math.random()*ids.length)-1,r:-1};
+    G.hs=Math.max(3,Math.min(HAND,Math.floor((F.a.length+G.xa.length)*.8/ids.length)));G.hands.forEach(h=>{while(h.length<G.hs)h.push(draw(G))});tvSound('play');next()} // a whole classroom gets smaller hands, so the deck goes around
   function next(){const G=T.G;const top=Math.max(...G.score);if(top>=WIN){T.phase='final';T.clockSet(0);tvSound('big');setTimeout(()=>tvConfetti(T.popL,200),250);return}
     G.r++;let n=0;do{G.judge=(G.judge+1)%G.players.length;n++}while((!alive(G.players[G.judge])||T.isBot(G.players[G.judge]))&&n<=G.players.length);
     G.hands.forEach((h,j)=>{while(h.length<(G.hs||HAND))h.push(draw(G))});
-    if(!G.qd.length)G.qd=mixed(FB[G.deck].q.length,G.xq.length,.35);G.q=G.qd.pop();G.subs=G.players.map(()=>null);G.ord=null;G.win=null;
+    if(!G.qd.length)G.qd=mixed(PK(G).q.length,G.xq.length,.35);G.q=G.qd.pop();G.subs=G.players.map(()=>null);G.ord=null;G.win=null;
     T.phase='pick';T.clockSet(PICK);const r=G.r;T.later(()=>{if(T.G&&T.G.r==r&&T.phase=='pick')judge()},PICK*1000+1500)}
   function judge(){const G=T.G;if(T.phase!='pick')return;
     G.players.forEach((p,j)=>{if(j!=G.judge&&G.subs[j]==null&&alive(p)&&G.hands[j].length){const c=G.hands[j].splice(Math.floor(Math.random()*G.hands[j].length),1)[0];G.subs[j]=c;G.auto=(G.auto||[]).concat(j)}});
@@ -53,7 +57,7 @@ function NetBlankTV(root,tr,carry){
     return{ui:{key:'sh'+G.r,head:hd,blocks:[{t:'msg',h:won?'🏆 Your card won! +1':G.win>=0?`${G.names[G.win]} won this round`:'No cards this round',p:G.win>=0?cA(G,G.subs[G.win]):''},{t:'btn',a:'next',label:Math.max(...G.score)>=WIN?'Final scores':'Next round',gold:1}]}}};
   // ---- the TV ----
   T.draw=()=>{const G=T.G;let h=`<div class="ntitle"><b>Fill the Blank</b><span>${G&&T.phase!='final'?`Round ${G.r+1} · first to ${WIN} · `:''}${(G?G.deck:CLS?'class':T.opts.deck)=='adult'?'Adults only · ':''}Room ${T.room}</span></div>`+T.banner();
-    if(T.phase=='lobby'){T.paint(h+T.lobbyHtml(`<p class="skm">Cards: <b>${CLS?'🏫 Classroom':DECKS.find(x=>x[0]==T.opts.deck)[1]}</b>${T.opts.nm=='on'?', with your names on some of them':''}</p>`));return}
+    if(T.phase=='lobby'){T.paint(h+T.lobbyHtml(T.imp.m.on?'':`<p class="skm">Cards: <b>${CLS?'🏫 Classroom':DECKS.find(x=>x[0]==T.opts.deck)[1]}</b>${T.opts.nm=='on'?', with your names on some of them':''}</p>`));return}
     if(T.phase=='final'){T.paint(h+T.finalHtml(G.names,G.score));return}
     const q=cQ(G,G.q),A=c=>cA(G,c);
     const pk=T.phase=='pick',fk=G.r+T.phase,n=(G.ord||[]).length;

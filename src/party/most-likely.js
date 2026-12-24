@@ -3,10 +3,11 @@ const ML_Q=['eat dessert first','fall asleep during a movie','get lost on the wa
 function NetLikelyTV(root,tr,carry){
   const T=netBase(root,tr,carry,'likely','Most Likely To','pty ml');Object.assign(T,{G:null});
   netPartyKit(T,3,'A question pops up: who here is most likely (or least likely!) to do it? Everyone votes on their phone. Vote with the most people to score. Votes stay secret!');
+  netImport(T,'likely');
   const ROUNDS=10,VOTE=20,alive=T.alive,LT=()=>!!(T.G&&T.G.lt&&T.G.lt[T.G.r]);
   T.handle=m=>{const host=m.from==T.host,G=T.G;
     if(m.type=='start'&&host&&T.phase=='lobby'){const ids=T.players();if(ids.length<3)return;
-      T.G={players:ids,names:ids.map(x=>T.cl[x].name),score:ids.map(()=>0),qs:dtShuf((netClass()?ML_CLASS:ML_Q).slice()).slice(0,ROUNDS),lt:[...Array(ROUNDS)].map((x,k)=>k%2==1),r:-1};T.G.lt=dtShuf(T.G.lt);T.G.lt[0]=false;if(netClass())T.G.lt=T.G.lt.map(()=>false); // in class it's always MOST likely
+      T.G={players:ids,names:ids.map(x=>T.cl[x].name),score:ids.map(()=>0),qs:dtShuf((T.got()||(netClass()?ML_CLASS:ML_Q)).slice()).slice(0,ROUNDS),lt:[...Array(ROUNDS)].map((x,k)=>k%2==1),r:-1};T.G.lt=dtShuf(T.G.lt);T.G.lt[0]=false;if(netClass())T.G.lt=T.G.lt.map(()=>false); // in class it's always MOST likely
      tvSound('play');next();return}
     if(!G)return;const i=G.players.indexOf(m.from);
     if(m.type=='answer'&&T.phase=='ask'&&i>=0&&m.k==G.r&&G.vote[i]==null){const v=parseInt(m.vals&&m.vals.v);G.vote[i]=v>=0&&v<G.players.length?v:-1;tvSound('ding');if(G.players.every((p,j)=>G.vote[j]!=null||!alive(p)))T.later(show,600)}

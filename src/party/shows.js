@@ -2,12 +2,15 @@
    with a TV, the stage is on the TV and phones are buzzers and keypads; without one, every phone shows the whole show, just like playing alone. */
 function NetShowTV(kind){return (root,tr,carry)=>{const E=GS[kind],T=netBase(root,tr,carry,kind,E.title,'pty gs'+kind);Object.assign(T,{G:null,morph:true,order:[],o:{len:'short',ans:'type',era:'all',cpu:'0'}});
   netPartyKit(T,1,{quiz:'Pick a clue, buzz in on your phone, and answer it before anyone else.',wheel:'Spin the wheel, call letters, and solve the puzzle.',charts:'Name things on top 8 lists. The deeper the answer, the more it’s worth.',survey:'Two teams guess what most people would say. Seats go back and forth: first player gold, second blue.'}[kind]);
+  netImport(T,{quiz:'quiz',wheel:'wheel',survey:'lists',charts:'lists'}[kind],{hide:kind=='charts'?['era']:[]});
+  // a small set of the host's own gets enough built-in ones to finish a game
+  const mine=()=>{const g=T.got();if(!g)return null;const f=T.o.len=='full';return kind=='quiz'?kaBoards(g,f?2:1,T.seen=T.seen||{}):kind=='wheel'?impWheel(g,f?7:5):kind=='survey'?impShort(dtShuf(g.slice()),f?10:8,ES_DATA):g};
   const seats=()=>{const l=T.order.filter(T.alive);T.players().forEach(x=>{if(!l.includes(x))l.push(x)});T.order=l;const hum=l.slice(0,E.max),need=Math.max(+T.o.cpu,hum.length==1?kind=='survey'?3:2:kind=='survey'&&hum.length%2&&hum.length<E.max&&+T.o.cpu==0&&hum.length<4?1:0);return{hum,cpu:Math.min(E.max-hum.length,need)}};
   T.handle=m=>{const host=m.from==T.host,G=T.G,now=Date.now();
     if(T.phase=='lobby'&&host){if(m.type=='opt'&&['len','ans','era','cpu'].includes(m.id)){T.o[m.id]=String(m.val);return}if(m.type=='mix'){seats();T.order=dtShuf(T.order);return}
-      if(m.type=='start'){const {hum,cpu}=seats();if(!hum.length)return;const nm=gsMix(GS_NAMES),P=[...hum.map(id=>({n:T.cl[id].name,b:0,id})),...nm.slice(0,cpu).map(n=>({n,b:1}))];T.G=E.make(P,{len:T.o.len,ans:T.o.ans,era:T.o.era},gsUsed(kind));gsUse(kind,T.G.used);save(false);T.G.kid=hum.some(T.isKid)?1:0;T.phase='play';E.start(T.G,now);gsLong(T.G);return}}
+      if(m.type=='start'){const {hum,cpu}=seats();if(!hum.length)return;const nm=gsMix(GS_NAMES),P=[...hum.map(id=>({n:T.cl[id].name,b:0,id})),...nm.slice(0,cpu).map(n=>({n,b:1}))];const own=mine();T.G=E.make(P,{len:T.o.len,ans:T.o.ans,era:T.o.era},own?[]:gsUsed(kind),own);if(!own){const h=T.cl[T.host];gsEgg(T.G,h&&(h.nm||h.name));gsUse(kind,T.G.used);save(false)}else if(own.cx)own.cx.forEach(c=>c.q.forEach(r=>T.seen[r.q]=(T.seen[r.q]||0)+1));T.G.kid=hum.some(T.isKid)?1:0;T.phase='play';E.start(T.G,now);gsLong(T.G);return}}
     if(!G)return;if(m.type=='again'&&host&&T.phase=='final'){T.tok++;T.phase='lobby';T.G=null;return}
-    const p=G.P.findIndex(x=>x.id==m.from);if(m.type=='gs'&&p>=0&&T.phase=='play'&&(m.pn==null||m.pn==G.pn||m.a=='draft')){gsAct(G,p,m.a,m.x,now);fin()}}; // a tap meant for a screen that's already gone doesn't count
+    const p=G.P.findIndex(x=>x.id==m.from);if(m.type=='gs'&&p>=0&&T.phase=='play'&&(m.pn==null||m.pn==G.pn||m.a=='draft')){gsAct(G,p,m.a,gsCleanX(G,m.x),now);fin()}}; // a tap meant for a screen that's already gone doesn't count
   const fin=()=>{if(T.G.ph=='over'&&T.phase=='play')T.phase='final'};
   T.iv=setInterval(()=>{if(T.dead||T.phase!='play'||!T.G)return;if(gsStep(T.G,Date.now())){fin();T.push()}},120);T.onPause=()=>clearInterval(T.iv);
   T.isBreak=()=>T.phase=='final'||T.G&&['won','end','show','intro'].includes(T.G.ph)&&false;
@@ -19,6 +22,8 @@ function NetShowTV(kind){return (root,tr,carry)=>{const E=GS[kind],T=netBase(roo
   T.snap=()=>({phase:T.phase,G:T.G,o:T.o,order:T.order});
   const st=carry&&carry.state;if(st){Object.assign(T.o,st.o);T.order=st.order||[];if(st.G){T.G=st.G;T.phase=st.phase;if(T.G.end)T.G.end=Date.now()+Math.max(4000,T.G.dur);T.G.bt=T.G.P.map(()=>0)}}
   T.push(true);return T}}
+/* in class, a rude guess isn't put up on the TV (unless it happens to be the right answer) */
+function gsCleanX(G,x){if(!netClass())return x;const bad=t=>typeof t=='string'&&!classOK(t)&&!(G.k=='quiz'&&G.cell>=0&&GS.quiz.same(G,t,GS.quiz.clue(G).a));return Array.isArray(x)?x.map(t=>bad(t)?'':t):bad(x)?'…':x}
 /* is this screen waiting for the person holding it? (for phones shared by two people) */
 const gsMine=v=>v.me>=0&&(['pick'].includes(v.ph)&&v.ctl==v.me||['bet','ans','face','tsolve','bpick','bsolve'].includes(v.ph)&&v.who==v.me||['turn','letter','vowel','solve','choose','play','steal'].includes(v.ph)&&v.cur==v.me||v.ph=='fm'&&v.fp[v.fi]==v.me||v.ph=='fbet'&&v.fp.includes(v.me)&&v.fb[v.me]==null||v.ph=='fans'&&v.fp.includes(v.me)&&v.fa[v.me]==null);
 [['quiz',1,'2 to 6 · or play the computer','Pick a clue, buzz in, and answer it. Watch out for the Big Bet!',['Whoever has the board picks a clue. Harder ones are worth more.','When the buzzer lights up, hit it on your phone and answer. Too early, and it locks for a moment.','Right answers win money and the next pick. Wrong ones cost you, and somebody else can try.','Everyone with money bets on the final question. The host can choose typed answers or four choices.']],

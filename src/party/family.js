@@ -12,6 +12,7 @@ function famStart(T,ids){return{players:ids,names:ids.map(x=>T.cl[x].name),score
 function NetSaidTV(root,tr,carry){
   const T=netBase(root,tr,carry,'said','Who Said It?','pty fam said');Object.assign(T,{G:null,morph:1});T.opts={pack:'mix',len:'5'};
   netPartyKit(T,3,'Everybody answers the same question on their phone. Then the answers show up without names, and you match each one to the person who wrote it.');
+  netImport(T,'said',{hide:['pack']});
   const alive=T.alive,CLS=netClass(),PACKS=[['mix','A mix'],['mem','Memories'],['phone','On your phone'],['silly','Silly'],['ours','Write our own']],ASK=90,BATCH=6;
   T.handle=m=>{const host=m.from==T.host,G=T.G;
     if(m.type=='opt'&&host&&T.phase=='lobby'){if(m.id=='pack'&&PACKS.some(x=>x[0]==m.val))T.opts.pack=m.val;if(m.id=='len'&&['3','5','8'].includes(String(m.val)))T.opts.len=String(m.val);return}
@@ -32,8 +33,8 @@ function NetSaidTV(root,tr,carry){
   const phase=(ph,sec)=>{const G=T.G;G.k++;T.phase=ph;T.clockSet(sec);if(sec){const k=G.k,ms=T.ck.end-Date.now();T.later(()=>{if(T.G&&T.G.k==k)over()},ms+1800)}};
   function review(){const G=T.G;if(!G.ans.some(Boolean))return split();G.hide=G.ans.map((t,j)=>t&&classNames(t,G.names,j).length?1:0);phase('review',0)}
   function start(){const ids=T.players();if(ids.length<3)return;const G=T.G=Object.assign(famStart(T,ids),{k:0,r:-1,feat:ids.map(()=>0),n:+T.opts.len,ans:ids.map(()=>null)});tvSound('play');
-    if(T.opts.pack=='ours'&&!CLS)return phase('qs',ASK);const fill=nameDealer(G.names),P=CLS?'cls':T.opts.pack,used=T.usedQ=T.usedQ||new Set(),pick=p=>{let l=WS_Q[p].filter(q=>!used.has(q));if(!l.length){WS_Q[p].forEach(q=>used.delete(q));l=WS_Q[p]}const q=dtShuf(l.slice())[0];used.add(q);return q};
-    const order=P=='mix'?dtShuf(['mem','silly','phone']):[P];G.qs=[...Array(G.n)].map((_,k)=>fill(pick(order[k%order.length])));next()}
+    if(T.opts.pack=='ours'&&!CLS&&!T.got())return phase('qs',ASK);const fill=nameDealer(G.names),own=T.got(),P=own?'own':CLS?'cls':T.opts.pack,used=T.usedQ=T.usedQ||new Set(),pick=p=>{const all=own||WS_Q[p];let l=all.filter(q=>!used.has(q));if(!l.length){all.forEach(q=>used.delete(q));l=all}const q=dtShuf(l.slice())[0];used.add(q);return q};
+    const order=P=='mix'?dtShuf(['mem','silly','phone']):[P];G.qs=[...Array(own?Math.min(G.n,own.length):G.n)].map((_,k)=>fill(pick(order[k%order.length])));next()}
   function wrote(){const G=T.G,own=G.ans.map((q,j)=>q&&q.length>3?q:'').filter(Boolean);G.qs=dtShuf(own).slice(0,G.n);if(!G.qs.length)G.qs=dtShuf(WS_Q.silly.filter(q=>!q.includes('{'))).slice(0,G.n);next()}
   function next(){const G=T.G;if(G.more&&G.more.length)return match(G.more.shift());G.r++;if(G.r>=G.qs.length){T.phase='final';T.clockSet(0);tvSound('big');setTimeout(()=>tvConfetti(T.popL,200),250);return}
     G.ans=G.players.map(()=>null);G.gain=null;G.more=[];phase('ask',ASK);tvSound('play')}
@@ -55,7 +56,7 @@ function NetSaidTV(root,tr,carry){
     const last=!(G.more&&G.more.length)&&G.r>=G.qs.length-1,g=G.gain?G.gain[i]:0;
     return{ui:{key:'sh'+G.k,head:hd,blocks:[{t:'msg',h:G.few?'Not enough answers':`${g} of ${G.rows.length} right`,p:G.few?'On to the next one':'Watch the TV to see who said what'},{t:'btn',a:'next',label:last?'Final scores':G.more&&G.more.length?'More answers':'Next question',gold:1}]}}};
   T.draw=()=>{const G=T.G;let h=`<div class="ntitle"><b>Who Said It?</b><span>${G&&G.qs&&T.phase!='final'?`Question ${G.r+1} of ${G.qs.length} · `:''}Room ${T.room}</span></div>`+T.banner();
-    if(T.phase=='lobby')h+=T.lobbyHtml(`<p class="skm">Questions: <b>${CLS?'🏫 Classroom':PACKS.find(x=>x[0]==T.opts.pack)[1]}</b></p>`);
+    if(T.phase=='lobby')h+=T.lobbyHtml(T.imp.m.on?'':`<p class="skm">Questions: <b>${CLS?'🏫 Classroom':PACKS.find(x=>x[0]==T.opts.pack)[1]}</b></p>`);
     else if(T.phase=='final')h+=T.finalHtml(G.names,G.score);
     else if(T.phase=='qs')h+=`<div class="pq famq"><small>On your phone</small><h1>Write a question for everyone to answer</h1>${T.clockHtml()}</div>`+famChips(T,G,j=>G.ans[j]!=null);
     else if(T.phase=='ask')h+=`<div class="pq famq"><small>Answer on your phone</small><h1>${dtEsc(G.qs[G.r])}</h1>${T.clockHtml()}</div>`+famChips(T,G,j=>G.ans[j]!=null);

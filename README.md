@@ -36,6 +36,7 @@ Needs Node and [Playwright](https://playwright.dev).
 * **tables** plays every Game Night game with random people, watching for crashes, stuck games, lost pennies and cards shown to the wrong person.
 * **online** joins two phones by code over a stand-in for Firebase.
 * **family** plays Who Said It?, Two Truths and a Lie, and Who's in the Photo? with 16 people and two TVs, and checks that no photo is left anywhere.
+* **study** reads all kinds of spreadsheets, plays Class Quiz with a teacher and 24 students, and studies alone. **import** tries the Import switch in every game that has one, and checks that nothing imported stays in the online database.
 * **door** is the TV's welcome box, and **houses** plays every game on two TVs in two houses and compares the pictures.
 * **web** checks that the web copy works offline and that an update downloads only what changed.
 * `node tests/compare.js old.html new.html` compares two builds screen by screen. Use it after restructuring.
@@ -51,6 +52,10 @@ Needs Node and [Playwright](https://playwright.dev).
 `node tests/deep.js page.html 20` plays every single-player game for 20 seconds each at high speed, looking for lost cards, bad scores, freezes, and saves that come back different. When a game ends with an animation, use `celebrate(...)` or `endLater(...)` (in `src/core/flow.js`) for the result, never a bare `setTimeout`, or it can land on whatever game is opened next.
 
 **Get Off My Lawn** keeps its rules in `src/games/lawn/rules.js`: `LW_DEF` is what you can put out, `LW_FOE` is who comes, and `LW_LV` is the 20 levels. `art.js` has the drawings and `view.js` the screens and the jokes. After changing a number, `node tests/lawn.js x 40` shows how often a decent player wins each level.
+
+**Import** (`src/party/import.js`): the host can swap a game's questions, words or cards for their own, from Excel, CSV, pasted cells or a Google Sheets link. `IMP` has one entry for each kind of content: how to read it, how to check it, and its template. A game calls `netImport(T,'words')` after `netPartyKit` and reads `T.got()` when it starts. Sets are kept on the TV (or the Pi), never in the online database. The spreadsheet reader is `src/games/shows/sheet.js`; the Class Quiz template comes from `tests/template.py`.
+
+**Class Quiz** (`src/party/study.js`): Know It All's rules and stage, with teams for players. One phone from each team is up at a time, and the host's phone runs the show.
 
 **Games about the people in the room** (`src/party/family.js`): the questions and the cards with players' names on them are in `family-data.js`, where `{A}` and `{B}` turn into names. Classroom mode is at the end of that file: its questions and cards, the games it leaves out, and the word list. Photos stay on their owner's phone until their turn, and anything sent with `tmp:1` is taken out of the database after 25 seconds even if nobody picked it up.
 

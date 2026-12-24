@@ -44,7 +44,7 @@ async function netOpenTV(){ // this screen is the TV
   // a TV that reloads keeps its room (so phones stay joined), and within half an hour picks its game back up
   const sv=await netStore.get('tables/tv');
   if(sv&&sv.mirror&&netWeb()&&Date.now()-(sv.at||0)<12*3600e3){const x=sv.mirror;netTV=netMirrorTV(o,netFB({room:x.room,id:x.id,role:'phone'}),x);netDoor();return} // this TV was showing another house's table
-  if(sv&&sv.room&&Date.now()-(sv.at||0)<12*3600e3){carry.room=sv.room;if(sv.state&&sv.kind&&Date.now()-sv.at<30*60e3){k=sv.kind;carry.state=sv.state;carry.host=sv.host;carry.bots=sv.bots}}
+  if(sv&&sv.room&&Date.now()-(sv.at||0)<12*3600e3){carry.room=sv.room;if(sv.state&&sv.kind&&Date.now()-sv.at<30*60e3){k=sv.kind;carry.state=sv.state;carry.imp=sv.imp;carry.host=sv.host;carry.bots=sv.bots}}
   const tr=netTransport({room:carry.room,id:'tv',role:'tv'})||netMemHub().join();if(sv&&sv.mir&&carry.room==sv.room&&Date.now()-sv.at<30*60e3){tr.mir={};for(const i in sv.mir)tr.mir[i]=Object.assign({cs:{},im:{},n:0,last:Date.now()},sv.mir[i])}
   netTV=netMakeTV(k,o,tr,carry);netDoor();
 }

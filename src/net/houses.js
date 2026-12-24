@@ -40,7 +40,7 @@ function netSceneSend(T){const M=T.tr.mir;if(T.dead||!M)return;const now=Date.no
 function netForget(T){T.mim=null;for(const i in T.tr.mir||{})T.tr.mir[i].im={};T.mq.push(['forget'])}
 /* ---- the copy ---- */
 function netMirrorTV(root,tr,o){ // o: {room, id, name, first: the message that let us in}
-  const T=netBase(root,{send(){},close(){}},{room:o.room,cl:{}},'mirror','','pty');clearInterval(T.beat);clearInterval(T.clk);T.push=()=>{};T.autosave=()=>{};T.busy=()=>!!T.lead&&T.lead!='menu'&&!T.lob;
+  const T=netBase(root,{send(){},close(){}},{room:o.room,cl:{}},'mirror','','pty');T.stage.classList.add('copy');clearInterval(T.beat);clearInterval(T.clk);T.push=()=>{};T.autosave=()=>{};T.busy=()=>!!T.lead&&T.lead!='menu'&&!T.lob;
   let P={},off=0,n=0,house=o.h||2,seen=Date.now(),im={},bd=null;const now=()=>Date.now()+off,say=m=>tr.send(Object.assign({from:o.id,room:o.room,name:D.set.netHouse||'',h:house},m));
   const save_=()=>{try{save(false)}catch(e){}};T.house=()=>house;T.where=()=>o.room;const pic=s=>s.replace(/~img:([a-z0-9]+)~/g,(x,h)=>im[h]||'');
   const reset=()=>{for(const k in T.lays)T.lays[k].remove();T.lays={};if(T.bgl){T.bgl.remove();T.bgl=null}if(bd){bd.box.remove();bd=null}T.inn.innerHTML='';T.last='';T.popL.innerHTML='';T.lead=P.k;delete T.inn.dataset.gsroot};
@@ -48,9 +48,9 @@ function netMirrorTV(root,tr,o){ // o: {room, id, name, first: the message that 
   T.qrCode=()=>o.room+house;
   T.draw=()=>{if(T.dead||P.k==null)return;if(T.lead!=P.k)reset();if(T.box.className!=P.c)T.box.className=P.c;T.morph=!!P.o;T.lob=!P.g&&/class="nlob/.test(P.h||'');
     for(const k in P)if(k[0]=='L')T.layer(k.slice(1),pic(P[k]||''));for(const k in T.lays)if(k!='_flash'&&P['L'+k]==null)T.layer(k,'');
-    if(GS[P.k]&&!T.bgl)gsLights(T,P.k);
+    const gk=P.k=='study'?'quiz':P.k;if(GS[gk]&&!T.bgl)gsLights(T,gk);
     if(P.g){const v=JSON.parse(P.g);T.inn.dataset.gsroot='1';T.inn._now=now;T.paint(`<div class="gsroom">Room ${o.room}${house}</div>`+T.banner()+gsHtml(v,'tv'));gsAfter(T.inn);gsShow(v,'tv',T.inn,'tv',{bed:.75,lights:T.bgl,chk:()=>!T.dead&&!document.hidden&&!!P.g})}
-    else{if(T.bgl)T.bgl.className='gsbg '+GS_LOOK[P.k]+' open';T.paint(local(P.h||'')+T.banner())}
+    else{if(T.bgl)T.bgl.className='gsbg '+GS_LOOK[gk]+' open';T.paint(local(P.h||'')+T.banner())}
     if(P.sk&&(!bd||!bd.sk)){bd=skCopy(T)}if(P.pk&&(!bd||!bd.pk)){bd=pkCopy(T)}if(bd)bd.draw(JSON.parse(P.sk||P.pk||'null'))};
   const once=([k,a,b])=>{if(k=='forget'){const all=Object.values(P).join(' ');for(const h in im)if(!all.includes(`~img:${h}~`))delete im[h];return}if(k=='snd')tvSound(a,b);else if(k=='conf')tvConfetti(T.popL,a);else if(k=='flash')T.flash(a);
     else if(k=='pop'){const w=document.createElement('div');w.innerHTML=a;const e=w.firstChild;if(e){T.popL.appendChild(e);setTimeout(()=>e.remove(),b||2300)}}

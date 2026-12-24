@@ -28,7 +28,7 @@ function cardSeats(T){
    T.snap() for saving the table, T.hostPick(), T.onLeft(id). */
 const netKicked={}; // phones the host took off the table (they can come back by joining again)
 function netBase(root,tr,carry,kind,title,cls){
-  const T={root,tr,kind,title,room:carry&&carry.room||netRoom(),cl:carry&&carry.cl||{},host:carry&&carry.host||null,phase:'lobby',tok:0,n:0,sent:{},wrap:f=>f()};
+  const T={root,tr,kind,title,impWas:carry&&carry.imp,room:carry&&carry.room||netRoom(),cl:carry&&carry.cl||{},host:carry&&carry.host||null,phase:'lobby',tok:0,n:0,sent:{},wrap:f=>f()};
   // the host keeps their place for a few seconds after the TV reloads, and in class for five minutes, so the teacher's screen never lands on a student's phone because the teacher's went to sleep
   T.born=Date.now();T.holdHost=()=>{const h=T.cl[T.host],q=Date.now();return !!h&&netClass()&&q-h.last<300000};
   // after a reload nobody is host until the one we had checks in, or doesn't for a while
@@ -55,6 +55,7 @@ function netBase(root,tr,carry,kind,title,cls){
       if(m.type=='rmbot'&&bs.length)delete T.cl[bs[bs.length-1]];
       if(m.type=='addbot'&&T.players().length<(T.maxP||8)){const used=bs.map(b=>T.cl[b].name),nm=NET_BOTS.find(n=>!used.includes(n))||'🤖 Bot';let k=1;while(T.cl['bot'+k])k++;T.cl['bot'+k]={name:nm,bot:1,last:0}}
       return T.push()}
+    if(T.imp&&T.imp.msg(m))return T.push();
     const quiet=T.handle&&T.handle(m)=='quiet'; // live drawing strokes don't need every phone's screen rechecked
     if(m.type=='leave'){delete T.cl[m.from];if(T.host==m.from)T.host=null}
     if(!quiet)T.push()});
@@ -62,7 +63,7 @@ function netBase(root,tr,carry,kind,title,cls){
     if(T.kind!='menu'&&T.phase!=T.lastPh){if(T.lastPh=='lobby'&&T.phase!='lobby'&&T.tr.stat){const hu=Object.keys(T.cl).filter(x=>T.alive(x)&&!T.cl[x].bot);
       T.tr.stat({g:T.kind,n:hu.length,k:hu.filter(x=>T.cl[x].kid).length,b:(T.G&&T.G.ids?T.G.ids.filter(x=>!x).length:0)+Object.keys(T.cl).filter(x=>T.alive(x)&&T.cl[x].bot).length,m:netPocketOn?'phones':'tv'})}T.lastPh=T.phase}
     const tbl={pl:Object.keys(T.cl).filter(T.alive).map(x=>[x,T.cl[x].name,T.cl[x].bot?1:0,T.cl[x].kid?1:0,T.cl[x].via?1:0]),game:T.kind=='menu'?'':T.title};
-    for(const id in T.cl)if(T.alive(id)&&!T.cl[id].bot){const v=Object.assign(T.view(id),{type:'view',to:id,kind:T.kind,room:T.room},id==T.host?{tbl}:{});
+    for(const id in T.cl)if(T.alive(id)&&!T.cl[id].bot){const v=Object.assign(T.imp?T.imp.view(id,T.view(id)):T.view(id),{type:'view',to:id,kind:T.kind,room:T.room},id==T.host?{tbl}:{});
       if(v.ui&&id==T.host&&T.kind!='menu'&&T.phase!='lobby'&&(T.isBreak?T.isBreak():/^(show|reveal|final)$/.test(T.phase)))v.ui=Object.assign({},v.ui,{blocks:[...v.ui.blocks,{t:'btn',a:'endgame',label:'End game · back to the game list',end:1}]});
       const k=JSON.stringify(v);if(force||T.sent[id]!=k){T.sent[id]=k;T.send(v)}}
     if(T.bot)for(const id in T.cl)if(T.cl[id].bot&&!T.botT[id]){const r=T.bot(id);if(r)T.botT[id]=setTimeout(()=>{T.botT[id]=0;if(T.dead||!T.cl[id])return; // a computer player "thinks" a moment, then looks again before it acts
@@ -100,9 +101,9 @@ function netBase(root,tr,carry,kind,title,cls){
   root.addEventListener('pointerdown',unlock);addEventListener('keydown',unlock);
   T.redraw=()=>{T.last='';T.wrap(()=>T.draw&&T.draw())};T.busy=()=>T.kind!='menu'&&T.phase!='lobby';
   // the table is saved on the Pi as it goes, so a TV that reloads (or a Fire Stick that naps) picks up where it left off
-  T.autosave=()=>{if((netSrv.v<2&&!netWeb())||T.dead)return;const s=JSON.stringify({kind:T.kind,room:T.room,host:T.host||T.hostWas,bots:Object.keys(T.cl).filter(T.isBot).map(id=>[id,T.cl[id].name]),mir:Object.fromEntries(Object.entries(T.tr.mir||{}).map(([i,m])=>[i,{h:m.h,name:m.name}])),state:T.phase!='lobby'&&T.snap?T.snap():null});
+  T.autosave=()=>{if((netSrv.v<2&&!netWeb())||T.dead)return;const s=JSON.stringify({kind:T.kind,room:T.room,host:T.host||T.hostWas,bots:Object.keys(T.cl).filter(T.isBot).map(id=>[id,T.cl[id].name]),mir:Object.fromEntries(Object.entries(T.tr.mir||{}).map(([i,m])=>[i,{h:m.h,name:m.name}])),imp:T.imp?{ty:T.imp.ty,on:T.imp.m.on,set:T.imp.m.set}:undefined,state:T.phase!='lobby'&&T.snap?T.snap():null});
     if(s==T.saved)return;T.saved=s;if(!T.svT)T.svT=setTimeout(()=>{T.svT=0;netStore.put('tables/tv',Object.assign(JSON.parse(T.saved),{at:Date.now()}))},800)}; // at most every 0.8 seconds, however busy it gets
-  T.pause=()=>{T.dead=true;T.tok++;clearInterval(T.beat);clearInterval(T.mirT);clearInterval(T.scrT);clearInterval(T.clk);clearTimeout(T.svT);T.ro.disconnect();T.onPause&&T.onPause();root.removeEventListener('pointerdown',unlock);removeEventListener('keydown',unlock)};
+  T.pause=()=>{T.dead=true;T.tok++;clearInterval(T.beat);clearInterval(T.mirT);clearInterval(T.scrT);clearInterval(T.clk);clearTimeout(T.svT);T.ro.disconnect();T.imp&&T.imp.off();T.onPause&&T.onPause();root.removeEventListener('pointerdown',unlock);removeEventListener('keydown',unlock)};
   T.stop=()=>{T.pause();T.tr.close&&T.tr.close()};
   netInfo().then(()=>{if(netSrv.ip)T.url=`http://${netSrv.ip}:${netSrv.port}/`;T.last='';T.wrap(()=>T.draw&&T.draw())});
   return T;
@@ -179,6 +180,7 @@ function netPhoneBase(P,kind,onView){ // what every phone shares: talking to the
   P.seats=()=>[{id:P.id,name:P.getName(),kid:!!D.set.netKid},...(P.seatsOK?netSeats().map((n,k)=>({id:P.id+'~'+(k+1),name:n,kid:!!(D.set.netKids||{})[n]})):[])];
   P.tr.on=m=>{if(P.dead||m._server)return;if(m.type=='tv'){if(m.now&&(!P.room||m.room==P.room)){P.off=m.now-Date.now();{const pk=!!m.pocket&&!(netGame(m.game)||{}).ownTable;P.pocket=pk;if(pk!==netTbl.shown||netTbl.P!==P){netTbl.shown=pk;netTblBtn(P)}}}return}
     if(m.to!=P.id||P.room&&m.room&&m.room!=P.room)return;if(m.for&&m.for!=P.id&&!P.multi)return; // only game screens that can switch between people take the others' screens
+    if(m.type=='setdata'){if(Array.isArray(m.rows)&&m.rows.length){kaKeep({n:String(m.n||'Class questions').slice(0,40),rows:m.rows});gsOpt().set=String(m.n||'Class questions').slice(0,40);save(false);toast('Saved. To study, open Games → Know It All')}return}
     if(m.type=='moved')return netMoved(P,m);
     if(m.type=='scr'){netTbl.h=m.h;netTbl.cls=m.cls;netTblPaint();return}
     if(m.type=='view'&&(!m.for||m.for==P.id))netGearSet(P,m.tbl||null);

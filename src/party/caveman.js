@@ -5,9 +5,12 @@ const CV_T={turn:60,ready:20};
 const CV_MAN='<svg viewBox="0 0 120 140"><g stroke="#2b1a0e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><circle cx="32" cy="56" r="7" fill="#f2c08f"/><circle cx="90" cy="56" r="7" fill="#f2c08f"/><path d="M28 52Q20 14 61 12Q102 14 94 52Q90 34 78 30Q70 22 61 24Q50 22 42 30Q30 34 28 52z" fill="#5a3a1e"/><circle cx="61" cy="54" r="29" fill="#f2c08f"/><path d="M34 42Q34 20 52 24Q56 12 70 20Q86 16 88 38Q80 32 72 36Q66 26 58 34Q48 28 42 40z" fill="#6b4423"/><path d="M42 46Q61 36 80 46" fill="none" stroke="#3b2414" stroke-width="7"/><circle cx="52" cy="54" r="4.5" fill="#2b1a0e"/><circle cx="70" cy="54" r="4.5" fill="#2b1a0e"/><circle cx="53.5" cy="52.5" r="1.5" fill="#fff" stroke="none"/><circle cx="71.5" cy="52.5" r="1.5" fill="#fff" stroke="none"/><path d="M34 62Q36 96 61 98Q86 96 88 62Q82 76 73 74Q67 81 61 77Q55 81 49 74Q40 76 34 62z" fill="#6b4423"/><ellipse cx="61" cy="63" rx="8" ry="6" fill="#e3a676"/><path d="M52 77Q61 87 70 77z" fill="#8a2e1e"/><path d="M28 140L33 108Q61 94 89 108L94 140z" fill="#f0a030"/><path d="M42 106L76 98" fill="none" stroke-width="6"/><g fill="#7a4a1a" stroke="none"><ellipse cx="45" cy="122" rx="5" ry="4"/><ellipse cx="66" cy="114" rx="5" ry="3.5"/><ellipse cx="78" cy="128" rx="4.5" ry="4"/><ellipse cx="57" cy="134" rx="4" ry="3"/></g><path d="M89 112Q106 104 106 86" fill="none" stroke-width="14"/><path d="M89 112Q106 104 106 86" fill="none" stroke="#f2c08f" stroke-width="7"/><g transform="rotate(-20 106 74)"><rect x="101" y="58" width="10" height="28" rx="4" fill="#fffaf0"/><circle cx="101" cy="58" r="6" fill="#fffaf0"/><circle cx="111" cy="58" r="6" fill="#fffaf0"/><circle cx="101" cy="86" r="6" fill="#fffaf0"/><circle cx="111" cy="86" r="6" fill="#fffaf0"/></g></g></svg>';
 const CV_CLUB='<svg viewBox="0 0 100 170"><g stroke="#2b1a0e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M42 160Q38 110 35 76Q20 56 26 30Q38 4 62 8Q86 16 80 46Q74 70 60 76Q58 116 58 160Q50 168 42 160z" fill="#b5803f"/><path d="M40 30Q50 22 64 26M36 50Q44 44 52 48M60 54Q68 52 72 44M46 100Q48 120 47 150" fill="none" stroke="#7a4a1a" stroke-width="3"/><circle cx="48" cy="40" r="4" fill="#7a4a1a" stroke="none"/><circle cx="66" cy="38" r="3" fill="#7a4a1a" stroke="none"/><path d="M28 34Q30 18 42 12" fill="none" stroke="#e2b47a" stroke-width="5"/></g></svg>';
 const CV_ART='<svg viewBox="0 0 1280 720" preserveAspectRatio="none"><g fill="none" stroke="#c9692b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".28"><path d="M930 600Q930 548 990 545Q1060 542 1072 590Q1080 615 1072 640M955 645V612M980 645V614M1032 645V614M1055 645V614M1072 590Q1100 600 1094 640Q1090 650 1083 640M1072 606Q1094 622 1110 612M960 560Q975 548 990 556"/><path d="M1150 650L1180 600L1210 650M1180 600V560M1180 572L1160 590M1180 572L1210 560M1235 545L1150 650"/><path d="M120 610Q140 580 170 595Q200 585 210 610Q190 640 160 630Q130 640 120 610zM205 605L225 580"/></g><g fill="#c9692b" opacity=".2"><path d="M70 520c-6-30 2-60 10-60s8 30 8 30l4-46c2-10 14-10 14 0l-2 46 8-52c2-10 14-8 13 2l-6 54 10-40c3-10 14-6 12 4l-8 50c10-18 24-14 20-4-8 24-26 46-44 52-20 4-36-14-39-36z"/><path d="M1180 140c-5-24 2-48 8-48s7 24 7 24l3-37c2-8 11-8 11 0l-2 37 6-42c2-8 11-6 10 2l-5 43 8-32c2-8 11-5 10 3l-6 40c8-14 19-11 16-3-6 19-21 37-35 42-16 3-29-11-31-29z"/></g></svg>';
+// imported words: a word and its harder phrase, or, with one column, a short word paired with a long one
+const impPairs=l=>{const p=l.filter(x=>x.h).map(x=>[x.w,x.h]),r=dtShuf(l.filter(x=>!x.h).map(x=>x.w)).sort((a,b)=>a.length-b.length),h=r.length>>1;for(let i=0;i<h;i++)p.push([r[i],r[r.length-1-i]]);return p.length?p:CV_W};
 function NetCaveTV(root,tr,carry){
   const T=netBase(root,tr,carry,'cave','Caveman Clues','pty cv cvz');Object.assign(T,{G:null});T.opts={mode:'teams'};
   netPartyKit(T,3,'Get your side to say the word using only words of ONE syllable. No acting it out! Say a longer word and anyone else can BONK you.');
+  netImport(T,'words');
   const alive=T.alive,MODES=[['teams','Two teams'],['all','Everyone']],TN=['Blue team','Orange team'],TC=['#5aa9ff','#ff9f43'];
   const minFor=()=>T.opts.mode=='teams'?4:3;
   T.isBreak=()=>['ready','end','final'].includes(T.phase);
@@ -31,7 +34,7 @@ function NetCaveTV(root,tr,carry){
       const lost=G.cs.got1;if(G.cs.li!=null)G.log.splice(G.cs.li,1);mark('bonk',-1,`BONK! by ${G.names[i]}${lost?' (point lost)':''}`);return nextCard()}
     if(m.type=='next'&&T.phase=='end')nextTurn()};
   function start(){const ids=T.players();if(ids.length<minFor())return;const mode=T.opts.mode,o=dtShuf(ids.map((x,j)=>j));
-    const G=T.G={mode,players:ids,names:ids.map(x=>T.cl[x].name),score:ids.map(()=>0),deck:dtShuf(CV_W.map((w,k)=>k)),t:-1};
+    const own=T.got(),G=T.G={mode,W:own&&impPairs(own),players:ids,names:ids.map(x=>T.cl[x].name),score:ids.map(()=>0),t:-1};G.deck=dtShuf((G.W||CV_W).map((w,k)=>k));
     if(mode=='teams'){G.teams=netTeams(T,ids);G.tscore=[0,0];const n=Math.max(G.teams[0].length,G.teams[1].length);G.order=[];for(let k=0;k<n;k++)for(const t of [0,1])G.order.push(G.teams[t][k%G.teams[t].length])}
     else G.order=o;
     tvSound('play');nextTurn()}
@@ -40,11 +43,11 @@ function NetCaveTV(root,tr,carry){
     T.later(()=>{if(T.G&&T.G.t==t&&T.phase=='ready')play()},CV_T.ready*1000+800)}
   function play(){const G=T.G;T.phase='play';G.end=Date.now()+CV_T.turn*1000;T.clockSet(CV_T.turn);tvSound('play');G.ci=-1;nextCard();const t=G.t;
     T.later(()=>{if(T.G&&T.G.t==t&&T.phase=='play')endTurn()},CV_T.turn*1000+300)}
-  function nextCard(){const G=T.G;if(!G.deck.length)G.deck=dtShuf(CV_W.map((w,k)=>k));G.card=G.deck.pop();G.ci++;G.cs={got1:false,go3:false,led:[],li:null}}
+  function nextCard(){const G=T.G;if(!G.deck.length)G.deck=dtShuf((G.W||CV_W).map((w,k)=>k));G.card=G.deck.pop();G.ci++;G.cs={got1:false,go3:false,led:[],li:null}}
   function pts(p){const G=T.G;if(G.mode=='teams')G.tscore[team(G,G.giver)]+=p;else if(p<0)G.score[G.giver]+=p}
-  function mark(k,p,txt){const G=T.G,w=CV_W[G.card];G.log.push({k,p,w:w[0],txt});pts(p);if(k=='skip')tvSound('pass')}
+  function mark(k,p,txt){const G=T.G,w=(G.W||CV_W)[G.card];G.log.push({k,p,w:w[0],txt});pts(p);if(k=='skip')tvSound('pass')}
   // points for this card, remembered so a bonk can take them back. Teams: k is -(team+1); everyone mode: the giver and the guesser
-  function award(p,by){const G=T.G,cs=G.cs,w=CV_W[G.card];
+  function award(p,by){const G=T.G,cs=G.cs,w=(G.W||CV_W)[G.card];
     if(G.mode=='teams'){const t=team(G,G.giver);G.tscore[t]+=p;cs.led.push([-t-1,p])}else{G.score[G.giver]+=p;G.score[by]+=p;cs.led.push([G.giver,p],[by,p])}
     if(cs.li==null){cs.li=G.log.length;G.log.push({k:'got',p,w:p>1?w[1]:w[0],by})}else{const e=G.log[cs.li];e.p+=p;e.w=w[1];e.by=by}}
   function got(p){const G=T.G;tvSound('score',p*5);
@@ -62,7 +65,7 @@ function NetCaveTV(root,tr,carry){
     const hd=`Turn ${G.t+1} of ${G.order.length}`,gn=G.names[G.giver],me=i==G.giver,my=team(G,i),gt=team(G,G.giver);
     if(T.phase=='ready')return{ui:me?{key:'rd'+G.t,buzz:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:G.mode=='teams'?`Clues for the ${TN[gt]}`:'Your turn to give clues',h:'Ready?',p:'Only words of ONE syllable. No acting it out!'},{t:'btn',a:'go',label:'Start my turn',gold:1}]}
       :{key:'rdw'+G.t,head:hd,blocks:[{t:'msg',h:`${gn} gives the clues`,p:G.mode=='teams'?(my==gt?'Your team guesses. Shout it out!':'Listen close. Bonk them if they slip!'):'Guess out loud, and bonk any long words!'}]}};
-    if(T.phase=='play'){const w=CV_W[G.card];
+    if(T.phase=='play'){const w=(G.W||CV_W)[G.card];
       if(me&&G.who)return{ui:{key:'who'+G.t+'-'+G.ci,head:hd,timer:T.ck,blocks:[{t:'prompt',small:`+${G.who.p} for you and…`,h:'Who got it?'},{t:'pick',id:'who',go:1,opts:G.players.map((p,j)=>[j,G.names[j]]).filter(([j])=>j!=G.giver)}]}};
       const cs=G.cs,ck=`${G.t}-${G.ci}-${+cs.got1}${+cs.go3}`;
       if(me&&cs.go3)return{ui:{key:'cv'+ck,head:hd,timer:T.ck,blocks:[{t:'prompt',small:'Going for 3! A bonk now loses your point',h:w[1]},{t:'btn',a:'got3',val:G.ci,label:`✓✓ Got “${w[1]}” (+2 more)`,gold:1},{t:'btn',a:'bank',val:G.ci,label:'Stop here · keep 1 point'}]}};

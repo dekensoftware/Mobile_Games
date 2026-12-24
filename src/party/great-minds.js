@@ -4,11 +4,12 @@ const GM_SEED=['banana|lemon|pineapple|mango|pear','cow|pig|chicken|horse|sheep'
 function NetMindTV(root,tr,carry){
   const T=netBase(root,tr,carry,'mind','Great Minds','pty gm');Object.assign(T,{G:null,syn:dtSynLoad()});
   netPartyKit(T,2,'Everyone answers the same question at once. You score a point for every other person who wrote the same thing, so think like the room!');
+  netImport(T,'mind');
   netStore.get('draw/synonyms').then(j=>{if(j&&typeof j=='object')for(const a in j){const l=T.syn[a]=T.syn[a]||[];if(Array.isArray(j[a]))for(const x of j[a])if(!l.includes(x))l.push(x)}});
   const ROUNDS=8,ANS=30,alive=T.alive,same=(a,b)=>!!a&&!!b&&(dtMatch(a,b,T.syn)||dtMatch(b,a,T.syn));
   T.handle=m=>{const host=m.from==T.host,G=T.G;
     if(m.type=='start'&&host&&T.phase=='lobby'){const ids=T.players();if(ids.length<2)return;
-      T.G={players:ids,names:ids.map(x=>T.cl[x].name),score:ids.map(()=>0),qs:dtShuf(GM_Q.slice()).slice(0,ROUNDS),r:-1};tvSound('play');next();return}
+      T.G={players:ids,names:ids.map(x=>T.cl[x].name),score:ids.map(()=>0),qs:dtShuf((T.got()||GM_Q).slice()).slice(0,ROUNDS),r:-1};tvSound('play');next();return}
     if(!G)return;const i=G.players.indexOf(m.from);
     if(m.type=='answer'&&T.phase=='ask'&&i>=0&&m.k==G.r&&G.ans[i]==null){G.ans[i]=String(m.vals&&m.vals.a||'').trim().slice(0,24);if(!T.isBot(m.from)&&T.learn)T.learn(G.qs[G.r],G.ans[i]);tvSound('ding');if(G.players.every((p,j)=>G.ans[j]!=null||!alive(p)))T.later(show,600)}
     if(m.type=='next'&&T.phase=='show')next();

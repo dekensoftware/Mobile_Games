@@ -24,10 +24,10 @@ ORDER = {
              games/farm/rules games/farm/families games/farm/art games/farm/view games/farm/lab
              games/lawn/rules games/lawn/art games/lawn/view
              games/arcade/kit games/arcade/hamster-rules games/arcade/hamster games/arcade/pipe-rules games/arcade/pipe
-             games/shows/quiz-data games/shows/quiz-wrong games/shows/wheel-data games/shows/survey-data games/shows/charts-data games/shows/rules games/shows/screens games/shows/sound games/shows/fx games/shows/solo
+             games/shows/quiz-data games/shows/quiz-wrong games/shows/wheel-data games/shows/survey-data games/shows/charts-data games/shows/template-data games/shows/rules games/shows/sheet games/shows/screens games/shows/sound games/shows/fx games/shows/solo
              core/celebrate core/dailies core/daily-share core/app core/picker core/install core/help core/welcome core/boot
              net/qr net/transport net/kit net/houses net/phone
-             party/dominoes party/doodle-telephone party/great-minds party/shows party/most-likely party/live-sketch party/picture-reveal party/kaboom
+             party/dominoes party/doodle-telephone party/great-minds party/import party/shows party/study party/most-likely party/live-sketch party/picture-reveal party/kaboom
              party/caveman party/fill-the-blank party/family-data party/family party/critter-pass party/tripoli party/flush-rush
              party/trick-games party/bullshit party/card-table party/rummy party/canasta party/sergeant-major party/euchre party/pitch party/gin party/tripoli-phones party/poker party/pictures
              net/menu net/page'''.split(),

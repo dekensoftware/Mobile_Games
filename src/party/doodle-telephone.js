@@ -44,7 +44,7 @@ function dtZoom(T,n){const card=T.inn.querySelectorAll('.dtc')[n],im=card&&card.
     try{im.animate([{transform:big,boxShadow:'0 0 0 2000px rgba(20,10,40,.75)'},{transform:big,boxShadow:'0 0 0 2000px rgba(20,10,40,.75)',offset:.55},{transform:'none',boxShadow:'0 0 0 2000px rgba(20,10,40,0)'}],{duration:3300,easing:'cubic-bezier(.6,0,.3,1)'})}catch(e){}},
     go=()=>requestAnimationFrame(zoom);if(im.tagName=='IMG'&&!(im.complete&&im.naturalWidth))im.addEventListener('load',go,{once:true});else go()}
 function NetDrawTV(root,tr,carry){
-  const T=netBase(root,tr,carry,'draw','Doodle Telephone','dtv');T.morph=1;Object.assign(T,{G:null,rtok:0,syn:dtSynLoad()});
+  const T=netBase(root,tr,carry,'draw','Doodle Telephone','dtv');T.morph=1;Object.assign(T,{G:null,rtok:0,syn:dtSynLoad()});netImport(T,'words');
   const now=T.now,alive=T.alive,stage=T.stage,inn=T.inn,popL=T.popL;
   const nm=j=>{const G=T.G,id=G.players[j];return T.cl[id]&&T.cl[id].name||G.names[j]};
   const chainOf=(i,k)=>((i-T.G.sh[k])%T.G.n+T.G.n)%T.G.n;
@@ -69,15 +69,15 @@ function NetDrawTV(root,tr,carry){
     if(T.phase=='vote'&&voters().every(id=>G.vsub[id]))later(finishVote,700)};
   function start(){
     const ids=dtShuf(Object.keys(T.cl).filter(alive));if(ids.length<3)return push();
-    const n=ids.length,words=dtShuf(DTW.slice()).slice(0,n),sh=dtShifts(n);
-    T.G={players:ids,names:ids.map(id=>T.cl[id].name),n,sh,k:-1,sub:{},
+    const n=ids.length,own=T.got()&&T.got().map(x=>x.w).filter(w=>w.length<=24),words=dtShuf(own&&own.length<n?impShort(own,n,DTW):(own||DTW).slice()).slice(0,n),sh=dtShifts(n);
+    T.G={W:own,players:ids,names:ids.map(id=>T.cl[id].name),n,sh,k:-1,sub:{},
       chains:words.map((w,c)=>({prompt:w,s:[0,1,2,3,4,5].map(k=>({by:(c+sh[k])%n})),wall:{by:(c+sh[6])%n}}))};
     T.phase='play';tvSound('play');begin(0)}
   function begin(k){const G=T.G;G.k=k;G.sub={};G.start=now();G.dur=1000*(k==6?DTS.wall:k%2?DTS.guess:DTS.draw);G.end=now()+G.dur;T.tok++;
     for(const ch of G.chains){
       if(k%2==0&&k<6)ch.s[k].target=k==0?ch.prompt:(ch.s[k-1].text||ch.s[k-2].target); // a blank guess passes the last word on
       if(k==6){const seen=new Set(),words=[];const add=w=>{w=String(w||'').trim().slice(0,24);const n_=dtNorm(w);if(w&&n_&&!seen.has(n_)){seen.add(n_);words.push(w)}};
-        add(ch.prompt);dtShuf(G.chains.map(x=>x.prompt)).forEach(add);dtShuf(DTW.slice()).forEach(w=>{if(words.length<36)add(w)});ch.wall.words=dtShuf(words)}}
+        add(ch.prompt);dtShuf(G.chains.map(x=>x.prompt)).forEach(add);dtShuf((G.W||DTW).slice()).forEach(w=>{if(words.length<36)add(w)});ch.wall.words=dtShuf(words)}}
     later(()=>finish(k),G.end-now()+2500);push()}
   function done(id){const G=T.G;G.sub[id]=1;tvSound('ding');if(G.players.every(p=>G.sub[p]||!alive(p))){const k=G.k;later(()=>finish(k),700)}}
   function finish(k){const G=T.G;if(!G||T.phase!='play'||G.k!=k)return;
@@ -138,7 +138,7 @@ function NetDrawTV(root,tr,carry){
       const pl=Object.keys(T.cl).filter(alive);
       h+=`<div class="nlob"><div class="nlobL"><h1>Doodle Telephone</h1>${T.qrBlock()}</div>
         <div class="dtlobR"><h2>Players · ${pl.length}</h2><div class="dtpl">${pl.map(id=>`<span>${dtEsc(T.cl[id].name)}${id==T.host?' <em>host</em>':''}</span>`).join('')||'<i>Nobody yet</i>'}</div>
-        <p>Draw your secret word, pass it on, guess what the others drew. Three rounds, then hunt for the first word on the word wall.</p><p class="nsmall">${pl.length<3?'You need at least 3 players.':'Any number can play. Scores stay secret until the end.'}</p></div></div>
+        <p>Draw your secret word, pass it on, guess what the others drew. Three rounds, then hunt for the first word on the word wall.</p><p class="nsmall">${pl.length<3?'You need at least 3 players.':'Any number can play. Scores stay secret until the end.'}</p>${T.imp.html()}</div></div>
         <p class="nlobF">The host presses <b>Start</b> on their phone.</p>`}
     else if(T.phase=='play'){
       h+=`<div class="dtbig"><h1>${STEP[G.k]}</h1><p>${HOW[G.k]}</p><div class="dtclk">${Math.max(0,Math.ceil((G.end-now())/1000))}</div></div><div class="dttv"><i class="dttvf" style="width:${Math.max(0,100*(G.end-now())/G.dur)}%"></i></div>
@@ -181,7 +181,7 @@ function NetDrawPhone(root,tr,id,getName,room){
   const send=m=>P.send(m);
   netPhoneBase(P,'draw',m=>{const s=JSON.stringify(m);if(s==P.vk)return;P.vk=s;P.v=m;update()});
   const tvNow=()=>Date.now()+P.off,busy=()=>{const v=P.v;return v&&(v.phase=='play'||v.phase=='vote')&&!v.done};
-  const keyOf=v=>[v.phase,v.k,v.done,v.host,v.watch,v.phase=='reveal'?v.c+'/'+v.all:'',v.phase=='lobby'||v.phase=='final'?JSON.stringify([v.lobby,v.score,v.place]):''].join('|');
+  const keyOf=v=>[v.phase,v.k,v.done,v.host,v.watch,v.phase=='reveal'?v.c+'/'+v.all:'',v.phase=='lobby'||v.phase=='final'?JSON.stringify([v.lobby,v.score,v.place,v.imp]):''].join('|');
   function update(){const v=P.v,k=keyOf(v);
     if(k!=P.key){const fresh=busy()&&(P.key.split('|')[0]!=v.phase||P.key.split('|')[1]!=String(v.k)||P.key.split('|')[2]=='true');
       if(fresh){try{navigator.vibrate&&navigator.vibrate(150)}catch(e){}P.cv=null;P.undo=[];P.fill=false;P.pick=null;P.who=null;P.text='';P.votes=new Set();P.sent=null}
@@ -219,7 +219,7 @@ function NetDrawPhone(root,tr,id,getName,room){
       netUpload(c).then(url=>{let img=url;if(!img){img=c.toDataURL('image/png');if(img.length>350000)img=c.toDataURL('image/jpeg',.8)}if(P.v&&P.v.k==k)submit({type:'dsub',k,img})});return}
     if(t.kind=='guess'){const i=root.querySelector('#dtG');if(i)P.text=i.value;if(!auto&&!P.text.trim())return toast('Type a guess first');if(!auto&&P.who==null)return toast('Pick who you think drew it');return submit({type:'gsub',k:v.k,text:P.text,who:P.who})}
     if(t.kind=='wall'){if(!auto&&P.pick==null)return toast('Tap a word on the wall first');return submit({type:'wsub',k:v.k,pick:P.pick})}}
-  const chooser=v=>v.host&&v.phase=='lobby'?netChooser('draw'):'';
+  const chooser=v=>v.host&&v.phase=='lobby'?netChooser('draw')+(v.imp?`<div class="ngame"><span>${v.imp.label}</span><button data-a="src" data-val="" class="${v.imp.on?'':'on'}">Built in</button><button data-a="src" data-val="imp" class="${v.imp.on?'on':''}">Import</button></div>${v.imp.on?impCard(v.imp.b):''}`:''):'';
   function render(){const inp=root.querySelector('#nmIn'),typing=inp&&document.activeElement===inp?{v:inp.value,s:inp.selectionStart}:null;draw();
     if(typing){const n=root.querySelector('#nmIn');if(n){n.value=typing.v;n.focus();try{n.setSelectionRange(typing.s,typing.s)}catch(e){}}}}
   function draw(){const v=P.v,W=(root.clientWidth||390)/netZ(),H=(root.clientHeight||844)/netZ();
@@ -229,7 +229,7 @@ function NetDrawPhone(root,tr,id,getName,room){
     if(v.phase=='lobby'){
       h+=`<div class="ncard"><label for="nmIn"><b>Your name${v.host?' · you’re the host':''}</b></label><div class="nname"><input id="nmIn" maxlength="16" value="${dtEsc(getName())}" autocomplete="off"><button data-a="rename">Save</button></div><button class="nkid${D.set.netKid?' on':''}" data-a="kid">${D.set.netKid?'🧒 Kid mode is on: more time, easier spelling':'🧒 I’m a kid'}</button>
         <small>Playing Doodle Telephone (${v.lobby.length})</small><div class="dtlist">${v.lobby.map(n=>`<span>${dtEsc(n)}</span>`).join('')}</div></div>${chooser(v)}`;
-      h+=v.host?`<button class="gold" data-a="start"${v.lobby.length<3?' disabled':''}>${v.lobby.length<3?'Need 3 players to start':'Start the game'}</button>`:`<p class="nnote">The host starts the game.</p>`;
+      h+=v.host?`<button class="gold" data-a="start"${v.lobby.length<3||v.imp&&v.imp.miss?' disabled':''}>${v.imp&&v.imp.miss?'Import some words first':v.lobby.length<3?'Need 3 players to start':'Start the game'}</button>`:`<p class="nnote">The host starts the game.</p>`;
       h+=`<button class="nleave" data-a="leave">Leave the TV table</button>`}
     else if(v.watch)h+=`<div class="dtmsg"><h2>A game is going</h2><p>You’ll play in the next one. Watch the TV!</p></div><button class="nleave" data-a="leave">Leave the TV table</button>`;
     else if(v.phase=='play'&&v.done)h+=`<div class="dtmsg"><h2>Sent!</h2><p class="dtwait">${waitHtml()}</p></div>`;
@@ -260,7 +260,8 @@ function NetDrawPhone(root,tr,id,getName,room){
     root.innerHTML=`<div class="nph dtph">${h}</div>`;
     const w=root.querySelector('.dtcvw');if(w)w.appendChild(picture());
     const g=root.querySelector('#dtG');if(g)g.addEventListener('input',()=>{P.text=g.value});}
-  root.addEventListener('click',e=>{if(P.dead)return;const b=e.target.closest('button');if(!b||b.disabled)return;const a=b.dataset.a,v=P.v;
+  root.addEventListener('click',e=>{if(P.dead)return;const b=e.target.closest('button');if(!b||b.disabled)return;const a=b.dataset.a,v=P.v;if(v&&v.imp){if(a=='src')return send({type:'opt',id:'src',val:b.dataset.val});if(impTap(root,b,send,v.imp.b.ty))return;if(a=='useset'||a=='rmset')return send({type:a,val:b.dataset.val})}
+   
     if(a=='kid'){D.set.netKid=!D.set.netKid;save(false);P.send({type:'ping',kid:D.set.netKid?1:0});b.classList.toggle('on',!!D.set.netKid);b.textContent=D.set.netKid?'🧒 Kid mode is on: more time, easier spelling':'🧒 I’m a kid';return toast(D.set.netKid?'Kid mode on: more time, and close spelling counts':'Kid mode off')}
     if(a=='rename'){const n=(root.querySelector('#nmIn').value||'').trim().slice(0,16);if(!n)return toast('Type a name first');P.setName&&P.setName(n);P.vk='';P.key='';send({type:'ping'});render();return toast('Name saved')}
     if(b.dataset.game){if(b.dataset.game!='draw')send({type:'game',game:b.dataset.game});return}

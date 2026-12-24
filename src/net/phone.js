@@ -5,7 +5,7 @@ function netPartyKit(T,min,blurb){ // lobby, scores and clock helpers shared by 
   T.lobbyHtml=(extra='')=>{const pl=T.players();
     return `<div class="nlob"><div class="nlobL"><h1>${T.title}</h1>${T.qrBlock()}</div>
       <div class="dtlobR"><h2>Players · ${pl.length}</h2><div class="dtpl${pl.length>10?' many':''}">${pl.map(id=>`<span>${dtEsc(T.cl[id].name)}${id==T.host?' <em>host</em>':''}</span>`).join('')||'<i>Nobody yet</i>'}</div>
-      <p>${blurb}</p>${extra}<p class="nsmall">${pl.length<min?`You need at least ${min} players.`:'Everyone who joins plays.'}</p></div></div>
+      <p>${blurb}</p>${extra}${T.imp?T.imp.html():''}<p class="nsmall">${pl.length<min?`You need at least ${min} players.`:'Everyone who joins plays.'}</p></div></div>
       <p class="nlobF">The host presses <b>Start</b> on their phone.</p>`};
   T.lobbyUI=(id,hostBlocks=[])=>{const pl=T.players().map(x=>T.cl[x].name),host=T.host==id;
     return{key:'lobby',head:T.title,blocks:[{t:'name',host},{t:'players',label:`Playing ${T.title} (${pl.length})`,items:pl,ids:host?T.players():null},
@@ -99,6 +99,7 @@ function NetUIPhone(root,tr,id,getName,room,kind){
       case 'match':{const v=P.vals[b.id]=P.vals[b.id]||{},free=b.rows.filter(r=>!r[2]&&v[r[0]]==null),nm=j=>(b.names.find(x=>x[0]==j)||[])[1]||'';if(P.mrow==null||P.mkey!=b.k||!b.rows.some(r=>r[0]==P.mrow&&!r[2])){P.mkey=b.k;P.mrow=free.length?free[0][0]:null}const used=Object.values(v).map(String);
         return `<div class="pmat">${b.rows.map(([r,t,own])=>`<button data-mr="${r}" class="${own?'own':P.mrow==r?'cur':''}"${own?' disabled':''}><i>${'ABCDEF'[r]}</i><span>${dtEsc(t)}</span><b>${own?'You!':v[r]!=null?dtEsc(nm(v[r])):'?'}</b></button>`).join('')}</div><div class="pnames">${b.names.map(([j,n])=>`<button data-mn="${j}" class="${used.includes(String(j))?'used':''}">${dtEsc(n)}</button>`).join('')}</div>`}
       case 'tag':return `<div class="pcool" data-until="${b.until||0}" data-cool="${b.cool}"><i></i><b></b></div><div class="pnames big">${b.names.map(([j,n])=>`<button data-tag="${j}" class="${b.ok.includes(j)?'ok':b.no.includes(j)?'no':''}"${b.ok.includes(j)||b.no.includes(j)?' disabled':''}>${b.ok.includes(j)?'✓ ':''}${dtEsc(n)}</button>`).join('')}</div>`;
+      case 'sets':return impCard(b); // the host's own questions, words or cards
       case 'review':return `<div class="prev">${b.rows.map(([j,n,t,off,who])=>`<button data-a="rv" data-n="${j}" class="${off?'off':''}"><small>${dtEsc(n)}${who?` · mentions ${dtEsc(who)}`:''}</small><span>${dtEsc(t).replace(/\n/g,'<br>')}</span><b>${off?'🚫 Hidden':'Showing'}</b></button>`).join('')}</div>`;
       case 'chips':return b.items.length?`<div class="dtlist">${b.items.map(n=>`<span>${dtEsc(n)}<button class="nkick" data-a="${b.a}" data-val="${dtEsc(n)}" aria-label="Remove ${dtEsc(n)}">✕</button></span>`).join('')}</div>`:'';
       case 'photo':{const p=(P.pho||{})[P.as||P.id],v=P.vals[b.id]=P.vals[b.id]||{tags:[]};v.has=p?1:0;
@@ -202,6 +203,7 @@ function NetUIPhone(root,tr,id,getName,room,kind){
     if(b.dataset.tag!=null){const bk=ui().blocks.find(x=>x.t=='tag');if(tvNow()<(bk.until||0))return;send({type:'tag',k:bk.k,n:+b.dataset.tag});b.classList.add('wait');return}
     if(b.dataset.tg!=null){const bk=ui().blocks.find(x=>x.t=='photo'),v=P.vals[bk.id],j=+b.dataset.tg;v.tags=v.tags.includes(j)?v.tags.filter(x=>x!=j):[...v.tags,j];return redo('photo')}
     if(a=='pickpic')return pickPic();
+    if(impTap(root,b,send,(ui().blocks.find(x=>x.t=='sets')||{}).ty))return;
     if(b.dataset.game){if(b.dataset.game!=kind)send({type:'game',game:b.dataset.game});return}
     if(b.dataset.opt)return send({type:'opt',id:b.dataset.opt,val:b.dataset.val});
     if(b.dataset.hc&&P.lp){P.lp=false;return}
@@ -219,7 +221,7 @@ function NetUIPhone(root,tr,id,getName,room,kind){
     if(a=='endgame'&&!confirm('End this game for everyone and go back to the game list?'))return;
     if(a)send({type:a,val:b.dataset.val,...(b.dataset.n!=null?{n:+b.dataset.n}:{})});
   });
-  P.ro=new ResizeObserver(()=>{const u=ui();if(u&&!u.blocks.some(b=>b.t=='canvas'||b.t=='text'||b.t=='sling'||b.t=='photo'))full()});P.ro.observe(root);
+  P.ro=new ResizeObserver(()=>{const u=ui();if(u&&!u.blocks.some(b=>b.t=='canvas'||b.t=='text'||b.t=='sling'||b.t=='photo'||b.t=='sets'))full()});P.ro.observe(root);
   P.halt=()=>{P.dead=true;clearInterval(P.ping);clearInterval(P.tick);clearInterval(P.fl);clearInterval(P.coolT);P.pho=null;P.ro.disconnect()};
   P.stop=()=>{P.halt();P.tr.close&&P.tr.close()};
   root.innerHTML='<div class="nph pph"><p class="nwait">Finding the TV table…</p></div>';return P;
