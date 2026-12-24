@@ -58,17 +58,20 @@ function NetUIPhone(root,tr,id,getName,room,kind){
   const myName=()=>P.asName||getName();
   const ui=()=>P.v&&P.v.ui;
   function update(){const u=ui();if(!u||P.cover)return;
-    if(u.key!=P.key){const t=isTurn(u),nw=t&&!P.wasTurn;P.wasTurn=t;if(u.buzz||nw)try{navigator.vibrate&&navigator.vibrate(nw?[120,80,120]:150)}catch(e){}const ae=document.activeElement,foc=ae&&root.contains(ae)&&ae.dataset&&ae.dataset.in;if(foc&&P.carry)P.carry[foc]=ae.value;P.key=u.key;P.vals=P.carry||{};P.carry=null;P.sent=null;full();if(nw&&!u.calm)turnBanner();
+    if(u.key!=P.key){const t=isTurn(u),nw=t&&!P.wasTurn;P.wasTurn=t;if(u.buzz||nw)try{navigator.vibrate&&navigator.vibrate(nw?[120,80,120]:150)}catch(e){}const ae=document.activeElement,foc=ae&&root.contains(ae)&&ae.dataset&&ae.dataset.in;if(foc&&P.carry)P.carry[foc]=ae.value;P.key=u.key;P.vals=P.carry||{};P.carry=null;P.sent=null;if(u.calm&&P.soft==soft(u)){const n=root.querySelector('.nph');n.classList.toggle('myturn',t);const hd=n.querySelector('.nphT span:last-child');if(hd)hd.textContent=u.head||'';patch(u)}else full();if(nw&&!u.calm)turnBanner();
       if(foc){const x=root.querySelector(`input[data-in="${foc}"]`);if(x&&x.value){x.focus();try{x.setSelectionRange(x.value.length,x.value.length)}catch(e){}}}}
     else if(root.querySelectorAll('[data-b]').length!=u.blocks.length)full();
-    else u.blocks.forEach((b,i)=>{const el=root.querySelector(`[data-b="${i}"]`);if(b.t=='gs')return gsMount(el,b);if(!el||b.t=='canvas'||b.t=='text'||b.t=='range'||b.t=='name'||(b.t=='sling'&&P.slDrag))return;const h=block(b,i);if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}});
+    else patch(u);
     root.querySelectorAll('.psl canvas').forEach(slingInit)}
-  function full(){const u=ui(),inp=root.querySelector('#nmIn'),typing=inp&&document.activeElement===inp?{v:inp.value,s:inp.selectionStart}:null;
+  // a "calm" screen (Mao, Meow) goes from turn to turn without being drawn again: only what's different is touched, so nothing jumps or replays
+  const soft=u=>u.blocks.map(b=>b.t).join()+!!u.timer;
+  function patch(u){u.blocks.forEach((b,i)=>{const el=root.querySelector(`[data-b="${i}"]`);if(b.t=='gs')return gsMount(el,b);if(!el||b.t=='canvas'||b.t=='text'||b.t=='range'||b.t=='name'||(b.t=='sling'&&P.slDrag))return;const h=block(b,i);if(el.dataset.h!==h){el.dataset.h=h;if(u.calm){const t=document.createElement('div');t.innerHTML=h;netMorph(el,t)}else el.innerHTML=h}})}
+  function full(){const u=ui(),old=root.firstElementChild,at=u.calm&&P.soft&&old?old.scrollTop:0;P.soft=u.calm?soft(u):null;const inp=root.querySelector('#nmIn'),typing=inp&&document.activeElement===inp?{v:inp.value,s:inp.selectionStart}:null;
     let h=`<div class="nphT"><span>● ${dtEsc(myName())}${P.v.host?' · host':''}</span><span>${dtEsc(u.head||'')}</span></div>`;
     if(u.timer)h+=`<div class="dttime"><i class="dtfill"></i><b class="dtsec"></b></div>`;
     h+=u.blocks.map((b,i)=>`<div class="pb pb-${b.t}" data-b="${i}">${block(b,i)}</div>`).join('');
     root.innerHTML=`<div class="nph pph pk-${kind}${isTurn(u)?' myturn':''}">${h}</div>`;
-    root.querySelectorAll('[data-b]').forEach(el=>{el.dataset.h=el.innerHTML});u.blocks.forEach((b,i)=>{if(b.t=='gs')gsMount(root.querySelector(`[data-b="${i}"]`),b)});
+    if(at)root.firstElementChild.scrollTop=at;root.querySelectorAll('[data-b]').forEach(el=>{el.dataset.h=el.innerHTML});u.blocks.forEach((b,i)=>{if(b.t=='gs')gsMount(root.querySelector(`[data-b="${i}"]`),b)});
     const w=root.querySelector('.pcvw');if(w)w.appendChild(picture(u.blocks.find(b=>b.t=='canvas')));
     root.querySelectorAll('.psl canvas').forEach(slingInit);
     root.querySelectorAll('input[data-in]').forEach(x=>x.addEventListener('input',()=>{P.vals[x.dataset.in]=x.value;const l=x.dataset.max&&root.querySelector(`[data-rv="${x.dataset.in}"]`);if(l)l.textContent=rangeTxt(+x.value,+x.dataset.max)}));
@@ -100,6 +103,9 @@ function NetUIPhone(root,tr,id,getName,room,kind){
       // match each answer to a name: tap an answer, then a name. A name goes to one answer; tapping it again moves it
       case 'match':{const v=P.vals[b.id]=P.vals[b.id]||{},free=b.rows.filter(r=>!r[2]&&v[r[0]]==null),nm=j=>(b.names.find(x=>x[0]==j)||[])[1]||'';if(P.mrow==null||P.mkey!=b.k||!b.rows.some(r=>r[0]==P.mrow&&!r[2])){P.mkey=b.k;P.mrow=free.length?free[0][0]:null}const used=Object.values(v).map(String);
         return `<div class="pmat">${b.rows.map(([r,t,own])=>`<button data-mr="${r}" class="${own?'own':P.mrow==r?'cur':''}"${own?' disabled':''}><i>${'ABCDEF'[r]}</i><span>${dtEsc(t)}</span><b>${own?'You!':v[r]!=null?dtEsc(nm(v[r])):'?'}</b></button>`).join('')}</div><div class="pnames">${b.names.map(([j,n])=>`<button data-mn="${j}" class="${used.includes(String(j))?'used':''}">${dtEsc(n)}</button>`).join('')}</div>`}
+      // everybody's truths and lies at once: tap one, then say whose it is and whether it's true
+      case 'whose':{const fresh=!P.vals[b.id],v=P.vals[b.id]=P.vals[b.id]||{},full=r=>v[r]&&v[r].n!=null&&v[r].l!=null,nm=j=>(b.names.find(x=>x[0]==j)||[])[1]||'';if(fresh){P.wrow=(b.rows.find(r=>!r[2]&&!full(r[0]))||[null])[0]}const use=j=>b.rows.filter(r=>v[r[0]]&&v[r[0]].n==j).length;
+        return `<div class="pwho">${b.rows.map(([r,t,own])=>{const x=v[r]||{},cur=P.wrow==r&&!own;return `<div class="pwr${own?' own':''}${cur?' cur':''}${full(r)?' ok':''}"><button data-wr="${r}"${own?' disabled':''}><i>${r+1}</i><span>${dtEsc(t)}</span><b>${own?'Yours':`${x.n!=null?dtEsc(nm(x.n)):'?'}${x.l!=null?x.l?' 🤥':' ✓':''}`}</b></button>${cur?`<div class="pwn">${b.names.map(([j,n])=>`<button data-wn="${j}" class="${x.n==j?'on':''}${use(j)>=3&&x.n!=j?' full':''}">${dtEsc(n)} <small>${use(j)}/3</small></button>`).join('')}</div><div class="pwl"><button data-wl="0" class="${x.l===0?'on':''}">✓ True</button><button data-wl="1" class="${x.l===1?'on':''}">🤥 A lie</button></div>`:''}</div>`}).join('')}</div>`}
       case 'tag':return `<div class="pcool" data-until="${b.until||0}" data-cool="${b.cool}"><i></i><b></b></div><div class="pnames big">${b.names.map(([j,n])=>`<button data-tag="${j}" class="${b.ok.includes(j)?'ok':b.no.includes(j)?'no':''}"${b.ok.includes(j)||b.no.includes(j)?' disabled':''}>${b.ok.includes(j)?'✓ ':''}${dtEsc(n)}</button>`).join('')}</div>`;
       case 'sets':return impCard(b); // the host's own questions, words or cards
       case 'review':return `<div class="prev">${b.rows.map(([j,n,t,off,who])=>`<button data-a="rv" data-n="${j}" class="${off?'off':''}"><small>${dtEsc(n)}${who?` · mentions ${dtEsc(who)}`:''}</small><span>${dtEsc(t).replace(/\n/g,'<br>')}</span><b>${off?'🚫 Hidden':'Showing'}</b></button>`).join('')}</div>`;
@@ -191,8 +197,9 @@ function NetUIPhone(root,tr,id,getName,room,kind){
     if(left<400&&u.blocks.some(b=>b.t=='submit')&&P.autoK!=u.key+'@'+u.timer.end){P.autoK=u.key+'@'+u.timer.end;submit(true)}},200);
   function submit(auto){const u=ui();if(P.sent)return;const vals={};
     root.querySelectorAll('input[data-in]').forEach(x=>{P.vals[x.dataset.in]=x.value});
-    for(const b of u.blocks){if(b.t=='hand')vals[b.id]=P.vals[b.id]||[];if(b.t=='text'||b.t=='pick'||b.t=='range'||b.t=='match'||b.t=='photo'){vals[b.id]=P.vals[b.id]??null;if(!auto&&b.need&&(vals[b.id]==null||vals[b.id]===''))return toast(b.need)}}
+    for(const b of u.blocks){if(b.t=='hand')vals[b.id]=P.vals[b.id]||[];if(b.t=='text'||b.t=='pick'||b.t=='range'||b.t=='match'||b.t=='whose'||b.t=='photo'){vals[b.id]=P.vals[b.id]??null;if(!auto&&b.need&&(vals[b.id]==null||vals[b.id]===''))return toast(b.need)}}
     const ph=u.blocks.find(b=>b.t=='photo');if(ph&&!auto){const v=vals[ph.id];if(!v||!v.has)return toast('Choose a photo first');if(!v.tags.length)return toast('Tap who’s in it')}
+    const wb=u.blocks.find(b=>b.t=='whose');if(wb&&!auto){const v=P.vals[wb.id]||{},n=wb.rows.filter(r=>!r[2]&&!(v[r[0]]&&v[r[0]].n!=null&&v[r[0]].l!=null)).length;if(n&&!confirm(`${n} ${n==1?'isn’t':'aren’t'} finished. Lock in anyway?`))return}
     const m={type:'answer',k:u.k,vals};if(u.again){if(auto&&!Object.values(vals).some(v=>v))return;send(m);if(auto){P.carry={...P.vals};return} // out of time: keep their letters, they may still be typing
       P.vals={};root.querySelectorAll('input[data-in]').forEach(x=>{x.value='';x.focus()});return}
     const b=root.querySelector('[data-a="submit"]');P.sent={m,at:Date.now(),t0:Date.now(),label:b&&b.textContent};send(m);if(b){b.disabled=true;b.textContent='Sending…'}}
@@ -202,6 +209,7 @@ function NetUIPhone(root,tr,id,getName,room,kind){
     if(a=='kid'){D.set.netKid=!D.set.netKid;save(false);P.send({type:'ping',kid:D.set.netKid?1:0});b.classList.toggle('on',!!D.set.netKid);b.textContent=D.set.netKid?'🧒 Kid mode is on: more time, easier spelling':'🧒 I’m a kid';return toast(D.set.netKid?'Kid mode on: more time, and close spelling counts':'Kid mode off')}
     if(a=='rename'){const n=(root.querySelector('#nmIn').value||'').trim().slice(0,16);if(!n)return toast('Type a name first');P.setName&&P.setName(n);P.vk='';P.key='';send({type:'ping'});return toast('Name saved')}
     if(b.dataset.mr!=null||b.dataset.mn!=null){const bk=ui().blocks.find(x=>x.t=='match'),v=P.vals[bk.id]=P.vals[bk.id]||{};if(b.dataset.mr!=null)P.mrow=+b.dataset.mr;else{const j=b.dataset.mn;if(P.mrow==null)return toast('Tap an answer first');const same=String(v[P.mrow])==j;for(const r in v)if(String(v[r])==j)delete v[r];if(!same){v[P.mrow]=+j;const open=bk.rows.filter(r=>!r[2]&&v[r[0]]==null);if(open.length)P.mrow=(open.find(r=>r[0]>P.mrow)||open[0])[0]}send({type:'mpart',k:bk.k,v})}return redo('match')}
+    if(b.dataset.wr!=null||b.dataset.wn!=null||b.dataset.wl!=null){const bk=ui().blocks.find(x=>x.t=='whose'),v=P.vals[bk.id],fin=r=>v[r]&&v[r].n!=null&&v[r].l!=null;if(b.dataset.wr!=null)P.wrow=P.wrow==+b.dataset.wr?null:+b.dataset.wr;else{const x=v[P.wrow]=v[P.wrow]||{},was=fin(P.wrow);if(b.dataset.wn!=null)x.n=+b.dataset.wn;else x.l=+b.dataset.wl;send({type:'mpart',k:bk.k,v});if(!was&&fin(P.wrow)){const open=bk.rows.filter(r=>!r[2]&&!fin(r[0]));P.wrow=open.length?(open.find(r=>r[0]>P.wrow)||open[0])[0]:null}}redo('whose');const c=root.querySelector('.pwr.cur');if(c)c.scrollIntoView({block:'nearest',behavior:'smooth'});return}
     if(b.dataset.tag!=null){const bk=ui().blocks.find(x=>x.t=='tag');if(tvNow()<(bk.until||0))return;send({type:'tag',k:bk.k,n:+b.dataset.tag});b.classList.add('wait');return}
     if(b.dataset.tg!=null){const bk=ui().blocks.find(x=>x.t=='photo'),v=P.vals[bk.id],j=+b.dataset.tg;v.tags=v.tags.includes(j)?v.tags.filter(x=>x!=j):[...v.tags,j];return redo('photo')}
     if(a=='pickpic')return pickPic();
@@ -220,6 +228,7 @@ function NetUIPhone(root,tr,id,getName,room,kind){
     if(a=='clear'){if(P.lock||!P.cv)return;const x=P.cv.getContext('2d');P.undo.push(x.getImageData(0,0,400,400));x.fillStyle='#fff';x.fillRect(0,0,400,400);if(P.bgImg&&P.bg)x.drawImage(P.bgImg,0,0,400,400);flush();send({type:'clear',cid:P.cid});return}
     if(a=='leave'){P.seats().forEach(x=>P.send({type:'leave',from:x.id}));return P.onLeave&&P.onLeave()}
     if(a=='submit')return submit(false);
+    if(b.dataset.ask&&!confirm(b.dataset.ask))return;
     if(a=='endgame'&&!confirm('End this game for everyone and go back to the game list?'))return;
     if(a)send({type:a,val:b.dataset.val,...(b.dataset.n!=null?{n:+b.dataset.n}:{})});
   });

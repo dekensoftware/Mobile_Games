@@ -69,13 +69,17 @@ function NetSaidTV(root,tr,carry){
   const st=carry&&carry.state;if(st&&st.G){T.phase=st.phase;T.G=st.G;T.opts=st.opts||T.opts;if(['ask','qs','match'].includes(T.phase))phase(T.phase,T.phase=='match'?60:ASK)}
   T.push(true);return T}
 
-/* ---------- Two Truths and a Lie ---------- */
+/* ---------- Two Truths and a Lie ----------
+   There are two ways to play, picked by the host in the lobby: one person at a time (here), or everybody's at once (NetWhoseTV in whose-lie.js, kept off the game list) */
+const truthsOpt=w=>({t:'opt',id:'way',label:'How to play',opts:[['one','One at a time'],['mix','Everybody’s at once']],val:w});
+function truthsWay(T,w){const k={one:'truths',mix:'whose'}[w];if(!k||k==T.kind||!T.switchTo)return;const n=T.switchTo(k);if(n){n.opts.who=T.opts.who;n.push(true)}}
 function NetTruthsTV(root,tr,carry){
   const T=netBase(root,tr,carry,'truths','Two Truths and a Lie','pty fam truths');Object.assign(T,{G:null,morph:1});T.opts={who:'5'};
   netPartyKit(T,3,'Write two true things about yourself and one lie. Then everyone tries to spot your lie.');
   const alive=T.alive,CLS=netClass(),WRITE=210,GUESS=40;
   T.handle=m=>{const host=m.from==T.host,G=T.G;
     if(m.type=='opt'&&host&&T.phase=='lobby'&&m.id=='who'&&['5','all'].includes(m.val)){T.opts.who=m.val;return}
+    if(m.type=='opt'&&host&&T.phase=='lobby'&&m.id=='way')return truthsWay(T,m.val);
     if(m.type=='start'&&host&&T.phase=='lobby'){const ids=T.players();if(ids.length<3)return;const G=T.G=Object.assign(famStart(T,ids),{k:0,r:-1,st:ids.map(()=>null)});
       T.pastW=(T.pastW||[]).filter(x=>ids.includes(x));let o=dtShuf(ids.map((x,j)=>j)).sort((a,b)=>T.pastW.includes(ids[a])-T.pastW.includes(ids[b]));if(T.opts.who!='all')o=o.slice(0,5);G.w=o;if(T.pastW.length+o.length>=ids.length)T.pastW=[];T.pastW.push(...o.map(j=>ids[j])); // next time, the people who haven't had a turn write first
       tvSound('play');phase('write',WRITE);return}
@@ -94,7 +98,7 @@ function NetTruthsTV(root,tr,carry){
     G.by=G.q[G.r];G.o=dtShuf([0,1,2]);G.g=G.players.map(()=>null);G.gain=null;phase('guess',GUESS);tvSound('play')}
   function show(){const G=T.G,L=G.o.indexOf(2);G.lie=L;G.gain=G.players.map((p,j)=>j!=G.by&&G.g[j]===L?1:0);const fooled=G.g.filter((v,j)=>j!=G.by&&v!=null&&v!==L).length;G.gain[G.by]=Math.min(3,fooled);G.gain.forEach((v,j)=>G.score[j]+=v);T.phase='show';G.k++;T.clockSet(0);tvSound('score',15)}
   T.view=id=>{const G=T.G,i=G?G.players.indexOf(id):-1,host=T.host==id;
-    if(T.phase=='lobby'){const n=T.players().length,u=T.lobbyUI(id,[{t:'opt',id:'who',label:'Who writes',opts:[['5',n>5?'5 people':'Everyone'],['all','Everyone']].slice(n>5?0:1),val:n>5?T.opts.who:'all'}]);u.key='lobby'+T.opts.who+(n>5);return{ui:u}}
+    if(T.phase=='lobby'){const n=T.players().length,u=T.lobbyUI(id,[truthsOpt('one'),{t:'opt',id:'who',label:'Who writes',opts:[['5',n>5?'5 people':'Everyone'],['all','Everyone']].slice(n>5?0:1),val:n>5?T.opts.who:'all'}]);u.key='lobby'+T.opts.who+(n>5);return{ui:u}}
     if(i<0)return{ui:T.watchUI()};if(T.phase=='final')return{ui:T.finalUI(i,G.score,host)};
     if(T.phase=='review')return{ui:host?famReview(T,G,G.w.filter(j=>G.st[j]).map(j=>[j,G.names[j],`✓ ${G.st[j][0]}\n✓ ${G.st[j][1]}\n🤥 ${G.st[j][2]}`,G.hide[j],classNames(G.st[j].join(' '),G.names,j).join(', ')])):famWait};
     if(T.phase=='write'){if(!G.w.includes(i))return{ui:{key:'nw'+G.k,head:'Two Truths and a Lie',timer:T.ck,blocks:[{t:'msg',h:'You’re guessing this time',p:'Five people are writing. You’ll be spotting their lies'}]}};if(G.st[i]!=null)return{ui:{key:'wd'+G.k,head:'Two Truths and a Lie',blocks:[{t:'msg',h:G.st[i]?'Got it!':'Skipped',p:'Practice your poker face'}]}};
@@ -177,7 +181,7 @@ function NetPhotoTV(root,tr,carry){
 /* how they show up in the Game Night list */
 addPartyGame({id:'said',name:'Who Said It?',icon:'💬',min:3,players:'3 or more',blurb:'Everyone answers a question. Then work out who said what.',opts:'Memories, what’s on your phone, silly questions, or write your own',
   how:['Everyone answers the same question on their phone. You can always skip one.','The answers show up without names, up to six at a time.','Match each answer to the person you think wrote it. A point for each one you get right.','Pick memories, things on your phone, silly questions, or have everyone write one.'],tv:()=>NetSaidTV,phone:()=>netUIPhone('said'),wall:['Party & team',2.5],phonesOnly:true});
-addPartyGame({id:'truths',name:'Two Truths and a Lie',short:'Two Truths',icon:'🤥',min:3,players:'3 or more',blurb:'Two true things and one lie about somebody here. Spot the lie.',opts:'Five people write, or everyone',
-  how:['Write two true things about yourself and one lie.','One person at a time, all three show on the TV in a mixed-up order.','Everyone else picks the one they think is the lie. A point if you’re right.','If it’s yours, you get a point for each person you fool, up to 3.'],tv:()=>NetTruthsTV,phone:()=>netUIPhone('truths'),wall:['Party & team',2.6],phonesOnly:true});
+addPartyGame({id:'truths',name:'Two Truths and a Lie',short:'Two Truths',icon:'🤥',min:3,players:'3 or more',blurb:'Two true things and one lie about somebody here. Spot the lie.',opts:'One person at a time, or everybody’s at once with no names on them',
+  how:['Write two true things about yourself and one lie.','One person at a time, all three show on the TV in a mixed-up order.','Everyone else picks the one they think is the lie. A point if you’re right.','If it’s yours, you get a point for each person you fool, up to 3.','Or play everybody’s at once: they’re all mixed together with no names, and you work out whose each one is and whether it’s true.'],tv:()=>NetTruthsTV,phone:()=>netUIPhone('truths'),wall:['Party & team',2.6],phonesOnly:true});
 addPartyGame({id:'photo',name:'Who’s in the Photo?',icon:'📸',min:3,players:'3 or more · needs a TV',blurb:'Bring a photo of people you all know. Everyone races to name who’s in it.',opts:'Photos clear up slowly, or show right away',
   how:['Pick a photo on your phone and tap who’s in it. Baby pictures work great.','Each photo shows on the TV, blocky at first, then clearer.','Tap everyone who’s in it, as fast as you can. A wrong tap makes you wait 3 seconds, then 6, then 12…','First to get them all scores the most.','Photos aren’t kept. They’re gone when the round is over.'],tv:()=>NetPhotoTV,phone:()=>netUIPhone('photo'),wall:['Draw & guess',4]});

@@ -35,7 +35,7 @@ Needs Node and [Playwright](https://playwright.dev).
 * **lawn** has a computer player try every level of Get Off My Lawn many times.
 * **tables** plays every Game Night game with random people, watching for crashes, stuck games, lost pennies and cards shown to the wrong person.
 * **online** joins two phones by code over a stand-in for Firebase.
-* **family** plays Who Said It?, Two Truths and a Lie, and Who's in the Photo? with 16 people and two TVs, and checks that no photo is left anywhere.
+* **family** plays Who Said It?, Two Truths and a Lie (both ways), a round of Caveman Clues bonks, and Who's in the Photo? with 16 people and two TVs, and checks that no photo is left anywhere.
 * **study** reads all kinds of spreadsheets, plays Class Quiz with a teacher and 24 students, and studies alone. **import** tries the Import switch in every game that has one, and checks that nothing imported stays in the online database.
 * **door** is the TV's welcome box, and **houses** plays every game on two TVs in two houses and compares the pictures.
 * **web** checks that the web copy works offline and that an update downloads only what changed.
