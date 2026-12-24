@@ -44,7 +44,7 @@ Leotard,Pompom,Bonbon|Beep-beep,Clip-clop,Ding-ding|Emu,Nene,Moa|Mosquito,Botfly
 Lusitania,Mayflower,Bismarck|Stern,Keel,Port|Ferry,Catamaran,Hovercraft|Port,Stern,Leeward|Waterline mark,Keel line,Gunwale
 Aluminum,Bronze,Brass|Volts,Watts,Ohms|Newton’s law,Hooke’s law,Moore’s law|Hooke,Poisson,Euler|Free body diagram,Phase diagram,Pareto chart
 Keyboard,Joystick,Monitor|Wide Web Works,World Wireless Web,Web Without Wires|Four,Ten,Sixteen|Apple,Dell,Commodore|Ada Lovelace,Katherine Johnson,Margaret Hamilton
-Basset hound,Corgi,Beagle|Great Dane,Pointer,Boxer|German shepherd,Golden retriever,Sheltie|Irish Wolfhound,Mastiff,Saint Bernard|Saluki,Rhodesian ridgeback,Greyhound
+Basset hound,Corgi,Beagle|Great Dane,Pointer,Boxer|German shepherd,Golden retriever,Sheltie|Newfoundland,Mastiff,Saint Bernard|Saluki,Rhodesian ridgeback,Greyhound
 Rex,Mr. Potato Head,Slinky|The Tin Man,The Cowardly Lion,Glinda|Psycho,The Abyss,Piranha|Casino,Goodfellas,Scarface|The Maltese Falcon,Sullivan’s Travels,Rebecca
 K2,Denali,Mount Fuji|Appalachian Mountains,Sierra Nevada,Ozarks|Alps,Himalayas,Pyrenees|Mont Blanc,Matterhorn,Olympus|Chimborazo,Cotopaxi,Huascaran
 Tie,Scarf,Garters|Mufflers,Earmuffs,Socks|Sari,Tartan,Toga|Sari,Hanbok,Sarong|Herringbone,Argyle,Paisley
@@ -240,4 +240,93 @@ Pride,Herd,Litter|Swarm,Flock,Troop|W,S,X|Mischief,Committee,Bank|Rainbow,Parade
 Hippo,Giraffe,Rhino|Koala,Opossum,Lemur|Echidna,Beaver,Otter|Amoebas,Rotifers,Krill|Plant,Larva,Fungus
 Jewelry box,Hope chest,Filing cabinet|Cassettes,Eight-tracks,Reels|Telegraph,Slide rule,Projector|Numismatics,Taxidermy,Calligraphy|Patina,Lacquer,Veneer
 Mallet,Bell,Hammer|Ten,Nine,Six|First,Fourth,Second|Seven,Eleven,Twelve|Dred Scott,Plessy v. Ferguson,McCulloch v. Maryland
-Charles,Edward,George|Burton,Mirren,Depp|Jane,Mary,Margaret|Raleigh,Stevenson,Dickens|Mercury,May,Taylor`.split('\n').map(l=>l.split('|').map(c=>c.split(c.includes(';')?';':/,(?! |\d{3}(?!\d))/)));
+Charles,Edward,George|Burton,Mirren,Depp|Jane,Mary,Margaret|Raleigh,Stevenson,Dickens|Mercury,May,Taylor
+Austria,Peru,Denmark|Bangladesh,South Korea,Poland|Australia,New Zealand,Scotland|Taiwan,Japan,Mongolia|Kenya,Jamaica,Mozambique
+Ireland,Hungary,Mexico|Denmark,Georgia,Austria|Niger,Ireland,Pakistan|Uruguay,Finland,Israel|Puerto Rico,Chile,Panama
+Vietnam,Russia,Taiwan|Tunisia,Pakistan,Algeria|China,Somalia,Morocco|Norway,Switzerland,Iceland|Vietnam,Ethiopia,Tunisia
+Netherlands,Russia,Luxembourg|Belgium,Austria,Spain|Greece,Finland,Argentina|Ghana,South Africa,Bahamas|Bhutan,Tibet,Sri Lanka
+Oklahoma,Utah,Idaho|California,Louisiana,Maine|Nevada,Florida,Oregon|Nebraska,Kansas,Texas|Montana,Illinois,Vermont
+Alaska,Florida,Rhode Island|Wisconsin,Minnesota,Maine|Mississippi,Arkansas,Missouri|Delaware,Virginia,Massachusetts|Kentucky,Maryland,Tennessee
+Hawaii,Maine,Washington|Arkansas,Iowa,Ohio|Pennsylvania,Vermont,Maine|Virginia,Tennessee,Indiana|Wisconsin,Iowa,North Dakota
+New Mexico,Oklahoma,Arizona|Kentucky,Alabama,Virginia|Wyoming,Utah,Kansas|Nebraska,Illinois,Wisconsin|New Hampshire,Maine,Massachusetts
+Georgia,Texas,South Carolina|Utah,Arizona,Idaho|Missouri,Mississippi,Oklahoma|Colorado,Montana,Nebraska|Vermont,Maine,Connecticut
+Greece,Croatia,Norway|Brazil,China,India|Egypt,Mexico,Saudi Arabia|Spain,Germany,Poland|Vietnam,Laos,Malaysia
+Ireland,Japan,New Zealand|Argentina,Norway,Vietnam|Philippines,Indonesia,New Zealand|India,Turkey,Spain|Finland,Chile,Italy
+India,Russia,Brazil|Japan,United Kingdom,Philippines|Sri Lanka,Taiwan,Cuba|Jamaica,Indonesia,Cyprus|Slovenia,Serbia,Greece
+Pegasus,Great Bear,Southern Cross|Hercules,Perseus,Sagittarius|Bull,Ram,Scorpion|Snake,Dragon,Lizard|Andromeda,Cleopatra,Hera
+Yield,Merge,Slow|Stop,Danger,Wrong way|Rough road,Road closed,Rest area|Winding,Bumpy,Narrow|Hospital,Airport,Church
+School bus,Train,Parking lot|Park,Pass,Honk|Stop,Turn around,Pass|Hospitals,Rest areas,Parks|Toll,Two-lane,Scenic
+Fuse,Bulb,Bell|Motor,Switch,Speaker|Coil,Battery,Fuse|Antenna,Capacitor,Battery|Transistor,Inductor,Relay
+Natural,Clef,Rest|Sharp,Tie,Rest|Whole note,Eighth note,Grace note|Half note,Double note,Dotted note|Repeat,Speed up,Stop playing
+Flush,Full house,Ladder|Three of a kind,Straight,High card|Two pair,Flush,Four of a kind|Full house,Straight,Four aces|Old Maid,Fool,Joker
+Pyramid,Sphere,Prism|Cone,Sphere,Cube|Acute,Obtuse,Straight|Rhombus,Pentagon,Rectangle|Sphere,Ellipse,Annulus
+Cube,Cylinder,Pyramid|Obtuse,Right,Reflex|Acute,Right,Straight|Trapezoid,Kite,Square|90;100;150
+Bar chart,Doughnut hole,Cake chart|Line chart,Pie chart,Dot chart|Bar chart,Pie chart,Dot matrix|Sine curve,S curve,Learning curve|Hyperbola,Spiral,Circle
+Cricket,Kickball,Soccer|Soccer,Rugby,Lacrosse|Volleyball,Handball,Basketball|Curling,Figure skating,Soccer|Shuffleboard,Bocce,Bowling
+12:15,9:00,2:15|6:35,8:30,6:40|5:45,9:20,3:45|1800;0800;2200|1:70,2:20,2:50
+Gold,Osmium,Iron|Gold,Aluminum,Mercury|Lead,Tin,Copper|Nitrogen,Nickel,Neon|Zinc,Antimony,Lead
+OSO,HELP,MAYDAY|A,T,I|E,O,M|S,M,T|Q,X,Z
+Madagascar,The Jungle Book,Born Free|Frozen,Jaws,The Perfect Storm|Casper,Beetlejuice,Ghost|Gravity,The Martian,Interstellar|Babe,Chicken Run,Mary Had a Little Lamb
+Winnie the Pooh,Ted,Paddington|Shark Tale,The Little Mermaid,Jaws|Matilda,Monster House,Parenthood|Cars,Days of Thunder,Grease|The Birds,To Kill a Mockingbird,Birdman
+Free Willy,The Abyss,Splash|Ant-Man,Dracula,The Crow|Merlin,Gandalf,Percy Jackson|Teen Wolf,Dirty Dancing,White Fang|Pretty Woman,Notting Hill,Mystic Pizza
+Snowing,Barking up a tree,Pouring buckets|Birds of a feather,A bird in the hand,Stone the crows|Skeleton in the closet,Monkey on your back,Bull in a china shop|Count your chickens,Cry over spilled milk,Walk on eggshells|Hold your horses,Beat a dead horse,Put the cart before the horse
+Gretel,Snow White,Little Red Riding Hood|Wolves,Billy goats,Bears|Cinderella,Sleeping Beauty,Rapunzel|Belle,Ariel,Aurora|Tom Thumb,Hansel,Peter
+Rock-a-bye Baby,When You Wish Upon a Star,Starry Night|Baa Baa Black Sheep,The Farmer in the Dell,Bingo|Octopus’s Garden,Ticket to Ride,Yesterday|Hungry Like the Wolf,Roar,Private Eyes|Raspberry Beret,When Doves Cry,Kiss
+Raincoat,Ribbon,Waterfall|Sunfish,Angelfish,Catfish|Sawhorse,Horseplay,Racehorse|Eyelash,Football,Glass eye|Keyboard,Manhole,Keystone
+Los Angeles,Boston,Paris|Reno,Phoenix,Atlantic City|Rome,Tokyo,Brussels|Baton Rouge,Mobile,Memphis|Seattle,Pittsburgh,San Diego
+Pup,Calf,Kit|Pup,Minnow,Larva|Lamb,Calf,Fawn|Chick,Hatch,Owlet|Gosling,Duckling,Swanlet
+Pack,Herd,Clan|Pod,Litter,Flock|Pride,Gang,Colony|Congress,Murder,Hoot|Stretch,Ladder,Skyline
+Baa,Neigh,Oink|Moo,Bray,Bleat|Cluck,Honk,Quack|Caw,Coo,Chirp|Trombone,Tuba,French horn
+Stocking,Wreath,Bow|Mittens,Wreaths,Lights|Garland,Holly,Ribbon|Norway,England,Russia|Nikola Tesla,Alexander Graham Bell,George Westinghouse
+Carrots,Brownies,Candy canes|Horses,Moose,Elves|Groceries,Wishes,Chores|Comet,Dasher,Vixen|Finland,Italy,Greece
+Ring out,Chime,Clang|French hens,Calling birds,Swans|King Herod,Old King Cole,King Arthur|Germany,Switzerland,Sweden|New Year’s,Easter,Halloween
+Elf,Jingle All the Way,Deck the Halls|The Santa Clause,Fred Claus,Arthur Christmas|Roy Rogers,Wyatt Earp,Buffalo Bill|Pottersville,Grover’s Mill,Pine Ridge|Fox Plaza,Stark Tower,Century Tower
+Iceland,Canada,Scotland|Drum,Snowman,Bell|Pizza,Burgers,Tacos|Golem,Yeti,Grendel|Reindeer,Horse,Pig
+Button,Potato,Coal|Brooms,Icicles,Skis|4,5,8|Scarf,Nose,Pipe|Weigh it,Name it,Freeze it
+Central Park,Wall Street,Coney Island|Vows,Pledges,Diets|Lima beans,Boiled peanuts,Pickled okra|Danny Boy,Amazing Grace,Loch Lomond|Olives,Figs,Almonds
+Squash,Melon,Gourd|Pin the tail,Carve pumpkins,Wash your hair|Circus peanuts,Butterscotch,Taffy|Cabbages,Apples,Onions|Beltane,Yule,Lughnasa
+Frankenstein,The Mummy,Bigfoot|Vampire,Zombie,Bat|Forehead,Chest,Knees|Jane Austen,Emily Brontë,Agatha Christie|Moravia,Bohemia,Bavaria
+Pecan,Peach,Lemon|Funny bone,Drumstick,Backbone|Bloomingdale’s,Gimbels,Sears|George Washington,Ulysses S. Grant,Andrew Johnson|Little Bo Peep,Baa Baa Black Sheep,Little Miss Muffet
+Mercury,Robin Hood,Apollo|Tulips,Carnations,Lilies|Love and luck,Hearts and flowers,Kisses and candy|Ares,Hermes,Adonis|Nilla,Smarties,Pez
+Orange,Gold,White|Genie,Troll,Banshee|Rats,Wolves,Vikings|Boston,New York,Philadelphia|Luck,Gold,Second sight
+Tooth Fairy,Peter Pan,Chick|Boil them,Hide them,Roll them|Chirps,Puffs,Moon Pies|Mount Vernon,Central Park,Capitol Hill|Austria,France,Sweden
+Lanterns,Flares,Balloons|Flashlights,Glow sticks,Roman candles|Pies,Hamburgers,Corn|James Monroe,Alexander Hamilton,Aaron Burr|Warren Harding,Zachary Taylor,Gerald Ford
+Ox,Donkey,Goat|Funnel cake,Snow cone,Root beer float|Push-ups,Sit-ups,Toe touches|Banjo,Guitar,Mandolin|Trilobite,Ammonite,Mastodon
+Harry Truman,Walt Disney,T. S. Eliot|Dwight Eisenhower,Abraham Lincoln,Andrew Jackson|Billy the Kid,Cole Younger,John Dillinger|Mata Hari,Lena Horne,Katherine Dunham|Omar Bradley,George Patton,Douglas MacArthur
+Tower,Statue,Obelisk|Orioles,Blue Jays,Royals|Provolone,Colby,Edam|Gooey butter cake,Pork steak,Slinger|Alvar Aalto,Louis Sullivan,Frank Lloyd Wright
+Ohio,Missouri,Arkansas|Cardinals,Racers,Tigers|Bridge,Barge,Water tower|Stan Musial,Kit Bond,Jason Smith|Paul Harvey,Larry King,Don Imus
+Andrew Jackson,James Madison,George Washington|Table Rock Lake,Lake Wappapello,Truman Lake|Sedalia,Hannibal,Joplin|5,6,7|Sikeston,Caruthersville,Kennett
+Frisbee,Yo-yo,Slinky|Buddy Holly,Chuck Berry,Jerry Lee Lewis|Swan,Flamingo,Kitten|Pinto,Thunderbird,Fairlane|Vostok,Luna,Soyuz
+The Rolling Stones,The Monkees,The Who|1965;1967;1971|Altamont,Lollapalooza,Newport|Galileo,Jupiter 2,Voyager|Jonas Salk,Michael DeBakey,Denton Cooley
+Chandelier,Lava lamp,Strobe light|Sea monkey,Ant farm,Chia Pet|Knickers,Culottes,Capris|The Osmonds,The Jacksons,The Doobie Brothers|Asteroids,Space Invaders,Breakout
+Ruler,Stapler,Eraser|Simon,Lite-Brite,Tetris|Hadrian’s Wall,The Green Monster,The Iron Curtain|Mount Rainier,Mount Hood,Mount Pinatubo|The Jukebox Hero,The Record Shop,The Movie Star
+Furby,Game Boy,Pokémon|Remote,Mouse,Newspaper|Label it,Erase it,Dust it|Daisy,Bessie,Clover|Tab Clear,Surge,Zima
+Seinfeld,Frasier,Cheers|Care Bears,Furbies,Pound Puppies|Melissa,ILOVEYOU,Morris worm|Pearl Jam,Soundgarden,Alice in Chains|Bagels,Hot dogs,Muffins
+iPad,iPhone,iMac|Percy Jackson,Merlin,Frodo Baggins|The Voice,Star Search,The X Factor|Eris,Ceres,Neptune|Sidekick,Chocolate,Treo
+Orange,Purple,Brown|6,10,4|Beetle,Bee,Worm|Flying squirrel,Ostrich,Penguin|1,2,8
+Out,In,Caught|Paper,Water,Fire|Four square,Red rover,Jacks|Robin,Ribbon,Rider|Gold,Copper,Brass
+Blankets,Slippers,Socks|Mother Goose,Easter Bunny,Sandman|Hibernating,Extinct,Diurnal|ZZZ,EEG,ESP|Narcolepsy,Insomnia,Apnea
+A spaghet-no,A fettu-phony,A mock-aroni|Hat,Class,Barn|A teddy bear,A soft bite,A bare bear|Stories,Nothing,Molecules|Syrup,Molasses,Glue
+Left,Foamed,Shrugged|Swiped cheese,Not-zarella,Gouda grief|Unbalanced,Wheely sad,Broken|Laugh,Bond,Solution|Marry,Bend,Talk
+Towels,Coats,Curtains|Bath,Blackpool,Birmingham|Thomas Flushing,Thomas Loo,Thomas Kohler|Spirals,Stars,Rings|Wine,Vinegar,Seawater
+Sugar,Milk,Apples|Wok,Roaster,Double boiler|Sugar,Salt,Starch|Slurry,Custard,Glaze|Bon appétit,À la carte,Sous vide
+Lewis Carroll,O. Henry,George Orwell|Shel Silverstein,Mother Goose,A. A. Milne|Roy Rogers,Clint Eastwood,Gene Autry|Billy Joel,Liberace,Ray Charles|Golda Meir,Mata Hari,Evita
+Crisps,Wedges,Mash|Hoist,Riser,Escalator|Bib,Romper,Dummy|Bonnet,Wing,Bumper|Hungry,Injured,Sleepy
+Plate,Window,Clock|Ivy,Rose,Fern|Pepper,Sugar,Sand|The Cursed Crown,The Dark Drama,The Bard’s Folly|7,12,14
+Snakes,Mice,Clowns|Heights,Crowds,Santa|Speed,Music,Lights|Magicians,Mimes,Acrobats|3;7;666
+Coca,Captain,Cobra|Twist,Two-step,Tarantella|Gymnastics,Guts,Greco|Queen Charlotte,Quidi Vidi,Quesnel|J,M,A
+Galley,Cabin,Hangar|Silo,Lighthouse,Terminal|North,East,West|Elevators,Slats,Rudders|7500;7600;1200
+Wire,Yarn,Solder|Nylon,ABS,PVC|Oatmeal,Coleslaw,Taffy|Weighs,Wraps,Pickles|Steel lathing,Stencil layering,Solid tooling
+Tightens,Strips,Bends|Square,Octagon,Circle|Thrust,Shear,Tension|2,10,40|Melting point,Fatigue limit,Dew point
+Dad,Nan,Sis|Dusk,Midday,Tide|Canoe,Raft,Umiak|Engine,Wing,Turbine|Civic,Creed,Dogma
+Cap,Bunny,Mane|Rose,Sugar,Petal|Sandy,Wet,Tan|Pew,Hem,Pulpit|Major,Cob,General
+Rocks,Weather,Stars|Zoos,Plants,People|Space,Metals,Oceans|Words,Fossils,Fish|Lizards,Itches,Birds
+Burger,Hoagie,Biscuit|Smokey,Yogi,Pooh|Tutu,Bloomers,Unitard|Lynch,Maverick,Hooligan|Goatee,Mutton chops,Van Dyke
+Mushrooms,Olives,Anchovies|Detroit,New York,New Haven|United States,Italy,Greece|Rome,Venice,Milan|Onion,Eggplant,Tomato
+Moon pie,Fudge,Rice Krispies treat|Clover,Nettles,Ragweed|South,East,Sunny|Leech,Mosquito,Chigger|Clove hitch,Square knot,Sheepshank
+Lime,Cucumber,Peas|Lentils,Lima beans,Peanuts|Cashew,Walnut,Pistachio|Sardines,Minnows,Herring|Casein,Whey,Lard
+Recess,Religion,Rhyming|Art,Music,Shop|Nucleus,Ribosome,Chloroplast|Cat,Frog,Sheep|Oceans,Presidents,Kingdoms
+Shirt,Button,Towel|Bug,Water,Window|Jeans,Blacks,Towels|Hand wash,Iron,Bleach|Ironing,Drying,Wringing
+Congratulations,Get well,Good night|Apricot,Nectarine,Plum|Grief,Pain,Laughter|Hello,High five,Good luck|Rice,Tofu,Radish
+Cobbler,Jockey,Groom|Streets,Clocks,Pies|Cheese,Sleep,Perfume|Chicken coops,Copper pots,Wagons|Candles,Saddles,Flutes
+Andre the Giant,Paul Bunyan,Yao Ming|Bald eagle,Swift,Osprey|Asia,North America,Europe|Tibia,Humerus,Spine|Superior,Tanganyika,Victoria`.split('\n').map(l=>l.split('|').map(c=>c.split(c.includes(';')?';':/,(?! |\d{3}(?!\d))/)));

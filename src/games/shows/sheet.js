@@ -48,7 +48,7 @@ function kaBoards(rows,rounds=1,seen={},pool=rows){const key=r=>r.q,fin=rows.fil
   cols.forEach(c=>c.r=Math.random());cols.sort((a,b)=>a.k-b.k||a.s-b.s||b.q.length-a.q.length||a.r-b.r);const use=cols.slice(0,6*rounds),left=cols.slice(6*rounds).flatMap(c=>c.q);
   let f=fin.length?gsMix(fin)[0]:left.length?left.slice().sort((a,b)=>(b.p??0)-(a.p??0))[0]:null;
   const wrong=(r)=>{const out=(r.w||[]).slice();const add=l=>{for(const x of gsMix(l)){if(out.length>=3)break;const t=x.a[0];if(x!==r&&!kaSame(t,r.a)&&!out.some(o=>kaSame(o,[t])))out.push(t)}};if(out.length<3){add(pool.filter(x=>x.c==r.c&&kaNum(x.a[0])!=null==(kaNum(r.a[0])!=null)));add(pool.filter(x=>x.c==r.c));add(pool)}return gsMix(out).slice(0,3)};
-  return{cx:use.map(c=>({n:c.n,q:c.q.map(r=>({q:r.q,a:r.a,w:wrong(r)}))})),fx:f?{n:fin.length?'For all the marbles':f.c,q:f.q,a:f.a,x:wrong(f)}:null}}
+  return{cx:use.map(c=>({n:c.n,q:c.q.map(r=>({q:r.q,a:r.a,pic:r.pic,w:wrong(r)}))})),fx:f?{n:fin.length?'For all the marbles':f.c,q:f.q,a:f.a,x:wrong(f)}:null}}
 const kaCount=rows=>{const c=[...new Set(rows.map(r=>r.c).filter(c=>!/^final\b/i.test(c)))].length;return `${rows.length} question${rows.length==1?'':'s'} in ${c} categor${c==1?'y':'ies'}`};
 function kaSave(blob,name){const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000)}
 function kaTemplate(){const b=atob(KA_XLSX),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);kaSave(new Blob([u],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),'Class Quiz template.xlsx')}
