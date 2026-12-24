@@ -67,7 +67,7 @@ Needs Node and [Playwright](https://playwright.dev).
 
 **Little Monster** (`src/games/pet`) lives in real time: `rules.js` works out what happened since the last look, and `node tests/pet.js` raises a few hundred monsters under different kinds of care to check the balance. The monster is `D.pet`, not a saved game. `post.js` is the trading post, which uses the mailbox of a room code Game Night never gives out (PETS), so it needs no database rules of its own. `tests/monster.js` has two phones trade.
 
-The cat deck in `src/party/cat-cards.js` is shared by Mao and Meow.
+The cat deck in `src/party/cat-cards.js` is shared by Mao and Meow. Playing them alone is `src/games/cat-tables.js`: the same game code at a table of its own, with a clock that stops while a menu is open.
 
 **Hamster Roundup and Pipe Panic** (`src/games/arcade`) share `kit.js`: the clock, canvas, sounds and the boxes between levels. Their rules are in files of their own so `tests/arcade.js` can play them without a screen.
 

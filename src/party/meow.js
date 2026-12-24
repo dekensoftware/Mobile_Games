@@ -3,7 +3,7 @@ const meowFace=(c,x='',st='')=>{const k=meowK(c);return catCard(meowC(c),k,k=='d
 function NetMeowTV(root,tr,carry){
   const T=netBase(root,tr,carry,'meow','Meow','pty meow');Object.assign(T,{G:null});T.morph=true;T.maxP=10;T.opts={rounds:'4'};const LEN=[['1','1 round'],['4','4 rounds'],['8','8 rounds']];
   netPartyKit(T,2,'Match the color or the number. Draw 2s pile up until somebody can’t add one. Hold exactly the card that was just played? Jump in, even out of turn! Down to one card, hit Meow before anybody else does.');
-  T.isBreak=()=>T.phase=='final'||!!T.G&&T.G.phase!='play';const now=()=>Date.now(),nm=i=>dtEsc(T.G.names[i]),{seat,pop,cls,fly,seats,ring}=maoStage(T),DK=[540,352],MID=[640,352];
+  T.isBreak=()=>T.phase=='final'||!!T.G&&T.G.phase!='play';const now=()=>T.now(),nm=i=>dtEsc(T.G.names[i]),{seat,pop,cls,fly,seats,ring}=maoStage(T),DK=[540,352],MID=[640,352];
   T.handle=m=>{const host=m.from==T.host,G=T.G;if(m.type=='opt'&&host&&T.phase=='lobby'&&m.id=='rounds'&&LEN.some(x=>x[0]==m.val)){T.opts.rounds=m.val;return}
     if(m.type=='start'&&host&&T.phase=='lobby')return start();if(m.type=='again'&&host&&T.phase=='final'){T.tok++;T.phase='lobby';T.G=null;return}
     if(!G||T.phase!='play')return;const i=G.ids.indexOf(m.from);if(i<0||!['card','draw','meow','col','swap'].includes(m.type))return;meowAct(G,i,m.type,m.val,now());after()};

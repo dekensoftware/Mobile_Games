@@ -1,0 +1,5 @@
+/* Mao and Meow alone: the phone screen from Game Night, inside the app */
+#ct{position:relative;flex:1;min-height:0;overflow:hidden;background:#0b3a22}#ct[hidden]{display:none!important}.ctp{position:absolute;inset:0}#ct .nph{padding:10px 14px 12px}#ct .nphT{display:none}
+.ctfx{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;pointer-events:none;z-index:5}.ctfx .mfly,.ctfx .mpop,.ctfx .mjump{display:none}
+#ct .ctset{align-items:center;text-align:center;gap:14px;justify-content:safe center;color:#fff;font:500 17px/1.4 Barlow,system-ui,sans-serif}.ctset h1{font:800 52px/1 "Barlow Condensed",sans-serif;margin:0;color:#ffd75e}.ctset p{margin:0;max-width:360px}.ctic svg{width:92px;height:92px;display:block}
+.ctseg{display:flex;align-items:center;gap:7px;width:min(380px,100%)}.ctseg span{flex:1;text-align:left;font-weight:700;font-size:16px}.nph .ctseg button{flex:0 0 46px;width:46px;min-height:46px;padding:0;font-size:18px;background:rgba(0,0,0,.32);color:#fff;border-radius:12px}.nph .ctseg button.on{background:#ffd75e;color:#16181d}.nph.ctset>.gold{flex:none;font-size:20px;width:min(380px,100%);min-height:56px}

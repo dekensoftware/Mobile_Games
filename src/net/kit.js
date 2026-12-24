@@ -27,7 +27,7 @@ function cardSeats(T){
    A game sets T.handle(m), T.view(id) (what one phone sees), T.draw() (the TV picture), and optionally
    T.snap() for saving the table, T.hostPick(), T.onLeft(id). */
 const netKicked={}; // phones the host took off the table (they can come back by joining again)
-function netBase(root,tr,carry,kind,title,cls){
+function netBase(root,tr,carry,kind,title,cls){if(carry&&carry.solo)return ctBase(carry,kind,title); // one person against the computer (src/games/cat-tables.js)
   const T={root,tr,kind,title,impWas:carry&&carry.imp,room:carry&&carry.room||netRoom(),cl:carry&&carry.cl||{},host:carry&&carry.host||null,phase:'lobby',tok:0,n:0,sent:{},wrap:f=>f()};
   // the host keeps their place for a few seconds after the TV reloads, and in class for five minutes, so the teacher's screen never lands on a student's phone because the teacher's went to sleep
   T.born=Date.now();T.holdHost=()=>{const h=T.cl[T.host],q=Date.now();return !!h&&netClass()&&q-h.last<300000};

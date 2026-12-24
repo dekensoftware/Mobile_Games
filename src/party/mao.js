@@ -16,7 +16,7 @@ const maoTurns=(G,on)=>`<div class="mord">${G.names.map((n,k)=>`<span class="${k
 function NetMaoTV(root,tr,carry){
   const T=netBase(root,tr,carry,'mao','Mao','pty mao');Object.assign(T,{G:null});T.morph=true;T.maxP=10;
   netPartyKit(T,2,'Match the color or the number and get rid of your cards. There are secret rules too. Break one and you draw a card, and all you’re told is what you did wrong. Four rounds. Fewest cards left over wins.');
-  T.isBreak=()=>T.phase=='final'||!!T.G&&T.G.phase!='play';const now=()=>Date.now(),nm=i=>dtEsc(T.G.names[i]);
+  T.isBreak=()=>T.phase=='final'||!!T.G&&T.G.phase!='play';const now=()=>T.now(),nm=i=>dtEsc(T.G.names[i]);
   T.handle=m=>{const host=m.from==T.host,G=T.G;
     if(m.type=='start'&&host&&T.phase=='lobby')return start();if(m.type=='again'&&host&&T.phase=='final'){T.tok++;T.phase='lobby';T.G=null;return}
     if(!G||T.phase!='play')return;const i=G.ids.indexOf(m.from),a={card:'card',btn:'btn',draw:'draw',pickr:'pick'}[m.type];if(i<0||!a)return;maoAct(G,i,a,m.val,now());after()};
