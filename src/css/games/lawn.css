@@ -29,3 +29,4 @@
 #lwpg .ft{position:sticky;bottom:0;padding:10px 0 12px;background:linear-gradient(#f3ead200,#f3ead2 30%)}#lwpg .ft button{width:100%;min-height:50px;font-size:19px}
 @media(max-height:660px){#lwbar button{height:62px}#lwbar canvas{height:38px}}
 @media(max-height:700px){#lwov{padding:6px}#lwov .bx{padding:9px 12px;width:min(340px,100%)}#lwov h2{font-size:26px}#lwov .st i{font-size:26px}#lwov p{margin:3px 0;font-size:14px;line-height:1.25}#lwov .nw{margin:6px 0;padding:4px 8px}#lwov .nw canvas{width:54px;height:58px}#lwov .nw b{font-size:15px;line-height:1.15}#lwov .nw span{font-size:13px;line-height:1.2;display:block}#lwov .nw small{font-size:12px;line-height:1.2}#lwov button{min-height:40px;margin-top:6px}}
+#lwov button{transition:opacity .25s}#lwov.wait button{opacity:.35}#lwov .ask.up{align-self:start}#lwov .ask.dn{align-self:end}#lwov .ask .yn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}#lwov .ask .yn button{margin:0;min-height:52px}
