@@ -37,7 +37,7 @@ Needs Node and [Playwright](https://playwright.dev).
 * **online** joins two phones by code over a stand-in for Firebase.
 * **family** plays Who Said It?, Two Truths and a Lie (both ways), a round of Caveman Clues bonks, and Who's in the Photo? with 16 people and two TVs, and checks that no photo is left anywhere.
 * **study** reads all kinds of spreadsheets, plays Class Quiz with a teacher and 24 students, and studies alone. **import** tries the Import switch in every game that has one, and checks that nothing imported stays in the online database.
-* **door** is the TV's welcome box, and **houses** plays every game on two TVs in two houses and compares the pictures.
+* **door** is the TV's welcome box, and **houses** plays every game on two TVs in two houses and compares the pictures. **pi** goes through the real `server.py`: joining by the QR code's address, and the Doodle Telephone reveal.
 * **web** checks that the web copy works offline and that an update downloads only what changed.
 * `node tests/compare.js old.html new.html` compares two builds screen by screen. Use it after restructuring.
 

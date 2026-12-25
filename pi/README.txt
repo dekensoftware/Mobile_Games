@@ -13,7 +13,7 @@ This folder holds everything:
                 the TV's table so it can pick back up after a reload) and the
                 phones' drawings (cleared out after 14 days). Safe to delete.
 
-Phones:  http://<Pi address>:8090   then tap "TV table ... Join"
+Phones:  http://<Pi address>:8090   then tap "TV table ... Join" (or scan the code on the TV to go straight in)
 TV:      http://<Pi address>:8090/tv
 
 After replacing server.py:      sudo systemctl restart games

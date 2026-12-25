@@ -36,13 +36,6 @@ function dtShifts(n){ // who handles each step of a chain: step k of chain c goe
   return best[Math.floor(Math.random()*best.length)]}
 function netRoom(){const c='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<4;i++)s+=c[Math.floor(Math.random()*c.length)];return s=='PETS'?netRoom():s} // PETS is the monsters' trading post
 
-/* the reveal: a drawing starts as big as the screen is tall, holds, then shrinks into its place in the chain */
-function dtZoom(T,n){const card=T.inn.querySelectorAll('.dtc')[n],im=card&&card.querySelector('img,.dtnone');if(!im||!card.classList.contains('dtd'))return;
-  const zoom=()=>{if(!im.isConnected)return;try{im.getAnimations().forEach(a=>a.cancel())}catch(e){}
-    const sr=T.stage.getBoundingClientRect(),k=sr.height/720||1,r=im.getBoundingClientRect();if(r.width<4)return;const x=(r.left-sr.left)/k,y=(r.top-sr.top)/k,w=r.width/k||1,S_=680/w,big=`translate(${640-340-x}px,${20-y}px) scale(${S_})`;
-    im.style.transformOrigin='0 0';im.style.position='relative';im.style.zIndex=50;
-    try{im.animate([{transform:big,boxShadow:'0 0 0 2000px rgba(20,10,40,.75)'},{transform:big,boxShadow:'0 0 0 2000px rgba(20,10,40,.75)',offset:.55},{transform:'none',boxShadow:'0 0 0 2000px rgba(20,10,40,0)'}],{duration:3300,easing:'cubic-bezier(.6,0,.3,1)'})}catch(e){}},
-    go=()=>requestAnimationFrame(zoom);if(im.tagName=='IMG'&&!(im.complete&&im.naturalWidth))im.addEventListener('load',go,{once:true});else go()}
 function NetDrawTV(root,tr,carry){
   const T=netBase(root,tr,carry,'draw','Doodle Telephone','dtv');T.morph=1;Object.assign(T,{G:null,rtok:0,syn:dtSynLoad()});netImport(T,'words');
   const now=T.now,alive=T.alive,stage=T.stage,inn=T.inn,popL=T.popL;
@@ -96,13 +89,15 @@ function NetDrawTV(root,tr,carry){
     if(changed){try{localStorage.setItem('dtSyn',JSON.stringify(T.syn))}catch(e){}netStore.put('draw/synonyms',T.syn)}
     startReveal()}
   // the reveal: each chain, card by card, with the points finally showing
-  const gap=sh=>sh==2||sh==4||sh==6?4200:2600; // drawings get longer: big first, then they shrink into the chain
+  // a drawing is shown big in the middle first, and then it's simply in its place. Nothing slides or shrinks: TVs' browsers couldn't be trusted with that
+  const BIG=2600,isPic=sh=>sh==2||sh==4||sh==6,gap=sh=>isPic(sh)?BIG+2000:2600;
+  const bigPic=()=>{const rv=T.rv;rv.big=isPic(rv.shown)&&T.G.chains[rv.c].s[rv.shown-2].img?1:0;if(rv.big)later(()=>{rv.big=0;push()},BIG,true)};
   function startReveal(){T.phase='reveal';T.G.end=0;T.rv={c:0,shown:1};T.rtok++;cardSound();later(()=>nextCard(false),gap(1),true);push()}
   function cardSound(){const G=T.G,ch=G.chains[T.rv.c],j=T.rv.shown-1;
     if(j==1||j==3||j==5)tvSound('play');else if(j==2||j==4||j==6){const st=ch.s[j-1];st.ok?tvSound('score',st.whoOk?20:10):tvSound(st.whoOk?'ding':'pass')}
     else if(j==7)ch.wall.ok?tvSound('score',25):tvSound('pass')}
   function nextCard(byHost){const G=T.G;if(T.phase!='reveal')return;T.rtok++;
-    if(T.rv.shown<8){if(byHost)T.rv.shown=8;else{T.rv.shown++;cardSound();T.rv.zoom=T.rv.shown}if(T.rv.shown<8)later(()=>nextCard(false),gap(T.rv.shown),true)}
+    if(T.rv.shown<8){if(byHost){T.rv.shown=8;T.rv.big=0}else{T.rv.shown++;cardSound();bigPic()}if(T.rv.shown<8)later(()=>nextCard(false),gap(T.rv.shown),true)}
     else if(byHost){if(T.rv.c<G.n-1){T.rv={c:T.rv.c+1,shown:1};cardSound();later(()=>nextCard(false),gap(1),true)}else{T.phase='final';tvSound('big');setTimeout(()=>tvConfetti(popL,220),250)}}
     push()}
   function tally(cMax,shownMax){const G=T.G,p=Array(G.n).fill(0);
@@ -154,14 +149,14 @@ function NetDrawTV(root,tr,carry){
           else{const dr=ch.s[k-1];cards.push(`<div class="dtc dtg ${st.ok?'ok':'no'}"><small>${dtEsc(nm(st.by))} guessed</small><b>${st.text?dtEsc(st.text):'<em>no guess</em>'}</b><span class="v">${st.ok?(st.voted?'✓ by vote':'✓ got it'):'✗'}</span>
             ${st.ok?`<span class="pt">+1 ${dtEsc(nm(st.by))}<br>+1 ${dtEsc(nm(dr.by))}</span>`:''}<span class="wh ${st.whoOk?'ok':''}">Drawn by? ${st.who==null?'—':dtEsc(nm(st.who))} ${st.whoOk?'✓ +1':'✗'}</span></div>`)}}
         cards.push(`<div class="dtc dtg ${ch.wall.ok?'ok':'no'}"><small>${dtEsc(nm(ch.wall.by))} searched the wall</small><b>${ch.wall.pick?dtEsc(ch.wall.pick):'<em>no pick</em>'}</b><span class="v">${ch.wall.ok?'✓ found it':'✗'}</span>${ch.wall.ok?`<span class="pt">+1 ${dtEsc(nm(ch.wall.by))}</span>`:''}</div>`);
-        h+=`<div class="dtstrip">${cards.map((c,j)=>(j?'<i class="dtar'+(j<sh?'':' off')+'">›</i>':'')+c.replace('class="dtc',`class="dtc${j<sh?'':' off'}${j==sh-1?' new':''}`)).join('')}</div>`;
+        h+=`<div class="dtstrip">${cards.map((c,j)=>(j?'<i class="dtar'+(j<sh?'':' off')+'">›</i>':'')+c.replace('class="dtc',`class="dtc${j<sh&&!(T.rv.big&&j==sh-1)?'':' off'}${j==sh-1?' new':''}`)).join('')}</div>`;
+        if(T.rv.big){const st=ch.s[sh-2];h+=`<div class="dtbigp"><img src="${st.img}" alt=""><span>drawn by <b>${dtEsc(nm(st.by))}</b></span></div>`}
         h+=`<p class="dthint">${sh<8?'':T.rv.c<G.n-1?'Anyone can tap Next for the next chain':'Anyone can tap Next for the final scores'}</p>`;
         const now_=tally(T.rv.c,sh),was=tally(T.rv.c,sh-1);
         h+=`<div class="dtsb">${G.players.map((id,j)=>`<span><b>${dtEsc(nm(j))}</b> ${now_[j]}${now_[j]>was[j]?`<em>+${now_[j]-was[j]}</em>`:''}</span>`).join('')}</div>`}
       else{const p=tally(G.n,8),ord=G.players.map((id,j)=>j).sort((a,b)=>p[b]-p[a]),top=p[ord[0]],win=ord.filter(j=>p[j]==top);
         h+=`<div class="dtfin"><h1>${win.length>1?'It’s a tie!':'🏆 '+dtEsc(nm(win[0]))+' wins!'}</h1>${ord.map(j=>`<div class="${p[j]==top?'w':''}"><span>${1+p.filter(x=>x>p[j]).length}</span><b>${dtEsc(nm(j))}</b><em>${p[j]}</em></div>`).join('')}<p class="nsmall">The host taps Play again on their phone.</p></div>`}}
-    T.paint(h);
-    if(T.phase=='reveal'&&T.rv.zoom&&T.rv.zoom==T.rv.shown){T.rv.zoom=0;netTap(['zoom',T.rv.shown-1]);dtZoom(T,T.rv.shown-1)}}
+    T.paint(h)}
   T.mck=()=>T.G&&T.G.end&&(T.phase=='play'||T.phase=='vote')?T.G:null;
   T.onPause=()=>{T.rtok++;clearInterval(T.clk)};
   netStore.get('draw/synonyms').then(j=>{if(j&&typeof j=='object')for(const a in j){const l=T.syn[a]=T.syn[a]||[];if(Array.isArray(j[a]))for(const x of j[a])if(!l.includes(x))l.push(x)}});
@@ -171,7 +166,7 @@ function NetDrawTV(root,tr,carry){
   if(st&&st.G){T.phase=st.phase;T.G=st.G;T.rv=st.rv;const G=T.G;
     if(T.phase=='play'){G.start=now();G.end=now()+G.dur;const k=G.k;later(()=>finish(k),G.dur+2500)}
     else if(T.phase=='vote'){G.end=now()+G.dur;later(finishVote,G.dur+2500)}
-    else if(T.phase=='reveal'){T.rv.zoom=0;later(()=>nextCard(false),2600,true)}}
+    else if(T.phase=='reveal'){T.rv.big=0;later(()=>nextCard(false),2600,true)}}
   push(true);return T;
 }
 

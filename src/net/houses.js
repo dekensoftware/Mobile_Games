@@ -68,7 +68,7 @@ function netMirrorTV(root,tr,o){ // o: {room, id, name, first: the message that 
     if(P.sk&&(!bd||!bd.sk)){bd=skCopy(T)}if(P.pk&&(!bd||!bd.pk)){bd=pkCopy(T)}if(bd)bd.draw(JSON.parse(P.sk||P.pk||'null'))};
   const once=([k,a,b])=>{if(k=='forget'){const all=Object.values(P).join(' ');for(const h in im)if(!all.includes(`~img:${h}~`))delete im[h];return}if(k=='snd')tvSound(a,b);else if(k=='conf')tvConfetti(T.popL,a);else if(k=='flash')T.flash(a);else if(k=='msg')netMsgShow(T,a,b);
     else if(k=='pop'){const w=document.createElement('div');w.innerHTML=a;const e=w.firstChild;if(e){T.popL.appendChild(e);setTimeout(()=>e.remove(),b||2300)}}
-    else if(k=='cls'){T.inn.classList.remove(a);void T.inn.offsetWidth;T.inn.classList.add(a)}else if(k=='zoom')dtZoom(T,a)};
+    else if(k=='cls'){T.inn.classList.remove(a);void T.inn.offsetWidth;T.inn.classList.add(a)}};
   const got=m=>{if(T.dead)return;if(m.type=='tv'){seen=Date.now();wait(0);return}if(m.to!=o.id)return;
     if(m.type=='mimg'){im[m.h]=m.d;return}if(m.type=='mbye')return T.home();if(m.type=='mname'){D.set.netHouse=m.v;save_();return}if(m.type=='mno')return;if(m.type!='mir')return;seen=Date.now();wait(0);if(house!=m.you){house=m.you;keep()}
     const o2=m.now-Date.now();off=n&&Math.abs(o2-off)<4000?Math.max(o2,off-5):o2; // the quickest message so far says best what time the lead thinks it is
