@@ -27,8 +27,18 @@ function cardSeats(T){
    A game sets T.handle(m), T.view(id) (what one phone sees), T.draw() (the TV picture), and optionally
    T.snap() for saving the table, T.hostPick(), T.onLeft(id). */
 const netKicked={}; // phones the host took off the table (they can come back by joining again)
+/* Results: for a few seconds after they come up, every phone only says to look at the TV, so nobody taps past them by accident. After somebody does go on, the host can go back:
+   the game is put back the way it was a moment before, the same way a TV that reloads picks up where it left off. NET_LOOK.ms is how long, NET_LOOK.back how long the way back is offered */
+const NET_LOOK={ms:window.__netLook??4500,back:30000},netNext=u=>u&&!u.blocks.some(b=>b.t=='gs')&&u.blocks.some(b=>b.t=='btn'&&(b.a=='next'||b.a=='again'));
+function netLookAt(T,vs){const now=Date.now();let sig=T.lookSig?T.lookSig():null;if(!T.lookSig&&T.phase!='play'&&T.phase!='lobby'&&T.kind!='menu'){const x=vs.find(([id,v])=>netNext(v.ui));sig=x?T.phase+x[1].ui.key:null}
+  if(sig!==T.lk.sig){T.lk={sig,until:sig==null?0:now+NET_LOOK.ms};if(sig!=null)setTimeout(()=>{if(!T.dead)T.push()},NET_LOOK.ms+40)}if(T.lk.until<=now)return;
+  for(const [,v] of vs){v.look=1;const u=v.ui;if(!u||u.blocks.some(b=>['gs','leave','text','submit','review'].includes(b.t)))continue;
+    v.ui=netPocketOn?Object.assign({},u,{blocks:u.blocks.filter(b=>b.t!='btn'||!['next','again'].includes(b.a))}):{key:u.key+'#',head:u.head,blocks:[{t:'look'}]}}}
+const netLocked=(T,m)=>(m.type=='next'||m.type=='again')&&T.lk.sig!=null&&Date.now()<T.lk.until;
+function netStep(T,m){const go=T.snap&&T.restore&&(m.type=='next'&&T.phase!='play'||m.type=='gs'&&m.a=='next'&&T.G&&T.G.ph=='src')&&!(T.noBack&&T.noBack()),was=go&&JSON.stringify(T.snap()),q=T.handle&&T.handle(m);if(go&&JSON.stringify(T.snap())!=was)T.back={st:was,at:Date.now(),ph:T.phase};return q}
+const netCanBack=T=>!!T.back&&T.phase==T.back.ph&&Date.now()-T.back.at<NET_LOOK.back;
 function netBase(root,tr,carry,kind,title,cls){if(carry&&carry.solo)return ctBase(carry,kind,title); // one person against the computer (src/games/cat-tables.js)
-  const T={root,tr,kind,title,impWas:carry&&carry.imp,room:carry&&carry.room||netRoom(),cl:carry&&carry.cl||{},host:carry&&carry.host||null,phase:'lobby',tok:0,n:0,sent:{},wrap:f=>f()};
+  const T={root,tr,kind,title,impWas:carry&&carry.imp,room:carry&&carry.room||netRoom(),cl:carry&&carry.cl||{},host:carry&&carry.host||null,phase:'lobby',tok:0,n:0,sent:{},lk:{sig:null,until:0},back:null,wrap:f=>f()};
   // the host keeps their place for a few seconds after the TV reloads, and in class for five minutes, so the teacher's screen never lands on a student's phone because the teacher's went to sleep
   T.born=Date.now();T.holdHost=()=>{const h=T.cl[T.host],q=Date.now();return !!h&&netClass()&&q-h.last<300000};
   // after a reload nobody is host until the one we had checks in, or doesn't for a while
@@ -57,7 +67,8 @@ function netBase(root,tr,carry,kind,title,cls){if(carry&&carry.solo)return ctBas
       if(m.type=='addbot'&&T.players().length<(T.maxP||8)){const used=bs.map(b=>T.cl[b].name),nm=NET_BOTS.find(n=>!used.includes(n))||'🤖 Bot';let k=1;while(T.cl['bot'+k])k++;T.cl['bot'+k]={name:nm,bot:1,last:0}}
       return T.push()}
     if(T.imp&&T.imp.msg(m))return T.push();
-    const quiet=T.handle&&T.handle(m)=='quiet'; // live drawing strokes don't need every phone's screen rechecked
+    if(netLocked(T,m))return;if(m.type=='goback'){if(m.from==T.host&&netCanBack(T)&&T.restore)T.restore(JSON.parse(T.back.st));return}
+    const quiet=netStep(T,m)=='quiet'; // live drawing strokes don't need every phone's screen rechecked
     if(m.type=='leave'){delete T.cl[m.from];if(T.host==m.from)T.host=null}
     if(!quiet)T.push()});
   T.push=force=>T.wrap(()=>{if(T.dead)return;T.draw&&T.draw();
@@ -65,8 +76,10 @@ function netBase(root,tr,carry,kind,title,cls){if(carry&&carry.solo)return ctBas
       T.tr.stat({g:T.kind,n:hu.length,k:hu.filter(x=>T.cl[x].kid).length,b:(T.G&&T.G.ids?T.G.ids.filter(x=>!x).length:0)+Object.keys(T.cl).filter(x=>T.alive(x)&&T.cl[x].bot).length,m:netPocketOn?'phones':'tv'})}T.lastPh=T.phase}
     const tbl={pl:Object.keys(T.cl).filter(T.alive).map(x=>[x,T.cl[x].name,T.cl[x].bot?1:0,T.cl[x].kid?1:0,T.cl[x].via?1:0]),game:T.kind=='menu'?'':T.title};
     const lk=netLinked(T)?1:0; // more than one TV: phones can send the others a message
-    for(const id in T.cl)if(T.alive(id)&&!T.cl[id].bot){const v=Object.assign(T.imp?T.imp.view(id,T.view(id)):T.view(id),{type:'view',to:id,kind:T.kind,room:T.room},id==T.host?{tbl}:{},lk?{lk}:{});
-      if(v.ui&&id==T.host&&T.kind!='menu'&&T.phase!='lobby'&&(T.isBreak?T.isBreak():/^(show|reveal|final)$/.test(T.phase)))v.ui=Object.assign({},v.ui,{blocks:[...v.ui.blocks,{t:'btn',a:'endgame',label:'End game · back to the game list',end:1}]});
+    const vs=[];for(const id in T.cl)if(T.alive(id)&&!T.cl[id].bot)vs.push([id,Object.assign(T.imp?T.imp.view(id,T.view(id)):T.view(id),{type:'view',to:id,kind:T.kind,room:T.room},id==T.host?{tbl}:{},lk?{lk}:{})]);netLookAt(T,vs);
+    for(const [id,v] of vs){
+      if(id==T.host&&!v.look&&netCanBack(T)){v.back=1;if(v.ui)v.ui=Object.assign({},v.ui,{blocks:[...v.ui.blocks,{t:'btn',a:'goback',label:'↩ Back to the last results'}]})}
+      if(v.ui&&!v.look&&id==T.host&&T.kind!='menu'&&T.phase!='lobby'&&(T.isBreak?T.isBreak():/^(show|reveal|final)$/.test(T.phase)))v.ui=Object.assign({},v.ui,{blocks:[...v.ui.blocks,{t:'btn',a:'endgame',label:'End game · back to the game list',end:1}]});
       const k=JSON.stringify(v);if(force||T.sent[id]!=k){T.sent[id]=k;T.send(v)}}
     if(T.bot)for(const id in T.cl)if(T.cl[id].bot&&!T.botT[id]){const r=T.bot(id);if(r)T.botT[id]=setTimeout(()=>{T.botT[id]=0;if(T.dead||!T.cl[id])return; // a computer player "thinks" a moment, then looks again before it acts
         const r2=T.bot(id);if(r2){const {wait,...msg}=r2;T.tr.on(Object.assign({from:id,room:T.room},msg))}},r.wait||1400)}

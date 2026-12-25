@@ -117,6 +117,7 @@ function NetDrawTV(root,tr,carry){
     if(T.phase=='reveal'){v.c=T.rv.c;v.of=G.n;v.all=T.rv.shown>=8}
     if(T.phase=='final'){const p=tally(G.n,8);v.score=p[i];v.place=1+p.filter(x=>x>p[i]).length;v.of=G.n}
     return v}
+  T.lookSig=()=>T.phase=='reveal'?T.rv.c+'-'+(T.rv.shown>=8):T.phase=='final'?'final':null;T.noBack=()=>T.rv.shown<8;
   T.view=view;T.draw=()=>render();const push=f=>T.push(f);
   T.hostPick=()=>T.G&&T.G.players.find(alive);
   T.clk=setInterval(()=>{const e=stage.querySelector('.dtclk');if(!e||!T.G||!T.G.end)return;const left=Math.max(0,Math.ceil((T.G.end-now())/1000)),f=stage.querySelector('.dttvf');
@@ -176,7 +177,7 @@ function NetDrawPhone(root,tr,id,getName,room){
   const send=m=>P.send(m);
   netPhoneBase(P,'draw',m=>{const s=JSON.stringify(m);if(s==P.vk)return;P.vk=s;P.v=m;update()});
   const tvNow=()=>Date.now()+P.off,busy=()=>{const v=P.v;return v&&(v.phase=='play'||v.phase=='vote')&&!v.done};
-  const keyOf=v=>[v.phase,v.k,v.done,v.host,v.watch,v.phase=='reveal'?v.c+'/'+v.all:'',v.phase=='lobby'||v.phase=='final'?JSON.stringify([v.lobby,v.score,v.place,v.imp]):''].join('|');
+  const keyOf=v=>[v.phase,v.k,v.done,v.host,v.watch,v.phase=='reveal'?v.c+'/'+v.all:'',v.look,v.back,v.phase=='lobby'||v.phase=='final'?JSON.stringify([v.lobby,v.score,v.place,v.imp]):''].join('|');
   function update(){const v=P.v,k=keyOf(v);
     if(k!=P.key){const fresh=busy()&&(P.key.split('|')[0]!=v.phase||P.key.split('|')[1]!=String(v.k)||P.key.split('|')[2]=='true');
       if(fresh){try{navigator.vibrate&&navigator.vibrate(150)}catch(e){}P.cv=null;P.undo=[];P.fill=false;P.pick=null;P.who=null;P.text='';P.votes=new Set();P.sent=null}
@@ -250,8 +251,9 @@ function NetDrawPhone(root,tr,id,getName,room){
       else h+=`<div class="dtword"><span>Close enough?</span><b class="sm">Tap the guesses that should count</b></div>${clock}
         <div class="dtvl">${v.items.map(it=>`<button data-vote="${it.id}" class="${P.votes.has(it.id)?'on':''}"><b>#${it.id+1}</b><span>${dtEsc(it.target)} <i>→</i> ${dtEsc(it.text)}</span><em>${P.votes.has(it.id)?'Counts ✓':'Doesn’t count'}</em></button>`).join('')}</div>
         <p class="nnote">Numbers match the drawings on the TV.</p><button class="gold" data-a="vsend">Done voting</button>`}
-    else if(v.phase=='reveal')h+=`<div class="dtmsg"><h2>Watch the TV!</h2><p>Chain ${v.c+1} of ${v.of}</p></div>${`<button class="gold" data-a="next">${!v.all?'Show the rest':v.c<v.of-1?'Next chain':'Final scores'}</button>${v.host?`<button class="nend" data-a="endgame">End game · back to the game list</button>`:''}`}`;
-    else if(v.phase=='final')h+=`<div class="dtmsg"><h2>${v.place==1?'🏆 You won!':'You came in '+(['','1st','2nd','3rd'][v.place]||v.place+'th')}</h2><p>${v.score} point${v.score==1?'':'s'}</p></div>${v.host?'<button class="gold" data-a="again">Play again</button>':'<p class="nnote">The host can start another game.</p>'}`;
+    else if(v.phase=='reveal')h+=`<div class="dtmsg"><h2>Watch the TV!</h2><p>Chain ${v.c+1} of ${v.of}</p></div>${v.look?'':`<button class="gold" data-a="next">${!v.all?'Show the rest':v.c<v.of-1?'Next chain':'Final scores'}</button>${v.host?`<button class="nend" data-a="endgame">End game · back to the game list</button>`:''}`}`;
+    else if(v.phase=='final')h+=`<div class="dtmsg"><h2>${v.place==1?'🏆 You won!':'You came in '+(['','1st','2nd','3rd'][v.place]||v.place+'th')}</h2><p>${v.score} point${v.score==1?'':'s'}</p></div>${v.look?'':v.host?'<button class="gold" data-a="again">Play again</button>':'<p class="nnote">The host can start another game.</p>'}`;
+    if(v.back)h+='<button data-a="goback">↩ Back to the last results</button>';
     root.innerHTML=`<div class="nph dtph">${h}</div>`;
     const w=root.querySelector('.dtcvw');if(w)w.appendChild(picture());
     const g=root.querySelector('#dtG');if(g)g.addEventListener('input',()=>{P.text=g.value});}
@@ -260,7 +262,7 @@ function NetDrawPhone(root,tr,id,getName,room){
     if(a=='kid'){D.set.netKid=!D.set.netKid;save(false);P.send({type:'ping',kid:D.set.netKid?1:0});b.classList.toggle('on',!!D.set.netKid);b.textContent=D.set.netKid?'🧒 Kid mode is on: more time, easier spelling':'🧒 I’m a kid';return toast(D.set.netKid?'Kid mode on: more time, and close spelling counts':'Kid mode off')}
     if(a=='rename'){const n=(root.querySelector('#nmIn').value||'').trim().slice(0,16);if(!n)return toast('Type a name first');P.setName&&P.setName(n);P.vk='';P.key='';send({type:'ping'});render();return toast('Name saved')}
     if(b.dataset.game){if(b.dataset.game!='draw')send({type:'game',game:b.dataset.game});return}
-    if(a=='endgame'&&!confirm('End this game for everyone and go back to the game list?'))return;if(a=='start'||a=='next'||a=='again'||a=='endgame')return send({type:a});
+    if(a=='endgame'&&!confirm('End this game for everyone and go back to the game list?'))return;if(a=='start'||a=='next'||a=='goback'||a=='again'||a=='endgame')return send({type:a});
     if(a=='leave'){send({type:'leave'});return P.onLeave&&P.onLeave()}
     if(b.dataset.col){P.col=b.dataset.col;if(!P.fill)0;root.querySelectorAll('[data-col]').forEach(x=>x.classList.toggle('on',x==b));root.querySelectorAll('[data-sz] i').forEach(i=>i.style.background=P.col);return}
     if(b.dataset.sz){P.sz=+b.dataset.sz;P.fill=false;root.querySelectorAll('[data-sz],[data-a="fill"]').forEach(x=>x.classList.toggle('on',x==b));return}

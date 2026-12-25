@@ -226,7 +226,7 @@ function NetPhone(root,tr,id,getName,room){
       root.innerHTML=`<div class="nph">${h}</div>`;return}
     else if(g.phase=='play'&&my)st=legal.size?`<h2 class="gold">Your turn</h2><span>Tap a bright tile<br><em>dim ones don’t fit</em></span>`:`<h2 class="gold">Nothing fits</h2><button class="gold" data-a="pass">Pass</button>`;
     else if(g.phase=='play')st=`<h2>${tn} is playing…</h2><span>Drag tiles to arrange</span>`;
-    else st=`<h2>${g.phase=='match'?'Set over':g.phase=='game'?'Game over':'Round over'}</h2>${`<button class="gold" data-a="next">${g.phase=='match'?'New set':'Next'}</button>`}${v.host?`<button class="nend" data-a="endgame">End game · back to the game list</button>`:''}`;
+    else st=`<h2>${g.phase=='match'?'Set over':g.phase=='game'?'Game over':'Round over'}</h2>${v.look?'<p class="nnote">Look at the TV!</p>':`<button class="gold" data-a="next">${g.phase=='match'?'New set':'Next'}</button>`}${v.host?`<button class="nend" data-a="endgame">End game · back to the game list</button>`:''}`;
     h+=top+`<div class="nstat${my?' on':''}">${st}</div>`;
     // nine spots for your tiles, as big as they fit
     const availH=H-24*2-20-16-70-16-60-16-12,colW=(W-40-2*14)/3,sz=Math.max(24,Math.floor(Math.min(colW*.86,(availH/3-14)/2)));

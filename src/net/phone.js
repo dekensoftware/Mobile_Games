@@ -34,7 +34,7 @@ function NetUIPhone(root,tr,id,getName,room,kind){
   const send=m=>P.send(m),tvNow=()=>Date.now()+P.off;
   netPhoneBase(P,kind,m=>{if(m.type=='live'){if(!m.for||m.for==(P.as||P.id))live(m);return}if(m.type=='view'&&!m.for){if(m.sp&&P.seats().length<2)return netCardsShow(P,m.sp);if(netCards.on)netCardsHide()}const who=m.for||P.id,s=JSON.stringify(m);if(P.views[who]&&P.views[who].s==s)return;P.views[who]={s,m};pickSeat()});
   // with several people on one phone: show whoever has something to do. Switching people shows a "pass the phone" screen first
-  const NOACT=['next','leave','endgame','again','start','addbot','rmbot','bonk','noway'];
+  const NOACT=['goback','next','leave','endgame','again','start','addbot','rmbot','bonk','noway'];
   const rank=v=>{const u=v&&v.ui;if(!u)return 0;if(u.blocks.some(b=>b.t=='gs'&&b.mine))return 2;if(u.buzz||u.blocks.some(b=>['text','pick','submit','range','sling','tag','sendpic'].includes(b.t)||(b.t=='grid'&&(b.ok||[]).length)||(b.t=='canvas'&&!b.lock)))return 2;return u.blocks.some(b=>b.t=='btn'&&!NOACT.includes(b.a)&&!b.off)?1:0};
   function pickSeat(){const ss=P.seats().filter(x=>P.views[x.id]);if(!ss.length)return;const cur=ss.find(x=>x.id==(P.as||P.id))||ss[0];
     let best=cur,br=rank(P.views[cur.id].m);if(br<2)for(const x of ss){const r=rank(P.views[x.id].m);if(r>br){best=x;br=r}}
@@ -58,14 +58,14 @@ function NetUIPhone(root,tr,id,getName,room,kind){
   const myName=()=>P.asName||getName();
   const ui=()=>P.v&&P.v.ui;
   function update(){const u=ui();if(!u||P.cover)return;
-    if(u.key!=P.key){const t=isTurn(u),nw=t&&!P.wasTurn;P.wasTurn=t;if(u.buzz||nw)try{navigator.vibrate&&navigator.vibrate(nw?[120,80,120]:150)}catch(e){}const ae=document.activeElement,foc=ae&&root.contains(ae)&&ae.dataset&&ae.dataset.in;if(foc&&P.carry)P.carry[foc]=ae.value;P.key=u.key;P.vals=P.carry||{};P.carry=null;P.sent=null;if(u.calm&&P.soft==soft(u)){const n=root.querySelector('.nph');n.classList.toggle('myturn',t);const hd=n.querySelector('.nphT span:last-child');if(hd)hd.textContent=u.head||'';patch(u)}else full();if(nw&&!u.calm)turnBanner();
+    if(u.key!=P.key){const t=isTurn(u),nw=t&&!P.wasTurn;P.wasTurn=t;if(u.buzz||nw)try{navigator.vibrate&&navigator.vibrate(nw?[120,80,120]:150)}catch(e){}const ae=document.activeElement,foc=ae&&root.contains(ae)&&ae.dataset&&ae.dataset.in;if(foc&&P.carry)P.carry[foc]=ae.value;P.key=u.key;P.vals=P.carry||{};P.carry=null;P.sent=null;P.wtry=0;root.querySelectorAll('.pask').forEach(x=>x.remove());if(u.calm&&P.soft==soft(u)){const n=root.querySelector('.nph');n.classList.toggle('myturn',t);const hd=n.querySelector('.nphT span:last-child');if(hd)hd.textContent=u.head||'';patch(u)}else full();if(nw&&!u.calm)turnBanner();
       if(foc){const x=root.querySelector(`input[data-in="${foc}"]`);if(x&&x.value){x.focus();try{x.setSelectionRange(x.value.length,x.value.length)}catch(e){}}}}
-    else if(root.querySelectorAll('[data-b]').length!=u.blocks.length)full();
+    else if(root.querySelectorAll('[data-b]').length!=u.blocks.length){const a=document.activeElement,f=a&&root.contains(a)&&a.dataset&&a.dataset.in,at=f&&a.selectionStart;full();if(f){const x=root.querySelector(`input[data-in="${f}"]`);if(x){x.focus();try{x.setSelectionRange(at,at)}catch(e){}}}}
     else patch(u);
-    root.querySelectorAll('.psl canvas').forEach(slingInit)}
+    root.querySelectorAll('.psl canvas').forEach(slingInit);const wk=u.blocks.find(b=>b.t=='whose');if(wk)whoseChk(wk)}
   // a "calm" screen (Mao, Meow) goes from turn to turn without being drawn again: only what's different is touched, so nothing jumps or replays
   const soft=u=>u.blocks.map(b=>b.t).join()+!!u.timer;
-  function patch(u){u.blocks.forEach((b,i)=>{const el=root.querySelector(`[data-b="${i}"]`);if(b.t=='gs')return gsMount(el,b);if(!el||b.t=='canvas'||b.t=='text'||b.t=='range'||b.t=='name'||(b.t=='sling'&&P.slDrag))return;const h=block(b,i);if(el.dataset.h!==h){el.dataset.h=h;if(u.calm){const t=document.createElement('div');t.innerHTML=h;netMorph(el,t)}else el.innerHTML=h}})}
+  function patch(u){u.blocks.forEach((b,i)=>{const el=root.querySelector(`[data-b="${i}"]`);if(b.t=='gs')return gsMount(el,b);if(!el||b.t=='canvas'||b.t=='text'||b.t=='range'||b.t=='name'||b.t=='whose'||(b.t=='sling'&&P.slDrag))return;const h=block(b,i);if(el.dataset.h!==h){el.dataset.h=h;if(u.calm){const t=document.createElement('div');t.innerHTML=h;netMorph(el,t)}else el.innerHTML=h}})}
   function full(){const u=ui(),old=root.firstElementChild,at=u.calm&&P.soft&&old?old.scrollTop:0;P.soft=u.calm?soft(u):null;const inp=root.querySelector('#nmIn'),typing=inp&&document.activeElement===inp?{v:inp.value,s:inp.selectionStart}:null;
     let h=`<div class="nphT"><span>● ${dtEsc(myName())}${P.v.host?' · host':''}</span><span>${dtEsc(u.head||'')}</span></div>`;
     if(u.timer)h+=`<div class="dttime"><i class="dtfill"></i><b class="dtsec"></b></div>`;
@@ -86,6 +86,7 @@ function NetUIPhone(root,tr,id,getName,room,kind){
       case 'opt':return `<div class="ngame"><span>${dtEsc(b.label)}</span>${b.opts.map(([val,l])=>`<button data-opt="${b.id}" data-val="${val}" class="${val==b.val?'on':''}">${dtEsc(l)}</button>`).join('')}</div>`;
       case 'msg':return `<div class="dtmsg"><h2>${dtEsc(b.h)}</h2>${b.p?`<p>${dtEsc(b.p)}</p>`:''}</div>`;
       case 'prompt':return `<div class="pprompt">${b.small?`<small>${dtEsc(b.small)}</small>`:''}<b>${dtEsc(b.h)}</b>${b.p?`<span>${dtEsc(b.p)}</span>`:''}</div>`;
+      case 'look':return `<div class="plook"><i>📺</i><b>Look at the TV!</b><span></span></div>`;
       case 'note':return `<p class="nnote">${dtEsc(b.p)}</p>`;
       case 'text':return `<input class="ptext" data-in="${b.id}" maxlength="${b.max||24}" placeholder="${dtEsc(b.ph||'')}" autocomplete="off" autocapitalize="off" value="${dtEsc(P.vals[b.id]||'')}">`;
       case 'pick':return `<div class="ppick">${b.opts.map(([val,l])=>`<button data-pick="${b.id}" data-val="${val}" class="${String(P.vals[b.id])==String(val)?'on':''}">${dtEsc(l)}</button>`).join('')}</div>`;
@@ -103,9 +104,10 @@ function NetUIPhone(root,tr,id,getName,room,kind){
       // match each answer to a name: tap an answer, then a name. A name goes to one answer; tapping it again moves it
       case 'match':{const v=P.vals[b.id]=P.vals[b.id]||{},free=b.rows.filter(r=>!r[2]&&v[r[0]]==null),nm=j=>(b.names.find(x=>x[0]==j)||[])[1]||'';if(P.mrow==null||P.mkey!=b.k||!b.rows.some(r=>r[0]==P.mrow&&!r[2])){P.mkey=b.k;P.mrow=free.length?free[0][0]:null}const used=Object.values(v).map(String);
         return `<div class="pmat">${b.rows.map(([r,t,own])=>`<button data-mr="${r}" class="${own?'own':P.mrow==r?'cur':''}"${own?' disabled':''}><i>${'ABCDEF'[r]}</i><span>${dtEsc(t)}</span><b>${own?'You!':v[r]!=null?dtEsc(nm(v[r])):'?'}</b></button>`).join('')}</div><div class="pnames">${b.names.map(([j,n])=>`<button data-mn="${j}" class="${used.includes(String(j))?'used':''}">${dtEsc(n)}</button>`).join('')}</div>`}
-      // everybody's truths and lies at once: tap one, then say whose it is and whether it's true
-      case 'whose':{const fresh=!P.vals[b.id],v=P.vals[b.id]=P.vals[b.id]||{},full=r=>v[r]&&v[r].n!=null&&v[r].l!=null,nm=j=>(b.names.find(x=>x[0]==j)||[])[1]||'';if(fresh){P.wrow=(b.rows.find(r=>!r[2]&&!full(r[0]))||[null])[0]}const use=j=>b.rows.filter(r=>v[r[0]]&&v[r[0]].n==j).length;
-        return `<div class="pwho">${b.rows.map(([r,t,own])=>{const x=v[r]||{},cur=P.wrow==r&&!own;return `<div class="pwr${own?' own':''}${cur?' cur':''}${full(r)?' ok':''}"><button data-wr="${r}"${own?' disabled':''}><i>${r+1}</i><span>${dtEsc(t)}</span><b>${own?'Yours':`${x.n!=null?dtEsc(nm(x.n)):'?'}${x.l!=null?x.l?' 🤥':' ✓':''}`}</b></button>${cur?`<div class="pwn">${b.names.map(([j,n])=>`<button data-wn="${j}" class="${x.n==j?'on':''}${use(j)>=3&&x.n!=j?' full':''}">${dtEsc(n)} <small>${use(j)}/3</small></button>`).join('')}</div><div class="pwl"><button data-wl="0" class="${x.l===0?'on':''}">✓ True</button><button data-wl="1" class="${x.l===1?'on':''}">🤥 A lie</button></div>`:''}</div>`}).join('')}</div>`}
+      // everybody's truths and lies at once: under each one, is it true and whose is it. Anything can be changed until it's sent. A name used more than three times turns red, and so does a blank after trying to send
+      case 'whose':{const v=P.vals[b.id]=P.vals[b.id]||{};b.rows.forEach(r=>{if(!r[2]&&!v[r[0]])v[r[0]]={n:null,l:0}});
+        return `<div class="pwho">${b.rows.map(([r,t,own])=>{if(own)return `<div class="pwr own"><p><i>${r+1}</i><span>${dtEsc(t)}</span></p><small>This one’s yours</small></div>`;const x=v[r];
+          return `<div class="pwr" data-r="${r}"><p><i>${r+1}</i><span>${dtEsc(t)}</span></p><div><select data-wl="${r}" aria-label="True or a lie, number ${r+1}"><option value="0"${x.l?'':' selected'}>Truth</option><option value="1"${x.l?' selected':''}>Lie</option></select><select data-wn="${r}" aria-label="Whose is number ${r+1}"><option value=""${x.n==null?' selected':''}>Tap to choose</option>${b.names.map(([j,n])=>`<option value="${j}"${x.n===j?' selected':''}>${dtEsc(n)}</option>`).join('')}</select></div></div>`}).join('')}</div>`}
       case 'tag':return `<div class="pcool" data-until="${b.until||0}" data-cool="${b.cool}"><i></i><b></b></div><div class="pnames big">${b.names.map(([j,n])=>`<button data-tag="${j}" class="${b.ok.includes(j)?'ok':b.no.includes(j)?'no':''}"${b.ok.includes(j)||b.no.includes(j)?' disabled':''}>${b.ok.includes(j)?'✓ ':''}${dtEsc(n)}</button>`).join('')}</div>`;
       case 'sets':return impCard(b); // the host's own questions, words or cards
       case 'review':return `<div class="prev">${b.rows.map(([j,n,t,off,who])=>`<button data-a="rv" data-n="${j}" class="${off?'off':''}"><small>${dtEsc(n)}${who?` · mentions ${dtEsc(who)}`:''}</small><span>${dtEsc(t).replace(/\n/g,'<br>')}</span><b>${off?'🚫 Hidden':'Showing'}</b></button>`).join('')}</div>`;
@@ -153,6 +155,12 @@ function NetUIPhone(root,tr,id,getName,room,kind){
       send({type:'fling',k,x:(tx-M[0])/M[2],y:(ty-M[1])/M[2]});paint()};
     c.addEventListener('pointerup',up);c.addEventListener('pointercancel',()=>{drag=null;P.slDrag=0;paint()});
     paint();if(turn)requestAnimationFrame(loop)}
+  // Two Truths, everybody's at once: how many are blank, who's been picked more than three times, and the red that goes with it
+  function whoseChk(bk){const v=P.vals[bk.id]||{},rows=bk.rows.filter(r=>!r[2]).map(r=>r[0]),use={};rows.forEach(r=>{const n=(v[r]||{}).n;if(n!=null)use[n]=(use[n]||0)+1});const over=bk.names.filter(([j])=>use[j]>3).map(([j,n])=>[j,n,use[j]]),blank=rows.filter(r=>(v[r]||{}).n==null).length;
+    root.querySelectorAll('select[data-wn]').forEach(e=>{const n=(v[e.dataset.wn]||{}).n;e.classList.toggle('bad',n==null?!!P.wtry:use[n]>3);e.classList.toggle('none',n==null)});return{blank,over}}
+  root.addEventListener('change',e=>{const d=e.target.dataset;if(P.dead||!d||d.wn==null&&d.wl==null)return;const bk=ui().blocks.find(x=>x.t=='whose'),v=P.vals[bk.id],r=d.wn??d.wl,x=v[r]=v[r]||{n:null,l:0};if(d.wn!=null)x.n=e.target.value===''?null:+e.target.value;else x.l=+e.target.value;send({type:'mpart',k:bk.k,v});whoseChk(bk)});
+  // a question over the screen, with two answers. yes is the quieter one
+  function askBox(h,ps,no,yes,f){const o=document.createElement('div');o.className='pask';o.innerHTML=`<div role="dialog"><h2>${dtEsc(h)}</h2>${ps.map(p=>`<p>${dtEsc(p)}</p>`).join('')}<button class="gold" data-k="no">${dtEsc(no)}</button><button class="ghost" data-k="yes">${dtEsc(yes)}</button></div>`;o.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;o.remove();if(b.dataset.k=='yes')f()});root.querySelectorAll('.pask').forEach(x=>x.remove());root.appendChild(o)}
   const redo=t=>{const u=ui(),i=u.blocks.findIndex(b=>b.t==t),el=root.querySelector(`[data-b="${i}"]`);if(el)el.innerHTML=el.dataset.h=block(u.blocks[i],i)};
   // ---- a photo: made small here, on the phone, which also leaves behind where and when it was taken. It isn't sent until the TV asks for it ----
   function pickPic(){const f=P.file=document.createElement('input'),who=P.as||P.id,at=ui().blocks.find(b=>b.t=='photo').n;f.type='file';f.accept='image/*';f.style.display='none';document.body.appendChild(f);
@@ -195,11 +203,11 @@ function NetUIPhone(root,tr,id,getName,room,kind){
     const f=root.querySelector('.dtfill'),s=root.querySelector('.dtsec');if(f){f.style.width=(100*left/u.timer.dur)+'%';f.classList.toggle('low',left<6000)}if(s)s.textContent=Math.ceil(left/1000);
     if(P.sent){if(Date.now()-P.sent.t0>12000){const b=root.querySelector('[data-a="submit"]');if(b){b.disabled=false;b.textContent=P.sent.label||'Send'}P.sent=null;return}if(Date.now()-P.sent.at>5000){P.sent.at=Date.now();send(P.sent.m)}return}
     if(left<400&&u.blocks.some(b=>b.t=='submit')&&P.autoK!=u.key+'@'+u.timer.end){P.autoK=u.key+'@'+u.timer.end;submit(true)}},200);
-  function submit(auto){const u=ui();if(P.sent)return;const vals={};
+  function submit(auto,sure){const u=ui();if(P.sent)return;const vals={};
     root.querySelectorAll('input[data-in]').forEach(x=>{P.vals[x.dataset.in]=x.value});
     for(const b of u.blocks){if(b.t=='hand')vals[b.id]=P.vals[b.id]||[];if(b.t=='text'||b.t=='pick'||b.t=='range'||b.t=='match'||b.t=='whose'||b.t=='photo'){vals[b.id]=P.vals[b.id]??null;if(!auto&&b.need&&(vals[b.id]==null||vals[b.id]===''))return toast(b.need)}}
     const ph=u.blocks.find(b=>b.t=='photo');if(ph&&!auto){const v=vals[ph.id];if(!v||!v.has)return toast('Choose a photo first');if(!v.tags.length)return toast('Tap who’s in it')}
-    const wb=u.blocks.find(b=>b.t=='whose');if(wb&&!auto){const v=P.vals[wb.id]||{},n=wb.rows.filter(r=>!r[2]&&!(v[r[0]]&&v[r[0]].n!=null&&v[r[0]].l!=null)).length;if(n&&!confirm(`${n} ${n==1?'isn’t':'aren’t'} finished. Lock in anyway?`))return}
+    const wb=u.blocks.find(b=>b.t=='whose');if(wb&&!auto&&sure!==1){P.wtry=1;const {blank,over}=whoseChk(wb);if(blank||over.length)return askBox('Not quite done',[...(blank?[`${blank==1?'One of them doesn’t':blank+' of them don’t'} have a name yet.`.replace('One of them doesn’t have','One of them doesn’t have')]:[]),...over.map(([,n,k])=>`You picked ${n} ${k} times. Everybody wrote three.`)],'Fix it','Send it anyway',()=>{if(ui()===u||ui()&&ui().key==u.key)submit(false,1)})}
     const m={type:'answer',k:u.k,vals};if(u.again){if(auto&&!Object.values(vals).some(v=>v))return;send(m);if(auto){P.carry={...P.vals};return} // out of time: keep their letters, they may still be typing
       P.vals={};root.querySelectorAll('input[data-in]').forEach(x=>{x.value='';x.focus()});return}
     const b=root.querySelector('[data-a="submit"]');P.sent={m,at:Date.now(),t0:Date.now(),label:b&&b.textContent};send(m);if(b){b.disabled=true;b.textContent='Sending…'}}
@@ -209,7 +217,6 @@ function NetUIPhone(root,tr,id,getName,room,kind){
     if(a=='kid'){D.set.netKid=!D.set.netKid;save(false);P.send({type:'ping',kid:D.set.netKid?1:0});b.classList.toggle('on',!!D.set.netKid);b.textContent=D.set.netKid?'🧒 Kid mode is on: more time, easier spelling':'🧒 I’m a kid';return toast(D.set.netKid?'Kid mode on: more time, and close spelling counts':'Kid mode off')}
     if(a=='rename'){const n=(root.querySelector('#nmIn').value||'').trim().slice(0,16);if(!n)return toast('Type a name first');P.setName&&P.setName(n);P.vk='';P.key='';send({type:'ping'});return toast('Name saved')}
     if(b.dataset.mr!=null||b.dataset.mn!=null){const bk=ui().blocks.find(x=>x.t=='match'),v=P.vals[bk.id]=P.vals[bk.id]||{};if(b.dataset.mr!=null)P.mrow=+b.dataset.mr;else{const j=b.dataset.mn;if(P.mrow==null)return toast('Tap an answer first');const same=String(v[P.mrow])==j;for(const r in v)if(String(v[r])==j)delete v[r];if(!same){v[P.mrow]=+j;const open=bk.rows.filter(r=>!r[2]&&v[r[0]]==null);if(open.length)P.mrow=(open.find(r=>r[0]>P.mrow)||open[0])[0]}send({type:'mpart',k:bk.k,v})}return redo('match')}
-    if(b.dataset.wr!=null||b.dataset.wn!=null||b.dataset.wl!=null){const bk=ui().blocks.find(x=>x.t=='whose'),v=P.vals[bk.id],fin=r=>v[r]&&v[r].n!=null&&v[r].l!=null;if(b.dataset.wr!=null)P.wrow=P.wrow==+b.dataset.wr?null:+b.dataset.wr;else{const x=v[P.wrow]=v[P.wrow]||{},was=fin(P.wrow);if(b.dataset.wn!=null)x.n=+b.dataset.wn;else x.l=+b.dataset.wl;send({type:'mpart',k:bk.k,v});if(!was&&fin(P.wrow)){const open=bk.rows.filter(r=>!r[2]&&!fin(r[0]));P.wrow=open.length?(open.find(r=>r[0]>P.wrow)||open[0])[0]:null}}redo('whose');const c=root.querySelector('.pwr.cur');if(c)c.scrollIntoView({block:'nearest',behavior:'smooth'});return}
     if(b.dataset.tag!=null){const bk=ui().blocks.find(x=>x.t=='tag');if(tvNow()<(bk.until||0))return;send({type:'tag',k:bk.k,n:+b.dataset.tag});b.classList.add('wait');return}
     if(b.dataset.tg!=null){const bk=ui().blocks.find(x=>x.t=='photo'),v=P.vals[bk.id],j=+b.dataset.tg;v.tags=v.tags.includes(j)?v.tags.filter(x=>x!=j):[...v.tags,j];return redo('photo')}
     if(a=='pickpic')return pickPic();
@@ -232,7 +239,7 @@ function NetUIPhone(root,tr,id,getName,room,kind){
     if(a=='endgame'&&!confirm('End this game for everyone and go back to the game list?'))return;
     if(a)send({type:a,val:b.dataset.val,...(b.dataset.n!=null?{n:+b.dataset.n}:{})});
   });
-  P.ro=new ResizeObserver(()=>{const u=ui();if(u&&!u.blocks.some(b=>b.t=='canvas'||b.t=='text'||b.t=='sling'||b.t=='photo'||b.t=='sets'))full()});P.ro.observe(root);
+  P.ro=new ResizeObserver(()=>{const u=ui();if(u&&!u.blocks.some(b=>b.t=='canvas'||b.t=='text'||b.t=='sling'||b.t=='photo'||b.t=='whose'||b.t=='sets'))full()});P.ro.observe(root);
   P.halt=()=>{P.dead=true;clearInterval(P.ping);clearInterval(P.tick);clearInterval(P.fl);clearInterval(P.coolT);P.pho=null;P.ro.disconnect()};
   P.stop=()=>{P.halt();P.tr.close&&P.tr.close()};
   root.innerHTML='<div class="nph pph"><p class="nwait">Finding the TV table…</p></div>';return P;

@@ -2,12 +2,12 @@
 // or show anyone a card they shouldn't see.   node tests/tables.js page.html [game ...]
 const {chromium}=require('./browser');const path=require('path'),fs=require('fs'),os=require('os');
 const [,,file,...only]=process.argv;
-(async()=>{const s=fs.readFileSync(file,'utf8');const h=s.replace('let netHL=null;','let netHL=null;window.__t={S:()=>S,setS:x=>{S=x},games:()=>NET_GAMES,eng:()=>NET_ENG};');
+(async()=>{const s=fs.readFileSync(file,'utf8');const h=s.replace('let netHL=null;','let netHL=null;window.__netLook=0;window.__t={S:()=>S,setS:x=>{S=x},games:()=>NET_GAMES,eng:()=>NET_ENG};');
  if(h==s)throw new Error('could not hook the page');const f=path.join(os.tmpdir(),'tables_page.html');fs.writeFileSync(f,h);
  const b=await chromium.launch();let bad=0;
  const p0=await b.newPage();await p0.goto('file://'+f);await p0.waitForTimeout(500);
  const list=await p0.evaluate(()=>{const e=__t.eng();return __t.games().filter(g=>!g.hidden).flatMap(g=>e[g.id]&&g.id!='tri'?e[g.id].vars.map(v=>[g.id,v[0]]):[[g.id,'']]).concat([['tri','pr']])});await p0.close();
- for(const [game,v] of list){if(only.length&&!only.includes(game)||['quiz','wheel','survey','charts','study'].includes(game))continue; // the game shows have showsnet.js, and Class Quiz has study.js
+ for(const [game,v] of list){if(only.length&&!only.includes(game)||['quiz','wheel','survey','charts','study','mao','meow'].includes(game))continue; // Mao and Meow have cards.js, the game shows have showsnet.js, and Class Quiz has study.js
   const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()=='error'&&!/ERR_|Failed to load/.test(m.text()))errs.push(m.text().slice(0,160))});
   await p.goto('file://'+f);await p.waitForTimeout(500);
   const r=await p.evaluate(async([game,v])=>{

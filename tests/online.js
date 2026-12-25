@@ -6,7 +6,7 @@ const [,,file,...g]=process.argv,games=g.length?g:['hearts','dom','sarge','tri',
    await p.addInitScript(n=>{if(sessionStorage.x)return;sessionStorage.x=1;localStorage.setItem('solitaire2',JSON.stringify({set:{mode:'k1',sfx:false,netName:n},saves:{},wins:{},done:'',at:0,once:{pl:1,pl2:1,wb:1,wr:1,wel:1,gcp:1},daily:{date:'2099-01-01',res:{},shown:{}}}))},nm);
    await p.goto('file://'+f);await p.waitForTimeout(1000);await p.evaluate(()=>{for(const i of ['today','welcome'])document.getElementById(i).hidden=true});return p};
   const A=await mk('Ann'),B=await mk('Ben');await A.click('#bNew');await A.click('#pGnPocket');await W(3000);const code=await A.locator('.npcc').textContent();
-  await B.click('#bNew');await B.fill('#pGnCode',code);await B.click('#pGnJoin');await W(3000);await A.locator(`button[data-g="${game}"]`).click();await W(400);await A.locator('button[data-a="play"]').click();await W(2200);
+  await B.click('#bNew');await B.fill('#pGnCode',code);await B.click('#pGnJoin');await W(3000);await require("./tab")(A,game);await W(400);await A.locator('button[data-a="play"]').click();await W(2200);
   if(game=='dom')for(const p of [A,B]){await p.locator('.nseats button.free').first().click();await W(900)}
   await A.locator('button[data-a="start"]').click();await W(2500);
   // turns: tap whatever the phone lights up

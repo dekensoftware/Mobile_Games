@@ -2,7 +2,7 @@
 // node tests/taps.js page.html
 const {chromium}=require('./browser'),os=require('os'),path=require('path'),OUT=path.join(os.tmpdir(),'taps-'+process.pid+'.html');let bad=0;
 const fs=require('fs');
-(async()=>{fs.writeFileSync(OUT,fs.readFileSync(process.argv[2],'utf8').replace('let netHL=null;','let netHL=null;window.__e=c=>eval(c);'));
+(async()=>{fs.writeFileSync(OUT,fs.readFileSync(process.argv[2],'utf8').replace('let netHL=null;','let netHL=null;window.__e=c=>eval(c);window.__netLook=0;'));
 const b=await chromium.launch();for(const [w,h] of [[390,844],[360,600],[412,780],[820,1180]]){const cx=await b.newContext({viewport:{width:w,height:h},hasTouch:true,isMobile:true,deviceScaleFactor:3}),p=await cx.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+OUT);await p.waitForTimeout(600);const E=c=>p.evaluate(c=>__e(c),c);
 const fit=id=>E(`(()=>{const c=document.querySelector('${id}'),r=c.getBoundingClientRect();return (c.height/c.width*r.width/r.height).toFixed(3)})()`);
 await E(`for(const e of document.querySelectorAll('.sheet,#win,#today,#welcome,#dpop,#pick'))e.hidden=true;D.set.sfx=false;newGame('l1')`);await p.tap('[data-n="1"]');await p.tap('#lw [data-w=go]');await p.waitForTimeout(400);const f1=await fit('#lwcv');
