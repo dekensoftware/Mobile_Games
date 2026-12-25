@@ -1,7 +1,7 @@
 /* ===== Games about the people in the room: Who Said It?, Two Truths and a Lie, and Who's in the Photo? =====
    Nothing typed or shown here is kept: it lives on the TV while the game is on (the TV's own browser holds the game in case it reloads).
    A photo stays on its owner's phone until its turn comes. Then it goes to the TV, is taken off the internet as soon as the TV has it, and is forgotten after the round. */
-const famChips=(T,G,ok,skip=-1)=>`<div class="dtchips famch${G.players.length>12?' many':''}">${G.players.map((id,j)=>j==skip?'':`<span class="${ok(j)?'ok':T.alive(id)?'':'gone'}">${ok(j)?'✓ ':''}${dtEsc(G.names[j])}</span>`).join('')}</div>`;
+const famChips=(T,G,ok,skip=-1,more=()=>'')=>`<div class="dtchips famch${G.players.length>12?' many':''}">${G.players.map((id,j)=>j==skip?'':`<span class="${ok(j)?'ok':T.alive(id)?'':'gone'}">${ok(j)?'✓ ':''}${dtEsc(G.names[j])}${more(j)}</span>`).join('')}</div>`;
 const famBoard=(T,G,gain)=>`<div class="fambd${G.names.length>10?' many':''}">`+T.board(G.names,G.score,gain)+'</div>';
 /* in class, the teacher (whoever is the host) sees what was written before it goes up on the TV. Anything that brings up a classmate starts out hidden */
 const famReview=(T,G,rows)=>({key:'rv'+G.k,head:'Before it’s shown',blocks:[{t:'prompt',small:'Only you can see this',h:'Anything to leave out?',p:'Tap an answer to hide it. Hidden ones just don’t come up; nobody is told.'},{t:'review',rows},{t:'btn',a:'rvok',label:`Show the other ${rows.filter(r=>!r[3]).length}`,gold:1}]});
@@ -121,60 +121,63 @@ function NetTruthsTV(root,tr,carry){
 /* ---------- Who's in the Photo? ---------- */
 const PH_COOL=n=>Math.min(24,3*Math.pow(2,n-1)); // seconds to wait after your 1st, 2nd, 3rd… wrong tap: 3, 6, 12, then 24
 function NetPhotoTV(root,tr,carry){
-  const T=netBase(root,tr,carry,'photo','Who’s in the Photo?','pty fam photo');Object.assign(T,{G:null,morph:1,pic:null});T.opts={rev:'slow'};T.extra=(D.set.photoNames||[]).slice(0,30);
+  const T=netBase(root,tr,carry,'photo','Who’s in the Photo?','pty fam photo');Object.assign(T,{G:null,morph:1,pic:null});T.opts={rev:'slow',num:'1'};T.extra=(D.set.photoNames||[]).slice(0,30);
   netPartyKit(T,3,'Everyone picks a photo of people you all know, and says who’s in it. Then race to tap the right names. A wrong tap makes you wait, longer each time!');
-  const alive=T.alive,LOAD=240,GUESS=50,PTS=p=>Math.max(2,7-p),STEP=3200;
+  const alive=T.alive,LOAD=()=>150+90*+(T.G&&T.G.n||1),GUESS=50,PTS=p=>Math.max(2,7-p),STEP=3200;
   const pool=ids=>{const s=new Set(),o=[];[...ids.map(x=>nameRaw(T.cl[x].nm||T.cl[x].name)),...T.extra].forEach(n=>{const k=n.toLowerCase();if(!s.has(k)){s.add(k);o.push(n)}});return o.sort((a,b)=>a.localeCompare(b))};
   const forget=()=>{T.pic=null;netForget(T)};
   T.handle=m=>{const host=m.from==T.host,G=T.G;
     if(m.type=='opt'&&host&&T.phase=='lobby'&&m.id=='rev'&&['slow','now'].includes(m.val)){T.opts.rev=m.val;return}
+    if(m.type=='opt'&&host&&T.phase=='lobby'&&m.id=='num'&&['1','3','5'].includes(String(m.val))){T.opts.num=String(m.val);return}
     if(m.type=='answer'&&T.phase=='lobby'&&m.k=='nm'){const add=String(m.vals&&m.vals.n||'').split(/[,\n]/).map(x=>x.trim().slice(0,16)).filter(Boolean);T.extra=[...new Set([...T.extra,...add])].slice(0,30);D.set.photoNames=T.extra;save(false);return}
     if(m.type=='rmname'&&T.phase=='lobby'){T.extra=T.extra.filter(x=>x!=m.val);D.set.photoNames=T.extra;save(false);return}
-    if(m.type=='start'&&host&&T.phase=='lobby'){const ids=T.players();if(ids.length<3)return;T.G=Object.assign(famStart(T,ids),{k:0,r:-1,pool:pool(ids),tags:ids.map(()=>null)});tvSound('play');phase('load',LOAD);return}
+    if(m.type=='start'&&host&&T.phase=='lobby'){const ids=T.players();if(ids.length<3)return;T.G=Object.assign(famStart(T,ids),{k:0,r:-1,pool:pool(ids),n:+T.opts.num,tags:ids.map(()=>[]),dn:ids.map(()=>0)});tvSound('play');phase('load',LOAD());return}
     if(m.type=='again'&&host&&T.phase=='final'){T.tok++;T.phase='lobby';T.G=null;return}
     if(!G)return;const i=G.players.indexOf(m.from);if(i<0)return;
-    if((m.type=='answer'||m.type=='skip')&&T.phase=='load'&&G.tags[i]==null){const v=m.vals&&m.vals.p,t=m.type=='answer'&&v&&v.has&&Array.isArray(v.tags)?[...new Set(v.tags.map(Number))].filter(x=>x>=0&&x<G.pool.length):[];G.tags[i]=t.length?t:0;tvSound('ding');allIn();return}
+    if((m.type=='answer'||m.type=='skip')&&T.phase=='load'&&!G.dn[i]&&(m.k==null||m.k==G.k+'.'+G.tags[i].length)){const v=m.vals&&m.vals.p,t=m.type=='answer'&&v&&v.has&&Array.isArray(v.tags)?[...new Set(v.tags.map(Number))].filter(x=>x>=0&&x<G.pool.length):[];if(t.length)G.tags[i].push(t);if(!t.length||G.tags[i].length>=G.n)G.dn[i]=1;tvSound('ding');allIn();return}
     if(m.type=='pic'&&(T.phase=='wait'||T.phase=='guess'&&!T.pic)&&i==G.by&&m.k==G.r){if(!netImgOk(m.img)||m.img.length>400000)return m.img?0:skipPic();return ready(m.img),0}
     if(m.type=='tag'&&T.phase=='guess'&&m.k==G.k&&i!=G.by&&T.pic)return tap(i,+m.n);
     if(m.type=='next'&&T.phase=='show')next()};
-  const allIn=()=>{const G=T.G;if(!G)return;const k=G.k,go=T.phase=='load'?G.players.every((p,j)=>G.tags[j]!=null||!alive(p)):T.phase=='guess'?G.players.every((p,j)=>j==G.by||G.pl[j]||!alive(p)):T.phase=='wait'&&!alive(G.players[G.by]);if(go)T.later(()=>{if(T.G&&T.G.k==k)over()},700)};T.onLeft=allIn;
-  const over=()=>{const G=T.G;if(T.phase=='load'){G.q=dtShuf(G.players.map((p,j)=>j).filter(j=>G.tags[j]));next()}else if(T.phase=='wait')next();else if(T.phase=='guess')show()};
+  const allIn=()=>{const G=T.G;if(!G)return;const k=G.k,go=T.phase=='load'?G.players.every((p,j)=>G.dn[j]||!alive(p)):T.phase=='guess'?G.players.every((p,j)=>j==G.by||G.pl[j]||!alive(p)):T.phase=='wait'&&!alive(G.players[G.by]);if(go)T.later(()=>{if(T.G&&T.G.k==k)over()},700)};T.onLeft=allIn;
+  const over=()=>{const G=T.G;if(T.phase=='load'){G.q=queue(G);next()}else if(T.phase=='wait')next();else if(T.phase=='guess')show()};
+  // everybody's first photo, then everybody's second, and so on, never the same person twice in a row if it can be helped
+  const queue=G=>{const q=[];for(let c=0;c<G.n;c++){const l=dtShuf(G.players.map((p,j)=>j).filter(j=>G.tags[j].length>c));if(l.length>1&&q.length&&q[q.length-1][0]==l[0])l.push(l.shift());l.forEach(j=>q.push([j,c]))}return q};
   const phase=(ph,sec)=>{const G=T.G;G.k++;T.phase=ph;T.clockSet(sec);const k=G.k,ms=T.ck.end-Date.now();T.later(()=>{if(T.G&&T.G.k==k)over()},ms+(ph=='load'?1800:300))};
   const skipPic=()=>{if(T.phase=='wait')next()};
   function next(){const G=T.G;forget();G.r++;if(G.r>=G.q.length){T.phase='final';T.clockSet(0);tvSound('big');setTimeout(()=>tvConfetti(T.popL,200),250);return}
-    G.by=G.q[G.r];if(!alive(G.players[G.by]))return next();G.f=G.players.map(()=>[]);G.no=G.players.map(()=>[]);G.x=G.players.map(()=>0);G.u=G.players.map(()=>0);G.pl=G.players.map(()=>0);G.gain=null;phase('wait',14)}
+    [G.by,G.pc]=G.q[G.r];G.tg=G.tags[G.by][G.pc];if(!alive(G.players[G.by]))return next();G.f=G.players.map(()=>[]);G.no=G.players.map(()=>[]);G.x=G.players.map(()=>0);G.u=G.players.map(()=>0);G.pl=G.players.map(()=>0);G.gain=null;phase('wait',14)}
   // the photo is here: make blocky copies of it, and show them from the blockiest up
   function ready(img){const G=T.G,im=new Image(),k=G.k;im.onload=()=>{if(T.dead||!T.G||T.G.k!=k||!im.naturalWidth)return;const W=im.naturalWidth,H=im.naturalHeight,lv=T.opts.rev=='slow'?[7,12,20,34,60].map(w=>{const c=document.createElement('canvas');c.width=Math.max(4,Math.round(w*Math.min(1,W/H)));c.height=Math.max(4,Math.round(c.width*H/W));const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/png')}):[];
       T.pic={img,lv,at:0,w:W,h:H};T.wrap(()=>{if(T.phase=='wait'){phase('guess',GUESS);tvSound('play')}clear(T.G.k);T.push()})};im.onerror=()=>T.wrap(()=>{skipPic();T.push()});im.src=img}
   function clear(k){if(!T.pic||T.pic.at>=T.pic.lv.length)return;T.later(()=>{if(T.G&&T.G.k==k&&T.pic&&T.phase=='guess'){T.pic.at++;clear(k)}},STEP)}
-  function tap(i,n){const G=T.G,want=G.tags[G.by],now=Date.now();if(G.pl[i]||now<G.u[i]-150||G.f[i].includes(n)||G.no[i].includes(n)||!(n>=0&&n<G.pool.length))return;
+  function tap(i,n){const G=T.G,want=G.tg,now=Date.now();if(G.pl[i]||now<G.u[i]-150||G.f[i].includes(n)||G.no[i].includes(n)||!(n>=0&&n<G.pool.length))return;
     if(want.includes(n)){G.f[i].push(n);tvSound('ding');if(G.f[i].length==want.length){G.pl[i]=1+Math.max(0,...G.pl);tvSound('score',PTS(G.pl[i])*4);if(G.pl[i]==1)T.flash(`<b>${dtEsc(G.names[i])}</b> got ${want.length>1?'everybody':'it'} first!`);
         if(G.pl[i]==1&&T.ck&&T.ck.end-now>15000){T.clockSet(15);const k=G.k;T.later(()=>{if(T.G&&T.G.k==k)over()},T.ck.end-Date.now()+300)} // once somebody has it, the rest have 15 seconds
         allIn()}}
     else{G.no[i].push(n);G.x[i]++;G.u[i]=now+PH_COOL(G.x[i])*1000;tvSound('pass');T.later(()=>{},PH_COOL(G.x[i])*1000+50)}}
   function show(){const G=T.G;if(!T.pic)return next();G.gain=G.players.map((p,j)=>j==G.by?(G.pl.some(Boolean)?2:0):G.pl[j]?PTS(G.pl[j]):G.f[j].length?1:0);G.gain.forEach((v,j)=>G.score[j]+=v);T.pic.at=99;T.phase='show';G.k++;T.clockSet(0);tvSound('score',20)}
   T.view=id=>{const G=T.G,i=G?G.players.indexOf(id):-1,host=T.host==id;
-    if(T.phase=='lobby'){const u=T.lobbyUI(id,[{t:'opt',id:'rev',label:'The photo',opts:[['slow','Clears up slowly'],['now','Clear right away']],val:T.opts.rev}]);const b=[{t:'prompt',small:'Who might be in the photos?',h:'Names to choose from',p:'Players are already on the list. Add anyone else, with commas between names.'},{t:'chips',items:T.extra,a:'rmname'},{t:'text',id:'n',ph:'Uncle Bob, Rover…',max:120},{t:'submit',label:'Add names'}];
-      u.blocks.splice(u.blocks.length-1,0,...b);u.k='nm';u.again=1;u.key='lobby'+T.opts.rev;return{ui:u}}
+    if(T.phase=='lobby'){const u=T.lobbyUI(id,[{t:'opt',id:'num',label:'Photos from each person',opts:[['1','1'],['3','3'],['5','5']],val:T.opts.num},{t:'opt',id:'rev',label:'The photo',opts:[['slow','Clears up slowly'],['now','Clear right away']],val:T.opts.rev}]);const b=[{t:'prompt',small:'Who might be in the photos?',h:'Names to choose from',p:'Players are already on the list. Add anyone else, with commas between names.'},{t:'chips',items:T.extra,a:'rmname'},{t:'text',id:'n',ph:'Uncle Bob, Rover…',max:120},{t:'submit',label:'Add names'}];
+      u.blocks.splice(u.blocks.length-1,0,...b);u.k='nm';u.again=1;u.key='lobby'+T.opts.rev+T.opts.num;return{ui:u}}
     if(i<0)return{ui:T.watchUI()};if(T.phase=='final')return{ui:T.finalUI(i,G.score,host)};
-    if(T.phase=='load'){if(G.tags[i]!=null)return{ui:{key:'ld'+G.k,head:'Who’s in the Photo?',blocks:[{t:'msg',h:G.tags[i]?'Ready!':'Skipped',p:G.tags[i]?'Your photo stays on this phone until its turn. Keep this page open':'You can still guess'}]}};
-      return{ui:{key:'lo'+G.k,k:G.k,buzz:1,head:'Who’s in the Photo?',timer:T.ck,blocks:[{t:'photo',id:'p',names:G.pool.map((n,j)=>[j,n])},{t:'submit',label:'Use this photo'},{t:'btn',a:'skip',label:'Skip, I’ll just guess'}]}}}
-    const hd=`Photo ${G.r+1} of ${G.q.length}`,me=G.by==i,n=G.tags[G.by].length;
-    if(me&&(T.phase=='wait'||T.phase=='guess'&&!T.pic))return{ui:{key:'sp'+G.k,head:hd,blocks:[{t:'sendpic',k:G.r},{t:'msg',h:'Your photo is next!',p:'Sending it to the TV…'}]}};
+    if(T.phase=='load'){const c=G.tags[i].length;if(G.dn[i])return{ui:{key:'ld'+G.k,head:'Who’s in the Photo?',blocks:[{t:'msg',h:c?'Ready!':'Skipped',p:c?`Your ${c>1?`${c} photos stay`:'photo stays'} on this phone until ${c>1?'they’re needed':'its turn'}. Keep this page open`:'You can still guess'}]}};
+      return{ui:{key:'lo'+G.k+'.'+c,k:G.k+'.'+c,buzz:c?0:1,head:G.n>1?`Your photo ${c+1} of ${G.n}`:'Who’s in the Photo?',timer:T.ck,blocks:[{t:'photo',id:'p',n:c,names:G.pool.map((n,j)=>[j,n])},{t:'submit',label:'Use this photo'},{t:'btn',a:'skip',label:c?`That’s all, just ${c>1?`these ${c}`:'the one'}`:'Skip, I’ll just guess'}]}}}
+    const hd=`Photo ${G.r+1} of ${G.q.length}`,me=G.by==i,n=G.tg.length;
+    if(me&&(T.phase=='wait'||T.phase=='guess'&&!T.pic))return{ui:{key:'sp'+G.k,head:hd,blocks:[{t:'sendpic',k:G.r,n:G.pc},{t:'msg',h:'Your photo is next!',p:'Sending it to the TV…'}]}};
     if(T.phase=='wait'||T.phase=='guess'&&!T.pic)return{ui:{key:'wa'+G.k,head:hd,blocks:[{t:'msg',h:'Get ready…',p:`Next is ${G.names[G.by]}’s photo. Watch the TV`}]}};
     if(T.phase=='guess'){if(me)return{ui:{key:'me'+G.k,head:hd,timer:T.ck,blocks:[{t:'msg',h:'It’s your photo!',p:'No hints. You get 2 points if somebody works it out'}]}};if(G.pl[i])return{ui:{key:'dn'+G.k,head:hd,blocks:[{t:'msg',h:`You got it! +${PTS(G.pl[i])}`,p:'Don’t say it out loud'}]}};
       return{ui:{key:'ta'+G.k,buzz:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:`${G.names[G.by]}’s photo`,h:n>1?`Find all ${n} people`:'Who is it?'},{t:'tag',k:G.k,names:G.pool.map((x,j)=>[j,x]),ok:G.f[i],no:G.no[i],until:G.u[i],cool:PH_COOL(G.x[i]||1)}]}}}
-    const g=G.gain[i];return{ui:{key:'sh'+G.k,head:hd,blocks:[{t:'msg',h:g?`+${g} point${g>1?'s':''}`:'Not this time',p:`It was ${G.tags[G.by].map(x=>G.pool[x]).join(', ')}`},{t:'btn',a:'next',label:G.r<G.q.length-1?'Next photo':'Final scores',gold:1}]}}};
+    const g=G.gain[i];return{ui:{key:'sh'+G.k,head:hd,blocks:[{t:'msg',h:g?`+${g} point${g>1?'s':''}`:'Not this time',p:`It was ${G.tg.map(x=>G.pool[x]).join(', ')}`},{t:'btn',a:'next',label:G.r<G.q.length-1?'Next photo':'Final scores',gold:1}]}}};
   T.draw=()=>{const G=T.G;let h=`<div class="ntitle"><b>Who’s in the Photo?</b><span>${G&&G.q&&T.phase!='final'?`Photo ${G.r+1} of ${G.q.length} · `:''}Room ${T.room}</span></div>`+T.banner();
     if(T.phase=='lobby')h+=T.lobbyHtml(`<p class="nsmall">Photos aren’t kept. Each one stays on its owner’s phone until its turn, and is gone after the round.${T.extra.length?` Also on the list: ${T.extra.map(dtEsc).join(', ')}.`:''}</p>`);
     else if(T.phase=='final')h+=T.finalHtml(G.names,G.score);
-    else if(T.phase=='load')h+=`<div class="pq famq"><small>On your phone</small><h1>Pick a photo, and tap who’s in it</h1>${T.clockHtml()}</div>`+famChips(T,G,j=>G.tags[j]!=null);
+    else if(T.phase=='load')h+=`<div class="pq famq"><small>On your phone</small><h1>${G.n>1?`Pick ${G.n} photos, and tap who’s in each one`:'Pick a photo, and tap who’s in it'}</h1>${T.clockHtml()}</div>`+famChips(T,G,j=>G.dn[j],-1,j=>G.n>1&&!G.dn[j]?` ${G.tags[j].length}/${G.n}`:'');
     else if(!T.pic)h+=`<div class="pq famq"><small>Next up</small><h1>${dtEsc(G.names[G.by])}’s photo</h1></div>`;
-    else{const sh=T.phase=='show',p=T.pic,n=G.tags[G.by].length,now=Date.now(),clr=p.at>=p.lv.length;
-      h+=`<div class="phf"><img class="${clr?'':'px'}" style="aspect-ratio:${p.w}/${p.h}" src="${clr?p.img:p.lv[p.at]}" alt=""></div><div class="phs"><small>${dtEsc(G.names[G.by])}’s photo</small><h1>${sh?G.tags[G.by].map(x=>dtEsc(G.pool[x])).join(', '):n>1?`Find all ${n} people!`:'Who is it?'}</h1>${sh?'':T.clockHtml()}<div class="phl${G.players.length>10?' many':''}">${G.players.map((x,j)=>j).filter(j=>j!=G.by).sort((a,b)=>(G.pl[a]||99)-(G.pl[b]||99)).map(j=>`<span class="${G.pl[j]?'ok':G.u[j]>now&&!sh?'cold':''}">${G.pl[j]?['🥇','🥈','🥉'][G.pl[j]-1]||'✓':''} ${dtEsc(G.names[j])}${G.pl[j]?'':n>1?` ${G.f[j].length}/${n}`:''}${sh?` <b>${G.gain[j]?'+'+G.gain[j]:''}</b>`:''}</span>`).join('')}</div></div>`}
+    else{const sh=T.phase=='show',p=T.pic,n=G.tg.length,now=Date.now(),clr=p.at>=p.lv.length;
+      h+=`<div class="phf"><img class="${clr?'':'px'}" style="aspect-ratio:${p.w}/${p.h}" src="${clr?p.img:p.lv[p.at]}" alt=""></div><div class="phs"><small>${dtEsc(G.names[G.by])}’s photo</small><h1>${sh?G.tg.map(x=>dtEsc(G.pool[x])).join(', '):n>1?`Find all ${n} people!`:'Who is it?'}</h1>${sh?'':T.clockHtml()}<div class="phl${G.players.length>10?' many':''}">${G.players.map((x,j)=>j).filter(j=>j!=G.by).sort((a,b)=>(G.pl[a]||99)-(G.pl[b]||99)).map(j=>`<span class="${G.pl[j]?'ok':G.u[j]>now&&!sh?'cold':''}">${G.pl[j]?['🥇','🥈','🥉'][G.pl[j]-1]||'✓':''} ${dtEsc(G.names[j])}${G.pl[j]?'':n>1?` ${G.f[j].length}/${n}`:''}${sh?` <b>${G.gain[j]?'+'+G.gain[j]:''}</b>`:''}</span>`).join('')}</div></div>`}
     T.paint(h)};
   T.snap=()=>({phase:T.phase,G:T.G,opts:T.opts}); // never the photo: after a reload the TV asks its owner's phone for it again
-  const st=carry&&carry.state;if(st&&st.G){T.phase=st.phase;T.G=st.G;T.opts=st.opts||T.opts;if(T.phase=='load')phase('load',LOAD);else if(T.phase=='wait'||T.phase=='guess')phase('wait',14);else if(T.phase=='show')T.later(next,4000)}
+  const st=carry&&carry.state;if(st&&st.G&&st.G.dn){T.phase=st.phase;T.G=st.G;T.opts=Object.assign(T.opts,st.opts);if(T.phase=='load')phase('load',LOAD());else if(T.phase=='wait'||T.phase=='guess')phase('wait',14);else if(T.phase=='show')T.later(next,4000)}
   const pause=T.pause;T.pause=()=>{forget();pause()};
   T.push(true);return T}
 
@@ -183,5 +186,5 @@ addPartyGame({id:'said',name:'Who Said It?',icon:'💬',min:3,players:'3 or more
   how:['Everyone answers the same question on their phone. You can always skip one.','The answers show up without names, up to six at a time.','Match each answer to the person you think wrote it. A point for each one you get right.','Pick memories, things on your phone, silly questions, or have everyone write one.'],tv:()=>NetSaidTV,phone:()=>netUIPhone('said'),wall:['Party & team',2.5],phonesOnly:true});
 addPartyGame({id:'truths',name:'Two Truths and a Lie',short:'Two Truths',icon:'🤥',min:3,players:'3 or more',blurb:'Two true things and one lie about somebody here. Spot the lie.',opts:'One person at a time, or everybody’s at once with no names on them',
   how:['Write two true things about yourself and one lie.','One person at a time, all three show on the TV in a mixed-up order.','Everyone else picks the one they think is the lie. A point if you’re right.','If it’s yours, you get a point for each person you fool, up to 3.','Or play everybody’s at once: they’re all mixed together with no names, and you work out whose each one is and whether it’s true.'],tv:()=>NetTruthsTV,phone:()=>netUIPhone('truths'),wall:['Party & team',2.6],phonesOnly:true});
-addPartyGame({id:'photo',name:'Who’s in the Photo?',icon:'📸',min:3,players:'3 or more · needs a TV',blurb:'Bring a photo of people you all know. Everyone races to name who’s in it.',opts:'Photos clear up slowly, or show right away',
-  how:['Pick a photo on your phone and tap who’s in it. Baby pictures work great.','Each photo shows on the TV, blocky at first, then clearer.','Tap everyone who’s in it, as fast as you can. A wrong tap makes you wait 3 seconds, then 6, then 12…','First to get them all scores the most.','Photos aren’t kept. They’re gone when the round is over.'],tv:()=>NetPhotoTV,phone:()=>netUIPhone('photo'),wall:['Draw & guess',4]});
+addPartyGame({id:'photo',name:'Who’s in the Photo?',icon:'📸',min:3,players:'3 or more · needs a TV',blurb:'Bring a photo of people you all know. Everyone races to name who’s in it.',opts:'1, 3 or 5 photos each. They clear up slowly, or show right away',
+  how:['Pick a photo on your phone and tap who’s in it. Baby pictures work great. The host can ask for 1, 3 or 5 from each person.','Each photo shows on the TV, blocky at first, then clearer.','Tap everyone who’s in it, as fast as you can. A wrong tap makes you wait 3 seconds, then 6, then 12…','First to get them all scores the most.','Photos aren’t kept. They’re gone when the round is over.'],tv:()=>NetPhotoTV,phone:()=>netUIPhone('photo'),wall:['Draw & guess',4]});
