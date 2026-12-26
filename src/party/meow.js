@@ -50,7 +50,7 @@ function NetMeowTV(root,tr,carry){
   T.snap=()=>({phase:T.phase,opts:T.opts,G:Object.assign({},T.G,{ev:[],nak:null,sw:null})});
   const st=carry&&carry.state;if(st&&st.G){T.phase=st.phase;T.opts=st.opts||T.opts;const G=T.G=st.G,t=now();if(T.phase=='play'){Object.assign(G,{un:null,away:[],log:[],mt:{},byAt:t,readyEnd:t+4000});meowClock(G,t)}after()}
   T.push(true);return T}
-addPartyGame({id:'meow',name:'Meow',icon:`<span class="maoic mwic">${catBack()}${catCard(3,'7')}</span>`,min:2,players:'2 to 10 · best with 3 to 8 · computers can join',
+addPartyGame({id:'meow',name:'Meow',icon:MEOW_ICON,min:2,players:'2 to 10 · best with 3 to 8 · computers can join',
   blurb:'Mao’s friendlier cousin. Match the color or the number, and jump in out of turn if you hold the very same card.',
   how:['Match the color, the number or the picture. Can’t? Draw a card.','Draw 2s pile up on draw 2s, and draw 4s on draw 4s. Whoever can’t add one takes them all.','Swap trades your hand with somebody’s. Pass sends every hand to the next player.','Hold exactly the card that was just played? Play it, even when it isn’t your turn.','Down to one card, hit Meow! If somebody beats you to it, you draw 2.'],
   tv:()=>NetMeowTV,phone:()=>netUIPhone('meow'),wall:['Tiles & more',5],phonesOnly:true});

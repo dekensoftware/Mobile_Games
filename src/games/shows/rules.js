@@ -130,7 +130,7 @@ GS.wheel={title:'Lucky Letters',icon:'🎡',min:3,max:6,
   start(G,now){gsEv(G,'intro');G.rev=[];gsGo(G,'intro',3000,now)},
   left(G,set){return [...new Set(this.flat(this.ans(G)))].filter(c=>set.includes(c)&&!G.got.includes(c))},
   toss(G,now){gsGo(G,'toss',850,now)},
-  turn(G,now,p=G.cur){G.cur=p;if(!this.left(G,LL_ABC).length)return this.won(G,p,now,true);gsGo(G,'turn',30000,now)},
+  turn(G,now,p=G.cur){G.cur=p;if(!this.left(G,LL_ABC).length)return this.won(G,p,now,true);gsGo(G,'turn',15000,now)},
   pass(G,now,why){G.msg=why;if(G.run)G.x++;const n=(G.cur+1)%G.P.length;gsGo(G,'pass',1900,now);G.nx=n},
   won(G,p,now){G.who=p;const m=G.rd?Math.max(1000*this.mul(G),G.rm[p]):1000;G.sc[p]+=m;G.win=m;G.all=1;gsEv(G,'solve');gsGo(G,'won',5600,now)},
   next(G,now){G.rd++;G.x=0;G.all=0;G.got='';G.rev=[];G.out=[];G.rm=G.P.map(()=>0);G.msg='';if(G.rd<=G.N){G.cur=G.rd==1?G.cur:(G.st+1)%G.P.length;G.st=G.cur;gsEv(G,'intro');return gsGo(G,'intro',3000,now)}

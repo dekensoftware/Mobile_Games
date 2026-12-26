@@ -3,7 +3,7 @@ const GS_NAMES=['Dot','Walt','Pearl','Gus','Mabel','Earl','Opal','Hank','Fern','
 const OC_PICK=[['all','All'],['old','Way back'],['new','Lately'],['world','World'],['google','Google']];const gsOpt=()=>D.gsO=Object.assign({play:'money',len:'short',ans:'type',era:'all'},D.gsO),gsUsed=k=>(D.gsU=D.gsU||{})[k]||[];
 /* A surprise: the first time a host named Scott or Dad starts Know It All, one certain category is on the first board. To retire it, delete this function and the two calls to it */
 function gsEgg(G,name){if(G.k!='quiz'||G.cx||D.gsEgg||!/^\s*(scott|dad)\b/i.test(name||''))return;const q=KA_CATS.findIndex(c=>c.n.startsWith('Queens,')),r=G.R.findIndex(x=>x.cats.includes(q));if(q<0)return;D.gsEgg=1;if(r==0)return;const was=G.R[0].cats[0];G.R[0].cats[0]=q;if(r>0)G.R[r].cats[G.R[r].cats.indexOf(q)]=was;else G.used=G.used.map(x=>x==was?q:x)}
-function gsUse(k,l){const max={quiz:250,wheel:950,survey:300,charts:300}[k];D.gsU=D.gsU||{};D.gsU[k]=[...gsUsed(k).filter(x=>!l.includes(x)),...l].slice(-max)} // so questions don't come around again too soon
+function gsUse(k,l){const max={quiz:250,wheel:1900,survey:300,charts:300}[k];D.gsU=D.gsU||{};D.gsU[k]=[...gsUsed(k).filter(x=>!l.includes(x)),...l].slice(-max)} // so questions don't come around again too soon
 function gsNew(mode){const k=GS_KIND[mode[0]],n=gsMix(GS_NAMES);return{mode,phase:'ready',clk:1000,k,names:n.slice(0,3)}}
 /* your own questions, alone: the whole board with no clock and no strikes, then the ones you missed */
 const gsSet=()=>S.k=='quiz'&&gsOpt().set?kaSets().find(s=>s.n==gsOpt().set)||null:null;

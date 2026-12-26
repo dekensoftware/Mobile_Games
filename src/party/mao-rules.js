@@ -3,7 +3,7 @@
    Nobody is told what they are, only what they did wrong. How likely each condition and each result is to be picked depends on its own score (MAO_WC and MAO_WD).
    After every round, whoever has the most cards adds one more. Four rounds; the fewest cards left over wins.
    G.ob is who owes a button (or a card) and by when. G.hold is a stretch when nobody may do anything. maoStep moves time along, maoAct is a person doing something, and both leave G.ev for the screen. ---------- */
-const MAO={rounds:4,turn:20000,owe:5000,last:3200},maoR=n=>Math.floor(Math.random()*n),maoPick=a=>a[maoR(a.length)],maoMix=a=>{for(let i=a.length-1;i>0;i--){const j=maoR(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const MAO={rounds:4,turn:20000,owe:5000,last:3200,early:1300},maoR=n=>Math.floor(Math.random()*n),maoPick=a=>a[maoR(a.length)],maoMix=a=>{for(let i=a.length-1;i>0;i--){const j=maoR(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const maoS=c=>(c%52)/13|0,maoN=c=>c%13+1,MAO_SU=['red','blue','green','yellow'],MAO_P2=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]],maoNm=r=>({11:'kitten',12:'queen',13:'tom'})[r]||String(r),maoA=r=>(r==8?'an ':'a ')+maoNm(r);
 /* the buttons: name, what to do, what you get told for forgetting, and for doing it when nobody asked */
 const MAO_B={honk:['Ah-oo-ga','honk the horn','failure to honk','honking for no reason'],conf:['Confetti','throw confetti','failure to throw confetti','throwing confetti for no reason'],disco:['Disco','start the disco','failure to disco','dancing for no reason'],knock:['Knock','knock','failure to knock','knocking for no reason']},MAO_BK=Object.keys(MAO_B);
@@ -62,7 +62,7 @@ function maoOpts(G){const o=[];for(let i=0;i<3;i++){const r=maoRule(G.rules,G.n,
 function maoNew(names,ids,now,kid){const n=names.length,G={n,names,ids,kid:kid?1:0,rules:maoSet(n),score:names.map(()=>0),got:names.map(()=>0),hist:[],round:0,first:maoR(n),ev:[],away:[],color:0};maoRound(G,now);return G}
 const maoMs=(G,ms)=>G.kid?ms*1.5:ms;
 function maoRound(G,now){const d=[];const h=G.n>7?5:G.n>5?6:7;for(let k=0;k<Math.ceil(G.n*h*1.6/52);k++)for(let i=0;i<52;i++)d.push(k*52+i);maoMix(d);
-  Object.assign(G,{phase:'play',round:G.round+1,deck:d,hands:G.names.map(()=>d.splice(0,h)),dir:1,turnNo:0,plays:0,ob:[],must:null,all:null,hold:null,fast:null,last:null,down:0,show:null,drew:false,pens:[],grace:{},fp:{},pt:{},opts:null,pick:-1,run:0,hn:0,hk:'i',try:null,quit:[],cid:1});
+  Object.assign(G,{phase:'play',round:G.round+1,deck:d,hands:G.names.map(()=>d.splice(0,h)),dir:1,turnNo:0,plays:0,ob:[],early:[],must:null,all:null,hold:null,fast:null,last:null,down:0,show:null,drew:false,pens:[],grace:{},fp:{},pt:{},opts:null,pick:-1,run:0,hn:0,hk:'i',try:null,quit:[],cid:1});
   G.pile=[G.deck.pop()];G.hist=G.pile.slice();G.hl=[{p:-1,c:G.pile[0],id:0}];G.turn=(G.first+G.round-1)%G.n;G.was=-1;maoClock(G,now);maoEv(G,'deal')}
 const maoEv=(G,k,o)=>G.ev.push(Object.assign({k},o)),maoClock=(G,now)=>{G.turnAt=now;G.dur=maoMs(G,MAO.turn);G.turnEnd=now+G.dur};
 const maoStepTo=(G,p,k=1)=>((p+G.dir*k)%G.n+G.n)%G.n,maoFits=(G,c)=>{const t=G.pile[G.pile.length-1];return maoS(c)==maoS(t)||maoN(c)==maoN(t)};
@@ -84,16 +84,21 @@ function maoPlay(G,p,c,now){const h=G.hands[p];h.splice(h.indexOf(c),1);G.pile.p
     if(D.rotate!=null){G.hands=G.hands.map((_,i)=>G.hands[maoStepTo(G,i,-1)]);maoEv(G,'rotate',{dir:G.dir})}
     if(D.mix!=null){const l=G.hands.map(z=>z.length),a=maoMix(G.hands.flat());G.hands=l.map(z=>a.splice(0,z));maoEv(G,'mix')}
     if(D.down!=null){G.down=now+5000;maoEv(G,'down')}if(D.show!=null){G.show={p,until:now+5000};maoEv(G,'show',{p})}}
-  maoNext(G,now,k);if(D.fast!=null&&!out)G.fast={p:G.turn,c:id,ri:D.fast,until:now+maoMs(G,G.rules[D.fast].d.v*1000),s:Math.random()}}
+  maoSoon(G,now);maoNext(G,now,k);if(D.fast!=null&&!out)G.fast={p:G.turn,c:id,ri:D.fast,until:now+maoMs(G,G.rules[D.fast].d.v*1000),s:Math.random()}}
+/* somebody presses a button they owe. true if they did owe it */
+function maoHit(G,p,v,now){const i=G.ob.findIndex(o=>o.p==p&&o.b==v),al=G.all&&G.all.b==v&&!G.all.done.includes(p);
+  if(i>=0){G.ob.splice(i,1);G.grace[p]={b:v,t:now+2500};if(G.last&&G.last.p==p&&!G.all&&!G.ob.some(o=>o.p==p))G.last.until=now+700}
+  if(al){G.all.done.push(p);G.grace[p]={b:v,t:now+2500};const left=G.names.map((_,q)=>q).filter(q=>!G.all.done.includes(q)&&!G.away[q]);if(left.length<=(G.all.each?0:1)){if(left.length)maoPen(G,left[0],1,`being the last to ${MAO_B[v][1]}`,now,G.all.ri,G.all.c,1);if(left.length)G.grace[left[0]]={b:v,t:now+2500};G.all=null}}
+  return i>=0||al}
+/* A button nobody asked for isn't a mistake right away. It waits a moment in G.early, because a quick thumb can press the button before the card it goes with has left the phone (or while it's still on its way). If that card comes, the button counts */
+function maoSoon(G,now){G.early=(G.early||[]).filter(e=>now>=e.until||!maoHit(G,e.p,e.b,now))}
 const maoTooSoon=(G,p,now)=>{if(!G.hold)return false;if(!G.hold.fined.includes(p)&&!(p==G.was&&now-G.wasAt<900)){G.hold.fined.push(p);maoPen(G,p,1,'not waiting',now,G.hold.ri,G.hold.c)}return true};
 function maoAct(G,p,a,v,now){if(a=='pick'){if(G.phase!='add'||p!=G.pick||!G.opts[+v])return false;const r=G.opts[+v];r.by=p;G.rules.push(r);G.phase='ready';G.readyEnd=now+5000;maoEv(G,'added',{p});return true}
   if(a=='deal'){if(G.phase!='told')return false;G.rules=maoSet(G.n);maoRound(G,now);return true}
   if(G.phase!='play'||!(p>=0&&p<G.n))return false;if(a=='quit')return maoQuit(G,p,now);
-  if(a=='btn'){if(!MAO_B[v]||now-(G.pt[p]||-1e9)<350)return false;G.pt[p]=now;maoEv(G,'btn',{p,b:v});const i=G.ob.findIndex(o=>o.p==p&&o.b==v),al=G.all&&G.all.b==v&&!G.all.done.includes(p);
-    if(i>=0){G.ob.splice(i,1);G.grace[p]={b:v,t:now+2500};if(G.last&&G.last.p==p&&!G.all&&!G.ob.some(o=>o.p==p))G.last.until=now+700}
-    if(al){G.all.done.push(p);G.grace[p]={b:v,t:now+2500};const left=G.names.map((_,q)=>q).filter(q=>!G.all.done.includes(q)&&!G.away[q]);if(left.length<=(G.all.each?0:1)){if(left.length)maoPen(G,left[0],1,`being the last to ${MAO_B[v][1]}`,now,G.all.ri,G.all.c,1);if(left.length)G.grace[left[0]]={b:v,t:now+2500};G.all=null}}
-    if(i>=0||al||G.grace[p]&&G.grace[p].b==v&&now<G.grace[p].t)return true;if(maoTooSoon(G,p,now))return true;
-    if(G.fp[p]!==G.turnNo){G.fp[p]=G.turnNo;maoPen(G,p,1,MAO_B[v][3],now,null,maoTop(G).id)}return true}
+  if(a=='btn'){if(!MAO_B[v]||now-(G.pt[p]||-1e9)<350)return false;G.pt[p]=now;maoEv(G,'btn',{p,b:v});
+    if(maoHit(G,p,v,now)||G.grace[p]&&G.grace[p].b==v&&now<G.grace[p].t)return true;if(maoTooSoon(G,p,now))return true;
+    if(G.fp[p]!==G.turnNo&&!(G.early=G.early||[]).some(e=>e.p==p&&e.b==v))G.early.push({p,b:v,n:G.turnNo,id:maoTop(G).id,until:now+MAO.early});return true}
   if(a=='draw'){const i=G.ob.findIndex(o=>o.p==p&&o.b=='draw');if(i>=0){G.ob.splice(i,1);maoGive(G,p,1);maoEv(G,'drew',{p});return true}
     if(G.last)return false;if(maoTooSoon(G,p,now))return true;if(p!=G.turn){if(p==G.was&&now-G.wasAt<900||G.fp[p]===G.turnNo)return false;G.fp[p]=G.turnNo;maoPen(G,p,1,'drawing out of turn',now);return true}
     G.fast=null;maoGive(G,p,1);maoEv(G,'drew',{p});G.drew=true;maoNext(G,now);return true}
@@ -106,6 +111,7 @@ function maoStep(G,now){if(G.phase=='add'){if(now>=G.addEnd||G.away[G.pick]&&now
   if(G.phase=='told')return now>=G.tellEnd?maoAct(G,0,'deal',0,now):false;
   if(G.phase=='ready'){if(now>=G.readyEnd){maoRound(G,now);return true}return false}if(G.phase!='play')return false;let did=false;if(G.try&&now>=G.try.until){G.try=null;G.hk='s';did=true}
   G.ob.filter(o=>now>=o.until||G.away[o.p]).forEach(o=>{G.ob.splice(G.ob.indexOf(o),1);did=true;if(G.away[o.p])return;G.grace[o.p]={b:o.b,t:now+2500};maoPen(G,o.p,o.b=='draw'?2:1,o.b=='draw'?'failure to draw a card':MAO_B[o.b][2],now,o.ri,o.c)});
+  if(G.early&&G.early.some(e=>now>=e.until)){const l=G.early.filter(e=>now>=e.until);G.early=G.early.filter(e=>now<e.until);l.forEach(e=>{if(G.fp[e.p]===e.n||G.away[e.p])return;G.fp[e.p]=e.n;did=true;maoPen(G,e.p,1,MAO_B[e.b][3],now,null,e.id)})}
   if(G.all&&now>=G.all.until){const a=G.all;G.all=null;did=true;let any=0;G.names.forEach((_,q)=>{if(!a.done.includes(q)&&!G.away[q]){any=1;G.grace[q]={b:a.b,t:now+2500};maoPen(G,q,1,MAO_B[a.b][2],now,a.ri,a.c,1)}});if(any)maoMiss(G,a.ri)}
   if(G.hold&&now>=G.hold.until){if(G.hold.k=='gong'){G.color=(G.color+1)%6;maoEv(G,'gong')}G.hold=null;did=true}
   if(G.down&&now>=G.down){G.down=0;did=true}if(G.show&&now>=G.show.until){G.show=null;did=true}
@@ -116,7 +122,7 @@ function maoStep(G,now){if(G.phase=='add'){if(now>=G.addEnd||G.away[G.pick]&&now
 /* giving up: more than half the people (computers don't get a say) and the round is over. Everybody sees the rules, and since the secret's out, the next round gets a new set */
 const maoNeed=G=>{const h=G.names.map((_,i)=>i).filter(i=>(!G.hum||G.hum.includes(i))&&!G.away[i]);return{have:h.filter(i=>G.quit.includes(i)).length,need:Math.floor(h.length/2)+1}};
 function maoQuit(G,p,now){G.quit=G.quit.includes(p)?G.quit.filter(x=>x!=p):[...G.quit,p];const q=maoNeed(G);if(q.have>=q.need)maoEnd(G,-2,now);return true}
-function maoEnd(G,w,now){G.left=G.hands.map(h=>h.length);G.left.forEach((n,i)=>G.score[i]+=n);G.won=w;Object.assign(G,{ob:[],all:null,hold:null,fast:null,last:null,down:0,show:null});
+function maoEnd(G,w,now){G.left=G.hands.map(h=>h.length);G.left.forEach((n,i)=>G.score[i]+=n);G.won=w;Object.assign(G,{ob:[],early:[],all:null,hold:null,fast:null,last:null,down:0,show:null});
   if(G.round>=MAO.rounds){G.phase='over';return maoEv(G,'over')}
   if(w==-2){G.phase='told';G.tellEnd=now+90000;return maoEv(G,'told')}
   const on=G.names.map((_,i)=>i).filter(i=>!G.away[i]),l=on.length?on:[0],mx=Math.max(...l.map(i=>G.left[i])),t=l.filter(i=>G.left[i]==mx),ms=Math.max(...t.map(i=>G.score[i]));G.pick=maoPick(t.filter(i=>G.score[i]==ms));G.opts=maoOpts(G);G.phase='add';G.addEnd=now+45000;maoEv(G,'round',{w})}

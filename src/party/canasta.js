@@ -9,5 +9,5 @@ NET_ENG.canasta={title:'Canasta',vars:[['hk','4 players'],['hn','2 players']],ma
     blurb:'Partners build melds of one rank together. Seven cards make a canasta. Take the discard pile when you can. First team to 5,000.',
     how:['Draw (or take the whole discard pile if you can meld its top card), meld, then throw one away.','Melds are 3+ cards of one rank; 2s and jokers are wild (no more than 3 in a meld).','A meld of 7 is a canasta: 500 natural, 300 with wilds. You need one to go out.','Red 3s are bonus cards. First team to 5,000 wins.']};
 /* how it shows up in the Game Night list */
-addPartyGame({id:'canasta',name:NET_ENG.canasta.title,icon:'🎴',min:1,players:'2 or 4 players · partners · computers fill empty seats',blurb:NET_ENG.canasta.blurb,how:NET_ENG.canasta.how,tv:()=>NetEngTV('canasta'),phone:()=>netUIPhone('canasta'),
+addPartyGame({id:'canasta',name:NET_ENG.canasta.title,icon:CAN_ICON,min:1,players:'2 or 4 players · partners · computers fill empty seats',blurb:NET_ENG.canasta.blurb,how:NET_ENG.canasta.how,tv:()=>NetEngTV('canasta'),phone:()=>netUIPhone('canasta'),
     wall:['Card games',5],phonesOnly:true,ownTable:true});
