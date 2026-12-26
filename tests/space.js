@@ -1,0 +1,6 @@
+// Alien Invasion: a player that dodges and shoots gets past the first wave, and nothing goes off the map.   node tests/space.js
+const fs=require('fs');const M=new Function(fs.readFileSync(require('path').join(__dirname,'../src/games/arcade/space-rules.js'),'utf8')+';return{spNew,spWave,spStep,spAt}')();
+for(const plus of [0,1]){let W=[],S=[],T=[];for(let g=0;g<20;g++){const G=M.spNew(plus);M.spWave(G);let t=0;while(G.lives>0&&t<1500){ // dodge what's close, otherwise line up with an alien
+  const near=G.bombs.filter(b=>b.y>88&&Math.abs(b.x-G.x)<8);if(near.length){const b=near[0];G.want=G.x+(G.x>=b.x?9:-9);if(G.want<6)G.want=G.x+14;if(G.want>94)G.want=G.x-14}else{let best=null;for(const a of G.al){const [x,y]=M.spAt(G,a),d=Math.abs(x-G.x)-y*.2;if(best==null||d<best.d)best={d,x}}if(best)G.want=best.x+G.dir*3;else if(G.boss)G.want=G.boss.x}
+  M.spStep(G,.05,true);if(!(G.x>=4&&G.x<=96)||G.al.some(a=>{const [x,y]=M.spAt(G,a);return x<1||x>99||y>130}))global.bad=1;G.ev=[];t+=.05}W.push(G.wave);S.push(G.score);T.push(t)}const m=a=>a.sort((x,y)=>x-y)[10];if(m(W)<2||m(S)<700)global.bad=1;console.log(global.bad?'FAIL':'ok  ',plus?'power-ups':'classic','waves',m(W),'score',m(S),'seconds',Math.round(m(T)),'best wave',Math.max(...W))}
+if(global.bad)process.exitCode=1

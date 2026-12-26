@@ -21,11 +21,14 @@ function netPartyKit(T,min,blurb){ // lobby, scores and clock helpers shared by 
 
 /* ----- the phone for every party game: it draws whatever screen the TV describes ----- */
 // update the TV picture in place: only what changed is touched, so nothing re-animates or flickers each second
-function netMorph(a,b){const an=[...a.childNodes],bn=[...b.childNodes];
+function netMorph(a,b){const isAr=n=>n.dataset&&n.dataset.ar,ja=[...a.childNodes].findIndex(isAr),jb=[...b.childNodes].findIndex(isAr);
+  // a moving picture (party/arcade.js) keeps its own element, wherever it lands on the new screen
+  if(ja>=0&&jb<0)a.replaceChild(document.createElement('div'),a.childNodes[ja]);else if(jb>=0&&ja<0)a.insertBefore(document.createElement('div'),a.childNodes[jb]||null).dataset.ar=b.childNodes[jb].dataset.ar;else if(ja>jb)for(let k=ja;k>jb;k--)a.removeChild(a.childNodes[jb]);else for(let k=ja;k<jb;k++)a.insertBefore(document.createElement('div'),a.childNodes[0]);
+  const an=[...a.childNodes],bn=[...b.childNodes];
   for(let i=0;i<bn.length;i++){const x=an[i],y=bn[i];if(!x){a.appendChild(y);continue}
     if(x.nodeType!=y.nodeType||x.nodeName!=y.nodeName){a.replaceChild(y,x);continue}
     if(x.nodeType!=1){if(x.nodeValue!=y.nodeValue)x.nodeValue=y.nodeValue;continue}
-    [...x.attributes].forEach(t=>{if(!y.hasAttribute(t.name)&&t.name!='style')x.removeAttribute(t.name)}); /* a style set by an animation stays */[...y.attributes].forEach(t=>{if(x.getAttribute(t.name)!==t.value)x.setAttribute(t.name,t.value)});netMorph(x,y)}
+    [...x.attributes].forEach(t=>{if(!y.hasAttribute(t.name)&&t.name!='style')x.removeAttribute(t.name)}); /* a style set by an animation stays */[...y.attributes].forEach(t=>{if(x.getAttribute(t.name)!==t.value)x.setAttribute(t.name,t.value)});if(!(x.dataset&&x.dataset.ar))netMorph(x,y)}
   for(let i=an.length-1;i>=bn.length;i--)a.removeChild(an[i])}
 const NET_INFO={}; // longer rules for a card, by its kind. Tap (or hold) a card on the phone to read it
 function netUIPhone(kind){return (root,tr,id,getName,room)=>NetUIPhone(root,tr,id,getName,room,kind)}
@@ -35,7 +38,7 @@ function NetUIPhone(root,tr,id,getName,room,kind){
   netPhoneBase(P,kind,m=>{if(m.type=='live'){if(!m.for||m.for==(P.as||P.id))live(m);return}if(m.type=='view'&&!m.for){if(m.sp&&P.seats().length<2)return netCardsShow(P,m.sp);if(netCards.on)netCardsHide()}const who=m.for||P.id,s=JSON.stringify(m);if(P.views[who]&&P.views[who].s==s)return;P.views[who]={s,m};pickSeat()});
   // with several people on one phone: show whoever has something to do. Switching people shows a "pass the phone" screen first
   const NOACT=['goback','next','leave','endgame','again','start','addbot','rmbot','bonk','noway'];
-  const rank=v=>{const u=v&&v.ui;if(!u)return 0;if(u.blocks.some(b=>b.t=='gs'&&b.mine))return 2;if(u.buzz||u.blocks.some(b=>['text','pick','submit','range','sling','tag','sendpic'].includes(b.t)||(b.t=='grid'&&(b.ok||[]).length)||(b.t=='canvas'&&!b.lock)))return 2;return u.blocks.some(b=>b.t=='btn'&&!NOACT.includes(b.a)&&!b.off)?1:0};
+  const rank=v=>{const u=v&&v.ui;if(!u)return 0;if(u.blocks.some(b=>(b.t=='gs'||b.t=='ar')&&b.mine))return 2;if(u.buzz||u.blocks.some(b=>['text','pick','submit','range','sling','tag','sendpic'].includes(b.t)||(b.t=='grid'&&(b.ok||[]).length)||(b.t=='canvas'&&!b.lock)))return 2;return u.blocks.some(b=>b.t=='btn'&&!NOACT.includes(b.a)&&!b.off)?1:0};
   function pickSeat(){const ss=P.seats().filter(x=>P.views[x.id]);if(!ss.length)return;const cur=ss.find(x=>x.id==(P.as||P.id))||ss[0];
     let best=cur,br=rank(P.views[cur.id].m);if(br<2)for(const x of ss){const r=rank(P.views[x.id].m);if(r>br){best=x;br=r}}
     const changed=best.id!=(P.as||P.id);P.as=best.id==P.id?null:best.id;P.asName=best.id==P.id?null:best.name;
@@ -65,19 +68,21 @@ function NetUIPhone(root,tr,id,getName,room,kind){
     root.querySelectorAll('.psl canvas').forEach(slingInit);const wk=u.blocks.find(b=>b.t=='whose');if(wk)whoseChk(wk)}
   // a "calm" screen (Mao, Meow) goes from turn to turn without being drawn again: only what's different is touched, so nothing jumps or replays
   const soft=u=>u.blocks.map(b=>b.t).join()+!!u.timer;
-  function patch(u){u.blocks.forEach((b,i)=>{const el=root.querySelector(`[data-b="${i}"]`);if(b.t=='gs')return gsMount(el,b);if(!el||b.t=='canvas'||b.t=='text'||b.t=='range'||b.t=='name'||b.t=='whose'||(b.t=='sling'&&P.slDrag))return;const h=block(b,i);if(el.dataset.h!==h){el.dataset.h=h;if(u.calm){const t=document.createElement('div');t.innerHTML=h;netMorph(el,t)}else el.innerHTML=h}})}
+  function patch(u){u.blocks.forEach((b,i)=>{const el=root.querySelector(`[data-b="${i}"]`);if(b.t=='gs')return gsMount(el,b);if(b.t=='ar')return arMount(el,b);if(!el||b.t=='canvas'||b.t=='text'||b.t=='range'||b.t=='name'||b.t=='whose'||(b.t=='sling'&&P.slDrag))return;const h=block(b,i);if(el.dataset.h!==h){el.dataset.h=h;if(u.calm){const t=document.createElement('div');t.innerHTML=h;netMorph(el,t)}else el.innerHTML=h}})}
   function full(){const u=ui(),old=root.firstElementChild,at=(u.calm&&P.soft||P.drawn==u.key)&&old?old.scrollTop:0;P.drawn=u.key;P.soft=u.calm?soft(u):null;const inp=root.querySelector('#nmIn'),typing=inp&&document.activeElement===inp?{v:inp.value,s:inp.selectionStart}:null;
     let h=`<div class="nphT"><span>● ${dtEsc(myName())}${P.v.host?' · host':''}</span><span>${dtEsc(u.head||'')}</span></div>`;
     if(u.timer)h+=`<div class="dttime"><i class="dtfill"></i><b class="dtsec"></b></div>`;
     h+=u.blocks.map((b,i)=>`<div class="pb pb-${b.t}" data-b="${i}">${block(b,i)}</div>`).join('');
     root.innerHTML=`<div class="nph pph pk-${kind}${isTurn(u)?' myturn':''}">${h}</div>`;
-    if(at)root.firstElementChild.scrollTop=at;root.querySelectorAll('[data-b]').forEach(el=>{el.dataset.h=el.innerHTML});u.blocks.forEach((b,i)=>{if(b.t=='gs')gsMount(root.querySelector(`[data-b="${i}"]`),b)});
+    if(at)root.firstElementChild.scrollTop=at;root.querySelectorAll('[data-b]').forEach(el=>{el.dataset.h=el.innerHTML});u.blocks.forEach((b,i)=>{const el=root.querySelector(`[data-b="${i}"]`);if(b.t=='gs')gsMount(el,b);if(b.t=='ar')arMount(el,b)});
     const w=root.querySelector('.pcvw');if(w)w.appendChild(picture(u.blocks.find(b=>b.t=='canvas')));
     root.querySelectorAll('.psl canvas').forEach(slingInit);
     root.querySelectorAll('input[data-in]').forEach(x=>x.addEventListener('input',()=>{P.vals[x.dataset.in]=x.value;const l=x.dataset.max&&root.querySelector(`[data-rv="${x.dataset.in}"]`);if(l)l.textContent=rangeTxt(+x.value,+x.dataset.max)}));
     if(typing){const n=root.querySelector('#nmIn');if(n){n.value=typing.v;n.focus();try{n.setSelectionRange(typing.s,typing.s)}catch(e){}}}}
   // a game show: the same screens as playing alone (src/games/shows/screens.js), with the clock kept by the TV
   function gsMount(el,b){if(!el)return;el.dataset.gsroot='1';el._now=tvNow;gsBind(el,(a,x)=>{const c=ui().blocks.find(z=>z.t=='gs');send({type:'gs',a,x,pn:c&&c.v.pn})});gsPaint(el,b.v,b.m);gsShow(b.v,'ph',el,b.m,{vol:.7})}
+  // golf and bowling: a moving picture that goes on by itself. It's kept when the rest of the screen is drawn again (src/party/arcade.js)
+  function arMount(el,b){if(!el)return;const k=(P.as||P.id)+b.k+b.v.key;if(!P.ar||P.ar.key!=k)P.ar={key:k,el:Object.assign(document.createElement('div'),{className:'arbox ar-'+b.k})};if(P.ar.el.parentNode!=el){el.innerHTML='';el.appendChild(P.ar.el)}arFeed(P.ar.el,b.k,b.v,tvNow,m=>send(m))}
   function block(b,i){const v=P.v;
     switch(b.t){
       case 'name':return `<div class="ncard"><label for="nmIn"><b>Your name${b.host?' · you’re the host':''}</b></label><div class="nname"><input id="nmIn" maxlength="16" value="${dtEsc(getName())}" autocomplete="off"><button data-a="rename">Save</button></div><button class="nkid${D.set.netKid?' on':''}" data-a="kid">${D.set.netKid?'🧒 Kid mode is on: more time, easier spelling':'🧒 I’m a kid'}</button></div>`;
@@ -98,6 +103,7 @@ function NetUIPhone(root,tr,id,getName,room,kind){
         return `<div class="${side?'pcside':''}"><div class="pcvw" style="width:${sz}px;height:${sz}px"></div><div class="pctool">${b.ink?`<div class="pink"><i style="width:100%"></i></div>`:''}
           <div class="dtpal">${DTPAL.map(c=>`<button data-col="${c}" aria-label="Color" style="background:${c}" class="${c==P.col?'on':''}"></button>`).join('')}</div>
           <div class="dttools pt5">${DTSZ.map((s,j)=>`<button data-sz="${j}" aria-label="Brush size" class="${!P.fill&&P.sz==j?'on':''}"><i style="width:${4+j*6}px;height:${4+j*6}px;background:${P.col}"></i></button>`).join('')}<button data-a="fill" class="${P.fill?'on':''}" aria-label="Fill">🪣</button><button data-a="undo" aria-label="Undo">↶</button><button data-a="clear" aria-label="Clear">🗑</button></div></div></div>`}
+      case 'ar':return '';
       case 'leave':return `<button class="nleave" data-a="leave">Leave the table</button>`;
       case 'html':return `<div class="phtml">${b.h}</div>`; // drawn by the TV page itself
       case 'grid':{const ok=new Set(b.ok||[]);return `<div class="pgrid"><i></i>${[...'ABCDEF'].map(L=>`<b>${L}</b>`).join('')}${b.cells.map((h,k)=>(k%6==0?`<b>${k/6+1}</b>`:'')+`<button data-a="${b.a}" data-val="${k}" class="${ok.has(k)?'ok':''}${k==b.hl?' bad':''}"${ok.has(k)?'':' disabled'}>${h}</button>`).join('')}</div>`}

@@ -15,7 +15,7 @@ const board=$('board'),els=[],P=[],KEY='solitaire2';
    netHead, endWait           online: it writes its own title line; how long to look at the table before the hand's result (ms)
    undo, solitaire, view, settings, words   what the shared screen should offer
    Anything left out gets the ordinary behavior. */
-const GAMES=[],NAMES={},MODES=[],FAM=[],SVGI={},VIEWS=['ms','ng','wd','wg','fr','em','ag','sd','cg','mj','lw','jz','pp','gf','bw','pt','ct','gs'],BY_MODE={};
+const GAMES=[],NAMES={},MODES=[],FAM=[],SVGI={},VIEWS=['ms','ng','wd','wg','fr','em','ag','sd','cg','mj','lw','jz','pp','gf','bw','si','pt','ct','gs'],BY_MODE={};
 function addGame(g){
   if(g.base)Object.setPrototypeOf(g,GAMES.find(x=>x.id==g.base));
   GAMES.push(g);SVGI[g.id]=g.svg;FAM.push({cat:g.cat,name:g.name,icon:g.id,modes:Object.entries(g.modes).map(([m,x])=>[m,x[1]]),fc:!!g.numberedDeals});

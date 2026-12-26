@@ -68,7 +68,7 @@ function netMirrorTV(root,tr,o){ // o: {room, id, name, first: the message that 
     for(const k in P)if(k[0]=='L')T.layer(k.slice(1),pic(P[k]||''));for(const k in T.lays)if(k!='_flash'&&k!='_msg'&&P['L'+k]==null)T.layer(k,'');
     const gk=P.k=='study'?'quiz':P.k;if(GS[gk]&&!T.bgl)gsLights(T,gk);
     if(P.g){const v=JSON.parse(P.g);T.inn.dataset.gsroot='1';T.inn._now=now;T.paint(`<div class="gsroom">Room ${o.room}${house}</div>`+T.banner()+gsHtml(v,'tv'));gsAfter(T.inn);gsShow(v,'tv',T.inn,'tv',{bed:.75,lights:T.bgl,chk:()=>!T.dead&&!document.hidden&&!!P.g})}
-    else{if(T.bgl)T.bgl.className='gsbg '+GS_LOOK[gk]+' open';T.paint(local(P.h||'')+T.banner())}
+    else{if(T.bgl)T.bgl.className='gsbg '+GS_LOOK[gk]+' open';T.paint(local(P.h||'')+T.banner());arTV(T.inn,now)}
     if(P.sk&&(!bd||!bd.sk)){bd=skCopy(T)}if(P.pk&&(!bd||!bd.pk)){bd=pkCopy(T)}if(bd)bd.draw(JSON.parse(P.sk||P.pk||'null'))};
   const once=([k,a,b])=>{if(k=='forget'){const all=Object.values(P).join(' ');for(const h in im)if(!all.includes(`~img:${h}~`))delete im[h];return}if(k=='snd')tvSound(a,b);else if(k=='conf')tvConfetti(T.popL,a);else if(k=='flash')T.flash(a);else if(k=='msg')netMsgShow(T,a,b);
     else if(k=='pop'){const w=document.createElement('div');w.innerHTML=a;const e=w.firstChild;if(e){T.popL.appendChild(e);setTimeout(()=>e.remove(),b||2300)}}

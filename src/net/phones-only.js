@@ -10,7 +10,7 @@ const pkWho=(G,l)=>l.map(j=>dtEsc(G.names[j])).join(', ');
 // words written for a room with a TV in it
 const pkText=s=>s==null?s:String(s).replace(/Watch the TV to see who said what/,'Here’s who said what').replace(/Watch the TV to see who survives/,'See who survives').replace(/Only the TV sees this for now/,'Nobody sees this yet').replace(/^Watch the TV[!.]?$/,'').replace(/\s*Watch the TV[!.]?/g,'')
   .replace(/show(s)? on the TV/g,'show$1 on every phone').replace(/ on the TV/g,'');
-function pkView(T,id,v){const u=v.ui;if(!u||T.phase=='lobby'||v.sp||u.blocks.some(b=>b.t=='gs'))return v;const G=T.G,l=G&&(G.players||G.ids),i=l?l.indexOf(id):-1;
+function pkView(T,id,v){const u=v.ui;if(!u||T.phase=='lobby'||v.sp||u.blocks.some(b=>b.t=='gs'||b.t=='ar'))return v;const G=T.G,l=G&&(G.players||G.ids),i=l?l.indexOf(id):-1;
   const bs=u.blocks.map(b=>b.t=='msg'||b.t=='prompt'||b.t=='note'?Object.assign({},b,b.t=='note'?{p:pkText(b.p)}:{h:pkText(b.h)||(b.t=='prompt'?'Waiting…':''),p:pkText(b.p)},b.small?{small:pkText(b.small)}:{}):b).filter(b=>b.t!='note'||b.p);
   const add=(h,at)=>h&&bs.splice(at,0,{t:'html',h:`<div class="pkm">${h}</div>`});
   let m=T.mid&&G&&T.mid(i);if(typeof m=='string')m={end:m};if(!m)m={};

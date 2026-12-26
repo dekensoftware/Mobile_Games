@@ -1,0 +1,57 @@
+/* ---------- Alien Invasion on the screen ---------- */
+let spD=null,spKeys={},spSky=null;
+const spView=g=>{const s=Math.min(g.W/SP_W,g.H/SP_H);return{s,x:(g.W-SP_W*s)/2,y:(g.H-SP_H*s)/2}};
+function spBegin(){S.phase='play';acPause=false;acFx=[];spD=null;touched=true;S.G=spNew(S.mode=='z6');spWave(S.G);startTimer();acBox();ui();save()}
+function spFx(){const G=S.G;for(const e of G.ev.splice(0)){const [k,x,y,a,p]=e;
+  if(k=='shoot')acTone('s',[[880,320,.11,'square',.05]],60);if(k=='march')acTone('m',[[[98,87,78,73][x],[70,64,58,55][x],.09,'square',.09]],20);
+  if(k=='pop'){acTone('p',[[520,110,.14,'sawtooth',.08],[900,300,.06,'square',.05]],30);acPop('boom',x,y,.4,{c:SP_COL[a][0]});acPop('pts',x,y,.7,{s:p})}
+  if(k=='ufo')acTone('u',[[500,760,.18,'sine',.09],[760,500,.18,'sine',.09,.18],[500,760,.18,'sine',.09,.36],[760,500,.18,'sine',.09,.54]]);if(k=='ufohit'){acTone('h',[[300,1200,.3,'square',.09],[1200,200,.3,'sawtooth',.08,.25]]);acPop('boom',x,y,.7,{c:'#ff6f9c',big:1});acPop('pts',x,y,1.3,{s:a,big:1})}
+  if(k=='tick'){acTone('t',[[260,120,.05,'triangle',.08]],40);acPop('boom',x,y,.2,{c:'#fff'})}if(k=='hurt'){acTone('d',[[220,40,.7,'sawtooth',.18],[90,30,.8,'square',.1]]);acPop('boom',x,y,1.1,{c:'#7fe3ff',big:1})}
+  if(k=='boss'){acTone('b',[[200,40,1,'sawtooth',.18],[523,1046,.5,'square',.08,.4]]);acPop('boom',x,y,1.4,{c:'#ffd75e',big:2})}if(k=='got'){acTone('g',[[520,1040,.18,'triangle',.18]]);acPop('say',50,70,1.3,{s:SP_UPN[x]})}if(k=='guard'){acTone('g',[[900,200,.25,'square',.1]]);acPop('say',50,70,1.1,{s:'Shield used!'})}
+  if(k=='life'){acTone('l',AC_WIN);acPop('say',50,70,1.4,{s:'Extra ship!'})}if(k=='clear')acTone('c',AC_WIN);if(k=='landed'||k=='dead'){acTone('o',AC_LOSE);S.end=k=='landed'?'They landed!':'';S.hold=1.4}}}
+const SP_COL=[['#ff7ac0','#a3246b'],['#7ee787','#1f7a35'],['#ffc34d','#a35b06']];
+/* three kinds of alien, 7 across: a one-eyed jelly, a two-eyed beetle, and a mushroom with three. f: which foot is down */
+function spAlien(c,k,f){const [a,b]=SP_COL[k],eye=(x,y,r)=>{c.fillStyle='#fff';c.beginPath();c.arc(x,y,r,0,7);c.fill();c.fillStyle='#16181d';c.beginPath();c.arc(x+(f?.25:-.25)*r,y+.2*r,r*.52,0,7);c.fill()};c.fillStyle=a;c.strokeStyle=b;c.lineWidth=.55;c.beginPath();
+  if(k==0){c.moveTo(-2.7,1.2);c.bezierCurveTo(-3.2,-4,3.2,-4,2.7,1.2);for(let i=0;i<4;i++){const x=2.7-i*1.35;c.quadraticCurveTo(x-.35,(i%2==f?3.2:2.1),x-1.35,1.2)}c.fill();c.stroke();eye(0,-.7,1.25)}
+  else if(k==1){c.save();c.lineWidth=.7;for(const s of [-1,1]){c.beginPath();c.moveTo(s*1.2,-2);c.lineTo(s*(f?2.3:1.8),-3.4);c.moveTo(s*2.6,.3);c.lineTo(s*3.7,f?-.9:1.4);c.moveTo(s*1.6,2);c.lineTo(s*(f?2.6:1.6),3.2);c.stroke()}c.restore();c.beginPath();c.ellipse(0,0,3,2.4,0,0,7);c.fill();c.stroke();eye(-1.15,-.3,.85);eye(1.15,-.3,.85)}
+  else{c.moveTo(-3.6,.2);c.bezierCurveTo(-3.4,-4.2,3.4,-4.2,3.6,.2);c.closePath();c.fill();c.stroke();c.beginPath();c.moveTo(-1.8,.3);c.lineTo(f?-2.3:-1.5,3);c.lineTo(0,1.7);c.lineTo(f?2.3:1.5,3);c.lineTo(1.8,.3);c.closePath();c.fill();c.stroke();eye(-1.7,-1.1,.62);eye(0,-1.5,.75);eye(1.7,-1.1,.62)}}
+function spShip(c){c.fillStyle='#7fe3ff';c.strokeStyle='#1b5f7a';c.lineWidth=.6;c.beginPath();c.moveTo(0,-4.4);c.lineTo(1.3,-1.2);c.lineTo(4.8,1.4);c.lineTo(4.8,3.2);c.lineTo(-4.8,3.2);c.lineTo(-4.8,1.4);c.lineTo(-1.3,-1.2);c.closePath();c.fill();c.stroke();c.fillStyle='#ffd75e';c.beginPath();c.ellipse(0,.4,1.1,1.6,0,0,7);c.fill()}
+function spDraw(c,g,t){const G=S.G,v=spView(g);if(!spSky||spSky.W!=g.W||spSky.H!=g.H){const R=prng(77);spSky={W:g.W,H:g.H,l:Array.from({length:110},()=>[R()*g.W,R()*g.H,.5+R()*1.4,R()*6])}}
+  const B=c.createLinearGradient(0,0,0,g.H);B.addColorStop(0,'#0a0d26');B.addColorStop(.75,'#1c1a4a');B.addColorStop(1,'#3a2358');c.fillStyle=B;c.fillRect(0,0,g.W,g.H);for(const [x,y,r,p] of spSky.l){c.globalAlpha=.45+.4*Math.sin(t*1.5+p);c.fillStyle='#fff';c.fillRect(x,y,r,r)}c.globalAlpha=1;
+  c.save();c.translate(v.x,v.y);c.scale(v.s,v.s);c.fillStyle='#2b4a3a';c.fillRect(-v.x/v.s,129,g.W/v.s,g.H);c.fillStyle='#3f6b50';c.fillRect(-v.x/v.s,129,g.W/v.s,.8);
+  if(G.al){for(const s of G.sh){c.fillStyle='#5fe39a';s.m.forEach((r,j)=>r.forEach((q,i)=>{if(q)c.fillRect(s.x+i*SP_SH,s.y+j*SP_SH,SP_SH+.06,SP_SH+.06)}))}
+    const f=G.beat%2,inn=Math.max(0,G.intro-.5);for(const a of G.al){const [x,y]=spAt(G,a);c.save();c.translate(x,y-inn*60);spAlien(c,a.k,f);c.restore()}
+    if(G.boss){const b=G.boss;c.save();c.translate(b.x,b.y-inn*60);c.scale(3.7,3.1);spAlien(c,1,Math.floor(t*3)%2);c.restore();c.fillStyle='rgba(0,0,0,.5)';c.fillRect(20,9,60,2.6);c.fillStyle='#ff6f9c';c.fillRect(20,9,60*Math.max(0,b.hp/b.max),2.6)}
+    if(G.ufo){c.save();c.translate(G.ufo.x,13);c.fillStyle='#cfe6ff';c.beginPath();c.arc(0,-.6,2.6,3.14,0);c.fill();c.fillStyle='#ff6f9c';c.strokeStyle='#8a1745';c.lineWidth=.5;c.beginPath();c.ellipse(0,0,6,1.9,0,0,7);c.fill();c.stroke();for(let i=-2;i<3;i++){c.fillStyle=(Math.floor(t*8)+i)%2?'#ffd75e':'#fff';c.beginPath();c.arc(i*2,.2,.5,0,7);c.fill()}c.restore()}
+    for(const s of G.shots){c.fillStyle=s.big?'#ffd75e':'#fff';const w=s.big?1.8:.9;c.fillRect(s.x-w/2,s.y-2,w,4)}
+    c.lineWidth=.8;for(const b of G.bombs){c.strokeStyle=['#ff9d5c','#ff6f9c','#c9a3ff'][b.k];c.beginPath();const p=Math.floor(b.t*12)%2?1:-1;c.moveTo(b.x+p*.8,b.y-2.4);c.lineTo(b.x-p*.8,b.y-.8);c.lineTo(b.x+p*.8,b.y+.8);c.lineTo(b.x-p*.8,b.y+2.4);c.stroke()}
+    for(const p of G.drops){c.fillStyle='#ffd75e';c.strokeStyle='#8f4d06';c.lineWidth=.5;c.beginPath();c.roundRect(p.x-3.6,p.y-2.6,7.2,5.2,1.6);c.fill();c.stroke();c.fillStyle='#16181d';c.font='800 4px Barlow,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText({twin:'2×',rapid:'»',guard:'◆',big:'!!',life:'+1'}[p.k],p.x,p.y+.2)}
+    if(G.hurt<=0&&G.lives>0&&!(G.safe&&Math.floor(t*10)%2)){c.save();c.translate(G.x,SP_Y);spShip(c);if(G.up.guard){c.strokeStyle='#8fd0ff';c.lineWidth=.6;c.beginPath();c.arc(0,0,7,0,7);c.stroke()}c.restore()}
+    let i=0;for(const k in G.up)if(k!='guard'){c.fillStyle='rgba(255,255,255,.2)';c.fillRect(4,133+i*2.6,24,1.6);c.fillStyle='#ffd75e';c.fillRect(4,133+i*2.6,24*G.up[k]/11,1.6);i++}}
+  c.textAlign='center';c.textBaseline='middle';for(const f of acFx){const q=f.t/f.life;c.globalAlpha=1-q;if(f.k=='boom'){c.fillStyle=f.c;const n=f.big?18:8,r=(f.big?f.big*9+4:5)*(.2+q);for(let i=0;i<n;i++){const a=i*6.283/n+f.x,z=(f.big?1.5:.9)*(1-q);c.fillRect(f.x+Math.cos(a)*r*(i%2?1:.6)-z/2,f.y+Math.sin(a)*r*(i%2?1:.6)-z/2,z,z)}}
+    if(f.k=='pts'){c.fillStyle='#fff';c.font=`700 ${f.big?6:3.6}px "Barlow Condensed",sans-serif`;c.fillText(f.s,f.x,f.y-q*5)}if(f.k=='say'){c.globalAlpha=Math.min(1,2-2*q);c.fillStyle='#ffd75e';c.font='800 9px "Barlow Condensed",sans-serif';c.fillText(f.s,f.x,f.y-q*6)}}c.globalAlpha=1;
+  if(G.al&&G.intro>0&&S.phase=='play'){c.fillStyle='#ffd75e';c.font='800 13px "Barlow Condensed",sans-serif';c.fillText(G.boss?'Big one!':`Wave ${G.wave}`,50,74);if(G.wave==1){c.fillStyle='#fff';c.font='600 4.6px Barlow,sans-serif';c.fillText('Hold a finger down to fire. Slide it to move.',50,86)}}c.restore()}
+addGame({
+  id:'space',name:'Alien Invasion',cat:'Arcade and Strategy',
+  modes:{z5:['Alien Invasion · Classic','Classic'],z6:['Alien Invasion · Power-ups','Power-ups']},
+  view:'si',plainSave:true,noDaily:true,
+  svg:'<svg viewBox="0 0 44 44"><rect x="2" y="2" width="40" height="40" rx="8" fill="#14143a"/><g stroke="#1f7a35" stroke-width="1.800" fill="#7ee787"><path d="M17 9l-3-4M27 9l3-4M11 17l-5-4M33 17l5-4M16 23l-3 4M28 23l3 4" fill="none"/><ellipse cx="22" cy="16" rx="12" ry="9"/></g><g fill="#fff"><circle cx="17.500" cy="15" r="3.200"/><circle cx="26.500" cy="15" r="3.200"/></g><g fill="#16181d"><circle cx="18" cy="15.700" r="1.600"/><circle cx="27" cy="15.700" r="1.600"/></g><path d="M22 28v4" stroke="#fff" stroke-width="2"/><path d="M22 33l2 3 6 2v2H14v-2l6-2z" fill="#7fe3ff"/></svg>',
+  deal(mode){acPause=false;spD=null;return{mode,phase:'ready',hold:0,end:'',G:{}}},
+  layout(){acShell('si');acG=null},
+  render(){acShow()},
+  head(B){$('ttl').textContent=NAMES[S.mode];$('stat').textContent=acBest().s?`Best: ${acBest().s}`:'';B('bHint',false)},
+  arcade:{step(dt){const G=S.G,k=(spKeys.r?1:0)-(spKeys.l?1:0);if(k)G.want=G.x+k*8;spStep(G,dt,!!spD||!!spKeys.f);spFx();if(S.hold&&(S.hold-=dt)<=0){S.hold=0;acOver(G.score,G.wave)}},draw:spDraw,
+    bar(){const G=S.G;return S.phase=='ready'||!G.al?'':`<span class="acn">${G.score}</span><span>Wave ${G.wave}</span><span style="flex:1">${G.lives>5?'🚀×'+G.lives:'🚀'.repeat(Math.max(0,G.lives))}</span>${S.phase=='play'?`<button data-w="pause" aria-label="Pause">${acPause?'▶':'❚❚'}</button>`:''}`},
+    panel(){const o=acBest();if(S.phase=='ready')return `<h2>Alien Invasion</h2><p>Stop the aliens before they land. They speed up as you thin them out.</p><p>Hold a finger down to fire, and slide it to move.</p>${S.mode=='z6'?'<p>Catch what falls: double shots, rapid fire, shields and power shots. Every fifth wave is a big one.</p>':''}<button class="go" data-w="go">Start</button>${o.s?`<p class="sm">Best: ${o.s} · wave ${o.l}</p>`:''}`;
+      return `<h2>${S.end||'Game over'}</h2><p><b>${S.G.score}</b> points, and you made it to wave ${S.G.wave}.</p><p>${S.rec?'<b>That’s your best yet!</b>':`Your best is ${o.s}.`}</p><button class="go" data-w="new">Play again</button>`}},
+  resumed(){spD=null;spKeys={};acFx=[];if(S.phase=='play'){if(S.G.lives<=0)S.hold=S.hold||.1;acPause=true;acBox()}},
+  freshStart(){return true},ended(){return S.phase=='over'},busy(){return S.phase=='play'},begun(x){return x.phase=='play'},
+  help:()=>({t:'Alien Invasion',goal:'Shoot the aliens before they reach the ground, and don’t get hit.',
+    rules:['Aliens in the top row are worth 30, the next two rows 20, and the bottom two 10. The saucer is worth 50 to 300.','The fewer that are left, the faster they come. If they get down to your ship, the game is over.','The green shields stop shots, yours too, and wear away.','You start with three ships. You get another at 2,000 points, at 5,000, and every 5,000 after that.','In Classic you can only have one shot in the air. Power-ups gives you more, and drops things to catch.'],
+    ui:['Hold a finger anywhere to fire, and slide it to move the ship. Your finger doesn’t have to be on the ship.','On a keyboard: the left and right arrows move, and the space bar fires.','The ❚❚ button pauses.']})
+});
+{const el=$('si');el.addEventListener('pointerdown',e=>{if(e.target.tagName!='CANVAS'||S.phase!='play'||acPause||!acG||spD)return;e.preventDefault();spD={id:e.pointerId,x:e.clientX,w:S.G.want};try{e.target.setPointerCapture(e.pointerId)}catch(_){}});
+  el.addEventListener('pointermove',e=>{if(!spD||e.pointerId!=spD.id||S.phase!='play')return;const w=spD.w+(e.clientX-spD.x)/spView(acG).s*1.25;S.G.want=Math.max(5,Math.min(95,w));if(w!=S.G.want){spD.w=S.G.want;spD.x=e.clientX}});
+  for(const t of ['pointerup','pointercancel'])el.addEventListener(t,e=>{if(spD&&e.pointerId==spD.id)spD=null});
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b)b.dataset.w=='go'?spBegin():acClick(b.dataset.w)});
+  const key=on=>e=>{const k={ArrowLeft:'l',ArrowRight:'r',a:'l',d:'r',' ':'f'}[e.key];if(!k)return;if(!on){spKeys[k]=0;return}if(!S||S.view||el.hidden||gm().id!='space'||S.phase!='play'||acPause||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName)||acCovered())return;e.preventDefault();spKeys[k]=1};addEventListener('keydown',key(true));addEventListener('keyup',key(false))}

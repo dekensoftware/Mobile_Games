@@ -1,6 +1,6 @@
 /* The arcade games: a line of numbers, the picture, and boxes between levels */
-#jz,#pp,#gf,#bw{flex:1;min-height:0;display:flex;flex-direction:column;background:#24402f;color:#fff;font:500 15px/1.35 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;overflow:hidden}#pp{background:#24506b}#gf{background:#2c5e34}#bw{background:#17142b}
-#jz[hidden],#pp[hidden],#gf[hidden],#bw[hidden],.aco[hidden]{display:none!important}
+#jz,#pp,#gf,#bw,#si{flex:1;min-height:0;display:flex;flex-direction:column;background:#24402f;color:#fff;font:500 15px/1.35 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;overflow:hidden}#pp{background:#24506b}#gf{background:#2c5e34}#bw{background:#17142b}#si{background:#0a0d26}
+#jz[hidden],#pp[hidden],#gf[hidden],#bw[hidden],#si[hidden],.aco[hidden]{display:none!important}
 .acbar{flex:none;display:flex;align-items:center;gap:9px;min-height:44px;padding:4px 9px;box-sizing:border-box;background:rgba(0,0,0,.25);font-weight:700;font-variant-numeric:tabular-nums}.acbar .acn{font:800 24px/1 "Barlow Condensed",sans-serif;white-space:nowrap;min-width:46px}
 .acbar .pr{flex:1;height:12px;border-radius:6px;background:rgba(0,0,0,.35);overflow:hidden}.acbar .pr i{display:block;height:100%;background:#ffd75e}.acbar .lo{color:#ff9d8f}.acbar button{flex:none;width:auto;min-height:36px;min-width:40px;padding:4px 10px;border-radius:9px;background:rgba(255,255,255,.18);color:#fff;font:700 14px/1 Barlow,sans-serif}.acbar button.on{background:#ffd75e;color:#2b2320}
 .acw{flex:1;min-height:0;position:relative}.acw canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}

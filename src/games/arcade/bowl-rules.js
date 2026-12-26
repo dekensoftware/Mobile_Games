@@ -19,13 +19,13 @@ function bwSub(G,d,rnd){const b=G.b;G.t+=d;let busy=false;
     for(const q of G.pins){if(q===p||q.gone||!q.s||p.s)continue;const L=BW_TALL*Math.sin(p.a),ex=p.x+Math.sin(p.d)*L,ez=p.z+Math.cos(p.d)*L,l=(ex-p.x)**2+(ez-p.z)**2,k=l?Math.max(0,Math.min(1,((q.x-p.x)*(ex-p.x)+(q.z-p.z)*(ez-p.z))/l)):0,cx=p.x+(ex-p.x)*k,cz=p.z+(ez-p.z)*k,dx=q.x-cx,dz=q.z-cz,e=Math.hypot(dx,dz);
       if(e<BW_PIN*1.9&&e>0){const nx=dx/e,nz=dz/e,sw=p.a<1.5?p.w*BW_TALL*k*.45:0,v=(p.vx+Math.sin(p.d)*sw-q.vx)*nx+(p.vz+Math.cos(p.d)*sw-q.vz)*nz;if(v>0){const J=.8*v;p.vx-=J*nx;p.vz-=J*nz;bwKnock(G,q,J*nx,J*nz,rnd)}}}}
   G.still=busy?0:G.still+d;if(G.still>.45||G.t>9){G.st='down';G.t=0;const was=G.up.reduce((a,c)=>a+c,0);G.up=G.pins.map(p=>p.s?1:0);G.got=was-G.up.reduce((a,c)=>a+c,0);G.ev.push(['down',G.got])}}
-/* the score sheet, from the list of how many pins went down each time. f: the frame being bowled (0 to 9), k: which ball of it, rack: whether all ten pins are set up for it */
-function bwCard(l){const F=[];let i=0,sum=0,live=true;for(let f=0;f<10;f++){const a=l[i],b=l[i+1],c=l[i+2],m=n=>n==10?'X':n?String(n):'–';let s=[],t=null;
-    if(f<9){if(a==10){s=['','X'];if(b!=null&&c!=null)t=10+b+c;i++}else{if(a!=null)s=[m(a)];if(b!=null){s.push(a+b==10?'/':m(b));if(a+b<10)t=a+b;else if(c!=null)t=10+c}i+=2}}
+/* the score sheet, from the list of how many pins went down each time. N: how many frames (Game Night can play a short game; the last one always gets the extra balls). f: the frame being bowled (from 0), k: which ball of it, rack: whether all ten pins are set up for it */
+function bwCard(l,N=10){const F=[];let i=0,sum=0,live=true;for(let f=0;f<N;f++){const a=l[i],b=l[i+1],c=l[i+2],m=n=>n==10?'X':n?String(n):'–';let s=[],t=null;
+    if(f<N-1){if(a==10){s=['','X'];if(b!=null&&c!=null)t=10+b+c;i++}else{if(a!=null)s=[m(a)];if(b!=null){s.push(a+b==10?'/':m(b));if(a+b<10)t=a+b;else if(c!=null)t=10+c}i+=2}}
     else{const r=l.slice(i,i+3);r.forEach((n,k)=>{const p=r[k-1];s.push(k&&p<10&&p+n==10&&s[k-1]!='/'?'/':m(n))});if(r.length==3||r.length==2&&r[0]+r[1]<10)t=r.reduce((x,y)=>x+y,0)}
     if(t==null)live=false;if(live)sum+=t;F.push({s,t:live?sum:null})}return F}
-function bwNow(l){let i=0;for(let f=0;f<9;f++){if(i>=l.length)return{f,k:0,rack:true};if(l[i]==10){i++;continue}if(i+1>=l.length)return{f,k:1,rack:false};i+=2}const r=l.slice(i);if(!r.length)return{f:9,k:0,rack:true};if(r.length==1)return{f:9,k:1,rack:r[0]==10};if(r.length==2&&(r[0]==10||r[0]+r[1]==10))return{f:9,k:2,rack:r[1]==10||r[0]<10};return{f:9,k:r.length,over:true}}
-const bwTotal=l=>bwCard(l).reduce((a,f)=>f.t==null?a:f.t,0);
+function bwNow(l,N=10){let i=0;for(let f=0;f<N-1;f++){if(i>=l.length)return{f,k:0,rack:true};if(l[i]==10){i++;continue}if(i+1>=l.length)return{f,k:1,rack:false};i+=2}const r=l.slice(i);if(!r.length)return{f:N-1,k:0,rack:true};if(r.length==1)return{f:N-1,k:1,rack:r[0]==10};if(r.length==2&&(r[0]==10||r[0]+r[1]==10))return{f:N-1,k:2,rack:r[1]==10||r[0]<10};return{f:N-1,k:r.length,over:true}}
+const bwTotal=(l,N)=>bwCard(l,N).reduce((a,f)=>f.t==null?a:f.t,0);
 /* Gus: he's decent, and he hooks it a little */
 function bwGus(G,rnd=Math.random){const n=()=>(rnd()+rnd()+rnd()-1.5)*2/3,up=BW_AT.filter((p,i)=>G.up[i]);let t=.055;if(up.length<10){const f=up.reduce((a,p)=>p[1]<a[1]-.01?p:a);t=f[0]}const s=.3+rnd()*.15,v=6.6+n()*.6,tt=BW_L*.58/v;return[-.12,t-s*1.1*tt*tt/2-.03*s+n()*.34,v,s]}
 /* a split: the head pin is down, and what's left has a gap in it */
