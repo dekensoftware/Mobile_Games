@@ -86,7 +86,7 @@ footer button{padding:0 4px;min-width:0;flex:1 1 auto}footer:has(#bAlt:not([hidd
 #toast{position:fixed;left:50%;top:calc(var(--vt,0px) + var(--vh,100dvh) - env(safe-area-inset-bottom) - 120px);transform:translateX(-50%);background:rgba(0,0,0,.8);padding:8px 14px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;z-index:50}
 #toast.on{opacity:1}
 .ov{position:fixed;left:0;right:0;top:var(--vt,0px);height:var(--vh,100dvh);display:grid;place-items:center;background:rgba(0,0,0,.45);padding:20px;z-index:20}
-.ov[hidden],.sheet[hidden]{display:none}
+.ov[hidden],.sheet[hidden]{display:none}.row[hidden],.sw[hidden]{display:none!important}
 .panel{background:var(--panel);color:var(--ptx);border-radius:20px;padding:26px 24px 20px;width:min(320px,100%);text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4)}
 .panel h2{margin:0 0 6px;font:700 40px/1.05 "Barlow Condensed",sans-serif;color:var(--red)}
 .panel p{margin:0 0 18px}
@@ -534,6 +534,22 @@ body:has(#em:not([hidden])){background:#0a0e18}
 .sdn{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}.sdn button{min-height:58px;font:700 27px/1 "Barlow Condensed",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}.sdn small{font:500 11px/1 Barlow,sans-serif;opacity:.75}
 .sdn button.out{opacity:.38}.sdn button.pen{font-size:20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}.sdn button.has{background:var(--gold);color:#2a2206}
 #sd.wide{display:grid;grid-template-columns:auto auto;grid-template-rows:1fr auto auto 1fr;justify-content:center;column-gap:24px}#sd.wide .sdg{grid-row:1/5;grid-column:1;align-self:center}#sd.wide .sdm{grid-column:2;grid-row:2;width:var(--pw)}#sd.wide .sdp{grid-column:2;grid-row:3}#sd.wide .sdn{grid-template-columns:repeat(3,1fr);gap:8px}#sd.wide .sdn button{min-height:min(74px,13vh);font-size:34px}
+/* Cryptogram: --t is how wide a letter is, set when the screen is laid out */
+#cg[hidden]{display:none}
+#cg{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 8px;box-sizing:border-box;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.cgm{min-height:26px;display:flex;align-items:center;font:500 16px/1.3 Barlow,sans-serif;text-align:center;flex:none}
+.cgq{flex:1;min-height:0;width:100%;max-width:900px;overflow:auto;display:flex;flex-direction:column}
+.cgq>div{margin:auto 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--t)*.34) calc(var(--t)*.6);padding:2px}
+.cgw{display:inline-flex}.cgw u{text-decoration:none;font:700 calc(var(--t)*.95)/1.35 "Barlow Condensed",sans-serif;min-width:calc(var(--t)*.34);text-align:center}
+.cgw i{font-style:normal;box-sizing:border-box;width:var(--t);display:flex;flex-direction:column;align-items:center;border-radius:4px;cursor:pointer;padding:0 1px 2px}
+.cgw b{width:100%;height:calc(var(--t)*1.22);display:grid;place-items:center;background:#fdfaf1;color:#1457c8;border-bottom:2px solid #1f2a24;border-radius:3px 3px 0 0;font:700 calc(var(--t)*.98)/1 "Barlow Condensed",sans-serif;box-sizing:border-box}
+.cgw small{font:700 max(13px,calc(var(--t)*.6))/1.25 "Barlow Condensed",sans-serif;color:#ffc9b8}
+.cgw .giv b{color:#16181d;background:#e4dcc6}.cgw .same b{background:#bfe3c6}.cgw .sel b{background:#ffd75e}.cgw .same small{color:var(--gold)}.cgw .two b,.cgw .bad b{color:#d1242f}.cgw .bad b{background:#ffd0d0}
+.cgby{margin:12px 0 auto;text-align:center;font:500 16px/1.3 Barlow,sans-serif;opacity:.9;min-height:21px}
+.done .cgw small{visibility:hidden}.done .cgk{visibility:hidden}.done .cgby{font-size:19px;opacity:1}
+.cgk{flex:none;width:100%;max-width:560px;display:flex;flex-direction:column;gap:6px;padding-bottom:4px}.cgk>div{display:flex;justify-content:center;gap:4px}
+.cgk button{flex:0 1 52px;min-width:0;padding:0;height:50px;font:700 23px/1 "Barlow Condensed",sans-serif}.cgk .wide{flex:0 1 78px;margin:0}.cgk .used{opacity:.42}.cgk .on{opacity:1;background:var(--gold);color:#2a2206}
+@media(max-height:600px){.cgk button{height:38px}.cgk{gap:4px}}
 /* Euchre and Pitch: rows of buttons for bids and suits */
 .hmsg .eus{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%}.hmsg .eus.four{grid-template-columns:repeat(4,1fr)}.hmsg .eus.bidn{grid-template-columns:repeat(auto-fit,minmax(44px,1fr))}
 .hmsg.ru .eus button{font-size:26px;padding:6px 4px;min-height:44px;width:100%}.hmsg.ru .eus.al button{font-size:15px;min-height:38px;background:#fff3c4;color:#16181d}.hmsg.ru .eus.al button.rs{color:#c8102e}
@@ -725,6 +741,10 @@ ka-pic{display:block;height:min(24vh,190px);max-width:100%;box-sizing:border-box
 /* Lucky Letters: the letters still out there, and this puzzle's money next to what's banked */
 .lleft{display:flex;flex-direction:column;gap:5px;align-items:center}.lleft p{margin:0;display:flex;flex-wrap:wrap;gap:4px 3px;max-width:300px;justify-content:center}.lleft i{font:normal 800 20px/28px "Barlow Condensed",sans-serif;width:21px;height:28px;text-align:center;border-radius:6px;background:#fff6df;color:#0d3437}.lleft .v{background:#ffd75e}.lleft .x{opacity:.16;background:none;color:#fff}
 .gscash .gsbk{margin-right:auto;padding-left:6px}.gscash .gsbk i{font:normal 700 20px/1.1 "Barlow Condensed",sans-serif;opacity:.9}
+/* scrambled: a letter that's sure to be in the right square is yellow */
+.llb.mix i.on{background:#ffd75e}.llb.mix i.on.lo{background:#e9f7f3}
+.llpl{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.llpl button{min-width:52px;min-height:52px;font:800 28px/1 "Barlow Condensed",sans-serif}
+.llt.four{grid-template-columns:1fr 1fr}.gsx.lw.pad .llt.four{grid-template-columns:1fr 1fr}.gsx.lw.pad .llt.four .go{min-height:64px;font-size:26px}
 /* Mao and Meow alone: the phone screen from Game Night, inside the app */
 #ct{position:relative;flex:1;min-height:0;overflow:hidden;background:#0b3a22}#ct[hidden]{display:none!important}.ctp{position:absolute;inset:0}#ct .nph{padding:10px 14px 12px}#ct .nphT{display:none}
 .ctfx{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;pointer-events:none;z-index:5}.ctfx .mfly,.ctfx .mpop,.ctfx .mjump{display:none}
@@ -802,7 +822,7 @@ body.nsayon .nphT{padding-right:50px}body.nsayon.netcards header{padding-right:5
 .pgn{background:rgba(255,255,255,.08);border-radius:14px;padding:12px;margin-bottom:8px}.pgn p{margin:0 0 10px;font-size:15px;opacity:.9}.pgn .pgnstep{margin:12px 0 6px;opacity:1}.pgnurl{display:inline-block;margin-top:4px;padding:4px 10px;border-radius:8px;background:rgba(255,255,255,.14);font-size:15px;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}.pgnj{display:flex;gap:8px;margin-top:8px}.pgnj input{flex:0 0 7em;font:700 20px Barlow,sans-serif;letter-spacing:.15em;text-transform:uppercase;text-align:center;border-radius:10px;border:0;padding:8px;min-width:0}.pgnj .tbtn{flex:1}
 #netPocket{position:fixed;left:-30000px;top:0;width:1280px;height:720px;pointer-events:none;visibility:hidden}
 body.netcards footer>button,body.netcards #ntblb{display:none!important}body.netcards footer>#ncLeave{display:block!important}#ncLeave{display:none}
-#ntblb{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:125;display:flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:10px 16px;background:#ffd75e;color:#16181d;font:700 18px "Barlow Condensed",sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+#ntblb[hidden],#nsayb[hidden]{display:none!important}#ntblb{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:125;display:flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:10px 16px;background:#ffd75e;color:#16181d;font:700 18px "Barlow Condensed",sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.45)}
 body.npocket .nph{padding-bottom:84px}
 #ntblv{position:fixed;inset:0;z-index:150;background:#000}#ntblv p{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 6px);margin:0;text-align:center;color:#fff8;font:13px Barlow,sans-serif;pointer-events:none}
 .ntblbox{position:absolute;left:50%;top:50%;width:1280px;height:720px;overflow:hidden;transform-origin:50% 50%}.ntblbox .ntvin{transform:none!important}.ntblw{font-size:40px;text-align:center;margin-top:300px}
@@ -1399,7 +1419,7 @@ body.nettv>header,body.nettv>main,body.nettv>footer,body.nettv>#today{display:no
 <main id="board" aria-label="Card table"></main>
 <div id="ms" hidden><div id="grid" aria-label="Minefield"></div><div id="mspop" hidden></div></div>
 <div id="wd" hidden><div id="wslots"></div><div id="wcur"></div><div id="wwheel"><svg id="wlines"></svg></div></div>
-<div id="fr" hidden></div><div id="em" hidden></div><div id="ag" hidden></div><div id="sd" hidden></div><div id="lw" hidden></div><div id="jz" hidden></div><div id="pp" hidden></div><div id="pt" hidden></div><div id="ct" hidden></div><div id="gs" hidden></div><div id="wg" hidden><div id="wgb" aria-label="Word guess boards"></div><div id="wgmsg"></div><div id="wgk"></div></div>
+<div id="fr" hidden></div><div id="em" hidden></div><div id="ag" hidden></div><div id="sd" hidden></div><div id="cg" hidden></div><div id="lw" hidden></div><div id="jz" hidden></div><div id="pp" hidden></div><div id="pt" hidden></div><div id="ct" hidden></div><div id="gs" hidden></div><div id="wg" hidden><div id="wgb" aria-label="Word guess boards"></div><div id="wgmsg"></div><div id="wgk"></div></div>
 <div id="ng" hidden><div class="ngbar" id="ngbar"></div><div id="ngpop" hidden></div><div id="ngb" aria-label="Nonogram"></div></div>
 <footer>
 <button id="bNew">Games</button>
@@ -1520,7 +1540,7 @@ const board=$('board'),els=[],P=[],KEY='solitaire2';
    netHead, endWait           online: it writes its own title line; how long to look at the table before the hand's result (ms)
    undo, solitaire, view, settings, words   what the shared screen should offer
    Anything left out gets the ordinary behavior. */
-const GAMES=[],NAMES={},MODES=[],FAM=[],SVGI={},VIEWS=['ms','ng','wd','wg','fr','em','ag','sd','lw','jz','pp','pt','ct','gs'],BY_MODE={};
+const GAMES=[],NAMES={},MODES=[],FAM=[],SVGI={},VIEWS=['ms','ng','wd','wg','fr','em','ag','sd','cg','lw','jz','pp','pt','ct','gs'],BY_MODE={};
 function addGame(g){
   if(g.base)Object.setPrototypeOf(g,GAMES.find(x=>x.id==g.base));
   GAMES.push(g);SVGI[g.id]=g.svg;FAM.push({cat:g.cat,name:g.name,icon:g.id,modes:Object.entries(g.modes).map(([m,x])=>[m,x[1]]),fc:!!g.numberedDeals});
@@ -2739,6 +2759,456 @@ addGame({
   help:()=>({t:'Sudoku',goal:'Fill the grid so every row, every column and every 3×3 box has the numbers 1 to 9 once each.',
  rules:['The dark numbers come with the puzzle and can’t be changed.','Every puzzle has one answer, and you never have to guess.','Easy and Medium only need you to find the one place a number can go. Hard needs you to rule things out with pairs. Expert needs three-square patterns too.'],
  ui:['Tap a square, then a number. Tap the same number again to take it back.','The small number on each button is how many are left to place.','Turn Notes on to jot down what could go in a square. Notes clear themselves when you place a number that rules them out.','Fill notes writes every number that still fits into every empty square.','Numbers that clash turn red. Hint explains the next step you could take, and points out a wrong number first.','On a keyboard: arrow keys, 1 to 9, Backspace, and N for notes.']})
+});
+/* ---------- The sayings for Cryptogram, one to a line: what it says|where it comes from. Only old or everyday ones ---------- */
+const CG_DATA=`Early to bed and early to rise makes a man healthy, wealthy, and wise.|Poor Richard’s Almanack
+Three may keep a secret, if two of them are dead.|Poor Richard’s Almanack
+He that lies down with dogs shall rise up with fleas.|Poor Richard’s Almanack
+When the well’s dry, we know the worth of water.|Poor Richard’s Almanack
+Fish and visitors stink in three days.|Poor Richard’s Almanack
+Glass, china, and reputation are easily cracked, and never well mended.|Poor Richard’s Almanack
+Keep your eyes wide open before marriage, half shut afterwards.|Poor Richard’s Almanack
+In this world nothing can be said to be certain, except death and taxes.|Benjamin Franklin, in a letter
+An ounce of prevention is worth a pound of cure.|Benjamin Franklin, on fighting fires
+Cauliflower is nothing but cabbage with a college education.|Mark Twain, Pudd’nhead Wilson
+Man is the only animal that blushes. Or needs to.|Mark Twain, Following the Equator
+Nothing so needs reforming as other people’s habits.|Mark Twain, Pudd’nhead Wilson
+Few things are harder to put up with than the annoyance of a good example.|Mark Twain, Pudd’nhead Wilson
+Always do right. This will gratify some people and astonish the rest.|Mark Twain
+The report of my death was an exaggeration.|Mark Twain
+Let us endeavor so to live that when we come to die even the undertaker will be sorry.|Mark Twain, Pudd’nhead Wilson
+He did not want the apple for the apple’s sake, he wanted it only because it was forbidden.|Mark Twain on Adam, Pudd’nhead Wilson
+Courage is resistance to fear, mastery of fear, not absence of fear.|Mark Twain, Pudd’nhead Wilson
+Wrinkles should merely indicate where smiles have been.|Mark Twain, Following the Equator
+All the world’s a stage, and all the men and women merely players.|Shakespeare, As You Like It
+Some are born great, some achieve greatness, and some have greatness thrust upon them.|Shakespeare, Twelfth Night
+That which we call a rose by any other name would smell as sweet.|Shakespeare, Romeo and Juliet
+The course of true love never did run smooth.|Shakespeare, A Midsummer Night’s Dream
+The fool doth think he is wise, but the wise man knows himself to be a fool.|Shakespeare, As You Like It
+Cowards die many times before their deaths; the valiant never taste of death but once.|Shakespeare, Julius Caesar
+Neither a borrower nor a lender be, for loan oft loses both itself and friend.|Shakespeare, Hamlet
+Uneasy lies the head that wears a crown.|Shakespeare, Henry IV, Part 2
+There are more things in heaven and earth, Horatio, than are dreamt of in your philosophy.|Shakespeare, Hamlet
+If you prick us, do we not bleed? If you tickle us, do we not laugh?|Shakespeare, The Merchant of Venice
+Parting is such sweet sorrow that I shall say good night till it be morrow.|Shakespeare, Romeo and Juliet
+Double, double, toil and trouble; fire burn and cauldron bubble.|Shakespeare, Macbeth
+Friends, Romans, countrymen, lend me your ears; I come to bury Caesar, not to praise him.|Shakespeare, Julius Caesar
+The fault, dear Brutus, is not in our stars, but in ourselves, that we are underlings.|Shakespeare, Julius Caesar
+This above all: to thine own self be true.|Shakespeare, Hamlet
+The lady doth protest too much, methinks.|Shakespeare, Hamlet
+Lord, what fools these mortals be!|Shakespeare, A Midsummer Night’s Dream
+We are such stuff as dreams are made on, and our little life is rounded with a sleep.|Shakespeare, The Tempest
+Once more unto the breach, dear friends, once more.|Shakespeare, Henry V
+To every thing there is a season, and a time to every purpose under the heaven.|Ecclesiastes 3:1, King James Bible
+The Lord is my shepherd; I shall not want. He maketh me to lie down in green pastures.|Psalm 23, King James Bible
+Pride goeth before destruction, and an haughty spirit before a fall.|Proverbs 16:18, King James Bible
+A soft answer turneth away wrath: but grievous words stir up anger.|Proverbs 15:1, King James Bible
+A merry heart doeth good like a medicine: but a broken spirit drieth the bones.|Proverbs 17:22, King James Bible
+In the beginning God created the heaven and the earth.|Genesis 1:1, King James Bible
+It is easier for a camel to go through the eye of a needle, than for a rich man to enter into the kingdom of God.|Matthew 19:24, King James Bible
+Go to the ant, thou sluggard; consider her ways, and be wise.|Proverbs 6:6, King James Bible
+Blessed are the meek: for they shall inherit the earth.|Matthew 5:5, King James Bible
+As cold waters to a thirsty soul, so is good news from a far country.|Proverbs 25:25, King James Bible
+It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness.|Charles Dickens, A Tale of Two Cities
+It is a far, far better thing that I do, than I have ever done.|Charles Dickens, A Tale of Two Cities
+I will honour Christmas in my heart, and try to keep it all the year.|Charles Dickens, A Christmas Carol
+There is nothing in the world so irresistibly contagious as laughter and good humour.|Charles Dickens, A Christmas Carol
+It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.|Jane Austen, Pride and Prejudice
+There is no charm equal to tenderness of heart.|Jane Austen, Emma
+One half of the world cannot understand the pleasures of the other.|Jane Austen, Emma
+I declare after all there is no enjoyment like reading!|Jane Austen, Pride and Prejudice
+Silly things do cease to be silly if they are done by sensible people in an impudent way.|Jane Austen, Emma
+Happy families are all alike; every unhappy family is unhappy in its own way.|Leo Tolstoy, Anna Karenina
+Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do.|Lewis Carroll, Alice’s Adventures in Wonderland
+Why, sometimes I’ve believed as many as six impossible things before breakfast.|Lewis Carroll, Through the Looking-Glass
+Begin at the beginning, and go on till you come to the end: then stop.|Lewis Carroll, Alice’s Adventures in Wonderland
+The rule is, jam tomorrow and jam yesterday, but never jam today.|Lewis Carroll, Through the Looking-Glass
+Christmas won’t be Christmas without any presents.|Louisa May Alcott, Little Women
+I’m not afraid of storms, for I’m learning how to sail my ship.|Louisa May Alcott, Little Women
+There was no possibility of taking a walk that day.|Charlotte Brontë, Jane Eyre
+When you have eliminated the impossible, whatever remains, however improbable, must be the truth.|Sherlock Holmes, The Sign of the Four
+It is a capital mistake to theorize before one has data.|Sherlock Holmes, A Scandal in Bohemia
+I can resist everything except temptation.|Oscar Wilde, Lady Windermere’s Fan
+We are all in the gutter, but some of us are looking at the stars.|Oscar Wilde, Lady Windermere’s Fan
+There is only one thing in the world worse than being talked about, and that is not being talked about.|Oscar Wilde, The Picture of Dorian Gray
+The only way to get rid of a temptation is to yield to it.|Oscar Wilde, The Picture of Dorian Gray
+To lose one parent may be regarded as a misfortune; to lose both looks like carelessness.|Oscar Wilde, The Importance of Being Earnest
+Experience is the name everyone gives to their mistakes.|Oscar Wilde, Lady Windermere’s Fan
+A foolish consistency is the hobgoblin of little minds.|Ralph Waldo Emerson, Self-Reliance
+Nothing great was ever achieved without enthusiasm.|Ralph Waldo Emerson, Circles
+The only way to have a friend is to be one.|Ralph Waldo Emerson, Friendship
+The mass of men lead lives of quiet desperation.|Henry David Thoreau, Walden
+If a man does not keep pace with his companions, perhaps it is because he hears a different drummer.|Henry David Thoreau, Walden
+Beware of all enterprises that require new clothes.|Henry David Thoreau, Walden
+Rather than love, than money, than fame, give me truth.|Henry David Thoreau, Walden
+I had three chairs in my house; one for solitude, two for friendship, three for society.|Henry David Thoreau, Walden
+Our fathers brought forth on this continent, a new nation, conceived in liberty.|Abraham Lincoln, the Gettysburg Address
+With malice toward none, with charity for all, with firmness in the right.|Abraham Lincoln, second inaugural address
+A house divided against itself cannot stand.|Abraham Lincoln, from the Bible
+We hold these truths to be self-evident, that all men are created equal.|The Declaration of Independence
+We the people of the United States, in order to form a more perfect union.|The Constitution of the United States
+I know not what course others may take; but as for me, give me liberty or give me death!|Patrick Henry
+These are the times that try men’s souls.|Thomas Paine, The American Crisis
+Speak softly and carry a big stick; you will go far.|A favorite of Theodore Roosevelt’s
+Far better it is to dare mighty things, to win glorious triumphs, even though checkered by failure.|Theodore Roosevelt
+The only thing we have to fear is fear itself.|Franklin D. Roosevelt, first inaugural address
+I like the dreams of the future better than the history of the past.|Thomas Jefferson, in a letter to John Adams
+Learning is not to be attained by chance, it must be sought for with ardor and attended to with diligence.|Abigail Adams, in a letter to her son
+That’s one small step for man, one giant leap for mankind.|Neil Armstrong, on the moon
+I’m so glad I live in a world where there are Octobers.|L. M. Montgomery, Anne of Green Gables
+Isn’t it nice to think that tomorrow is a new day with no mistakes in it yet?|L. M. Montgomery, Anne of Green Gables
+There is nothing half so much worth doing as simply messing about in boats.|Kenneth Grahame, The Wind in the Willows
+When a man is tired of London, he is tired of life.|Samuel Johnson
+What is written without effort is in general read without pleasure.|Samuel Johnson
+It is better to have loved and lost than never to have loved at all.|After Alfred, Lord Tennyson
+To err is human; to forgive, divine.|Alexander Pope, An Essay on Criticism
+A little learning is a dangerous thing.|Alexander Pope, An Essay on Criticism
+Fools rush in where angels fear to tread.|Alexander Pope, An Essay on Criticism
+Hope springs eternal in the human breast.|Alexander Pope, An Essay on Man
+Once upon a midnight dreary, while I pondered, weak and weary.|Edgar Allan Poe, The Raven
+Not a creature was stirring, not even a mouse.|A Visit from St. Nicholas
+I took the one less traveled by, and that has made all the difference.|Robert Frost, The Road Not Taken
+Hope is the thing with feathers that perches in the soul.|Emily Dickinson
+To travel hopefully is a better thing than to arrive.|Robert Louis Stevenson
+The world is so full of a number of things, I’m sure we should all be as happy as kings.|Robert Louis Stevenson
+Listen, my children, and you shall hear of the midnight ride of Paul Revere.|Henry Wadsworth Longfellow
+If I have seen further it is by standing on the shoulders of giants.|Isaac Newton, in a letter
+Genius is one percent inspiration and ninety-nine percent perspiration.|Thomas Edison
+Mr. Watson, come here. I want to see you.|Alexander Graham Bell, the first phone call
+Bore: a person who talks when you wish him to listen.|Ambrose Bierce, The Devil’s Dictionary
+Egotist: a person of low taste, more interested in himself than in me.|Ambrose Bierce, The Devil’s Dictionary
+I like work: it fascinates me. I can sit and look at it for hours.|Jerome K. Jerome, Three Men in a Boat
+An adventure is only an inconvenience rightly considered.|G. K. Chesterton
+The golden rule is that there are no golden rules.|George Bernard Shaw
+There are two tragedies in life. One is to lose your heart’s desire. The other is to gain it.|George Bernard Shaw, Man and Superman
+If you can keep your head when all about you are losing theirs and blaming it on you.|Rudyard Kipling, If
+No act of kindness, no matter how small, is ever wasted.|Aesop, The Lion and the Mouse
+Beware; for I am fearless, and therefore powerful.|Mary Shelley, Frankenstein
+Listen to them, the children of the night. What music they make!|Bram Stoker, Dracula
+I know not all that may be coming, but be it what it will, I’ll go to it laughing.|Herman Melville, Moby-Dick
+The unexamined life is not worth living.|Socrates, according to Plato
+Power tends to corrupt, and absolute power corrupts absolutely.|Lord Acton
+A journey of a thousand miles begins with a single step.|After Lao Tzu
+The pen is mightier than the sword.|Edward Bulwer-Lytton
+You can lead a horse to water, but you can’t make it drink.|Proverb
+A bird in the hand is worth two in the bush.|Proverb
+Don’t count your chickens before they are hatched.|Proverb
+The grass is always greener on the other side of the fence.|Proverb
+When the cat’s away, the mice will play.|Proverb
+People who live in glass houses shouldn’t throw stones.|Proverb
+You can catch more flies with honey than with vinegar.|Proverb
+Give a man a fish and you feed him for a day; teach a man to fish and you feed him for a lifetime.|Proverb
+The early bird catches the worm, but the second mouse gets the cheese.|An old joke
+Fool me once, shame on you; fool me twice, shame on me.|Proverb
+If at first you don’t succeed, try, try again.|Proverb
+You can’t teach an old dog new tricks.|Proverb
+Too many cooks spoil the broth, but many hands make light work.|Two proverbs that don’t agree
+Red sky at night, sailor’s delight; red sky in morning, sailors take warning.|Weather saying
+Don’t look a gift horse in the mouth.|Proverb
+An apple a day keeps the doctor away.|Proverb
+If you can’t stand the heat, get out of the kitchen.|Proverb
+The squeaky wheel gets the grease.|Proverb
+For want of a nail the shoe was lost; for want of a shoe the horse was lost.|Nursery rhyme
+Measure twice and cut once, or measure once and cut twice.|Workshop saying
+You can’t have your cake and eat it too.|Proverb
+It’s no use crying over spilled milk.|Proverb
+Never put off until tomorrow what you can do today.|Proverb
+If wishes were horses, beggars would ride.|Proverb
+When life gives you lemons, make lemonade.|Proverb
+The road to hell is paved with good intentions.|Proverb
+One man’s trash is another man’s treasure.|Proverb
+You can’t judge a book by its cover.|Proverb
+The apple doesn’t fall far from the tree.|Proverb
+There’s more than one way to skin a cat.|Proverb
+Don’t cross the bridge until you come to it.|Proverb
+It’s always darkest just before the dawn.|Proverb
+A chain is only as strong as its weakest link.|Proverb
+Two wrongs don’t make a right, but three lefts do.|An old joke
+Don’t throw the baby out with the bathwater.|Proverb
+You can’t make an omelet without breaking a few eggs.|Proverb
+If it ain’t broke, don’t fix it.|Common wisdom
+The cobbler’s children have no shoes.|Proverb
+Absence makes the heart grow fonder.|Proverb
+Necessity is the mother of invention.|Proverb
+If you want something done right, do it yourself.|Proverb
+The proof of the pudding is in the eating.|Proverb
+Time flies like an arrow; fruit flies like a banana.|An old joke
+The best time to plant a tree was twenty years ago. The second best time is now.|Proverb
+Strike while the iron is hot, and make hay while the sun shines.|Two proverbs
+Anything that can go wrong will go wrong, and at the worst possible moment.|Murphy’s Law
+Peter Piper picked a peck of pickled peppers.|Tongue twister
+How much wood would a woodchuck chuck if a woodchuck could chuck wood?|Tongue twister
+The quick brown fox jumps over the lazy dog.|Typing practice, with every letter of the alphabet
+All the king’s horses and all the king’s men couldn’t put Humpty together again.|Nursery rhyme
+Jack and Jill went up the hill to fetch a pail of water.|Nursery rhyme
+What are little girls made of? Sugar and spice and everything nice.|Nursery rhyme
+See a penny, pick it up, and all the day you’ll have good luck.|Nursery rhyme
+Don’t bite off more than you can chew.|Proverb
+Keep your friends close and your enemies closer.|Common saying
+A picture is worth a thousand words.|Common saying
+Rome wasn’t built in a day, but they were laying bricks every hour.|Common saying
+Curiosity killed the cat, but satisfaction brought it back.|Proverb
+What happens in the barn stays in the barn, unless the rooster heard it.|Made up for this game
+Righty tighty, lefty loosey, unless you’re under the sink.|Made up for this game
+The last person to touch the thermostat is always the one who was cold.|Made up for this game
+Nobody knows whose turn it is to do the dishes until the dog starts helping.|Made up for this game
+Well done is better than well said.|Poor Richard’s Almanack
+God helps them that help themselves.|Poor Richard’s Almanack
+Lost time is never found again.|Poor Richard’s Almanack
+He that falls in love with himself will have no rivals.|Poor Richard’s Almanack
+Eat to live, and not live to eat.|Poor Richard’s Almanack
+Beware of little expenses; a small leak will sink a great ship.|Poor Richard’s Almanack
+There never was a good war or a bad peace.|Benjamin Franklin, in a letter
+It is easier to stay out than get out.|Mark Twain, Following the Equator
+Put all your eggs in the one basket and watch that basket.|Mark Twain, Pudd’nhead Wilson
+When angry, count four; when very angry, swear.|Mark Twain, Pudd’nhead Wilson
+The man with a new idea is a crank until the idea succeeds.|Mark Twain, Following the Equator
+Everyone is a moon, and has a dark side which he never shows to anybody.|Mark Twain, Following the Equator
+Truth is stranger than fiction, but it is because fiction is obliged to stick to possibilities.|Mark Twain, Following the Equator
+There are several good protections against temptations, but the surest is cowardice.|Mark Twain, Following the Equator
+Work consists of whatever a body is obliged to do, and play consists of whatever a body is not obliged to do.|Mark Twain, The Adventures of Tom Sawyer
+Though this be madness, yet there is method in it.|Shakespeare, Hamlet
+Something is rotten in the state of Denmark.|Shakespeare, Hamlet
+Brevity is the soul of wit.|Shakespeare, Hamlet
+To be, or not to be: that is the question.|Shakespeare, Hamlet
+There is nothing either good or bad, but thinking makes it so.|Shakespeare, Hamlet
+Good night, sweet prince, and flights of angels sing thee to thy rest.|Shakespeare, Hamlet
+O Romeo, Romeo, wherefore art thou Romeo?|Shakespeare, Romeo and Juliet
+But, soft! What light through yonder window breaks?|Shakespeare, Romeo and Juliet
+A plague on both your houses! They have made worms’ meat of me.|Shakespeare, Romeo and Juliet
+By the pricking of my thumbs, something wicked this way comes.|Shakespeare, Macbeth
+Is this a dagger which I see before me, the handle toward my hand?|Shakespeare, Macbeth
+Out, out, brief candle! Life’s but a walking shadow.|Shakespeare, Macbeth
+The evil that men do lives after them; the good is oft interred with their bones.|Shakespeare, Julius Caesar
+Yond Cassius has a lean and hungry look; he thinks too much.|Shakespeare, Julius Caesar
+All that glisters is not gold; often have you heard that told.|Shakespeare, The Merchant of Venice
+The quality of mercy is not strained; it droppeth as the gentle rain from heaven.|Shakespeare, The Merchant of Venice
+But love is blind, and lovers cannot see the pretty follies that themselves commit.|Shakespeare, The Merchant of Venice
+How sharper than a serpent’s tooth it is to have a thankless child!|Shakespeare, King Lear
+Now is the winter of our discontent made glorious summer.|Shakespeare, Richard III
+A horse! A horse! My kingdom for a horse!|Shakespeare, Richard III
+Misery acquaints a man with strange bedfellows.|Shakespeare, The Tempest
+If music be the food of love, play on.|Shakespeare, Twelfth Night
+Shall I compare thee to a summer’s day? Thou art more lovely and more temperate.|Shakespeare, Sonnet 18
+The better part of valor is discretion.|Shakespeare, Henry IV, Part 1
+We few, we happy few, we band of brothers.|Shakespeare, Henry V
+Love looks not with the eyes, but with the mind.|Shakespeare, A Midsummer Night’s Dream
+The first thing we do, let’s kill all the lawyers.|Shakespeare, Henry VI, Part 2
+Beware the green-eyed monster which doth mock the meat it feeds on.|After Shakespeare, Othello
+Man shall not live by bread alone, but by every word that proceedeth out of the mouth of God.|Matthew 4:4, King James Bible
+Ask, and it shall be given you; seek, and ye shall find; knock, and it shall be opened unto you.|Matthew 7:7, King James Bible
+No man can serve two masters: for either he will hate the one, and love the other.|Matthew 6:24, King James Bible
+Consider the lilies of the field, how they grow; they toil not, neither do they spin.|Matthew 6:28, King James Bible
+Blessed are the peacemakers: for they shall be called the children of God.|Matthew 5:9, King James Bible
+Let there be light: and there was light.|Genesis 1:3, King James Bible
+The race is not to the swift, nor the battle to the strong.|Ecclesiastes 9:11, King James Bible
+There is no new thing under the sun.|Ecclesiastes 1:9, King James Bible
+Whatsoever a man soweth, that shall he also reap.|Galatians 6:7, King James Bible
+When I was a child, I spake as a child, I understood as a child, I thought as a child.|1 Corinthians 13:11, King James Bible
+This is the day which the Lord hath made; we will rejoice and be glad in it.|Psalm 118:24, King James Bible
+Iron sharpeneth iron; so a man sharpeneth the countenance of his friend.|Proverbs 27:17, King James Bible
+A good name is rather to be chosen than great riches.|Proverbs 22:1, King James Bible
+They shall beat their swords into plowshares, and their spears into pruninghooks.|Isaiah 2:4, King James Bible
+Weeping may endure for a night, but joy cometh in the morning.|Psalm 30:5, King James Bible
+For now we see through a glass, darkly; but then face to face.|1 Corinthians 13:12, King James Bible
+Please, sir, I want some more.|Charles Dickens, Oliver Twist
+Marley was dead: to begin with. There is no doubt whatever about that.|Charles Dickens, A Christmas Carol
+I wear the chain I forged in life. I made it link by link, and yard by yard.|Charles Dickens, A Christmas Carol
+Every traveler has a home of his own, and he learns to appreciate it the more from his wandering.|Charles Dickens
+A lady’s imagination is very rapid; it jumps from admiration to love, from love to matrimony in a moment.|Jane Austen, Pride and Prejudice
+For what do we live, but to make sport for our neighbors, and laugh at them in our turn?|Jane Austen, Pride and Prejudice
+If I loved you less, I might be able to talk about it more.|Jane Austen, Emma
+You pierce my soul. I am half agony, half hope.|Jane Austen, Persuasion
+I am no bird; and no net ensnares me: I am a free human being with an independent will.|Charlotte Brontë, Jane Eyre
+Reader, I married him. A quiet wedding we had.|Charlotte Brontë, Jane Eyre
+Whatever our souls are made of, his and mine are the same.|Emily Brontë, Wuthering Heights
+Curiouser and curiouser! cried Alice.|Lewis Carroll, Alice’s Adventures in Wonderland
+We’re all mad here. I’m mad. You’re mad.|Lewis Carroll, Alice’s Adventures in Wonderland
+What is the use of a book, thought Alice, without pictures or conversations?|Lewis Carroll, Alice’s Adventures in Wonderland
+Everything’s got a moral, if only you can find it.|Lewis Carroll, Alice’s Adventures in Wonderland
+It takes all the running you can do, to keep in the same place.|Lewis Carroll, Through the Looking-Glass
+It’s a poor sort of memory that only works backwards.|Lewis Carroll, Through the Looking-Glass
+The time has come, the Walrus said, to talk of many things.|Lewis Carroll, Through the Looking-Glass
+All children, except one, grow up.|J. M. Barrie, Peter and Wendy
+To die will be an awfully big adventure.|J. M. Barrie, Peter Pan
+I want to do something splendid before I go into my castle.|Louisa May Alcott, Little Women
+Now and then we had a hope that if we lived and were good, God would permit us to be pirates.|Mark Twain, Life on the Mississippi
+Fifteen men on the dead man’s chest, yo ho ho, and a bottle of rum!|Robert Louis Stevenson, Treasure Island
+All human beings are commingled out of good and evil.|After Robert Louis Stevenson, Dr. Jekyll and Mr. Hyde
+You see, but you do not observe. The distinction is clear.|Sherlock Holmes, A Scandal in Bohemia
+There is nothing more deceptive than an obvious fact.|Sherlock Holmes, The Boscombe Valley Mystery
+They were the footprints of a gigantic hound!|Arthur Conan Doyle, The Hound of the Baskervilles
+The truth is rarely pure and never simple.|Oscar Wilde, The Importance of Being Earnest
+A man who knows the price of everything and the value of nothing.|Oscar Wilde on a cynic, Lady Windermere’s Fan
+I never travel without my diary. One should always have something sensational to read in the train.|Oscar Wilde, The Importance of Being Earnest
+The good ended happily, and the bad unhappily. That is what fiction means.|Oscar Wilde, The Importance of Being Earnest
+Memory is the diary that we all carry about with us.|Oscar Wilde, The Importance of Being Earnest
+Whoso would be a man must be a nonconformist.|Ralph Waldo Emerson, Self-Reliance
+To be great is to be misunderstood.|Ralph Waldo Emerson, Self-Reliance
+Hitch your wagon to a star.|Ralph Waldo Emerson, Civilization
+The reward of a thing well done is to have done it.|Ralph Waldo Emerson, New England Reformers
+Our life is frittered away by detail. Simplify, simplify.|Henry David Thoreau, Walden
+A man is rich in proportion to the number of things which he can afford to let alone.|Henry David Thoreau, Walden
+If you have built castles in the air, your work need not be lost. Now put the foundations under them.|Henry David Thoreau, Walden
+The sun is but a morning star.|Henry David Thoreau, Walden
+Time is but the stream I go fishing in.|After Henry David Thoreau, Walden
+Government of the people, by the people, for the people, shall not perish from the earth.|Abraham Lincoln, the Gettysburg Address
+The world will little note, nor long remember what we say here.|Abraham Lincoln, the Gettysburg Address
+We are not enemies, but friends. We must not be enemies.|Abraham Lincoln, first inaugural address
+Life, liberty, and the pursuit of happiness.|The Declaration of Independence
+I have not yet begun to fight!|John Paul Jones
+Don’t fire until you see the whites of their eyes.|A Bunker Hill legend
+Damn the torpedoes, full speed ahead!|After Admiral David Farragut
+One if by land, and two if by sea.|Henry Wadsworth Longfellow, Paul Revere’s Ride
+Remember the ladies, and be more generous and favorable to them than your ancestors.|Abigail Adams, in a letter to her husband
+Facts are stubborn things.|John Adams, at the Boston Massacre trial
+I cannot live without books.|Thomas Jefferson, in a letter to John Adams
+Men, their rights and nothing more; women, their rights and nothing less.|Motto of Susan B. Anthony’s newspaper
+Give me your tired, your poor, your huddled masses yearning to breathe free.|Emma Lazarus, on the Statue of Liberty
+Neither snow nor rain nor heat nor gloom of night stays these couriers.|Carved on a New York post office
+Houston, we’ve had a problem here.|Apollo 13
+Dear old world, you are very lovely, and I am glad to be alive in you.|L. M. Montgomery, Anne of Green Gables
+It’s been my experience that you can nearly always enjoy things if you make up your mind firmly that you will.|L. M. Montgomery, Anne of Green Gables
+Patriotism is the last refuge of a scoundrel.|Samuel Johnson
+Marriage has many pains, but celibacy has no pleasures.|Samuel Johnson, Rasselas
+Nature, red in tooth and claw.|After Alfred, Lord Tennyson
+Theirs not to reason why, theirs but to do and die.|Alfred, Lord Tennyson, The Charge of the Light Brigade
+A thing of beauty is a joy forever.|John Keats, Endymion
+Water, water, everywhere, nor any drop to drink.|Samuel Taylor Coleridge
+I wandered lonely as a cloud that floats on high over vales and hills.|After William Wordsworth
+Tiger, tiger, burning bright, in the forests of the night.|William Blake
+To see a world in a grain of sand and a heaven in a wild flower.|William Blake
+How do I love thee? Let me count the ways.|Elizabeth Barrett Browning
+A man’s reach should exceed his grasp, or what’s a heaven for?|After Robert Browning
+She walks in beauty, like the night of cloudless climes and starry skies.|Lord Byron
+Look on my works, ye mighty, and despair!|Percy Bysshe Shelley, Ozymandias
+If winter comes, can spring be far behind?|Percy Bysshe Shelley
+I celebrate myself, and sing myself.|Walt Whitman, Song of Myself
+Do I contradict myself? Very well then, I contradict myself; I am large, I contain multitudes.|Walt Whitman, Song of Myself
+Because I could not stop for Death, he kindly stopped for me.|Emily Dickinson
+I’m nobody! Who are you? Are you nobody, too?|Emily Dickinson
+The woods are lovely, dark and deep, but I have promises to keep.|Robert Frost
+Something there is that doesn’t love a wall.|Robert Frost, Mending Wall
+Quoth the raven, nevermore.|Edgar Allan Poe, The Raven
+Under a spreading chestnut tree the village smithy stands.|Henry Wadsworth Longfellow
+Laugh, and the world laughs with you; weep, and you weep alone.|Ella Wheeler Wilcox
+I think that I shall never see a poem lovely as a tree.|Joyce Kilmer, Trees
+Hell hath no fury like a woman scorned.|After William Congreve
+Better to reign in hell than serve in heaven.|John Milton, Paradise Lost
+No man is an island, entire of itself.|John Donne
+Never send to know for whom the bell tolls; it tolls for thee.|John Donne
+The heart has its reasons, which reason knows nothing of.|Blaise Pascal
+Give me a place to stand, and I will move the earth.|Archimedes
+Those who cannot remember the past are condemned to repeat it.|George Santayana
+Work expands so as to fill the time available for its completion.|Parkinson’s Law
+Mirror, mirror on the wall, who’s the fairest of them all?|Snow White, as most people remember it
+I’ll huff, and I’ll puff, and I’ll blow your house in!|The Three Little Pigs
+Someone has been sleeping in my bed, and here she is!|Goldilocks and the Three Bears
+Run, run, as fast as you can! You can’t catch me, I’m the gingerbread man!|The Gingerbread Man
+Hey diddle diddle, the cat and the fiddle, the cow jumped over the moon.|Nursery rhyme
+Twinkle, twinkle, little star, how I wonder what you are.|Nursery rhyme
+Mary had a little lamb, its fleece was white as snow.|Nursery rhyme
+Jack be nimble, Jack be quick, Jack jump over the candlestick.|Nursery rhyme
+Row, row, row your boat, gently down the stream.|Nursery rhyme
+Rain, rain, go away, come again another day.|Nursery rhyme
+Sticks and stones may break my bones, but words will never hurt me.|Playground saying
+She sells seashells by the seashore.|Tongue twister
+I scream, you scream, we all scream for ice cream.|Playground saying
+Actions speak louder than words.|Proverb
+All work and no play makes Jack a dull boy.|Proverb
+Beauty is in the eye of the beholder.|Proverb
+Better late than never, but better never late.|Proverb
+Birds of a feather flock together.|Proverb
+Don’t put all your eggs in one basket.|Proverb
+Every cloud has a silver lining.|Proverb
+Good things come to those who wait.|Proverb
+Keep your nose to the grindstone and your shoulder to the wheel.|Common saying
+Laughter is the best medicine.|Proverb
+Lightning never strikes twice in the same place.|Proverb
+Never bite the hand that feeds you.|Proverb
+One good turn deserves another.|Proverb
+Still waters run deep, and the devil is at the bottom.|Proverb
+The early bird may get the worm, but nobody asked the worm.|An old joke
+The way to a man’s heart is through his stomach.|Proverb
+There’s no such thing as a free lunch.|Common saying
+Where there’s a will, there’s a way, and where there’s a will, there are relatives.|An old joke
+You scratch my back, and I’ll scratch yours.|Proverb
+You reap what you sow, unless the rabbits get there first.|Made up for this game
+The shortest distance between two points is always under construction.|An old joke
+If the shoe fits, buy it in every color.|Made up for this game
+April showers bring May flowers.|Proverb
+March comes in like a lion and goes out like a lamb.|Weather saying
+Don’t bring a knife to a gunfight.|Common saying
+Money doesn’t grow on trees, and neither do clean towels.|Made up for this game
+The leftovers you were saving are gone, and everyone in the house saw nothing.|Made up for this game
+Many are called, but few are chosen.|Matthew 22:14, King James Bible
+Let sleeping dogs lie, especially on the good couch.|Made up for this game`.split('\n').map(l=>l.split('|'));
+/* ---------- Cryptogram: a saying in a substitution code. #12 is the same for everyone. S.txt is the saying, S.key what each of A to Z turns into,
+   S.map your letter for each code letter ('.' for none), S.giv the code letters filled in for you ---------- */
+const CGL={r1:4,r2:2,r3:0},CGA='ABCDEFGHIJKLMNOPQRSTUVWXYZ';for(const m in CGL)ngDone[m]=new Set();
+const cgLet=t=>[...new Set(t.toUpperCase().replace(/[^A-Z]/g,''))];
+function cgNew(mode,num){num=num||cgNext(mode);const R_=prng(num*6151+mode.charCodeAt(1)*7919),N=CG_DATA.length,k=num%1000000||num,ord=shuffle([...Array(N)].map((_,i)=>i),prng(mode.charCodeAt(1)*31337)),[txt,who]=CG_DATA[ord[(k-1)%N]];
+  let key;do key=shuffle([...CGA],R_).join('');while([...key].some((c,i)=>c==CGA[i])); // no letter stands for itself
+  const n=c=>txt.toUpperCase().split(c).length-1,ls=cgLet(txt).sort((a,b)=>n(b)-n(a)||(a<b?-1:1)),pick=shuffle(ls.slice(0,9),R_).slice(0,CGL[mode]),map=Array(26).fill('.');let giv='';
+  for(const c of pick){const x=key[CGA.indexOf(c)];giv+=x;map[CGA.indexOf(x)]=c}
+  return{mode,num,txt,who,key,giv,map:map.join('')}}
+function cgNext(mode){const g=D.saves[mode],n=g&&g.S&&g.S.num||0;for(let i=n+1;;i++)if(!ngDone[mode].has(i))return i}
+const cgCode=c=>S.key[CGA.indexOf(c)],cgAt=x=>S.map[CGA.indexOf(x)],cgPlain=x=>CGA[S.key.indexOf(x)],cgAll=()=>cgLet(S.txt).map(cgCode),cgSet=(x,c)=>{const a=[...S.map];a[CGA.indexOf(x)]=c;S.map=a.join('')};
+const cgB=$('cg');let cgSel=-1,cgKey='',cgOrd=[],cgBad='',cgMsg='',cgT0=0;
+function cgBuild(){const k=S.mode+'#'+S.num+(S.daily||'');if(k!=cgKey){cgKey=k;cgSel=-1;cgBad='';cgMsg='';cgB.innerHTML='';cgT0=0}
+  if(!cgB.firstChild){let i=0;cgOrd=[];const word=w=>`<span class="cgw">${[...w].map(ch=>{const c=ch.toUpperCase();if(!/[A-Z]/.test(c))return `<u>${esc_(ch)}</u>`;const x=cgCode(c);cgOrd.push(x);return `<i data-i="${i++}" data-x="${x}"><b></b><small>${x}</small></i>`}).join('')}</span>`;
+    cgB.innerHTML=`<div class="cgm" role="status"></div><div class="cgq"><div>${S.txt.split(' ').map(word).join('')}</div><p class="cgby">${esc_(S.who)}</p></div><div class="cgk">${['QWERTYUIOP','ASDFGHJKL','ZXCVBNM<'].map(r=>`<div>${[...r].map(c=>c=='<'?'<button class="wide" data-k="<" aria-label="Erase">⌫</button>':`<button data-k="${c}">${c}</button>`).join('')}</div>`).join('')}</div>`}
+  // the biggest letters that fit without scrolling, if there is such a size
+  const q=cgB.querySelector('.cgq');let t=Math.min(44,Math.floor((cgB.clientWidth-20)/9));for(;t>19;t--){q.style.setProperty('--t',t+'px');if(q.scrollHeight<=q.clientHeight+1&&q.scrollWidth<=q.clientWidth+1)break}q.style.setProperty('--t',t+'px')}
+const esc_=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+function cgRender(){const x=cgSel>=0?cgOrd[cgSel]:'',used={},over=!!(won||S.gaveUp);for(const y of cgAll()){const c=cgAt(y);if(c!='.')(used[c]=used[c]||[]).push(y)}
+  cgB.querySelectorAll('i[data-i]').forEach(e=>{const y=e.dataset.x,c=cgAt(y);e.firstChild.textContent=c=='.'?'':c;e.className=[+e.dataset.i==cgSel?'sel':'',y==x&&!over?'same':'',S.giv.includes(y)?'giv':'',c!='.'&&used[c].length>1?'two':'',cgBad==y?'bad':''].join(' ')});
+  cgB.querySelectorAll('.cgk button').forEach(b=>{const k=b.dataset.k;b.classList.toggle('used',!!used[k]);b.classList.toggle('on',!!x&&cgAt(x)==k)});
+  const n=x?cgOrd.filter(y=>y==x).length:0,tw=Object.entries(used).find(([,l])=>l.length>1);
+  cgB.querySelector('.cgm').textContent=over?'':cgMsg||(tw?`${tw[1].join(' and ')} can’t both be ${tw[0]}.`:x?`${x} is in here ${n==1?'once':n==2?'twice':n+' times'}.`:'Tap a letter, then what you think it stands for.');
+  cgB.querySelector('.cgby').textContent=S.mode!='r3'||over?S.who:'';cgB.classList.toggle('done',over)}
+/* after a letter goes in, move on to the next empty square */
+function cgStep(d=1){const n=cgOrd.length;for(let k=1;k<=n;k++){const i=((cgSel+d*k)%n+n)%n;if(cgAt(cgOrd[i])=='.'){cgSel=i;break}}const e=cgB.querySelector(`i[data-i="${cgSel}"]`);if(e)e.scrollIntoView({block:'nearest'})}
+function cgPut(c){if(won||S.gaveUp)return;if(cgSel<0)return toast('Tap a letter in the puzzle first');const x=cgOrd[cgSel];cgBad=cgMsg='';if(S.giv.includes(x)){cgRender();return toast('That letter came with the puzzle')}if(cgAt(x)==c)return cgRender();
+  snap();cgSet(x,c);moves++;if(c!='.')cgStep();if(cgAll().every(y=>cgAt(y)==cgPlain(y)))return cgWin();render();save()}
+function cgWin(){won=true;stopTimer();cgSel=-1;if(!S.daily)ngDone[S.mode].add(S.num);D.wins[S.mode]=(D.wins[S.mode]||0)+1;D.best=D.best||{};const nb=!D.best[S.mode]||secs<D.best[S.mode];if(nb)D.best[S.mode]=secs;render();save();
+  cgB.querySelectorAll('i[data-i]').forEach((e,i)=>{e.style.animation=`rvl .38s ease-out ${i*18}ms both`;setTimeout(()=>{e.style.animation=''},3000)});
+  $('wttl').textContent='Solved!';$('wtxt').textContent=`Puzzle #${S.num} in ${fmt(secs)}. ${nb?'New best time!':'Best: '+fmt(D.best[S.mode])+'.'} ${NAMES[S.mode].split(' · ')[1]} puzzles solved: ${ngDone[S.mode].size}.`;
+  $('bAgain').textContent='Next: puzzle #'+cgNext(S.mode);$('bRetry').hidden=true;celebrate('confetti',()=>S.daily?dailyFinish(true):$('win').hidden=false)}
+/* the hint: a wrong letter first, then the selected letter, or else the one that turns up most */
+function cgHint(){if(won||S.gaveUp)return;const all=cgAll(),w=all.find(y=>cgAt(y)!='.'&&cgAt(y)!=cgPlain(y));if(w){cgBad=w;cgSel=cgOrd.indexOf(w);cgMsg=`${w} isn’t ${cgAt(w)}.`;return cgRender()}
+  const n=y=>cgOrd.filter(z=>z==y).length,x=cgSel>=0&&cgAt(cgOrd[cgSel])=='.'?cgOrd[cgSel]:all.filter(y=>cgAt(y)=='.').sort((a,b)=>n(b)-n(a))[0];if(!x)return;cgSel=cgOrd.indexOf(x);const c=cgPlain(x);cgPut(c);if(!won){cgMsg=`${x} stands for ${c}.`;cgRender()}}
+cgB.addEventListener('pointerdown',e=>{const c=e.target.closest('i[data-i]');if(c&&!won&&!S.gaveUp){const i=+c.dataset.i;cgBad=cgMsg='';cgSel=cgSel==i?-1:i;touched=true;startTimer();cgRender()}});
+cgB.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)cgPut(b.dataset.k=='<'?'.':b.dataset.k)});
+document.addEventListener('keydown',e=>{if(!S||S.mode[0]!='r'||won||S.gaveUp||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA/.test(document.activeElement&&document.activeElement.tagName)||[...document.querySelectorAll('.ov,.sheet')].some(x=>!x.hidden)||cgB.hidden)return;const k=e.key;
+  if(/^[a-z]$/i.test(k)){if(cgSel<0)cgStep();cgPut(k.toUpperCase())}else if(k=='Backspace'||k=='Delete'){if(cgSel>=0)cgPut('.')}else if(k=='ArrowRight'||k=='ArrowLeft'){cgBad=cgMsg='';const n=cgOrd.length;cgSel=cgSel<0?0:(cgSel+(k=='ArrowRight'?1:n-1))%n;startTimer();cgRender()}else return;e.preventDefault()});
+addGame({
+  id:'cryptogram',name:'Cryptogram',cat:'Words and Puzzles',
+  modes:{r1:['Cryptogram · Easy','Easy'],r2:['Cryptogram · Medium','Medium'],r3:['Cryptogram · Hard','Hard']},
+  view:'cg',undo:true,numbered:true,
+  svg:'<svg viewBox="0 0 44 44"><rect x="3" y="6" width="38" height="32" rx="5" fill="#f4f1ea"/><g font-family="Barlow Condensed,sans-serif" font-weight="800" text-anchor="middle"><g font-size="14" fill="#1f5fd1"><text x="11" y="20">C</text><text x="22" y="20">A</text><text x="33" y="20">T</text></g><path d="M7 23h8M18 23h8M29 23h8" stroke="#1f2a24" stroke-width="1.800"/><g font-size="10.500" fill="#a5402d"><text x="11" y="33.500">X</text><text x="22" y="33.500">Q</text><text x="33" y="33.500">M</text></g></g></svg>',
+  deal(mode,num){return cgNew(mode,num)},
+  daily(mode,{dn}){return cgNew(mode,1000000+dn)},
+  layout(){cgBuild()},
+  render(){cgBuild();cgRender()},
+  head(B){$('ttl').textContent=NAMES[S.mode];$('stat').textContent=`#${S.num} · ${fmt(secs)}`;$('bUndo').disabled=!hist.length||won},
+  hint(){cgHint()},
+  beforeUndo(){cgBad=cgMsg=''},
+  again(){if(!S.gaveUp||S.daily)return false;newGame(S.mode);return true},
+  busy(){return !won&&this.begun(S)},
+  begun(x){return [...x.map].filter(c=>c!='.').length!=x.giv.length},
+  canGiveUp(){return true},
+  giveScore(){const l=cgAll().filter(y=>!S.giv.includes(y)),r=l.reduce((t,y)=>t+(cgAt(y)=='.'?0:cgAt(y)==cgPlain(y)?1:-1),0);return Math.max(0,Math.round(500*r/Math.max(1,l.length)))},
+  snap(){return S.map},
+  revealed(was){return [...cgB.querySelectorAll('i[data-i]')].filter(e=>{const k=CGA.indexOf(e.dataset.x);return was[k]!=S.map[k]})},
+  giveUp(){cgSel=-1;cgBad=cgMsg='';cgAll().forEach(y=>cgSet(y,cgPlain(y)));S.gaveUp=true},
+  answerText(){return 'The whole saying is shown.'},
+  points({par}){return par({r1:240,r2:360,r3:540}[S.mode])},
+  line({nm,p,t}){return `${nm}${p} · solved in ${t}`},
+  pic({win,t}){return `🔐 ${NAMES[S.mode].split(' · ')[1]} ${win?`solved in ⏱ ${t} ✓`:'gave up'}`},
+  help:()=>({t:'Cryptogram',goal:'Work out the hidden saying. Every letter has been swapped for another one.',
+ rules:['The small red letters are the code. A code letter stands for the same real letter everywhere in the puzzle.','No letter ever stands for itself.','Easy fills in four letters for you, and Medium two. Both tell you who said it. Hard doesn’t help at all.'],
+ ui:['Tap a letter in the puzzle, then tap what you think it stands for. It’s filled in everywhere at once.','Dimmed letters on the keyboard are already used. If you use one twice, both turn red.','Hint points out a wrong letter first. If there isn’t one, it fills in the letter you’ve selected.','A one-letter word is almost always A or I, and a letter after an apostrophe is usually S or T.']})
 });
 /* ---------- Word guess: find the hidden five-letter words, one board or many at once ---------- */
 const WGN={g1:{n:1,max:6,P:0},g4:{n:4,max:9,P:14},g16:{n:16,max:21,P:120}};
@@ -10208,59 +10678,82 @@ GS.quiz={title:'Know It All',icon:'💡',min:3,max:6,
 
 /* ===== Lucky Letters ===== */
 const LL_W=[500,900,700,300,800,550,400,'B',600,350,650,900,'L',700,600,450,500,300,'B',800,550,400,2500,650],LL_VOW='AEIOU',LL_ABC='ABCDEFGHIJKLMNOPQRSTUVWXYZ',LL_FREQ='TNSRHLDCMPGBYFWKVXJZQ';
+/* Scrambled: a letter goes in the next open square of its word, in the order it was called, so the words still have to be unscrambled. Letters in G.pin are in their right places: that costs $250, or comes free on the starred spaces of the wheel */
+const LL_STAR=[1,8,13,19];
 const llP=(G,i)=>(G.own||LL_DATA)[i],esQ=(G,i)=>(G.own||ES_DATA)[i];
 GS.wheel={title:'Lucky Letters',icon:'🎡',min:3,max:6,
   make(P,o,used=[],own=null){const LL_DATA_=own||LL_DATA,N=o.len=='full'&&!o.run?5:3,all=LL_DATA_.map((_,i)=>i),fr=all.filter(i=>!used.includes(i)),ix=own?all:gsMix(fr.length>N+2?fr:all),pz=[],cats=new Set();
     for(const i of ix){if(pz.length>=N+1)break;const c=LL_DATA_[i][0];if(cats.has(c)&&!own)continue;cats.add(c);pz.push(i)} // a different category each time; the first is the toss-up
     const bz=own?ix.filter(i=>!pz.includes(i)).sort((a,b)=>Math.abs(own[a][1].length-12)-Math.abs(own[b][1].length-12))[0]:gsMix(ix.filter(i=>!pz.includes(i)&&LL_DATA_[i][1].length<=16&&LL_DATA_[i][1].length>=8))[0];
-    return{k:'wheel',own,o,P,sc:P.map(()=>0),rm:P.map(()=>0),pz,bz,used:[...pz,bz],rd:o.run?1:0,N,cur:gsRnd(P.length),st:0,got:'',ang:0,sp:0,rot:0,out:[],msg:'',run:o.run?1:0,x:0}},
+    return{k:'wheel',own,o,P,sc:P.map(()=>0),rm:P.map(()=>0),pz,bz,used:[...pz,bz],rd:o.run?1:0,N,cur:gsRnd(P.length),st:0,got:'',pin:'',mix:+o.mix?1:0,ang:0,sp:0,rot:0,out:[],msg:'',run:o.run?1:0,x:0}},
   mul:G=>G.run?G.rd:1,
   ans:G=>llP(G,G.bon?G.bz:G.pz[G.rd])[1],flat:s=>s.replace(/[^A-Z]/g,''),
   start(G,now){gsEv(G,'intro');G.rev=[];gsGo(G,'intro',3000,now)},
   left(G,set){return [...new Set(this.flat(this.ans(G)))].filter(c=>set.includes(c)&&!G.got.includes(c))},
+  scr:G=>!!G.mix&&(!!G.bon||G.rd>0),
+  /* the scrambled toss-up: G.tl is what's in each square and G.tp the squares that are sure to be right. Letters come up in the next open square of their word; once they're all up, they move to where they belong, one at a time */
+  tset(G){if(!G.tl){G.tl=[...this.ans(G)].map(c=>/[A-Z]/.test(c)?'_':c);G.tp=G.tl.map(()=>0)}},
+  tword(G,i){const t=this.ans(G),a=t.lastIndexOf(' ',i)+1,b=(t+' ').indexOf(' ',i);return[...Array(b-a)].map((_,k)=>a+k).filter(k=>/[A-Z]/.test(t[k]))},
+  tfix(G){const t=this.ans(G),l=[...t].map((c,i)=>/[A-Z]/.test(c)&&G.tl[i]!=c?i:-1).filter(i=>i>=0);if(!l.length)return false;const i=l[gsRnd(l.length)],j=this.tword(G,i).find(k=>G.tl[k]==t[i]&&t[k]!=t[i]);G.tl[j]=G.tl[i];G.tl[i]=t[i];G.tp[i]=1;return true},
+  /* what may still be picked in the bonus round: three consonants and a vowel, and one more of either when it's scrambled */
+  bmay(G){const v=G.bp.replace(/[^AIOU]/g,'').length,c=G.bp.length-v,x=G.mix?1:0;return((c<3||x&&c<4&&v<2?LL_FREQ:'')+(v<1||x&&v<2&&c<4?'AOIU':'')).replace(/./g,l=>G.got.includes(l)?'':l)},
+  mixed(G,got=G.got){const t=this.ans(G),out=[...t].map(c=>/[A-Z]/.test(c)?'_':c),pin=out.map(()=>0);let at=0;for(const w of t.split(' ')){const L=[...w].map((c,i)=>/[A-Z]/.test(c)?at+i:-1).filter(i=>i>=0),one=L.length==1,open=[];
+      for(const i of L)if(G.pin.includes(t[i])||one&&got.includes(t[i])){out[i]=t[i];pin[i]=1}else open.push(i);
+      for(const c of got)if(!G.pin.includes(c))for(const i of L)if(t[i]==c&&!pin[i])out[open.shift()]=c;at+=w.length+1}return{t:out.join(''),pin}},
+  loose(G){const t=this.ans(G),p=this.mixed(G).pin;return[...G.got].filter(c=>[...t].some((x,i)=>x==c&&!p[i]))},
   toss(G,now){gsGo(G,'toss',850,now)},
-  turn(G,now,p=G.cur){G.cur=p;if(!this.left(G,LL_ABC).length)return this.won(G,p,now,true);gsGo(G,'turn',15000,now)},
+  turn(G,now,p=G.cur){G.cur=p;if(!this.left(G,LL_ABC).length&&!(this.scr(G)&&this.loose(G).length))return this.won(G,p,now,true);gsGo(G,'turn',15000,now)},
   pass(G,now,why){G.msg=why;if(G.run)G.x++;const n=(G.cur+1)%G.P.length;gsGo(G,'pass',1900,now);G.nx=n},
   won(G,p,now){G.who=p;const m=G.rd?Math.max(1000*this.mul(G),G.rm[p]):1000;G.sc[p]+=m;G.win=m;G.all=1;gsEv(G,'solve');gsGo(G,'won',5600,now)},
-  next(G,now){G.rd++;G.x=0;G.all=0;G.got='';G.rev=[];G.out=[];G.rm=G.P.map(()=>0);G.msg='';if(G.rd<=G.N){G.cur=G.rd==1?G.cur:(G.st+1)%G.P.length;G.st=G.cur;gsEv(G,'intro');return gsGo(G,'intro',3000,now)}
+  next(G,now){G.rd++;G.x=0;G.all=0;G.got='';G.pin='';G.rev=[];G.out=[];G.rm=G.P.map(()=>0);G.msg='';if(G.rd<=G.N){G.cur=G.rd==1?G.cur:(G.st+1)%G.P.length;G.st=G.cur;gsEv(G,'intro');return gsGo(G,'intro',3000,now)}
     if(G.run&&!G.sc[0]){G.rd=G.N;G.all=1;gsEv(G,'over');return gsGo(G,'over',0,now)}
     G.bon=1;const t=Math.max(...G.sc);G.who=G.sc.indexOf(t);G.cur=G.who;G.got='RSTLNE';G.bp='';gsEv(G,'bet');gsGo(G,'bpick',30000,now)},
   time(G,now){switch(G.ph){case 'intro':return G.rd?this.turn(G,now):this.toss(G,now);
-      case 'toss':{const t=this.ans(G),l=[...t].map((c,i)=>/[A-Z]/.test(c)&&!G.rev.includes(i)?i:-1).filter(i=>i>=0);if(l.length<=1||G.out.length>=G.P.length){G.all=1;G.who=-1;G.cur=gsRnd(G.P.length);gsEv(G,'none');return gsGo(G,'won',4200,now)}
+      case 'toss':if(G.mix){this.tset(G);const t=this.ans(G),l=[...t].map((c,i)=>/[A-Z]/.test(c)&&!G.rev.includes(i)?i:-1).filter(i=>i>=0);let go=G.out.length<G.P.length;
+          if(go&&l.length){const i=l[gsRnd(l.length)],w=this.tword(G,i);G.rev.push(i);const at=w.find(k=>G.tl[k]=='_');G.tl[at]=t[i];if(w.length==1)G.tp[at]=1}else if(go)go=this.tfix(G);
+          if(!go){G.all=1;G.who=-1;G.cur=gsRnd(G.P.length);gsEv(G,'none');return gsGo(G,'won',4200,now)}const b=G.bt;gsEv(G,'letter');gsGo(G,'toss',l.length>1?850:l.length?2200:1300,now);G.bt=b;return}
+        {const t=this.ans(G),l=[...t].map((c,i)=>/[A-Z]/.test(c)&&!G.rev.includes(i)?i:-1).filter(i=>i>=0);if(l.length<=1||G.out.length>=G.P.length){G.all=1;G.who=-1;G.cur=gsRnd(G.P.length);gsEv(G,'none');return gsGo(G,'won',4200,now)}
         G.rev.push(l[gsRnd(l.length)]);const b=G.bt;gsEv(G,'letter');gsGo(G,'toss',850,now);G.bt=b;return} // the computers keep the moment they had already picked
       case 'tsolve':return this.miss(G,now);case 'turn':gsEv(G,'none');return this.pass(G,now,'Out of time');
       case 'spin':{const w=LL_W[G.w];if(w=='B'){G.rm[G.cur]=0;gsEv(G,'bust');return this.pass(G,now,'Bankrupt!')}if(w=='L'){gsEv(G,'none');return this.pass(G,now,'Lose a turn')}gsEv(G,'land');return gsGo(G,'letter',20000,now)}
-      case 'letter':case 'vowel':gsEv(G,'none');return this.pass(G,now,'Out of time');case 'solve':gsEv(G,'wrong');return this.pass(G,now,'Out of time');
+      case 'letter':case 'vowel':case 'place':gsEv(G,'none');return this.pass(G,now,'Out of time');case 'solve':gsEv(G,'wrong');return this.pass(G,now,'Out of time');
       case 'pass':G.msg='';if(G.run&&G.x>=3){G.all=1;G.who=-1;G.rm[0]=0;gsEv(G,'none');return gsGo(G,'won',4200,now)}return this.turn(G,now,G.nx);case 'hit':G.msg='';G.new='';return this.turn(G,now);case 'won':return this.next(G,now);
-      case 'bpick':{for(const c of LL_FREQ+'AOIU')if(G.bp.length<4&&!G.got.includes(c)&&(LL_VOW.includes(c)?!/[AIOU]/.test(G.bp):G.bp.replace(/[AIOU]/g,'').length<3)){G.bp+=c;G.got+=c}return this.bgo(G,now)}
-      case 'bshow':gsEv(G,'go');return gsGo(G,'bsolve',30000,now);
+      case 'bpick':{let l;while(G.bp.length<4+(G.mix?1:0)&&(l=this.bmay(G))){G.bp+=l[0];G.got+=l[0]}return this.bgo(G,now)}
+      case 'bshow':if(this.scr(G)&&this.loose(G).length){gsEv(G,'in');return gsGo(G,'bfix',20000,now)}gsEv(G,'go');return gsGo(G,'bsolve',30000,now);
+      case 'bfix':return this.bput(G,this.loose(G)[0],now);
       case 'bsolve':G.all=1;G.bw=0;gsEv(G,'none');return gsGo(G,'bend',5000,now);case 'bend':gsEv(G,'over');return gsGo(G,'over',0,now)}},
+  bput(G,c,now){G.pin+=c;G.new=c;gsEv(G,'letter');gsGo(G,'bsolve',45000,now)}, // a letter goes where it belongs, and the clock starts
   bgo(G,now){gsEv(G,'letter');gsGo(G,'bshow',2600,now)},
   miss(G,now){G.out.push(G.who);gsEv(G,'wrong');G.who=-1;gsGo(G,'toss',1400,now)},
   guess(G,p,c,now,v){const t=this.ans(G),n=[...t].filter(x=>x==c).length;G.got+=c;G.new=c;if(!n){gsEv(G,'none');return this.pass(G,now,`No ${c}`)}
-    if(!v)G.rm[p]+=LL_W[G.w]*n*this.mul(G);G.msg=`${n==1?'One':n==2?'Two':n==3?'Three':n==4?'Four':n} ${c}${n>1?'’s':''}!`;gsEv(G,'letter');gsGo(G,'hit',900+n*450,now)},
+    if(!v)G.rm[p]+=LL_W[G.w]*n*this.mul(G);G.msg=`${n==1?'One':n==2?'Two':n==3?'Three':n==4?'Four':n} ${c}${n>1?'’s':''}!`;if(this.scr(G)&&!v&&LL_STAR.includes(G.w)){G.pin+=c;G.msg=G.msg.replace('!',', right where '+(n>1?'they belong':'it belongs')+'!')}gsEv(G,'letter');gsGo(G,'hit',900+n*450,now)},
   act:{buzz(G,p,x,now){if(G.ph!='toss'||G.out.includes(p))return false;G.who=p;gsEv(G,'buzz');gsGo(G,'tsolve',16000,now)},
     spin(G,p,x,now){if(G.ph!='turn'||p!=G.cur||!GS.wheel.left(G,LL_FREQ).length)return false;G.w=gsRnd(24);G.rot=(G.rot||0)+360*(3+gsRnd(2))+((-G.w*15-(G.rot||0))%360+360)%360+(gsRnd(9)-4);G.sp++;gsEv(G,'spin');gsGo(G,'spin',3900,now)},
     vowel(G,p,x,now){if(G.ph!='turn'||p!=G.cur||G.rm[p]<250||![...LL_VOW].some(c=>!G.got.includes(c)))return false;G.rm[p]-=250;gsGo(G,'vowel',20000,now)},
+    place(G,p,x,now){if(G.ph!='turn'||p!=G.cur||!GS.wheel.scr(G)||G.rm[p]<250||!GS.wheel.loose(G).length)return false;gsGo(G,'place',20000,now)},
     solve(G,p,x,now){if(G.ph!='turn'||p!=G.cur)return false;gsGo(G,'solve',35000,now)},
-    letter(G,p,c,now){c=String(c||'').toUpperCase();if(!/^[A-Z]$/.test(c)||G.got.includes(c)||p!=(G.ph=='bpick'?G.who:G.cur))return false;const v=LL_VOW.includes(c);
-      if(G.ph=='bpick'){if(v?/[AIOU]/.test(G.bp):G.bp.replace(/[AIOU]/g,'').length>=3)return false;G.bp+=c;G.got+=c;gsEv(G,'in');if(G.bp.length>=4)GS.wheel.bgo(G,now);return}
+    letter(G,p,c,now){c=String(c||'').toUpperCase();if(G.ph=='bfix')return p==G.who&&/^[A-Z]$/.test(c)&&GS.wheel.loose(G).includes(c)?GS.wheel.bput(G,c,now):false;if(G.ph=='place'){if(p!=G.cur||!/^[A-Z]$/.test(c)||!GS.wheel.loose(G).includes(c))return false;G.rm[p]-=250;G.pin+=c;G.new=c;const n=[...GS.wheel.ans(G)].filter(x=>x==c).length;G.msg=n>1?`The ${c}’s are where they belong`:`${c} is where it belongs`;gsEv(G,'letter');return gsGo(G,'hit',1700,now)}
+      if(!/^[A-Z]$/.test(c)||G.got.includes(c)||p!=(G.ph=='bpick'?G.who:G.cur))return false;const v=LL_VOW.includes(c);
+      if(G.ph=='bpick'){if(!GS.wheel.bmay(G).includes(c))return false;G.bp+=c;G.got+=c;gsEv(G,'in');if(G.bp.length>=4+(G.mix?1:0))GS.wheel.bgo(G,now);return}
       if(G.ph=='letter'&&!v)return GS.wheel.guess(G,p,c,now);if(G.ph=='vowel'&&v)return GS.wheel.guess(G,p,c,now,1);return false},
     say(G,p,x,now){const W=GS.wheel,ok=W.flat(gsTxt2(x))==W.flat(W.ans(G));
       if(G.ph=='tsolve'&&p==G.who){if(ok){G.cur=p;return W.won(G,p,now)}return W.miss(G,now)}
       if(G.ph=='solve'&&p==G.cur){if(ok)return W.won(G,p,now);gsEv(G,'wrong');return W.pass(G,now,'That’s not it')}
       if(G.ph=='bsolve'&&p==G.who){if(!ok){gsEv(G,'wrong');G.bt[p]=0;return}G.all=1;G.bw=25000;G.sc[p]+=25000;gsEv(G,'solve');return gsGo(G,'bend',5600,now)}return false},
-    back(G,p,x,now){if(G.ph!='solve'||p!=G.cur)return false;G.ph='turn';G.bt=G.P.map(()=>0)}},
-  bot(G,p){const t=this.ans(G),L=[...this.flat(t)],f=L.filter((c,i)=>G.got.includes(c)).length/L.length;
-    if(G.ph=='toss'&&!G.out.includes(p))return['buzz',0,L.length*850*(.45+Math.random()*.6)];
+    back(G,p,x,now){if(G.ph!='solve'&&G.ph!='place'||p!=G.cur)return false;G.ph='turn';G.bt=G.P.map(()=>0)}},
+  bot(G,p){const t=this.ans(G),L=[...this.flat(t)],scr=this.scr(G),f=L.filter((c,i)=>G.got.includes(c)).length/L.length-(scr?.1:0);
+    if(G.ph=='turn'&&p==G.cur&&scr&&G.rm[p]>=500&&f>.4&&this.loose(G).length&&Math.random()<.22)return['place',0,1500];if(G.ph=='place'&&p==G.cur)return['letter',gsMix(this.loose(G))[0],1500];
+    if(G.ph=='toss'&&!G.out.includes(p))return['buzz',0,L.length*850*(G.mix?.75+Math.random()*1.1:.45+Math.random()*.6)];
     if(G.ph=='tsolve'&&p==G.who)return['say',Math.random()<.85?t:'?',2200+gsRnd(1500)];
     if(G.ph=='turn'&&p==G.cur){if(Math.random()<(f>.88?.97:f>.75?.6:f>.6?.25:f>.5?.06:0)||!this.left(G,LL_FREQ).length&&(G.rm[p]<250||f>.8))return['solve',0,1700];if(G.rm[p]>=250&&this.left(G,LL_VOW).length&&(Math.random()<.35||!this.left(G,LL_FREQ).length))return['vowel',0,1500];if(!this.left(G,LL_FREQ).length)return['solve',0,1500];return['spin',0,1200+gsRnd(800)]}
     if(G.ph=='letter'&&p==G.cur||G.ph=='vowel'&&p==G.cur){const v=G.ph=='vowel',set=v?'EAOIU':LL_FREQ,good=this.left(G,set),bad=[...set].filter(c=>!G.got.includes(c)&&!good.includes(c));return['letter',good.length&&(Math.random()<.68+f*.25||!bad.length)?gsMix(good)[0]:bad[gsRnd(Math.min(4,bad.length))],1500+gsRnd(1200)]}
-    if(G.ph=='solve'&&p==G.cur)return['say',Math.random()<.93?t:'I HAVE NO IDEA',2300];
-    if(G.ph=='bpick'&&p==G.who){const v=/[AIOU]/.test(G.bp),l=[...(G.bp.length>=3&&!v?'AOIU':'DCMPGBH')].filter(c=>!G.got.includes(c));return['letter',l[gsRnd(Math.min(3,l.length))],900]}
+    if(G.ph=='solve'&&p==G.cur)return['say',Math.random()<(scr?.8:.93)?t:'I HAVE NO IDEA',2300];
+    if(G.ph=='bpick'&&p==G.who){const m=[...this.bmay(G)],g=m.filter(c=>'DCMPGBH'.includes(c)),l=g.length&&(m.length==g.length||G.bp.length<3)?g:m.filter(c=>LL_VOW.includes(c)).concat(g);return['letter',l[gsRnd(Math.min(3,l.length))],900]}
+    if(G.ph=='bfix'&&p==G.who)return['letter',gsMix(this.loose(G))[0],1800];
     if(G.ph=='bsolve'&&p==G.who)return Math.random()<.1+f*.6?['say',t,5000+gsRnd(12000)]:null;return null},
   more:1,
   hide(v,p,G){const t=this.ans(G),toss=!G.bon&&!G.rd,wait=G.ph=='bpick';v.cat=llP(G,G.bon?G.bz:G.pz[Math.min(G.rd,G.N)])[0];v.t=[...t].map((c,i)=>!/[A-Z]/.test(c)?c:G.all||(toss?G.rev.includes(i):G.got.includes(c)&&!(wait&&!'RSTLNE'.includes(c)))?c:'_').join('');v.toss=toss;delete v.pz;delete v.bz;delete v.used;delete v.rev;
+    delete v.pin;delete v.tl;delete v.tp;if(G.ph=='bpick')v.may=this.bmay(G);if(toss&&G.mix&&!G.all){this.tset(G);v.t=G.tl.join('');v.pins=G.tp}else if(this.scr(G)&&!G.all){const x=this.mixed(G,wait?'RSTLNE':G.got);v.t=x.t;v.pins=x.pin;v.lo=this.loose(G)}
     v.cons=this.left(G,LL_FREQ).length>0;v.vow=[...LL_VOW].some(c=>!G.got.includes(c));if(G.ph=='spin')delete v.w}};
 const gsTxt2=x=>String(x||'').toUpperCase().slice(0,60);
 
@@ -10477,31 +10970,34 @@ quiz(v,m){const f=/^f/.test(v.ph)||v.ph=='over',mine=v.who==v.me,phone=m!='tv',t
 wheel(v,m){const phone=m!='tv',my=v.cur==v.me,bon=v.bon,mu=v.run?v.rd:1,who=bon||v.ph=='tsolve'?v.who:v.cur;let pn='',typing='',wheel=!v.toss&&!bon;
   const words=v.t.split(' '),big=Math.max(...words.map(w=>w.length)),area=m=='tv'?[760,330]:m=='full'?[Math.min(560,innerWidth-20),innerHeight<660?150:200]:[Math.min(520,innerWidth-24),130];let best=null;
   for(let C=Math.max(big,6);C<=18;C++){const ls=[[]];let n=0;for(const w of words){if(n&&n+1+w.length>C){ls.push([]);n=0}ls[ls.length-1].push(w);n+=w.length+(n?1:0)}const t=Math.min(area[0]/C,area[1]/ls.length/1.28,m=='tv'?74:46);if(!best||t>best.t+.5)best={t,ls}}
-  const board=`<div class="llb" style="--t:${Math.floor(best.t)}px"><div>${best.ls.map(l=>`<p>${l.map(w=>`<span>${[...w].map(c=>c=='_'?'<i></i>':/[A-Z]/.test(c)?`<i class="on${c==v.new?' nw':''}">${c}</i>`:`<u>${c}</u>`).join('')}</span>`).join('')}</p>`).join('')}</div><small>${gsE(v.cat)}</small></div>`;
+  let at=0;const loose=()=>v.pins&&!v.pins[at++]?' lo':''; // scrambled: letters that aren't sure to be in the right square
+  const board=`<div class="llb${v.pins?' mix':''}" style="--t:${Math.floor(best.t)}px"><div>${best.ls.map(l=>`<p>${l.map(w=>`<span>${[...w].map((c,j)=>{const l=loose()+(j==w.length-1&&v.pins?(at++,''):'');return c=='_'?'<i></i>':/[A-Z]/.test(c)?`<i class="on${c==v.new?' nw':''}${l}">${c}</i>`:`<u>${c}</u>`}).join('')}</span>`).join('')}</p>`).join('')}</div><small>${gsE(v.cat)}</small></div>`;
   const keys=(set,ok)=>`<div class="llk">${['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'].map(r=>`<div>${[...r].map(c=>gsB('letter',c,c,set.includes(c)?'':'x',!set.includes(c)||v.got.includes(c)||!ok)).join('')}</div>`).join('')}</div>`;
   const hot=i=>i==who&&!['won','over'].includes(v.ph)&&!(v.toss&&v.ph=='toss')?'hot':v.toss&&v.out.includes(i)?'out':v.ph=='won'&&i==v.who?'hot':'';
   if(v.ph=='over'&&v.run)return `<div class="gsx lw ${m}">${gsWon(v,v.bw?'Including the $25,000 bonus!':'')}</div>`;if(v.ph=='over'){const r=gsRank(v);return `<div class="gsx lw ${m}">${gsOver(v,m,r,r[0][0]=='You'?'🏆 You win!':`🏆 ${r[0][0]} wins!`)}${v.bw?`<p class="gsn">With the $25,000 bonus!</p>`:''}</div>`}
   const say=(t,c='')=>`<p class="gsn ${c}">${t}</p>`,N=gsN(v,who<0?0:who);
   switch(v.ph){
-    case 'intro':pn=say(v.run?`Puzzle ${v.rd} of ${v.N}. ${['Three misses and it’s gone.','Double money!','Triple money!'][v.rd-1]}`:v.toss?'Toss-up! Letters turn over one at a time. Buzz when you know it.':`Round ${v.rd} of ${v.N}. ${gsNs(v,v.cur,'go','goes')} first.`);break;
-    case 'toss':pn=phone&&!v.out.includes(v.me)?`<button class="gsbz lit" data-gs="buzz" data-now="1">BUZZ!</button>`:say(v.out.includes(v.me)?'You’ve had your guess.':'Buzz when you know it!');break;
+    case 'intro':pn=say(v.run?`Puzzle ${v.rd} of ${v.N}. ${['Three misses and it’s gone.','Double money!','Triple money!'][v.rd-1]}`:v.toss?`Toss-up! Letters turn over one at a time${v.mix?', but not in order':''}. Buzz when you know it.`:`Round ${v.rd} of ${v.N}. ${gsNs(v,v.cur,'go','goes')} first.${v.mix?' The letters won’t be in order!':''}`);break;
+    case 'toss':pn=phone&&!v.out.includes(v.me)?`<button class="gsbz lit" data-gs="buzz" data-now="1">BUZZ!</button>`:say(v.out.includes(v.me)?'You’ve had your guess.':'Buzz when you know it!');if(v.pins&&!v.t.includes('_'))pn+=say('Now they’re moving where they belong!');break;
     case 'tsolve':if(v.who==v.me){typing=' typing';pn=gsField(v,'What does it say?','Solve',{max:60})}else pn=say(`<b>${N}</b> buzzed in!`);break;
-    case 'turn':pn=my?`<div class="llt">${gsB('spin',null,'Spin','go',!v.cons)}${gsB('vowel',null,'Buy a vowel<small>$250</small>','',v.rm[v.me]<250||!v.vow)}${gsB('solve',null,'Solve')}</div>`:say(`<b>${N}</b>’s turn`);break;
+    case 'turn':pn=my?`<div class="llt${v.pins?' four':''}">${gsB('spin',null,'Spin','go',!v.cons)}${gsB('vowel',null,'Buy a vowel<small>$250</small>','',v.rm[v.me]<250||!v.vow)}${v.pins?gsB('place',null,'Place a letter<small>$250</small>','',v.rm[v.me]<250||!v.lo.length):''}${gsB('solve',null,'Solve')}</div>`:say(`<b>${N}</b>’s turn`);break;
     case 'spin':pn=say(`${gsNs(v,v.cur,'spun','spun')} the wheel…`);break;
-    case 'letter':pn=my?say(`${LL_W[v.w]==2500?'Wow! ':''}<b>${gsM(LL_W[v.w]*mu)}</b> a letter. Pick a consonant.`,'my')+keys(LL_FREQ,1):say(`<b>$${LL_W[v.w]}</b> a letter. ${N} ${'is picking…'}`);break;
+    case 'letter':pn=my?say(`${LL_W[v.w]==2500?'Wow! ':''}<b>${gsM(LL_W[v.w]*mu)}</b> a letter${v.pins&&LL_STAR.includes(v.w)?', and ⭐ it goes right where it belongs':''}. Pick a consonant.`,'my')+keys(LL_FREQ,1):say(`<b>$${LL_W[v.w]}</b> a letter${v.pins&&LL_STAR.includes(v.w)?' ⭐ in its right place':''}. ${N} ${'is picking…'}`);break;
+    case 'place':pn=my?say('Which letter goes where it belongs?','my')+`<div class="llpl">${v.lo.map(c=>gsB('letter',c,c)).join('')}</div>`+gsB('back',null,'Never mind','qt'):say(`${N} is putting a letter in its place…`);break;
     case 'vowel':pn=my?say('Pick a vowel.','my')+keys(LL_VOW,1):say(`${N} bought a vowel…`);break;
     case 'solve':if(my){typing=' typing';pn=gsField(v,'Type the whole answer','Solve',{max:60})+gsB('back',null,'Never mind','qt')}else pn=say(`<b>${N}</b> is going to solve it…`);break;
     case 'hit':pn=say(`<b>${gsE(v.msg)}</b>`,'hi');break;case 'pass':pn=say(`<b>${gsE(v.msg)}</b>`,'no');break;
     case 'won':pn=say(v.who>=0?`${gsNs(v,v.who,'got','got')} it for <b>${gsM(v.win)}</b>${v.toss?', and '+(v.who==v.me?'go':'goes')+' first':''}!`:v.run?'That’s three misses. No money for this one.':'Nobody got it.',v.who<0?'no':'hi');break;
-    case 'bpick':pn=v.who==v.me?say('Bonus round! You get R S T L N E. Pick three more consonants and a vowel.','my')+keys((v.bp.replace(/[AIOU]/g,'').length<3?LL_FREQ:'')+(/[AIOU]/.test(v.bp)?'':'AOIU'),1):say(`<b>${gsN(v,v.who)}</b> made it to the bonus round, and ${'is picking letters'}: ${v.bp||'…'}`);break;
+    case 'bpick':pn=v.who==v.me?say(`Bonus round! You get R S T L N E. Pick three more consonants and a vowel${v.mix?', plus one more of either':''}.`,'my')+keys(v.may||'',1):say(`<b>${gsN(v,v.who)}</b> made it to the bonus round, and ${'is picking letters'}: ${v.bp||'…'}`);break;
     case 'bshow':pn=say('Here they come…');break;
+    case 'bfix':pn=v.who==v.me?say('Put one letter where it belongs. Which one?','my')+`<div class="llpl">${v.lo.map(c=>gsB('letter',c,c)).join('')}</div>`:say(`<b>${gsN(v,v.who)}</b> gets to put one letter where it belongs…`);break;
     case 'bsolve':if(v.who==v.me){typing=' typing';pn=say('Solve it for <b>$25,000</b>! Guess as much as you like.','my')+gsField(v,'What does it say?','Try it',{max:60})}else pn=say(`<b>${gsN(v,v.who)}</b> is trying to solve it for $25,000`);break;
     case 'bend':pn=say(v.bw?`${gsNs(v,v.who,'won','won')} the $25,000 bonus!`:'So close. No bonus this time.',v.bw?'hi':'no')}
   const rd=llRd(v),val=i=>gsM(rd?v.rm[i]:v.sc[i]),sub=i=>rd?`${m!='tv'&&v.P.length>3?'🏦 ':'banked '}${gsM(v.sc[i])}`:'';
   // on a phone, when it's somebody else's turn: the letters nobody has called yet
   const left=phone&&rd&&!my&&v.ph!='intro'?`<div class="lleft"><p>${[...LL_FREQ].sort().map(c=>`<i class="${v.got.includes(c)?'x':''}">${c}</i>`).join('')}</p><p>${[...LL_VOW].map(c=>`<i class="v${v.got.includes(c)?' x':''}">${c}</i>`).join('')}</p></div>`:'';
   if(typing)wheel=false;const kb=pn.includes('class="llk"');
-  const W=wheel&&m!='pad'?`<div class="llwh${kb&&m=='full'?' lo':''}"><b class="ptr"></b><div class="llw" data-rot="${v.rot||0}" data-sp="${v.sp}" data-spin="${v.ph=='spin'?1:0}">${llWheel()}</div></div>`:bon&&m!='pad'?'<div class="llwh bon"><h1>$25,000</h1><p>Bonus round</p></div>':'';
+  const W=wheel&&m!='pad'?`<div class="llwh${kb&&m=='full'?' lo':''}"><b class="ptr"></b><div class="llw" data-rot="${v.rot||0}" data-sp="${v.sp}" data-spin="${v.ph=='spin'?1:0}">${llWheel(v.mix)}</div></div>`:bon&&m!='pad'?'<div class="llwh bon"><h1>$25,000</h1><p>Bonus round</p></div>':'';
   return `<div class="gsx lw ${m}${typing} p-${v.ph}">${gsClock(v)}${m=='full'?gsPlay(v,hot,sub,val):''}<div class="gss">${board}${left}${m!='full'?W:''}</div><div class="gsc">${pn}</div>${m=='full'?W:gsPlay(v,hot,sub,val)}</div>`},
 
 survey(v,m){const phone=m!='tv',T=v.me>=0?v.me%2:-1,tn=t=>T==t?'Your team':T>=0?'The other team':`Team ${t?'Blue':'Gold'}`,N=p=>gsN(v,p),my=v.cur==v.me;let st='',pn='',typing='';
@@ -10545,10 +11041,10 @@ charts(v,m){const phone=m!='tv',my=v.cur==v.me&&v.me>=0,N=p=>gsN(v,p);let st='',
     else if(v.ph=='src')pn=`<p class="gsn src">${v.xl.length?`Just missed: ${v.xl.map(gsE).join(', ')}<br>`:''}<small>${v.un&&phone?`Numbers are ${gsE(v.un)}. `:''}${v.e=='Claude'?'According to Claude. It’s a guess: nobody was surveyed.':`Source: ${gsE(v.src)}`}</small></p>${v.lkd?'<p class="gsn">Look at the TV!</p>':phone&&v.me>=0?gsB('next',null,v.rd+1<v.N?'Next list':R?'See what you won':'Final scores','go'):''}${gsFixB(v)}`;else pn=say(v.ph=='fix'?'The host is checking an answer…':'Here’s the rest of the list…')}
   return `<div class="gsx oc ${m}${typing} p-${v.ph}">${gsClock(v)}${m=='full'?gsPlay(v,hot,sub,i=>pt(v.sc[i])):''}<div class="gss">${st}</div><div class="gsc">${pn}${gsUns(v)}</div>${m!='full'?gsPlay(v,hot,sub,i=>pt(v.sc[i])):''}</div>`}
 };
-let llSvg='';function llWheel(){if(llSvg)return llSvg;const C=['#ef6f53','#f2b134','#4f9d69','#3d8bbf','#a45bb5','#e0568b','#2fa7a0','#d98324'],P=(r,a)=>[(100+r*Math.sin(a*Math.PI/180)).toFixed(2),(100-r*Math.cos(a*Math.PI/180)).toFixed(2)];let h='';
+const llSvg={};function llWheel(mix){mix=mix?1:0;if(llSvg[mix])return llSvg[mix];const C=['#ef6f53','#f2b134','#4f9d69','#3d8bbf','#a45bb5','#e0568b','#2fa7a0','#d98324'],P=(r,a)=>[(100+r*Math.sin(a*Math.PI/180)).toFixed(2),(100-r*Math.cos(a*Math.PI/180)).toFixed(2)];let h='';
   LL_W.forEach((w,i)=>{const a=i*15,[x1,y1]=P(97,a-7.5),[x2,y2]=P(97,a+7.5),B=w=='B',L_=w=='L',t=B?'BANKRUPT':L_?'LOSE A TURN':'$'+w;
-    h+=`<path d="M100 100L${x1} ${y1}A97 97 0 0 1 ${x2} ${y2}Z" fill="${B?'#1b1b22':L_?'#f4f1ea':w==2500?'#ffe27a':C[i%8]}" stroke="#fff8e6" stroke-width=".8"/><g transform="rotate(${a} 100 100)">${B||L_?`<text x="100" y="0" transform="translate(${100+2.6} 0) rotate(90) translate(0 -100)" dx="0" font-size="7.5" fill="${B?'#fff':'#1b1b22'}"></text><text transform="translate(97.400 7) rotate(90)" font-size="${B?8.6:7}" fill="${B?'#fff':'#1b1b22'}">${t}</text>`:[...t].map((c,k)=>`<text x="100" y="${15+k*10.5}" text-anchor="middle" font-size="${k?11.5:9}" fill="${w==2500?'#8a1c1c':'#fff'}">${c}</text>`).join('')}</g>`});
-  return llSvg=`<svg viewBox="0 0 200 200" font-family="Barlow Condensed,sans-serif" font-weight="800"><circle cx="100" cy="100" r="99.500" fill="#5b2a12"/>${h}<circle cx="100" cy="100" r="17" fill="#fff8e6" stroke="#5b2a12" stroke-width="3"/><text x="100" y="105" text-anchor="middle" font-size="14" fill="#c0392b">LL</text></svg>`}
+    h+=`<path d="M100 100L${x1} ${y1}A97 97 0 0 1 ${x2} ${y2}Z" fill="${B?'#1b1b22':L_?'#f4f1ea':w==2500?'#ffe27a':C[i%8]}" stroke="#fff8e6" stroke-width=".8"/><g transform="rotate(${a} 100 100)">${B||L_?`<text x="100" y="0" transform="translate(${100+2.6} 0) rotate(90) translate(0 -100)" dx="0" font-size="7.5" fill="${B?'#fff':'#1b1b22'}"></text><text transform="translate(97.400 7) rotate(90)" font-size="${B?8.6:7}" fill="${B?'#fff':'#1b1b22'}">${t}</text>`:[...t].map((c,k)=>`<text x="100" y="${15+k*10.5}" text-anchor="middle" font-size="${k?11.5:9}" fill="${w==2500?'#8a1c1c':'#fff'}">${c}</text>`).join('')+(mix&&LL_STAR.includes(i)?'<path transform="translate(100 56) scale(.62)" d="M0-10L2.9-3.6 9.5-3.1 4.7 1.4 5.9 8.1 0 4.700-5.900 8.100-4.700 1.400-9.500-3.100-2.900-3.600Z" fill="#ffe27a" stroke="#5b2a12" stroke-width="1.200"/>':'')}</g>`});
+  return llSvg[mix]=`<svg viewBox="0 0 200 200" font-family="Barlow Condensed,sans-serif" font-weight="800"><circle cx="100" cy="100" r="99.500" fill="#5b2a12"/>${h}<circle cx="100" cy="100" r="17" fill="#fff8e6" stroke="#5b2a12" stroke-width="3"/><text x="100" y="105" text-anchor="middle" font-size="14" fill="#c0392b">LL</text></svg>`}
 const gsHtml=(v,m)=>GSUI[v.k](v,m);
 /* put a screen on the page, touching only what changed, so nobody loses what they were typing */
 function gsPaint(el,v,m){const h=gsHtml(v,m);if(el._h!==h){el._h=h;const t=document.createElement('div');t.innerHTML=h;netMorph(el,t)}gsAfter(el)}
@@ -10635,7 +11131,7 @@ const GS_BED={think:{b:104,n:32,s(Z,t,i,B){const p=[57,64,60,64,59,65,62,65,57,6
   tense:{b:76,n:8,s(Z,t,i,B){if(i%4==0){Z.kick(t,.42);Z.kick(t+.17,.24)}if(!i)[45,52,57].forEach(m=>Z.tone(t,gsHz(m),B*3.9,'sawtooth',.018,gsHz(m),B*1.6));if(i==4)[46,53,58].forEach(m=>Z.tone(t,gsHz(m),B*3.9,'sawtooth',.018,gsHz(m),B*1.6));Z.nz(t,.03,5200,.03,{q:4})}},
   rush:{b:144,n:32,s(Z,t,i,B,r){const u=Math.min(5,r);Z.tone(t,gsHz([33,33,45,33,33,45,33,45,36,36,48,36,36,48,36,48,31,31,43,31,31,43,31,43,38,38,50,38,40,40,52,52][i]+u),B*.42,'sawtooth',.075);if(i%4==0)Z.kick(t,.36);if(i%4==2)Z.snare(t,.09);Z.hat(t,i%2?.05:.03);if(i%8==0||i%8==3||i%8==6)Z.pluck(t,[69,72,67,74][i>>3]+u,.09,.14)}}};
 let gsBed=null;
-const gsBedFor=v=>v.k=='quiz'?v.ph=='bet'||v.ph=='fbet'?'tense':v.ph=='fans'||v.ph=='ans'&&v.bet?'think':'':v.k=='wheel'?v.ph=='bpick'?'tense':v.ph=='bsolve'?'rush':'':v.k=='survey'?v.ph=='fm'||v.run&&(v.ph=='play'||v.ph=='heard'&&v.x<3)?'rush':v.ph=='steal'?'tense':'':v.ph=='play'&&v.cur>=0&&v.miss[v.cur]?'tense':'';
+const gsBedFor=v=>v.k=='quiz'?v.ph=='bet'||v.ph=='fbet'?'tense':v.ph=='fans'||v.ph=='ans'&&v.bet?'think':'':v.k=='wheel'?v.ph=='bpick'||v.ph=='bfix'?'tense':v.ph=='bsolve'?'rush':'':v.k=='survey'?v.ph=='fm'||v.run&&(v.ph=='play'||v.ph=='heard'&&v.x<3)?'rush':v.ph=='steal'?'tense':'':v.ph=='play'&&v.cur>=0&&v.miss[v.cur]?'tense':'';
 function gsBedStop(){const b=gsBed;if(!b)return;gsBed=null;clearInterval(b.iv);const c=gsA.ctx,g=b.g.gain;g.cancelScheduledValues(c.currentTime);g.setValueAtTime(g.value,c.currentTime);g.linearRampToValueAtTime(.0001,c.currentTime+.25);setTimeout(()=>b.g.disconnect(),600)}
 function gsBedSet(name,vol,chk){if(gsBed&&gsBed.name==name){gsBed.chk=chk;return}gsBedStop();if(!name||!GS_BED[name])return;const a=gsAudio();if(!a||a.ctx.state!='running')return; // asleep: the next screen tries again
   const M=GS_BED[name],g=a.ctx.createGain(),Z=gsTools(a,g),B=60/M.b/(name=='tense'?1:2),b=gsBed={name,g,chk,i:0,r:0,at:a.ctx.currentTime+.35};g.gain.value=vol;g.connect(a.out);
@@ -10731,7 +11227,7 @@ function gsCount(el){el.querySelectorAll('[data-m]').forEach(b=>{const n=+b.data
     b._iv=setInterval(()=>{const q=Math.min(1,(performance.now()-t0)/ms),e=1-Math.pow(1-q,3);b.textContent=b._now=f(q>=1?n:Math.round((a+(n-a)*e)/10)*10);if(q>=1||!b.isConnected){clearInterval(b._iv);b._now=null}},40);if(b.animate&&n>a&&b.dataset.m0==null)b.animate([{transform:'scale(1)'},{transform:'scale(1.22)'},{transform:'scale(1)'}],{duration:700})})}
 /* ---------- The game shows on your own, for the money or against the computer. S.clk is the show's own clock, which stops whenever you look at something else ---------- */
 const GS_NAMES=['Dot','Walt','Pearl','Gus','Mabel','Earl','Opal','Hank','Fern','Otis'],GS_KIND={c:'quiz',o:'wheel',y:'survey',x:'charts'};let gsT=0;
-const OC_PICK=[['all','All'],['old','Way back'],['new','Lately'],['world','World'],['google','Google']];const gsOpt=()=>D.gsO=Object.assign({play:'money',len:'short',ans:'type',era:'all'},D.gsO),gsUsed=k=>(D.gsU=D.gsU||{})[k]||[];
+const OC_PICK=[['all','All'],['old','Way back'],['new','Lately'],['world','World'],['google','Google']];const gsOpt=()=>D.gsO=Object.assign({play:'money',len:'short',ans:'type',era:'all',mix:'0'},D.gsO),gsUsed=k=>(D.gsU=D.gsU||{})[k]||[];
 /* A surprise: the first time a host named Scott or Dad starts Know It All, one certain category is on the first board. To retire it, delete this function and the two calls to it */
 function gsEgg(G,name){if(G.k!='quiz'||G.cx||D.gsEgg||!/^\s*(scott|dad)\b/i.test(name||''))return;const q=KA_CATS.findIndex(c=>c.n.startsWith('Queens,')),r=G.R.findIndex(x=>x.cats.includes(q));if(q<0)return;D.gsEgg=1;if(r==0)return;const was=G.R[0].cats[0];G.R[0].cats[0]=q;if(r>0)G.R[r].cats[G.R[r].cats.indexOf(q)]=was;else G.used=G.used.map(x=>x==was?q:x)}
 function gsUse(k,l){const max={quiz:250,wheel:1900,survey:300,charts:300}[k];D.gsU=D.gsU||{};D.gsU[k]=[...gsUsed(k).filter(x=>!l.includes(x)),...l].slice(-max)} // so questions don't come around again too soon
@@ -10752,7 +11248,7 @@ function gsRender(){const el=$('gs');el.dataset.gsroot='1';el._now=()=>S.clk;gsB
     if(a=='opt'){gsOpt()[x[0]]=x[1];save(false);return render()}if(a=='right'){if(S.phase=='play'&&S.k=='quiz'&&GS.quiz.can(S.G)&&!S.G.ok){GS.quiz.flip(S.G,S.clk);gsDid()}return}if(/^fix/.test(a)){if(S.phase=='play'&&GS[S.k].rows&&gsBoss(S.G,a,x,S.clk)!==false)gsDid();return}
     if(S.phase=='play'&&gsAct(S.G,0,a,x,S.clk))gsDid()});
   if(S.phase=='ready'){const o=gsOpt(),E=GS[S.k],row=(l,id,os)=>`<div class="gsopt o${os.length}"><span>${l}</span>${os.map(([v,t])=>gsB('opt',[id,v],t,o[id]==v?'on':'')).join('')}</div>`,why={quiz:'Pick a clue, buzz in, and answer it. Two computer players are after the same money.',wheel:'Spin, call letters, and solve the puzzle before the two computer players do.',survey:'Guess what most people would say, according to Claude. You have one computer partner and two to beat.',charts:'Top 8 lists, from baby names to emergency rooms. The deeper your answer, the more it’s worth. Bank your points before two misses.'}[S.k],cash={quiz:'Ten picks, and nobody to beat to the buzzer. Win as much as you can before three misses.',wheel:'Three puzzles, then a shot at $25,000. Bankrupt still hurts.',survey:'Three boards against the clock, then a speed round for $25,000.',charts:'Four top 8 lists. The deeper your answer, the more it pays. Bank it before two misses.'}[S.k];
-    const h=`<div class="gsx ${{quiz:'kn',wheel:'lw',survey:'sv',charts:'oc'}[S.k]} full"><div class="gsbig rdy"><i>${E.icon}</i><h1>${E.title}</h1><p>${gsSet()?'Your own questions, at your own pace. No clock and no strikes. At the end, go over the ones you missed.':o.play=='money'?cash:why}</p>${S.k=='quiz'?`<div class="kaq"><small>Questions</small><div>${[['','Regular'],...kaSets().map(s=>[s.n,s.n])].map(([v,t])=>gsB('kaset',v,gsE(t),(o.set||'')==v?'on':'')).join('')}${gsB('kaadd',null,'📄 Add a spreadsheet','add')}</div>${gsSet()?`<p class="sm">${kaCount(gsSet().rows)} ${gsB('karm',o.set,'Remove','lnk')}</p>`:kaSets().length?'':`<p class="sm">Study your own questions from Excel or a CSV. ${gsB('katpl',null,'Get the template','lnk')}</p>`}</div>`:''}${gsSet()?'':row('Play','play',[['money','For money'],['cpu','Vs. computer']])}${o.play=='money'||gsSet()?'':row('Length','len',S.k=='quiz'?[['short','One round'],['full','Two rounds']]:S.k=='charts'?[['short','4 lists'],['full','7 lists']]:[['short','3 rounds'],['full','5 rounds']])}${S.k=='quiz'?row('Answers','ans',[['type','Type them'],['pick','Four choices']]):''}${S.k=='charts'?row('Lists','era',OC_PICK):''}${gsB('begin',null,'Start','go')}${gsSet()?'':o.play=='money'?D.gsM&&D.gsM[S.k]?`<p class="sm">Your best: ${gsM(D.gsM[S.k])}</p>`:'':D.gsB&&D.gsB[S.k]?`<p class="sm">Your best: ${S.k=='charts'?D.gsB[S.k].toLocaleString():gsM(D.gsB[S.k])}</p>`:''}</div></div>`;
+    const h=`<div class="gsx ${{quiz:'kn',wheel:'lw',survey:'sv',charts:'oc'}[S.k]} full"><div class="gsbig rdy"><i>${E.icon}</i><h1>${E.title}</h1><p>${gsSet()?'Your own questions, at your own pace. No clock and no strikes. At the end, go over the ones you missed.':o.play=='money'?cash:why}</p>${S.k=='quiz'?`<div class="kaq"><small>Questions</small><div>${[['','Regular'],...kaSets().map(s=>[s.n,s.n])].map(([v,t])=>gsB('kaset',v,gsE(t),(o.set||'')==v?'on':'')).join('')}${gsB('kaadd',null,'📄 Add a spreadsheet','add')}</div>${gsSet()?`<p class="sm">${kaCount(gsSet().rows)} ${gsB('karm',o.set,'Remove','lnk')}</p>`:kaSets().length?'':`<p class="sm">Study your own questions from Excel or a CSV. ${gsB('katpl',null,'Get the template','lnk')}</p>`}</div>`:''}${gsSet()?'':row('Play','play',[['money','For money'],['cpu','Vs. computer']])}${o.play=='money'||gsSet()?'':row('Length','len',S.k=='quiz'?[['short','One round'],['full','Two rounds']]:S.k=='charts'?[['short','4 lists'],['full','7 lists']]:[['short','3 rounds'],['full','5 rounds']])}${S.k=='quiz'?row('Answers','ans',[['type','Type them'],['pick','Four choices']]):''}${S.k=='wheel'?row('Letters','mix',[['0','In place'],['1','Scrambled']]):''}${S.k=='charts'?row('Lists','era',OC_PICK):''}${gsB('begin',null,'Start','go')}${gsSet()?'':o.play=='money'?D.gsM&&D.gsM[S.k]?`<p class="sm">Your best: ${gsM(D.gsM[S.k])}</p>`:'':D.gsB&&D.gsB[S.k]?`<p class="sm">Your best: ${S.k=='charts'?D.gsB[S.k].toLocaleString():gsM(D.gsB[S.k])}</p>`:''}</div></div>`;
     if(el._h!==h){el._h=h;el.innerHTML=h}return}
   const v=gsV();gsPaint(el,v,'full');gsShow(v,'solo',el,'full',{vol:.8,bed:.55,chk:gsUp});if(!gsT)gsT=setInterval(gsTick,100)}
 const gsGame=(id,k,mode,svg,help,bits)=>addGame({id,name:GS[k].title,cat:'Game shows',modes:{[mode]:[GS[k].title,'For the money']},view:'gs',plainSave:true,noDaily:true,show:true,svg,
@@ -10761,7 +11257,7 @@ const gsGame=(id,k,mode,svg,help,bits)=>addGame({id,name:GS[k].title,cat:'Game s
 gsGame('knowitall','quiz','c1','<svg viewBox="0 0 44 44"><rect x="2" y="2" width="40" height="40" rx="8" fill="#4a2350"/><g fill="#ffb52e"><rect x="6" y="7" width="9.500" height="7" rx="1.500"/><rect x="17.300" y="7" width="9.500" height="7" rx="1.500"/><rect x="28.500" y="7" width="9.500" height="7" rx="1.500"/><rect x="6" y="30" width="9.500" height="7" rx="1.500"/><rect x="28.500" y="30" width="9.500" height="7" rx="1.500"/></g><circle cx="22" cy="23" r="8" fill="#fff3c4" stroke="#ffb52e" stroke-width="2"/><path d="M19 32h6M20 35h4" stroke="#fff3c4" stroke-width="2.200" stroke-linecap="round"/><text x="22" y="27.500" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="13" fill="#4a2350">?</text></svg>',
   {t:'Know It All',goal:'Answer clues to win money.',rules:['For the money: you get ten picks and no buzzer. After three right in a row, the money doubles until you miss. Three misses close the board, and then there’s a final bet.','Vs. computer: the rest of these rules.','Whoever has the board picks a clue. Harder ones are worth more.','When the buzzer lights up, buzz in and answer. Buzz too early and yours locks for a moment.','Get it right and you win the money and the next pick. Get it wrong and you lose that much, and everybody else gets a chance.','A Big Bet is hiding on the board. Whoever finds it bets as much as they like, and is the only one to answer.','For the final question, everyone with money bets before seeing it.'],ui:['Spelling doesn’t have to be perfect, and a last name is enough.','You don’t need to answer with a question, but “What is…” is fine.','If it turns down an answer that was really right, tap I had it right.','With Four choices on, you pick the answer instead of typing it.','Tap Add a spreadsheet to study your own questions. It needs a Question column and an Answer column; the template shows the rest.','The clock stops if you open Settings or leave.']},G=>/^f/.test(G.ph)?'Final question':`Round ${G.rd+1} of ${G.R.length}`);
 gsGame('luckyletters','wheel','o1','<svg viewBox="0 0 44 44"><rect x="2" y="2" width="40" height="40" rx="8" fill="#0f5c5a"/><g transform="translate(22 27)"><circle r="13.500" fill="#5b2a12"/><path d="M0 0L0-12.500A12.500 12.500 0 0 1 10.800-6.200Z" fill="#ef6f53"/><path d="M0 0L10.800-6.200A12.500 12.500 0 0 1 10.800 6.200Z" fill="#f2b134"/><path d="M0 0L10.800 6.200A12.500 12.500 0 0 1 0 12.500Z" fill="#4f9d69"/><path d="M0 0L0 12.500A12.500 12.500 0 0 1-10.800 6.200Z" fill="#3d8bbf"/><path d="M0 0L-10.800 6.200A12.500 12.500 0 0 1-10.800-6.200Z" fill="#a45bb5"/><path d="M0 0L-10.800-6.200A12.500 12.500 0 0 1 0-12.500Z" fill="#e0568b"/><circle r="3" fill="#fff8e6"/></g><path d="M18.500 6h7l-3.500 8z" fill="#ffd75e" stroke="#5b2a12" stroke-width="1"/></svg>',
-  {t:'Lucky Letters',goal:'Fill in the puzzle one letter at a time, and solve it for the money.',rules:['For the money: three puzzles, paying single, double and triple. A wrong letter, a wrong guess, Lose a Turn or Bankrupt is a miss, and three misses lose the puzzle. Then you play the bonus round.','Vs. computer: the rest of these rules.','A toss-up starts things off: letters appear one by one, and the first to buzz in and solve it goes first.','On your turn, spin and call a consonant. You win that much for every time it’s in the puzzle, and you go again.','Vowels cost $250.','If the letter isn’t there, or you land on Lose a Turn, the next player goes. Bankrupt takes everything you’ve won this round.','Solve the puzzle to keep your money for the round, at least $1,000. Everyone else’s goes away.','Whoever is ahead at the end plays the bonus round for $25,000.'],ui:['When you solve, spaces and punctuation don’t matter, but the letters do.','The clock stops if you open Settings or leave.']},G=>G.bon?'Bonus round':G.rd?`Round ${G.rd} of ${G.N}`:'Toss-up');
+  {t:'Lucky Letters',goal:'Fill in the puzzle one letter at a time, and solve it for the money.',rules:['For the money: three puzzles, paying single, double and triple. A wrong letter, a wrong guess, Lose a Turn or Bankrupt is a miss, and three misses lose the puzzle. Then you play the bonus round.','Vs. computer: the rest of these rules.','A toss-up starts things off: letters appear one by one, and the first to buzz in and solve it goes first.','On your turn, spin and call a consonant. You win that much for every time it’s in the puzzle, and you go again.','Vowels cost $250.','If the letter isn’t there, or you land on Lose a Turn, the next player goes. Bankrupt takes everything you’ve won this round.','Solve the puzzle to keep your money for the round, at least $1,000. Everyone else’s goes away.','Whoever is ahead at the end plays the bonus round for $25,000.','Scrambled: letters fill each word in the order they’re called, not where they belong, so you have to unscramble the words. Yellow letters are in the right place. Pay $250 to put a letter where it belongs, or land on a ⭐ and yours goes there free. In the toss-up, once every letter is up they start moving to where they belong. In the bonus round you pick one extra letter, then choose one to put in its place.'],ui:['When you solve, spaces and punctuation don’t matter, but the letters do.','The clock stops if you open Settings or leave.']},G=>G.bon?'Bonus round':G.rd?`Round ${G.rd} of ${G.N}`:'Toss-up');
 gsGame('everybodysays','survey','y1','<svg viewBox="0 0 44 44"><rect x="2" y="2" width="40" height="40" rx="8" fill="#b5472f"/><rect x="9" y="8" width="26" height="31" rx="3" fill="#fff8e6" stroke="#5b2a12" stroke-width="1.500"/><rect x="16" y="5" width="12" height="6" rx="2" fill="#8d979e" stroke="#5b2a12" stroke-width="1.200"/><g fill="#2c7a5a"><rect x="12.500" y="15" width="19" height="5" rx="1.500"/><rect x="12.500" y="22" width="13" height="5" rx="1.500"/><rect x="12.500" y="29" width="8" height="5" rx="1.500"/></g></svg>',
   {t:'Everybody Says',goal:'Guess the most popular answers to simple questions. The better the answer, the more it’s worth.',rules:['For the money: 40 seconds a board, and the clock stops while each answer is checked. Three strikes end it early. Then five quick questions, with $25,000 more for 120 points.','Vs. computer: the rest of these rules.','Each round starts with a face-off. Two players race to buzz in, and the better answer wins the choice to play or pass.','The team that plays takes turns naming answers. Three wrong ones and you’re out.','After three strikes, the other team gets one guess. If it’s on the board, they take all the points.','Later rounds are worth double and triple.','The leading team plays the speed round: five quick questions each for two players, trying for 200 points together.'],ui:['Say it your own way. It looks for the main idea and forgives spelling.','If it turned down something that was on the board, tap Fix an answer once the whole board is showing.','Nobody was really surveyed. The points are according to Claude: its best guess at what most people would say.','The clock stops if you open Settings or leave.']},G=>G.rd<G.N?`Round ${G.rd+1} of ${G.N}`:'Speed round');
 gsGame('offthecharts','charts','x1','<svg viewBox="0 0 44 44"><rect x="2" y="2" width="40" height="40" rx="8" fill="#1d3a6e"/><g><rect x="7" y="28" width="6" height="9" rx="1.500" fill="#6fb3ff"/><rect x="15" y="22" width="6" height="15" rx="1.500" fill="#6fe0b5"/><rect x="23" y="15" width="6" height="22" rx="1.500" fill="#ffd75e"/><rect x="31" y="5" width="6" height="32" rx="1.500" fill="#ff7d5c"/></g><path d="M7 20L17 13 23 9 28 5" stroke="#fff" stroke-width="2.200" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 4.500h5.500V10" stroke="#fff" stroke-width="2.200" fill="none" stroke-linecap="round"/></svg>',
@@ -11071,7 +11567,7 @@ function dailyLine(win,sc){
   return gm().line({win,nm,p,t});
 }
 /* ---------- Daily shares: an emoji picture for each game, plus badges for how it went ---------- */
-const SHORT=m=>({fc:'FreeCell',hh:'Hearts',h4:'Hearts 4',hs:'Spades',ho:'Oh Hell',hb:'Bullshit',hr:'Rummy',hq:'Rummy 4',hk:'Canasta',hn:'Canasta 2',hm:'Sgt Major',hj:'Sgt Major +10',hu:'Euchre',hv:'Euchre Stick',hp:'Pitch 10',hi:'Pitch Hi-Lo',hg:'Gin',t1:'TriPeaks',t2:'TriPeaks Harder'})[m]||NAMES[m].replace('Word guess · ','Guess ').replace('Word wheel · ','Wheel ').replace('Solitaire · ','Solitaire ').replace('Dominoes · ','').replace(' letters','').replace(' words',' words').replace('Minesweeper · ','Mines ').replace('Nonogram · ','Nonogram ').replace('Spider · ','Spider ').replace('Sudoku · ','Sudoku ');
+const SHORT=m=>({fc:'FreeCell',hh:'Hearts',h4:'Hearts 4',hs:'Spades',ho:'Oh Hell',hb:'Bullshit',hr:'Rummy',hq:'Rummy 4',hk:'Canasta',hn:'Canasta 2',hm:'Sgt Major',hj:'Sgt Major +10',hu:'Euchre',hv:'Euchre Stick',hp:'Pitch 10',hi:'Pitch Hi-Lo',hg:'Gin',t1:'TriPeaks',t2:'TriPeaks Harder'})[m]||NAMES[m].replace('Word guess · ','Guess ').replace('Word wheel · ','Wheel ').replace('Solitaire · ','Solitaire ').replace('Dominoes · ','').replace(' letters','').replace(' words',' words').replace('Minesweeper · ','Mines ').replace('Nonogram · ','Nonogram ').replace('Spider · ','Spider ').replace('Sudoku · ','Sudoku ').replace('Cryptogram · ','Cryptogram ');
 const tierDot=sc=>sc>=900?'🟣':sc>=650?'🟢':sc>=350?'🟡':'🔴';
 const KEYCAP=n=>n<=10?['0️⃣','1️⃣','2️⃣','3️⃣','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣','🔟'][n]:String(n);
 const bar=(f,n=10,on='🟩',off='⬜')=>{const k=Math.round(Math.max(0,Math.min(1,f))*n);return on.repeat(k)+off.repeat(n-k)};
@@ -11235,12 +11731,14 @@ async function hardReload(){ // newest files from the server, keeping saved game
 $('sReload').onclick=()=>{$('sReload').textContent='Reloading…';hardReload()};
 try{
   if('serviceWorker' in navigator&&location.protocol=='https:'&&window.top===window){
+    const had=!!navigator.serviceWorker.controller;
     navigator.serviceWorker.register('sw.js').then(reg=>{
       const show=()=>{$('upd').hidden=false};
       if(reg.waiting&&navigator.serviceWorker.controller)show();
       reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state=='installed'&&navigator.serviceWorker.controller)show()})});
       $('upd').onclick=()=>{save(false);$('upd').textContent='Updating…';if(reg.waiting)reg.waiting.postMessage('skip');setTimeout(hardReload,2500)};
-      let reloading=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;save(false);location.reload()});
+      // the very first visit also ends with the offline copy taking over, but there's nothing newer to load then: reloading would only throw off somebody who just scanned the TV's code
+      let reloading=false,first=!had;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(first){first=false;return}if(reloading)return;reloading=true;save(false);location.reload()});
       setInterval(()=>reg.update().catch(()=>{}),30*60*1000);
     }).catch(()=>{});
   }
@@ -12883,15 +13381,15 @@ function impTap(root,b,send,ty){const a=b.dataset.a;if(a=='rmset')return !confir
 const impWheel=(g,n)=>{const l=impShort(dtShuf(g.slice()),n,LL_DATA);if(!l.slice(n-1).some(x=>x[1].length>=6&&x[1].length<=16))l.push(dtShuf(LL_DATA.filter(x=>x[1].length>=8&&x[1].length<=16))[0]);return l};
 /* The game shows at Game Night. The rules and screens are the ones in src/games/shows; this seats people, keeps the clock, and decides who sees what:
    with a TV, the stage is on the TV and phones are buzzers and keypads; without one, every phone shows the whole show, just like playing alone. */
-function NetShowTV(kind){return (root,tr,carry)=>{const E=GS[kind],T=netBase(root,tr,carry,kind,E.title,'pty gs'+kind);Object.assign(T,{G:null,morph:true,order:[],o:{len:'short',ans:'type',era:'all',cpu:'0'}});
+function NetShowTV(kind){return (root,tr,carry)=>{const E=GS[kind],T=netBase(root,tr,carry,kind,E.title,'pty gs'+kind);Object.assign(T,{G:null,morph:true,order:[],o:{len:'short',ans:'type',era:'all',cpu:'0',mix:'0'}});
   netPartyKit(T,1,{quiz:'Pick a clue, buzz in on your phone, and answer it before anyone else.',wheel:'Spin the wheel, call letters, and solve the puzzle.',charts:'Name things on top 8 lists. The deeper the answer, the more it’s worth.',survey:'Two teams guess what most people would say. Seats go back and forth: first player gold, second blue.'}[kind]);
   netImport(T,{quiz:'quiz',wheel:'wheel',survey:'lists',charts:'lists'}[kind],{hide:kind=='charts'?['era']:[]});
   // a small set of the host's own gets enough built-in ones to finish a game
   const mine=()=>{const g=T.got();if(!g)return null;const f=T.o.len=='full';return kind=='quiz'?kaBoards(g,f?2:1,T.seen=T.seen||{}):kind=='wheel'?impWheel(g,f?7:5):kind=='survey'?impShort(dtShuf(g.slice()),f?10:8,ES_DATA):g};
   const seats=()=>{const l=T.order.filter(T.alive);T.players().forEach(x=>{if(!l.includes(x))l.push(x)});T.order=l;const hum=l.slice(0,E.max),need=Math.max(+T.o.cpu,hum.length==1?kind=='survey'?3:2:kind=='survey'&&hum.length%2&&hum.length<E.max&&+T.o.cpu==0&&hum.length<4?1:0);return{hum,cpu:Math.min(E.max-hum.length,need)}};
   T.handle=m=>{const host=m.from==T.host,G=T.G,now=Date.now();
-    if(T.phase=='lobby'&&host){if(m.type=='opt'&&['len','ans','era','cpu'].includes(m.id)){T.o[m.id]=String(m.val);return}if(m.type=='mix'){seats();T.order=dtShuf(T.order);return}
-      if(m.type=='start'){const {hum,cpu}=seats();if(!hum.length)return;const nm=gsMix(GS_NAMES),P=[...hum.map(id=>({n:T.cl[id].name,b:0,id})),...nm.slice(0,cpu).map(n=>({n,b:1}))];const own=mine();T.G=E.make(P,{len:T.o.len,ans:T.o.ans,era:T.o.era},own?[]:gsUsed(kind),own);if(!own){const h=T.cl[T.host];gsEgg(T.G,h&&(h.nm||h.name));gsUse(kind,T.G.used);save(false)}else if(own.cx)own.cx.forEach(c=>c.q.forEach(r=>T.seen[r.q]=(T.seen[r.q]||0)+1));T.G.kid=hum.some(T.isKid)?1:0;T.phase='play';E.start(T.G,now);gsLong(T.G);return}}
+    if(T.phase=='lobby'&&host){if(m.type=='opt'&&['len','ans','era','cpu','mix'].includes(m.id)){T.o[m.id]=String(m.val);return}if(m.type=='mix'){seats();T.order=dtShuf(T.order);return}
+      if(m.type=='start'){const {hum,cpu}=seats();if(!hum.length)return;const nm=gsMix(GS_NAMES),P=[...hum.map(id=>({n:T.cl[id].name,b:0,id})),...nm.slice(0,cpu).map(n=>({n,b:1}))];const own=mine();T.G=E.make(P,{len:T.o.len,ans:T.o.ans,era:T.o.era,mix:T.o.mix},own?[]:gsUsed(kind),own);if(!own){const h=T.cl[T.host];gsEgg(T.G,h&&(h.nm||h.name));gsUse(kind,T.G.used);save(false)}else if(own.cx)own.cx.forEach(c=>c.q.forEach(r=>T.seen[r.q]=(T.seen[r.q]||0)+1));T.G.kid=hum.some(T.isKid)?1:0;T.phase='play';E.start(T.G,now);gsLong(T.G);return}}
     if(!G)return;if(m.type=='again'&&host&&T.phase=='final'){T.tok++;T.phase='lobby';T.G=null;return}
     const p=G.P.findIndex(x=>x.id==m.from);if(m.type=='gs'&&m.a=='right'){if(host&&kind=='quiz'&&T.phase=='play'&&m.pn==G.pn&&E.can(G))E.flip(G,now);return}
     if(m.type=='gs'&&['unsay','fix','fixn','fixto','fixok'].includes(m.a)){if(host&&T.phase=='play'&&E.rows)gsBoss(G,m.a,m.x,now);return}
@@ -12901,7 +13399,7 @@ function NetShowTV(kind){return (root,tr,carry)=>{const E=GS[kind],T=netBase(roo
   const fin=()=>{if(T.G.ph=='over'&&T.phase=='play')T.phase='final'};
   T.iv=setInterval(()=>{if(T.dead||T.phase!='play'||!T.G)return;if(gsStep(T.G,Date.now())){fin();T.push()}},120);T.onPause=()=>clearInterval(T.iv);
   T.isBreak=()=>T.phase=='final'||T.G&&['won','end','show','intro'].includes(T.G.ph)&&false;
-  T.view=id=>{const G=T.G,host=T.host==id;if(T.phase=='lobby'){const {hum,cpu}=seats();return{ui:T.lobbyUI(id,[{t:'opt',id:'len',label:'Length',val:T.o.len,opts:kind=='quiz'?[['short','One round'],['full','Two rounds']]:kind=='charts'?[['short','4 lists'],['full','7 lists']]:[['short','3 rounds'],['full','5 rounds']]},...(kind=='quiz'?[{t:'opt',id:'ans',label:'Answers',val:T.o.ans,opts:[['type','Type them'],['pick','Four choices']]}]:[]),...(kind=='charts'?[{t:'opt',id:'era',label:'Lists',val:T.o.era,opts:OC_PICK}]:[]),{t:'opt',id:'cpu',label:'Computers',val:T.o.cpu,opts:[['0','None'],['1','1'],['2','2'],['3','3']]},...(kind=='survey'&&hum.length>1?[{t:'note',p:'Teams: '+[0,1].map(t=>hum.filter((_,i)=>i%2==t).map(x=>T.cl[x].name).join(', ')||'computers').join('  against  ')},{t:'btn',a:'mix',label:'🔀 Mix up the teams'}]:[]),...(cpu&&T.o.cpu=='0'?[{t:'note',p:`${cpu} computer player${cpu>1?'s':''} will fill in.`}]:[])])}}
+  T.view=id=>{const G=T.G,host=T.host==id;if(T.phase=='lobby'){const {hum,cpu}=seats();return{ui:T.lobbyUI(id,[{t:'opt',id:'len',label:'Length',val:T.o.len,opts:kind=='quiz'?[['short','One round'],['full','Two rounds']]:kind=='charts'?[['short','4 lists'],['full','7 lists']]:[['short','3 rounds'],['full','5 rounds']]},...(kind=='quiz'?[{t:'opt',id:'ans',label:'Answers',val:T.o.ans,opts:[['type','Type them'],['pick','Four choices']]}]:[]),...(kind=='wheel'?[{t:'opt',id:'mix',label:'Letters',val:T.o.mix,opts:[['0','In place'],['1','Scrambled']]}]:[]),...(kind=='charts'?[{t:'opt',id:'era',label:'Lists',val:T.o.era,opts:OC_PICK}]:[]),{t:'opt',id:'cpu',label:'Computers',val:T.o.cpu,opts:[['0','None'],['1','1'],['2','2'],['3','3']]},...(kind=='survey'&&hum.length>1?[{t:'note',p:'Teams: '+[0,1].map(t=>hum.filter((_,i)=>i%2==t).map(x=>T.cl[x].name).join(', ')||'computers').join('  against  ')},{t:'btn',a:'mix',label:'🔀 Mix up the teams'}]:[]),...(cpu&&T.o.cpu=='0'?[{t:'note',p:`${cpu} computer player${cpu>1?'s':''} will fill in.`}]:[])])}}
     const p=G.P.findIndex(x=>x.id==id);if(p<0&&!netPocketOn)return{ui:T.watchUI()};const v=gsView(G,p);v.P.forEach(x=>delete x.id);delete v.kid;if(host&&kind=='quiz'&&E.can(G))v.jd=G.ok?2:1;if(host&&E.rows)gsBossV(v,G);if(srcLk())v.lkd=1;const ui={key:'gs'+T.tok,head:E.title,blocks:[{t:'gs',v,m:netPocketOn?'full':'pad',mine:gsMine(v)}]};
     if(T.phase=='final')ui.blocks.push(host?{t:'btn',a:'again',label:'Play again',gold:1}:{t:'note',p:'The host can start another game.'});if(p<0)ui.blocks.push({t:'leave'});return{ui}};
   T.draw=()=>{const G=T.G;if(!netPocketOn&&!T.bgl)gsLights(T,kind);if(T.phase=='lobby'){T.mgs='';if(T.bgl)T.bgl.className='gsbg '+GS_LOOK[kind]+' open';T.last='';const {hum}=seats();T.paint(`<div class="ntitle"><b>${E.icon} ${E.title}</b><span>Room ${T.room}</span></div>`+T.banner()+T.lobbyHtml(kind=='survey'&&hum.length>1?`<p><b style="color:#ffd75e">Gold:</b> ${hum.filter((_,i)=>i%2==0).map(x=>dtEsc(T.cl[x].name)).join(', ')} &nbsp; <b style="color:#8fd0ff">Blue:</b> ${hum.filter((_,i)=>i%2).map(x=>dtEsc(T.cl[x].name)).join(', ')}</p>`:''));return}
@@ -12912,9 +13410,9 @@ function NetShowTV(kind){return (root,tr,carry)=>{const E=GS[kind],T=netBase(roo
 /* in class, a rude guess isn't put up on the TV (unless it happens to be the right answer) */
 function gsCleanX(G,x){if(!netClass())return x;const bad=t=>typeof t=='string'&&!classOK(t)&&!(G.k=='quiz'&&G.cell>=0&&GS.quiz.same(G,t,GS.quiz.clue(G).a));return Array.isArray(x)?x.map(t=>bad(t)?'':t):bad(x)?'…':x}
 /* is this screen waiting for the person holding it? (for phones shared by two people) */
-const gsMine=v=>v.me>=0&&(['pick'].includes(v.ph)&&v.ctl==v.me||['bet','ans','face','tsolve','bpick','bsolve'].includes(v.ph)&&v.who==v.me||['turn','letter','vowel','solve','choose','play','steal'].includes(v.ph)&&v.cur==v.me||v.ph=='fm'&&v.fp[v.fi]==v.me||v.ph=='fbet'&&v.fp.includes(v.me)&&v.fb[v.me]==null||v.ph=='fans'&&v.fp.includes(v.me)&&v.fa[v.me]==null);
+const gsMine=v=>v.me>=0&&(['pick'].includes(v.ph)&&v.ctl==v.me||['bet','ans','face','tsolve','bpick','bfix','bsolve'].includes(v.ph)&&v.who==v.me||['turn','letter','vowel','place','solve','choose','play','steal'].includes(v.ph)&&v.cur==v.me||v.ph=='fm'&&v.fp[v.fi]==v.me||v.ph=='fbet'&&v.fp.includes(v.me)&&v.fb[v.me]==null||v.ph=='fans'&&v.fp.includes(v.me)&&v.fa[v.me]==null);
 [['quiz',1,'2 to 6 · or play the computer','Pick a clue, buzz in, and answer it. Watch out for the Big Bet!',['Whoever has the board picks a clue. Harder ones are worth more.','When the buzzer lights up, hit it on your phone and answer. Too early, and it locks for a moment.','Right answers win money and the next pick. Wrong ones cost you, and somebody else can try.','Everyone with money bets on the final question. The host can choose typed answers or four choices, and can overrule the game when it judges an answer wrong.']],
- ['wheel',2,'2 to 6 · or play the computer','Spin the wheel, call letters, and solve the puzzle for the money.',['A toss-up decides who goes first. Buzz in when you can read it.','Spin and call a consonant to win money for each one. Vowels cost $250.','Miss a letter, go bankrupt or lose a turn, and the next player goes.','Solve it to keep your money. The leader plays for a $25,000 bonus.']],
+ ['wheel',2,'2 to 6 · or play the computer','Spin the wheel, call letters, and solve the puzzle for the money.',['A toss-up decides who goes first. Buzz in when you can read it.','Spin and call a consonant to win money for each one. Vowels cost $250.','Miss a letter, go bankrupt or lose a turn, and the next player goes.','Solve it to keep your money. The leader plays for a $25,000 bonus.','For a harder game, pick Scrambled: letters fill each word in the order they’re called. Pay $250 to put one where it belongs, or land on a ⭐.']],
  ['survey',3,'2 to 10 · two teams','Two teams guess what most people would say.',['Two players face off at the buzzer. The better answer decides who plays.','The team takes turns naming answers. Three strikes, and the other team can steal the points.','Later rounds are worth more. The leaders play a speed round for 200 points.','Nobody was really surveyed. The points are according to Claude: its best guess at what most people would say. If it judges an answer wrong, the host can fix it at the end of the round.']],
  ['charts',4,'2 to 6 · or play the computer','Name things on top 8 lists. Go deep for big points, or bank them.',['Most lists come from real records: baby names, hit songs, emergency rooms, UFO sightings and more. A few are just according to Claude.','Number 1 is worth 10 points and number 8 is worth 80, so the odd answers pay best.','Two misses and you lose this list’s points. Bank them any time on your turn, or use your one hint. Everyone sees it, and that answer is worth half.','The host can pick lists from way back, from lately, or from around the world, and can fix an answer the game judged wrong once the whole list is showing.']]
 ].forEach(([k,n,players,blurb,how])=>addPartyGame({id:k,name:GS[k].title,icon:GS[k].icon,min:1,players,blurb,how,tv:()=>NetShowTV(k),phone:()=>netUIPhone(k),wall:['Party & team',n/10],phonesOnly:true,ownTable:true}));
@@ -15466,10 +15964,14 @@ function netPill(room){
   if(!p){p=document.createElement('button');p.id='netPill';p.onclick=()=>netJoin();document.body.appendChild(p)}
   p.textContent=`TV table ${room} · Join`;
 }
-function netJoin(){netKeepAwake();
+// the table this phone is at, for as long as this tab is open: a reload (an update, or a phone that put the page away) comes straight back to it
+function netKeepSeat(on){try{if(on)sessionStorage.netSeat=JSON.stringify({r:netSeenRoom,h:netHouse,at:Date.now()});else sessionStorage.removeItem('netSeat')}catch(e){}}
+function netJoin(){netKeepAwake();if(netSeenRoom&&!netPocketOn)netKeepSeat(1);
   const o=document.createElement('div');o.id='netPh';document.body.appendChild(o);netPill(null);
   const g=NET_GAMES.find(x=>x.id==netSeenGame)||NET_GAMES.find(x=>x.id=='menu'),room=netSeenRoom;
-  netPh=g.phone()(o,netTransport({room,id:netId,role:'phone'}),netId,netName,room);netPh.setName=n=>{D.set.netName=n;save(false)};netPh.onLeave=function(){this.stop();o.remove();netPh=null;if(netPocketOn){netPocketOn=false;try{netTV&&netTV.stop()}catch(e){}netTV=null;const q=document.getElementById('netPocket');if(q)q.remove()}};
+  // nobody has answered yet: say so, with a way out (the first thing the table sends takes this off again)
+  setTimeout(()=>{if(o.isConnected&&!o.querySelector('button,input'))o.innerHTML=`<div class="nph mnph"><div class="ncard"><b>Looking for table ${dtEsc(room||'')}…</b><p class="nnote">If the TV or phone running it is closed, there’s nothing to join yet.</p></div><button class="nleave" data-a="leave">Leave the table</button></div>`},2500);
+  netPh=g.phone()(o,netTransport({room,id:netId,role:'phone'}),netId,netName,room);netPh.setName=n=>{D.set.netName=n;save(false)};netPh.onLeave=function(){netKeepSeat(0);this.stop();o.remove();netPh=null;netTblBtn({});netSaySet(null,null);netGearSet(null,null);if(netPocketOn){netPocketOn=false;try{netTV&&netTV.stop()}catch(e){}netTV=null;const q=document.getElementById('netPocket');if(q)q.remove()}};
 }
 const NTDEV=[['iPhone 15',393,852],['Pixel 8',412,915],['iPhone 15 Pro Max',430,932]];
 function netTest(n=3){ // the test table: the TV and three phones side by side in this window
@@ -15491,7 +15993,8 @@ document.addEventListener('click',e=>{if(e.target.id=='pNetTest'){closePicker();
   if(e.target.id=='pGnPocket'){closePicker();netPocketStart()}
   if(e.target.id=='pGnJoin'){const c=netCode($('pGnCode').value);if(!c.ok)return toast('Type the code shown on the TV');closePicker();netHouse=c.house;netSeenRoom=c.room;netSeenGame=null;netJoin()}});
 // scanned the TV's code: join that table straight away
-{const tq=new URLSearchParams(location.search).get('table');if(tq&&!netIsTV()){try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(()=>{if(netPh)return;{const c=netCode(tq);netSeenRoom=c.room;netHouse=c.house}netSeenGame=null;netJoin()},700)}}
+{const tq=new URLSearchParams(location.search).get('table');if(tq&&!netIsTV()){try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(()=>{if(netPh)return;{const c=netCode(tq);netSeenRoom=c.room;netHouse=c.house}netKeepSeat(1);netSeenGame=null;netJoin()},700)}
+  else if(!netIsTV()&&!window.netDemo){let s=null;try{s=JSON.parse(sessionStorage.netSeat||'null')}catch(e){}if(s&&s.r&&Date.now()-s.at<3*3600e3)setTimeout(()=>{if(netPh||netTV)return;netSeenRoom=s.r;netHouse=s.h||1;netSeenGame=null;netJoin()},700)}}
 }
 </script>
 </body>

@@ -119,59 +119,82 @@ GS.quiz={title:'Know It All',icon:'💡',min:3,max:6,
 
 /* ===== Lucky Letters ===== */
 const LL_W=[500,900,700,300,800,550,400,'B',600,350,650,900,'L',700,600,450,500,300,'B',800,550,400,2500,650],LL_VOW='AEIOU',LL_ABC='ABCDEFGHIJKLMNOPQRSTUVWXYZ',LL_FREQ='TNSRHLDCMPGBYFWKVXJZQ';
+/* Scrambled: a letter goes in the next open square of its word, in the order it was called, so the words still have to be unscrambled. Letters in G.pin are in their right places: that costs $250, or comes free on the starred spaces of the wheel */
+const LL_STAR=[1,8,13,19];
 const llP=(G,i)=>(G.own||LL_DATA)[i],esQ=(G,i)=>(G.own||ES_DATA)[i];
 GS.wheel={title:'Lucky Letters',icon:'🎡',min:3,max:6,
   make(P,o,used=[],own=null){const LL_DATA_=own||LL_DATA,N=o.len=='full'&&!o.run?5:3,all=LL_DATA_.map((_,i)=>i),fr=all.filter(i=>!used.includes(i)),ix=own?all:gsMix(fr.length>N+2?fr:all),pz=[],cats=new Set();
     for(const i of ix){if(pz.length>=N+1)break;const c=LL_DATA_[i][0];if(cats.has(c)&&!own)continue;cats.add(c);pz.push(i)} // a different category each time; the first is the toss-up
     const bz=own?ix.filter(i=>!pz.includes(i)).sort((a,b)=>Math.abs(own[a][1].length-12)-Math.abs(own[b][1].length-12))[0]:gsMix(ix.filter(i=>!pz.includes(i)&&LL_DATA_[i][1].length<=16&&LL_DATA_[i][1].length>=8))[0];
-    return{k:'wheel',own,o,P,sc:P.map(()=>0),rm:P.map(()=>0),pz,bz,used:[...pz,bz],rd:o.run?1:0,N,cur:gsRnd(P.length),st:0,got:'',ang:0,sp:0,rot:0,out:[],msg:'',run:o.run?1:0,x:0}},
+    return{k:'wheel',own,o,P,sc:P.map(()=>0),rm:P.map(()=>0),pz,bz,used:[...pz,bz],rd:o.run?1:0,N,cur:gsRnd(P.length),st:0,got:'',pin:'',mix:+o.mix?1:0,ang:0,sp:0,rot:0,out:[],msg:'',run:o.run?1:0,x:0}},
   mul:G=>G.run?G.rd:1,
   ans:G=>llP(G,G.bon?G.bz:G.pz[G.rd])[1],flat:s=>s.replace(/[^A-Z]/g,''),
   start(G,now){gsEv(G,'intro');G.rev=[];gsGo(G,'intro',3000,now)},
   left(G,set){return [...new Set(this.flat(this.ans(G)))].filter(c=>set.includes(c)&&!G.got.includes(c))},
+  scr:G=>!!G.mix&&(!!G.bon||G.rd>0),
+  /* the scrambled toss-up: G.tl is what's in each square and G.tp the squares that are sure to be right. Letters come up in the next open square of their word; once they're all up, they move to where they belong, one at a time */
+  tset(G){if(!G.tl){G.tl=[...this.ans(G)].map(c=>/[A-Z]/.test(c)?'_':c);G.tp=G.tl.map(()=>0)}},
+  tword(G,i){const t=this.ans(G),a=t.lastIndexOf(' ',i)+1,b=(t+' ').indexOf(' ',i);return[...Array(b-a)].map((_,k)=>a+k).filter(k=>/[A-Z]/.test(t[k]))},
+  tfix(G){const t=this.ans(G),l=[...t].map((c,i)=>/[A-Z]/.test(c)&&G.tl[i]!=c?i:-1).filter(i=>i>=0);if(!l.length)return false;const i=l[gsRnd(l.length)],j=this.tword(G,i).find(k=>G.tl[k]==t[i]&&t[k]!=t[i]);G.tl[j]=G.tl[i];G.tl[i]=t[i];G.tp[i]=1;return true},
+  /* what may still be picked in the bonus round: three consonants and a vowel, and one more of either when it's scrambled */
+  bmay(G){const v=G.bp.replace(/[^AIOU]/g,'').length,c=G.bp.length-v,x=G.mix?1:0;return((c<3||x&&c<4&&v<2?LL_FREQ:'')+(v<1||x&&v<2&&c<4?'AOIU':'')).replace(/./g,l=>G.got.includes(l)?'':l)},
+  mixed(G,got=G.got){const t=this.ans(G),out=[...t].map(c=>/[A-Z]/.test(c)?'_':c),pin=out.map(()=>0);let at=0;for(const w of t.split(' ')){const L=[...w].map((c,i)=>/[A-Z]/.test(c)?at+i:-1).filter(i=>i>=0),one=L.length==1,open=[];
+      for(const i of L)if(G.pin.includes(t[i])||one&&got.includes(t[i])){out[i]=t[i];pin[i]=1}else open.push(i);
+      for(const c of got)if(!G.pin.includes(c))for(const i of L)if(t[i]==c&&!pin[i])out[open.shift()]=c;at+=w.length+1}return{t:out.join(''),pin}},
+  loose(G){const t=this.ans(G),p=this.mixed(G).pin;return[...G.got].filter(c=>[...t].some((x,i)=>x==c&&!p[i]))},
   toss(G,now){gsGo(G,'toss',850,now)},
-  turn(G,now,p=G.cur){G.cur=p;if(!this.left(G,LL_ABC).length)return this.won(G,p,now,true);gsGo(G,'turn',15000,now)},
+  turn(G,now,p=G.cur){G.cur=p;if(!this.left(G,LL_ABC).length&&!(this.scr(G)&&this.loose(G).length))return this.won(G,p,now,true);gsGo(G,'turn',15000,now)},
   pass(G,now,why){G.msg=why;if(G.run)G.x++;const n=(G.cur+1)%G.P.length;gsGo(G,'pass',1900,now);G.nx=n},
   won(G,p,now){G.who=p;const m=G.rd?Math.max(1000*this.mul(G),G.rm[p]):1000;G.sc[p]+=m;G.win=m;G.all=1;gsEv(G,'solve');gsGo(G,'won',5600,now)},
-  next(G,now){G.rd++;G.x=0;G.all=0;G.got='';G.rev=[];G.out=[];G.rm=G.P.map(()=>0);G.msg='';if(G.rd<=G.N){G.cur=G.rd==1?G.cur:(G.st+1)%G.P.length;G.st=G.cur;gsEv(G,'intro');return gsGo(G,'intro',3000,now)}
+  next(G,now){G.rd++;G.x=0;G.all=0;G.got='';G.pin='';G.rev=[];G.out=[];G.rm=G.P.map(()=>0);G.msg='';if(G.rd<=G.N){G.cur=G.rd==1?G.cur:(G.st+1)%G.P.length;G.st=G.cur;gsEv(G,'intro');return gsGo(G,'intro',3000,now)}
     if(G.run&&!G.sc[0]){G.rd=G.N;G.all=1;gsEv(G,'over');return gsGo(G,'over',0,now)}
     G.bon=1;const t=Math.max(...G.sc);G.who=G.sc.indexOf(t);G.cur=G.who;G.got='RSTLNE';G.bp='';gsEv(G,'bet');gsGo(G,'bpick',30000,now)},
   time(G,now){switch(G.ph){case 'intro':return G.rd?this.turn(G,now):this.toss(G,now);
-      case 'toss':{const t=this.ans(G),l=[...t].map((c,i)=>/[A-Z]/.test(c)&&!G.rev.includes(i)?i:-1).filter(i=>i>=0);if(l.length<=1||G.out.length>=G.P.length){G.all=1;G.who=-1;G.cur=gsRnd(G.P.length);gsEv(G,'none');return gsGo(G,'won',4200,now)}
+      case 'toss':if(G.mix){this.tset(G);const t=this.ans(G),l=[...t].map((c,i)=>/[A-Z]/.test(c)&&!G.rev.includes(i)?i:-1).filter(i=>i>=0);let go=G.out.length<G.P.length;
+          if(go&&l.length){const i=l[gsRnd(l.length)],w=this.tword(G,i);G.rev.push(i);const at=w.find(k=>G.tl[k]=='_');G.tl[at]=t[i];if(w.length==1)G.tp[at]=1}else if(go)go=this.tfix(G);
+          if(!go){G.all=1;G.who=-1;G.cur=gsRnd(G.P.length);gsEv(G,'none');return gsGo(G,'won',4200,now)}const b=G.bt;gsEv(G,'letter');gsGo(G,'toss',l.length>1?850:l.length?2200:1300,now);G.bt=b;return}
+        {const t=this.ans(G),l=[...t].map((c,i)=>/[A-Z]/.test(c)&&!G.rev.includes(i)?i:-1).filter(i=>i>=0);if(l.length<=1||G.out.length>=G.P.length){G.all=1;G.who=-1;G.cur=gsRnd(G.P.length);gsEv(G,'none');return gsGo(G,'won',4200,now)}
         G.rev.push(l[gsRnd(l.length)]);const b=G.bt;gsEv(G,'letter');gsGo(G,'toss',850,now);G.bt=b;return} // the computers keep the moment they had already picked
       case 'tsolve':return this.miss(G,now);case 'turn':gsEv(G,'none');return this.pass(G,now,'Out of time');
       case 'spin':{const w=LL_W[G.w];if(w=='B'){G.rm[G.cur]=0;gsEv(G,'bust');return this.pass(G,now,'Bankrupt!')}if(w=='L'){gsEv(G,'none');return this.pass(G,now,'Lose a turn')}gsEv(G,'land');return gsGo(G,'letter',20000,now)}
-      case 'letter':case 'vowel':gsEv(G,'none');return this.pass(G,now,'Out of time');case 'solve':gsEv(G,'wrong');return this.pass(G,now,'Out of time');
+      case 'letter':case 'vowel':case 'place':gsEv(G,'none');return this.pass(G,now,'Out of time');case 'solve':gsEv(G,'wrong');return this.pass(G,now,'Out of time');
       case 'pass':G.msg='';if(G.run&&G.x>=3){G.all=1;G.who=-1;G.rm[0]=0;gsEv(G,'none');return gsGo(G,'won',4200,now)}return this.turn(G,now,G.nx);case 'hit':G.msg='';G.new='';return this.turn(G,now);case 'won':return this.next(G,now);
-      case 'bpick':{for(const c of LL_FREQ+'AOIU')if(G.bp.length<4&&!G.got.includes(c)&&(LL_VOW.includes(c)?!/[AIOU]/.test(G.bp):G.bp.replace(/[AIOU]/g,'').length<3)){G.bp+=c;G.got+=c}return this.bgo(G,now)}
-      case 'bshow':gsEv(G,'go');return gsGo(G,'bsolve',30000,now);
+      case 'bpick':{let l;while(G.bp.length<4+(G.mix?1:0)&&(l=this.bmay(G))){G.bp+=l[0];G.got+=l[0]}return this.bgo(G,now)}
+      case 'bshow':if(this.scr(G)&&this.loose(G).length){gsEv(G,'in');return gsGo(G,'bfix',20000,now)}gsEv(G,'go');return gsGo(G,'bsolve',30000,now);
+      case 'bfix':return this.bput(G,this.loose(G)[0],now);
       case 'bsolve':G.all=1;G.bw=0;gsEv(G,'none');return gsGo(G,'bend',5000,now);case 'bend':gsEv(G,'over');return gsGo(G,'over',0,now)}},
+  bput(G,c,now){G.pin+=c;G.new=c;gsEv(G,'letter');gsGo(G,'bsolve',45000,now)}, // a letter goes where it belongs, and the clock starts
   bgo(G,now){gsEv(G,'letter');gsGo(G,'bshow',2600,now)},
   miss(G,now){G.out.push(G.who);gsEv(G,'wrong');G.who=-1;gsGo(G,'toss',1400,now)},
   guess(G,p,c,now,v){const t=this.ans(G),n=[...t].filter(x=>x==c).length;G.got+=c;G.new=c;if(!n){gsEv(G,'none');return this.pass(G,now,`No ${c}`)}
-    if(!v)G.rm[p]+=LL_W[G.w]*n*this.mul(G);G.msg=`${n==1?'One':n==2?'Two':n==3?'Three':n==4?'Four':n} ${c}${n>1?'’s':''}!`;gsEv(G,'letter');gsGo(G,'hit',900+n*450,now)},
+    if(!v)G.rm[p]+=LL_W[G.w]*n*this.mul(G);G.msg=`${n==1?'One':n==2?'Two':n==3?'Three':n==4?'Four':n} ${c}${n>1?'’s':''}!`;if(this.scr(G)&&!v&&LL_STAR.includes(G.w)){G.pin+=c;G.msg=G.msg.replace('!',', right where '+(n>1?'they belong':'it belongs')+'!')}gsEv(G,'letter');gsGo(G,'hit',900+n*450,now)},
   act:{buzz(G,p,x,now){if(G.ph!='toss'||G.out.includes(p))return false;G.who=p;gsEv(G,'buzz');gsGo(G,'tsolve',16000,now)},
     spin(G,p,x,now){if(G.ph!='turn'||p!=G.cur||!GS.wheel.left(G,LL_FREQ).length)return false;G.w=gsRnd(24);G.rot=(G.rot||0)+360*(3+gsRnd(2))+((-G.w*15-(G.rot||0))%360+360)%360+(gsRnd(9)-4);G.sp++;gsEv(G,'spin');gsGo(G,'spin',3900,now)},
     vowel(G,p,x,now){if(G.ph!='turn'||p!=G.cur||G.rm[p]<250||![...LL_VOW].some(c=>!G.got.includes(c)))return false;G.rm[p]-=250;gsGo(G,'vowel',20000,now)},
+    place(G,p,x,now){if(G.ph!='turn'||p!=G.cur||!GS.wheel.scr(G)||G.rm[p]<250||!GS.wheel.loose(G).length)return false;gsGo(G,'place',20000,now)},
     solve(G,p,x,now){if(G.ph!='turn'||p!=G.cur)return false;gsGo(G,'solve',35000,now)},
-    letter(G,p,c,now){c=String(c||'').toUpperCase();if(!/^[A-Z]$/.test(c)||G.got.includes(c)||p!=(G.ph=='bpick'?G.who:G.cur))return false;const v=LL_VOW.includes(c);
-      if(G.ph=='bpick'){if(v?/[AIOU]/.test(G.bp):G.bp.replace(/[AIOU]/g,'').length>=3)return false;G.bp+=c;G.got+=c;gsEv(G,'in');if(G.bp.length>=4)GS.wheel.bgo(G,now);return}
+    letter(G,p,c,now){c=String(c||'').toUpperCase();if(G.ph=='bfix')return p==G.who&&/^[A-Z]$/.test(c)&&GS.wheel.loose(G).includes(c)?GS.wheel.bput(G,c,now):false;if(G.ph=='place'){if(p!=G.cur||!/^[A-Z]$/.test(c)||!GS.wheel.loose(G).includes(c))return false;G.rm[p]-=250;G.pin+=c;G.new=c;const n=[...GS.wheel.ans(G)].filter(x=>x==c).length;G.msg=n>1?`The ${c}’s are where they belong`:`${c} is where it belongs`;gsEv(G,'letter');return gsGo(G,'hit',1700,now)}
+      if(!/^[A-Z]$/.test(c)||G.got.includes(c)||p!=(G.ph=='bpick'?G.who:G.cur))return false;const v=LL_VOW.includes(c);
+      if(G.ph=='bpick'){if(!GS.wheel.bmay(G).includes(c))return false;G.bp+=c;G.got+=c;gsEv(G,'in');if(G.bp.length>=4+(G.mix?1:0))GS.wheel.bgo(G,now);return}
       if(G.ph=='letter'&&!v)return GS.wheel.guess(G,p,c,now);if(G.ph=='vowel'&&v)return GS.wheel.guess(G,p,c,now,1);return false},
     say(G,p,x,now){const W=GS.wheel,ok=W.flat(gsTxt2(x))==W.flat(W.ans(G));
       if(G.ph=='tsolve'&&p==G.who){if(ok){G.cur=p;return W.won(G,p,now)}return W.miss(G,now)}
       if(G.ph=='solve'&&p==G.cur){if(ok)return W.won(G,p,now);gsEv(G,'wrong');return W.pass(G,now,'That’s not it')}
       if(G.ph=='bsolve'&&p==G.who){if(!ok){gsEv(G,'wrong');G.bt[p]=0;return}G.all=1;G.bw=25000;G.sc[p]+=25000;gsEv(G,'solve');return gsGo(G,'bend',5600,now)}return false},
-    back(G,p,x,now){if(G.ph!='solve'||p!=G.cur)return false;G.ph='turn';G.bt=G.P.map(()=>0)}},
-  bot(G,p){const t=this.ans(G),L=[...this.flat(t)],f=L.filter((c,i)=>G.got.includes(c)).length/L.length;
-    if(G.ph=='toss'&&!G.out.includes(p))return['buzz',0,L.length*850*(.45+Math.random()*.6)];
+    back(G,p,x,now){if(G.ph!='solve'&&G.ph!='place'||p!=G.cur)return false;G.ph='turn';G.bt=G.P.map(()=>0)}},
+  bot(G,p){const t=this.ans(G),L=[...this.flat(t)],scr=this.scr(G),f=L.filter((c,i)=>G.got.includes(c)).length/L.length-(scr?.1:0);
+    if(G.ph=='turn'&&p==G.cur&&scr&&G.rm[p]>=500&&f>.4&&this.loose(G).length&&Math.random()<.22)return['place',0,1500];if(G.ph=='place'&&p==G.cur)return['letter',gsMix(this.loose(G))[0],1500];
+    if(G.ph=='toss'&&!G.out.includes(p))return['buzz',0,L.length*850*(G.mix?.75+Math.random()*1.1:.45+Math.random()*.6)];
     if(G.ph=='tsolve'&&p==G.who)return['say',Math.random()<.85?t:'?',2200+gsRnd(1500)];
     if(G.ph=='turn'&&p==G.cur){if(Math.random()<(f>.88?.97:f>.75?.6:f>.6?.25:f>.5?.06:0)||!this.left(G,LL_FREQ).length&&(G.rm[p]<250||f>.8))return['solve',0,1700];if(G.rm[p]>=250&&this.left(G,LL_VOW).length&&(Math.random()<.35||!this.left(G,LL_FREQ).length))return['vowel',0,1500];if(!this.left(G,LL_FREQ).length)return['solve',0,1500];return['spin',0,1200+gsRnd(800)]}
     if(G.ph=='letter'&&p==G.cur||G.ph=='vowel'&&p==G.cur){const v=G.ph=='vowel',set=v?'EAOIU':LL_FREQ,good=this.left(G,set),bad=[...set].filter(c=>!G.got.includes(c)&&!good.includes(c));return['letter',good.length&&(Math.random()<.68+f*.25||!bad.length)?gsMix(good)[0]:bad[gsRnd(Math.min(4,bad.length))],1500+gsRnd(1200)]}
-    if(G.ph=='solve'&&p==G.cur)return['say',Math.random()<.93?t:'I HAVE NO IDEA',2300];
-    if(G.ph=='bpick'&&p==G.who){const v=/[AIOU]/.test(G.bp),l=[...(G.bp.length>=3&&!v?'AOIU':'DCMPGBH')].filter(c=>!G.got.includes(c));return['letter',l[gsRnd(Math.min(3,l.length))],900]}
+    if(G.ph=='solve'&&p==G.cur)return['say',Math.random()<(scr?.8:.93)?t:'I HAVE NO IDEA',2300];
+    if(G.ph=='bpick'&&p==G.who){const m=[...this.bmay(G)],g=m.filter(c=>'DCMPGBH'.includes(c)),l=g.length&&(m.length==g.length||G.bp.length<3)?g:m.filter(c=>LL_VOW.includes(c)).concat(g);return['letter',l[gsRnd(Math.min(3,l.length))],900]}
+    if(G.ph=='bfix'&&p==G.who)return['letter',gsMix(this.loose(G))[0],1800];
     if(G.ph=='bsolve'&&p==G.who)return Math.random()<.1+f*.6?['say',t,5000+gsRnd(12000)]:null;return null},
   more:1,
   hide(v,p,G){const t=this.ans(G),toss=!G.bon&&!G.rd,wait=G.ph=='bpick';v.cat=llP(G,G.bon?G.bz:G.pz[Math.min(G.rd,G.N)])[0];v.t=[...t].map((c,i)=>!/[A-Z]/.test(c)?c:G.all||(toss?G.rev.includes(i):G.got.includes(c)&&!(wait&&!'RSTLNE'.includes(c)))?c:'_').join('');v.toss=toss;delete v.pz;delete v.bz;delete v.used;delete v.rev;
+    delete v.pin;delete v.tl;delete v.tp;if(G.ph=='bpick')v.may=this.bmay(G);if(toss&&G.mix&&!G.all){this.tset(G);v.t=G.tl.join('');v.pins=G.tp}else if(this.scr(G)&&!G.all){const x=this.mixed(G,wait?'RSTLNE':G.got);v.t=x.t;v.pins=x.pin;v.lo=this.loose(G)}
     v.cons=this.left(G,LL_FREQ).length>0;v.vow=[...LL_VOW].some(c=>!G.got.includes(c));if(G.ph=='spin')delete v.w}};
 const gsTxt2=x=>String(x||'').toUpperCase().slice(0,60);
 

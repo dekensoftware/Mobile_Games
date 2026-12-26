@@ -1,0 +1,16 @@
+/* Cryptogram: --t is how wide a letter is, set when the screen is laid out */
+#cg[hidden]{display:none}
+#cg{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 8px;box-sizing:border-box;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.cgm{min-height:26px;display:flex;align-items:center;font:500 16px/1.3 Barlow,sans-serif;text-align:center;flex:none}
+.cgq{flex:1;min-height:0;width:100%;max-width:900px;overflow:auto;display:flex;flex-direction:column}
+.cgq>div{margin:auto 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--t)*.34) calc(var(--t)*.6);padding:2px}
+.cgw{display:inline-flex}.cgw u{text-decoration:none;font:700 calc(var(--t)*.95)/1.35 "Barlow Condensed",sans-serif;min-width:calc(var(--t)*.34);text-align:center}
+.cgw i{font-style:normal;box-sizing:border-box;width:var(--t);display:flex;flex-direction:column;align-items:center;border-radius:4px;cursor:pointer;padding:0 1px 2px}
+.cgw b{width:100%;height:calc(var(--t)*1.22);display:grid;place-items:center;background:#fdfaf1;color:#1457c8;border-bottom:2px solid #1f2a24;border-radius:3px 3px 0 0;font:700 calc(var(--t)*.98)/1 "Barlow Condensed",sans-serif;box-sizing:border-box}
+.cgw small{font:700 max(13px,calc(var(--t)*.6))/1.25 "Barlow Condensed",sans-serif;color:#ffc9b8}
+.cgw .giv b{color:#16181d;background:#e4dcc6}.cgw .same b{background:#bfe3c6}.cgw .sel b{background:#ffd75e}.cgw .same small{color:var(--gold)}.cgw .two b,.cgw .bad b{color:#d1242f}.cgw .bad b{background:#ffd0d0}
+.cgby{margin:12px 0 auto;text-align:center;font:500 16px/1.3 Barlow,sans-serif;opacity:.9;min-height:21px}
+.done .cgw small{visibility:hidden}.done .cgk{visibility:hidden}.done .cgby{font-size:19px;opacity:1}
+.cgk{flex:none;width:100%;max-width:560px;display:flex;flex-direction:column;gap:6px;padding-bottom:4px}.cgk>div{display:flex;justify-content:center;gap:4px}
+.cgk button{flex:0 1 52px;min-width:0;padding:0;height:50px;font:700 23px/1 "Barlow Condensed",sans-serif}.cgk .wide{flex:0 1 78px;margin:0}.cgk .used{opacity:.42}.cgk .on{opacity:1;background:var(--gold);color:#2a2206}
+@media(max-height:600px){.cgk button{height:38px}.cgk{gap:4px}}

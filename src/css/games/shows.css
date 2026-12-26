@@ -125,3 +125,7 @@ ka-pic{display:block;height:min(24vh,190px);max-width:100%;box-sizing:border-box
 /* Lucky Letters: the letters still out there, and this puzzle's money next to what's banked */
 .lleft{display:flex;flex-direction:column;gap:5px;align-items:center}.lleft p{margin:0;display:flex;flex-wrap:wrap;gap:4px 3px;max-width:300px;justify-content:center}.lleft i{font:normal 800 20px/28px "Barlow Condensed",sans-serif;width:21px;height:28px;text-align:center;border-radius:6px;background:#fff6df;color:#0d3437}.lleft .v{background:#ffd75e}.lleft .x{opacity:.16;background:none;color:#fff}
 .gscash .gsbk{margin-right:auto;padding-left:6px}.gscash .gsbk i{font:normal 700 20px/1.1 "Barlow Condensed",sans-serif;opacity:.9}
+/* scrambled: a letter that's sure to be in the right square is yellow */
+.llb.mix i.on{background:#ffd75e}.llb.mix i.on.lo{background:#e9f7f3}
+.llpl{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.llpl button{min-width:52px;min-height:52px;font:800 28px/1 "Barlow Condensed",sans-serif}
+.llt.four{grid-template-columns:1fr 1fr}.gsx.lw.pad .llt.four{grid-template-columns:1fr 1fr}.gsx.lw.pad .llt.four .go{min-height:64px;font-size:26px}

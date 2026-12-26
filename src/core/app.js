@@ -37,12 +37,14 @@ async function hardReload(){ // newest files from the server, keeping saved game
 $('sReload').onclick=()=>{$('sReload').textContent='Reloading…';hardReload()};
 try{
   if('serviceWorker' in navigator&&location.protocol=='https:'&&window.top===window){
+    const had=!!navigator.serviceWorker.controller;
     navigator.serviceWorker.register('sw.js').then(reg=>{
       const show=()=>{$('upd').hidden=false};
       if(reg.waiting&&navigator.serviceWorker.controller)show();
       reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state=='installed'&&navigator.serviceWorker.controller)show()})});
       $('upd').onclick=()=>{save(false);$('upd').textContent='Updating…';if(reg.waiting)reg.waiting.postMessage('skip');setTimeout(hardReload,2500)};
-      let reloading=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;save(false);location.reload()});
+      // the very first visit also ends with the offline copy taking over, but there's nothing newer to load then: reloading would only throw off somebody who just scanned the TV's code
+      let reloading=false,first=!had;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(first){first=false;return}if(reloading)return;reloading=true;save(false);location.reload()});
       setInterval(()=>reg.update().catch(()=>{}),30*60*1000);
     }).catch(()=>{});
   }

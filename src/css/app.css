@@ -60,7 +60,7 @@ footer button{padding:0 4px;min-width:0;flex:1 1 auto}footer:has(#bAlt:not([hidd
 #toast{position:fixed;left:50%;top:calc(var(--vt,0px) + var(--vh,100dvh) - env(safe-area-inset-bottom) - 120px);transform:translateX(-50%);background:rgba(0,0,0,.8);padding:8px 14px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;z-index:50}
 #toast.on{opacity:1}
 .ov{position:fixed;left:0;right:0;top:var(--vt,0px);height:var(--vh,100dvh);display:grid;place-items:center;background:rgba(0,0,0,.45);padding:20px;z-index:20}
-.ov[hidden],.sheet[hidden]{display:none}
+.ov[hidden],.sheet[hidden]{display:none}.row[hidden],.sw[hidden]{display:none!important}
 .panel{background:var(--panel);color:var(--ptx);border-radius:20px;padding:26px 24px 20px;width:min(320px,100%);text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4)}
 .panel h2{margin:0 0 6px;font:700 40px/1.05 "Barlow Condensed",sans-serif;color:var(--red)}
 .panel p{margin:0 0 18px}

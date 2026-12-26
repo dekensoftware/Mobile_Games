@@ -13,12 +13,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'src')
 WEB = os.path.join(HERE, 'Mobile_Game')
 ORDER = {
-    'css': '''app games/flush-rush-solo games/embers games/farm games/sudoku games/trumps games/lawn games/arcade games/pet games/shows games/cat-tables table party/dominoes party/party party/kaboom party/overlays party/family party/menu party/caveman
+    'css': '''app games/flush-rush-solo games/embers games/farm games/sudoku games/cryptogram games/trumps games/lawn games/arcade games/pet games/shows games/cat-tables table party/dominoes party/party party/kaboom party/overlays party/family party/menu party/caveman
               party/fill-the-blank party/critter-pass party/tripoli party/flush-rush party/mao party/meow party/cat-cards'''.split(),
     'js': '''core/state core/screen core/flow core/save core/input
              games/solitaire/deals games/solitaire/rules games/solitaire/hints
              games/klondike games/freecell games/spider games/tripeaks
-             games/minesweeper games/nonogram games/sudoku games/word-guess games/flush-rush games/word-wheel
+             games/minesweeper games/nonogram games/sudoku games/sayings-data games/cryptogram games/word-guess games/flush-rush games/word-wheel
              games/hearts games/spades games/oh-hell games/bullshit games/rummy games/canasta games/sergeant-major games/trump-table games/euchre games/pitch games/gin games/poker games/tripoli games/dominoes games/cat-tables
              games/embers/rules games/embers/rivals games/embers/art games/embers/view games/embers/tutorial games/embers/lab
              games/farm/rules games/farm/families games/farm/art games/farm/view games/farm/lab

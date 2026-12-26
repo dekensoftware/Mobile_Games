@@ -60,10 +60,14 @@ function netPill(room){
   if(!p){p=document.createElement('button');p.id='netPill';p.onclick=()=>netJoin();document.body.appendChild(p)}
   p.textContent=`TV table ${room} · Join`;
 }
-function netJoin(){netKeepAwake();
+// the table this phone is at, for as long as this tab is open: a reload (an update, or a phone that put the page away) comes straight back to it
+function netKeepSeat(on){try{if(on)sessionStorage.netSeat=JSON.stringify({r:netSeenRoom,h:netHouse,at:Date.now()});else sessionStorage.removeItem('netSeat')}catch(e){}}
+function netJoin(){netKeepAwake();if(netSeenRoom&&!netPocketOn)netKeepSeat(1);
   const o=document.createElement('div');o.id='netPh';document.body.appendChild(o);netPill(null);
   const g=NET_GAMES.find(x=>x.id==netSeenGame)||NET_GAMES.find(x=>x.id=='menu'),room=netSeenRoom;
-  netPh=g.phone()(o,netTransport({room,id:netId,role:'phone'}),netId,netName,room);netPh.setName=n=>{D.set.netName=n;save(false)};netPh.onLeave=function(){this.stop();o.remove();netPh=null;if(netPocketOn){netPocketOn=false;try{netTV&&netTV.stop()}catch(e){}netTV=null;const q=document.getElementById('netPocket');if(q)q.remove()}};
+  // nobody has answered yet: say so, with a way out (the first thing the table sends takes this off again)
+  setTimeout(()=>{if(o.isConnected&&!o.querySelector('button,input'))o.innerHTML=`<div class="nph mnph"><div class="ncard"><b>Looking for table ${dtEsc(room||'')}…</b><p class="nnote">If the TV or phone running it is closed, there’s nothing to join yet.</p></div><button class="nleave" data-a="leave">Leave the table</button></div>`},2500);
+  netPh=g.phone()(o,netTransport({room,id:netId,role:'phone'}),netId,netName,room);netPh.setName=n=>{D.set.netName=n;save(false)};netPh.onLeave=function(){netKeepSeat(0);this.stop();o.remove();netPh=null;netTblBtn({});netSaySet(null,null);netGearSet(null,null);if(netPocketOn){netPocketOn=false;try{netTV&&netTV.stop()}catch(e){}netTV=null;const q=document.getElementById('netPocket');if(q)q.remove()}};
 }
 const NTDEV=[['iPhone 15',393,852],['Pixel 8',412,915],['iPhone 15 Pro Max',430,932]];
 function netTest(n=3){ // the test table: the TV and three phones side by side in this window
@@ -85,5 +89,6 @@ document.addEventListener('click',e=>{if(e.target.id=='pNetTest'){closePicker();
   if(e.target.id=='pGnPocket'){closePicker();netPocketStart()}
   if(e.target.id=='pGnJoin'){const c=netCode($('pGnCode').value);if(!c.ok)return toast('Type the code shown on the TV');closePicker();netHouse=c.house;netSeenRoom=c.room;netSeenGame=null;netJoin()}});
 // scanned the TV's code: join that table straight away
-{const tq=new URLSearchParams(location.search).get('table');if(tq&&!netIsTV()){try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(()=>{if(netPh)return;{const c=netCode(tq);netSeenRoom=c.room;netHouse=c.house}netSeenGame=null;netJoin()},700)}}
+{const tq=new URLSearchParams(location.search).get('table');if(tq&&!netIsTV()){try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(()=>{if(netPh)return;{const c=netCode(tq);netSeenRoom=c.room;netHouse=c.house}netKeepSeat(1);netSeenGame=null;netJoin()},700)}
+  else if(!netIsTV()&&!window.netDemo){let s=null;try{s=JSON.parse(sessionStorage.netSeat||'null')}catch(e){}if(s&&s.r&&Date.now()-s.at<3*3600e3)setTimeout(()=>{if(netPh||netTV)return;netSeenRoom=s.r;netHouse=s.h||1;netSeenGame=null;netJoin()},700)}}
 }
