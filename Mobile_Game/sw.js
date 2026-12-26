@@ -1,7 +1,7 @@
 // Offline copy of the game. Written by build.py from src/sw.js.txt; don't edit the built one.
 // VERSION changes with every published update: phones then download the new page and offer "New version available · tap to update".
 // ASSETS (the TV pictures and the word list) are kept from one version to the next and only downloaded when their fingerprint changes.
-const VERSION = 'games-20261226-140759', KEEP = 'games-assets';
+const VERSION = 'games-20261226-144722', KEEP = 'games-assets';
 const PAGE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 const ASSETS = {
   "img/tv/blank.jpg": "22e9984f03",

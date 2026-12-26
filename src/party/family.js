@@ -128,7 +128,7 @@ const PH_COOL=n=>Math.min(24,3*Math.pow(2,n-1)); // seconds to wait after your 1
 function NetPhotoTV(root,tr,carry){
   const T=netBase(root,tr,carry,'photo','Tag the Photo','pty fam photo');Object.assign(T,{G:null,morph:1,pic:null});T.opts={rev:'slow',num:'1',q:'who'};T.extra=(D.set.photoNames||[]).slice(0,30);
   netPartyKit(T,3,'Everyone picks a photo on their phone. Then race to tap who’s in it, or the answer its owner wrote. A wrong tap makes you wait, longer each time!');
-  const alive=T.alive,LOAD=()=>150+90*+(T.G&&T.G.n||1),GUESS=50,PTS=p=>Math.max(2,7-p),STEP=3200;
+  const alive=T.alive,LOAD=()=>150+90*+(T.G&&T.G.n||1),GUESS=65,PTS=p=>Math.max(2,7-p),STEP=5000;
   const pool=ids=>{const s=new Set(),o=[];[...ids.map(x=>nameRaw(T.cl[x].nm||T.cl[x].name)),...T.extra].forEach(n=>{const k=n.toLowerCase();if(!s.has(k)){s.add(k);o.push(n)}});return o.sort((a,b)=>a.localeCompare(b))};
   const cap=()=>T.opts.q=='cap',txt=x=>String(x||'').replace(/\s+/g,' ').trim().slice(0,40),MAXL=36;
   // write-your-own: every answer and decoy anybody wrote goes on one list. Past 36, each photo gets its own three and a mix of the others
@@ -158,7 +158,7 @@ function NetPhotoTV(root,tr,carry){
   function next(){const G=T.G;forget();G.r++;if(G.r>=G.q.length){T.phase='final';T.clockSet(0);tvSound('big');setTimeout(()=>tvConfetti(T.popL,200),250);return}
     [G.by,G.pc]=G.q[G.r];G.tg=G.tags[G.by][G.pc];if(!alive(G.players[G.by]))return next();G.f=G.players.map(()=>[]);G.no=G.players.map(()=>[]);G.x=G.players.map(()=>0);G.u=G.players.map(()=>0);G.pl=G.players.map(()=>0);G.gain=null;G.list=listFor(G);phase('wait',14)}
   // the photo is here: make blocky copies of it, and show them from the blockiest up
-  function ready(img){const G=T.G,im=new Image(),k=G.k;im.onload=()=>{if(T.dead||!T.G||T.G.k!=k||!im.naturalWidth)return;const W=im.naturalWidth,H=im.naturalHeight,lv=T.opts.rev=='slow'?[7,12,20,34,60].map(w=>{const c=document.createElement('canvas');c.width=Math.max(4,Math.round(w*Math.min(1,W/H)));c.height=Math.max(4,Math.round(c.width*H/W));const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/png')}):[];
+  function ready(img){const G=T.G,im=new Image(),k=G.k;im.onload=()=>{if(T.dead||!T.G||T.G.k!=k||!im.naturalWidth)return;const W=im.naturalWidth,H=im.naturalHeight,lv=T.opts.rev=='slow'?[5,7,10,14,20,28,40,60].map(w=>{const c=document.createElement('canvas');c.width=Math.max(4,Math.round(w*Math.min(1,W/H)));c.height=Math.max(4,Math.round(c.width*H/W));const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/png')}):[];
       T.pic={img,lv,at:0,w:W,h:H};T.wrap(()=>{if(T.phase=='wait'){phase('guess',GUESS);tvSound('play')}clear(T.G.k);T.push()})};im.onerror=()=>T.wrap(()=>{skipPic();T.push()});im.src=img}
   function clear(k){if(!T.pic||T.pic.at>=T.pic.lv.length)return;T.later(()=>{if(T.G&&T.G.k==k&&T.pic&&T.phase=='guess'){T.pic.at++;clear(k)}},STEP)}
   function tap(i,n){const G=T.G,want=G.tg,now=Date.now();if(G.pl[i]||now<G.u[i]-150||G.f[i].includes(n)||G.no[i].includes(n)||!G.list.includes(n))return;

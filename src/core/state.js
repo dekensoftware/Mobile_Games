@@ -15,11 +15,11 @@ const board=$('board'),els=[],P=[],KEY='solitaire2';
    netHead, endWait           online: it writes its own title line; how long to look at the table before the hand's result (ms)
    undo, solitaire, view, settings, words   what the shared screen should offer
    Anything left out gets the ordinary behavior. */
-const GAMES=[],NAMES={},MODES=[],FAM=[],SVGI={},VIEWS=['ms','ng','wd','wg','fr','em','ag','sd','cg','lw','jz','pp','pt','ct','gs'],BY_MODE={};
+const GAMES=[],NAMES={},MODES=[],FAM=[],SVGI={},VIEWS=['ms','ng','wd','wg','fr','em','ag','sd','cg','mj','lw','jz','pp','gf','bw','pt','ct','gs'],BY_MODE={};
 function addGame(g){
   if(g.base)Object.setPrototypeOf(g,GAMES.find(x=>x.id==g.base));
   GAMES.push(g);SVGI[g.id]=g.svg;FAM.push({cat:g.cat,name:g.name,icon:g.id,modes:Object.entries(g.modes).map(([m,x])=>[m,x[1]]),fc:!!g.numberedDeals});
-  for(const m in g.modes){NAMES[m]=g.modes[m][0];MODES.push(m);BY_MODE[m]=g}
+  for(const m in g.modes){if(BY_MODE[m])console.error('Two games use the mode '+m);NAMES[m]=g.modes[m][0];MODES.push(m);BY_MODE[m]=g}
 }
 const dailyModes=()=>MODES.filter(m=>!BY_MODE[m].noDaily);
 const gameOf=m=>BY_MODE[m],gm=()=>BY_MODE[S.mode]; // the game a mode belongs to, and the one on screen
