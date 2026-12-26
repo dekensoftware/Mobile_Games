@@ -31,6 +31,8 @@ function NetMindTV(root,tr,carry){
       return{ui:{key:'ask'+G.r,k:G.r,buzz:1,head:`Question ${G.r+1} of ${G.qs.length}`,timer:T.ck,blocks:[{t:'prompt',h:G.qs[G.r],p:'One answer. Think like everyone else!'},{t:'text',id:'a',ph:'Your answer',need:'Type an answer first'},{t:'submit',label:'Send'}]}}}
     if(T.phase=='show'){const g=G.gain[i];return{ui:{key:'show'+G.r+host,head:`Question ${G.r+1} of ${G.qs.length}`,blocks:[{t:'msg',h:g?`+${g} point${g>1?'s':''}!`:G.ans[i]?'No match this time':'No answer',p:g?`${g} other${g>1?'s':''} said the same thing`:'Watch the TV'},{t:'btn',a:'next',label:G.r<G.qs.length-1?'Next question':'Final scores',gold:1}]}}}
     return{ui:T.finalUI(i,G.score,host)}};
+  T.mid=i=>{const G=T.G;if(T.phase=='ask')return(i<0||G.ans[i]!=null?pkQ(dtEsc(G.qs[G.r])):'')+pkReady(T,G,j=>G.ans[j]!=null);
+    if(T.phase=='show'){const no=G.players.map((p,j)=>j).filter(j=>!G.ans[j]);return pkQ(dtEsc(G.qs[G.r]))+pkRows([...G.groups.map(g=>[dtEsc(g.word),pkWho(G,g.who),g.who.length>1?'win':'',g.who.length]),...(no.length?[['No answer',pkWho(G,no),'no']]:[])])+pkScores(G.names,G.score,G.gain,i)}};
   T.draw=()=>{const G=T.G;let h=`<div class="ntitle"><b>Great Minds</b><span>${G&&T.phase!='final'?`Question ${G.r+1} of ${G.qs.length} · `:''}Room ${T.room}</span></div>`+T.banner();
     if(T.phase=='lobby')h+=T.lobbyHtml();
     else if(T.phase=='ask')h+=`<div class="pq"><h1>${dtEsc(G.qs[G.r])}</h1>${T.clockHtml()}</div><div class="dtchips">${G.players.map((id,j)=>`<span class="${G.ans[j]!=null?'ok':alive(id)?'':'gone'}">${G.ans[j]!=null?'✓ ':''}${dtEsc(G.names[j])}</span>`).join('')}</div>`;

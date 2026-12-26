@@ -55,6 +55,8 @@ function NetSaidTV(root,tr,carry){
       return{ui:{key:'ma'+G.k,k:G.k,buzz:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:'Who said it?',h:G.qs[G.r]},{t:'match',id:'m',k:G.k,rows:G.rows.map((a,r)=>[r,G.ans[a],a==i?1:0]),names:G.cand.filter(j=>j!=i).map(j=>[j,G.names[j]])},{t:'submit',label:'Lock in my guesses'}]}}}
     const last=!(G.more&&G.more.length)&&G.r>=G.qs.length-1,g=G.gain?G.gain[i]:0;
     return{ui:{key:'sh'+G.k,head:hd,blocks:[{t:'msg',h:G.few?'Not enough answers':`${g} of ${G.rows.length} right`,p:G.few?'On to the next one':'Watch the TV to see who said what'},{t:'btn',a:'next',label:last?'Final scores':G.more&&G.more.length?'More answers':'Next question',gold:1}]}}};
+  T.mid=i=>{const G=T.G;if(T.phase=='qs'||T.phase=='ask')return(T.phase=='ask'&&(i<0||G.ans[i]!=null)?pkQ(dtEsc(G.qs[G.r])):'')+pkReady(T,G,j=>G.ans[j]!=null);if(T.phase=='match')return pkReady(T,G,j=>G.done[j]);
+    if(T.phase=='show')return pkQ(dtEsc(G.qs[G.r]))+(G.few?'':pkRows(G.rows.map((a,r)=>[dtEsc(G.ans[a]),`<b>${dtEsc(G.names[a])}</b> · ${G.got[r][0]?`${G.got[r][0]} of ${G.got[r][1]} knew`:'fooled everyone!'}`,'','ABCDEF'[r]])))+pkScores(G.names,G.score,G.gain,i)};
   T.draw=()=>{const G=T.G;let h=`<div class="ntitle"><b>Who Said It?</b><span>${G&&G.qs&&T.phase!='final'?`Question ${G.r+1} of ${G.qs.length} · `:''}Room ${T.room}</span></div>`+T.banner();
     if(T.phase=='lobby')h+=T.lobbyHtml(T.imp.m.on?'':`<p class="skm">Questions: <b>${CLS?'🏫 Classroom':PACKS.find(x=>x[0]==T.opts.pack)[1]}</b></p>`);
     else if(T.phase=='final')h+=T.finalHtml(G.names,G.score);
@@ -107,6 +109,9 @@ function NetTruthsTV(root,tr,carry){
     if(T.phase=='guess'){if(me)return{ui:{key:'me'+G.k,head:hd,timer:T.ck,blocks:[{t:'msg',h:'This one’s you!',p:'Act natural. You get a point for each person you fool, up to 3'}]}};if(G.g[i]!=null)return{ui:{key:'gd'+G.k,head:hd,blocks:[{t:'msg',h:'Locked in!',p:'Watch the TV'}]}};
       return{ui:{key:'gu'+G.k,k:G.k,buzz:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:G.names[G.by],h:'Which one is the lie?'},{t:'pick',id:'v',go:1,opts:G.o.map((x,r)=>[r,s[x]])}]}}}
     const g=G.gain[i];return{ui:{key:'sh'+G.k,head:hd,blocks:[{t:'msg',h:me?(g?`You fooled ${G.g.filter((v,j)=>j!=i&&v!=null&&v!==G.lie).length}!`:'Nobody fell for it'):g?'You spotted it! +1':'Fooled you!',p:`The lie: ${s[2]}`},{t:'btn',a:'next',label:G.r<G.q.length-1?'Next person':'Final scores',gold:1}]}}};
+  T.mid=i=>{const G=T.G;if(T.phase=='write')return pkReady(T,G,j=>G.st[j]!=null,G.players.map((p,j)=>j).filter(j=>!G.w.includes(j)));if(T.phase!='guess'&&T.phase!='show')return '';const s=G.st[G.by],sh=T.phase=='show';
+    if(!sh)return(i<0||i==G.by||G.g[i]!=null?pkQ(`Which one is ${dtEsc(G.names[G.by])}’s lie?`)+pkRows(G.o.map((x,r)=>[dtEsc(s[x]),'','',r+1])):'')+pkReady(T,G,j=>G.g[j]!=null,[G.by]);
+    return pkRows(G.o.map((x,r)=>[dtEsc(s[x]),`<b>${x==2?'🤥 The lie':'✓ True'}</b> · ${pkWho(G,G.players.map((p,j)=>j).filter(j=>j!=G.by&&G.g[j]===r))||'no guesses'}`,x==2?'win':'',r+1]))+pkScores(G.names,G.score,G.gain,i)};
   T.draw=()=>{const G=T.G;let h=`<div class="ntitle"><b>Two Truths and a Lie</b><span>${G&&G.q&&T.phase!='final'?`${G.r+1} of ${G.q.length} · `:''}Room ${T.room}</span></div>`+T.banner();
     if(T.phase=='lobby')h+=T.lobbyHtml();else if(T.phase=='final')h+=T.finalHtml(G.names,G.score);
     else if(T.phase=='write')h+=`<div class="pq famq"><small>On your phone</small><h1>Two true things about you, and one lie</h1>${T.clockHtml()}</div><div class="dtchips famch">${G.w.map(j=>`<span class="${G.st[j]!=null?'ok':alive(G.players[j])?'':'gone'}">${G.st[j]!=null?'✓ ':'✏️ '}${dtEsc(G.names[j])}</span>`).join('')}</div>`;

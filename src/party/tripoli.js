@@ -161,4 +161,4 @@ function NetTriTV(root,tr,carry){
 addPartyGame({id:'tri',name:'Tripoli',icon:'💰',min:2,players:'2 to 8 · computers can join',
     blurb:'Pennies in the jars, a dead hand for sale, poker for the Pot, then runs for the hearts.',opts:'5, 8 or 12 hands, or until someone’s broke',
     how:['Everyone puts a penny in each jar. The dealer takes the dead hand or sells it to the highest bidder.','Poker: bet, call or fold. The best five-card hand wins the Pot.','Runs: the lowest card starts. Play up in suit; whoever has the next card plays it. A dead end means the last player starts a run of the other color.','Play A♥ K♥ Q♥ J♥ 10♥ to win their jars, K♥ Q♥ together, or 8-9-10 of a suit. Go out first to win the kitty plus a penny per card left in everyone’s hand.'],tv:()=>netPocketOn?NetEngTV('tri'):NetTriTV,phone:()=>netUIPhone('tri'),
-    wall:['Tiles & more',1],phonesOnly:true,ownTable:true});
+    wall:['Tiles & more',1],phonesOnly:true});

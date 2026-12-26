@@ -29,6 +29,8 @@ function NetLikelyTV(root,tr,carry){
       return{ui:{key:'ask'+G.r,k:G.r,buzz:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:`Who is ${LT()?'LEAST':'most'} likely to…`,h:G.qs[G.r]+'?'},{t:'pick',id:'v',go:1,opts:G.players.map((p,j)=>[j,j==i?G.names[j]+' (you)':G.names[j]])}]}}}
     if(T.phase=='show'){const g=G.gain[i];return{ui:{key:'show'+G.r+host,head:hd,blocks:[{t:'msg',h:g?'+1 point!':'Not this time',p:g?'You voted with the room':'Watch the TV'},{t:'btn',a:'next',label:G.r<G.qs.length-1?'Next question':'Final scores',gold:1}]}}}
     return{ui:T.finalUI(i,G.score,host)}};
+  T.mid=i=>{const G=T.G,q=pkQ(dtEsc(G.qs[G.r])+'?',`Who is ${LT()?'<u>least</u>':'most'} likely to…`);if(T.phase=='ask')return(i<0||G.vote[i]!=null?q:'')+pkReady(T,G,j=>G.vote[j]!=null);
+    if(T.phase=='show'){const o=G.players.map((p,j)=>j).filter(j=>G.count[j]>0).sort((a,b)=>G.count[b]-G.count[a]);return q+(o.length?pkRows(o.map(j=>[(G.top.includes(j)?'👑 ':'')+dtEsc(G.names[j]),'',G.top.includes(j)?'win':'',G.count[j]])):'<p class="nnote">Nobody voted!</p>')+pkScores(G.names,G.score,G.gain,i)}};
   T.draw=()=>{const G=T.G;let h=`<div class="ntitle"><b>Most Likely To</b><span>${G&&T.phase!='final'?`Question ${G.r+1} of ${G.qs.length} · `:''}Room ${T.room}</span></div>`+T.banner();
     if(T.phase=='lobby')h+=T.lobbyHtml();
     else if(T.phase=='ask')h+=`<div class="pq"><small>Who is ${LT()?'<b class="mlleast">least</b>':'most'} likely to…</small><h1>${dtEsc(G.qs[G.r])}?</h1>${T.clockHtml()}</div><div class="dtchips">${G.players.map((id,j)=>`<span class="${G.vote[j]!=null?'ok':alive(id)?'':'gone'}">${G.vote[j]!=null?'✓ ':''}${dtEsc(G.names[j])}</span>`).join('')}</div>`;

@@ -12,4 +12,4 @@ NET_ENG.euchre={title:'Euchre',vars:[['hu','Standard'],['hv','Stick the dealer']
     blurb:'Partners sit across the table. Name trumps and take three of the five tricks. The jacks are the top trumps. First team to 10.',
     how:['Only the 9s through aces are used, and everyone gets five cards. One more is turned up.','Going around, order it up to make that suit trumps (the dealer picks the card up), or pass. If everyone passes, you can name another suit.','The jack of trumps is highest, and the other jack of that color is next. Follow suit if you can.','Three or four tricks score 1, all five score 2, and all five going alone score 4. Take fewer than three and the other team scores 2.']};
 addPartyGame({id:'euchre',name:NET_ENG.euchre.title,icon:'🎺',min:1,players:'1 to 4 · partners · computers fill empty seats',blurb:NET_ENG.euchre.blurb,how:NET_ENG.euchre.how,tv:()=>NetEngTV('euchre'),phone:()=>netUIPhone('euchre'),
-    wall:['Card games',8],phonesOnly:true,ownTable:true});
+    wall:['Card games',8],phonesOnly:true});

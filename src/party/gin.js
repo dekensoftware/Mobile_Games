@@ -10,4 +10,4 @@ NET_ENG.gin={title:'Gin Rummy',vars:[['hg','To 100']],make:m=>giNew(null,m),seat
     blurb:'For two. Sort your ten cards into sets and runs, and knock when what’s left over adds up to 10 or less. First to 100 wins.',
     how:['Take the top card of the pile or the discard, then throw one away. Your sets and runs stay in your hand.','A set is 3 or 4 of a rank. A run is 3 or more in a row in a suit, with the ace always low.','With 10 or less left over you can knock. You score the difference, but if the other player has the same or less, they score it plus 25.','Nothing left over is gin: score what they have left over, plus 25.']};
 addPartyGame({id:'gin',name:NET_ENG.gin.title,icon:'🍸',min:1,players:'2 players · or play the computer',blurb:NET_ENG.gin.blurb,how:NET_ENG.gin.how,tv:()=>NetEngTV('gin'),phone:()=>netUIPhone('gin'),
-    wall:['Card games',10],phonesOnly:true,ownTable:true});
+    wall:['Card games',10],phonesOnly:true});

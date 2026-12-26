@@ -66,7 +66,7 @@ function NetUIPhone(root,tr,id,getName,room,kind){
   // a "calm" screen (Mao, Meow) goes from turn to turn without being drawn again: only what's different is touched, so nothing jumps or replays
   const soft=u=>u.blocks.map(b=>b.t).join()+!!u.timer;
   function patch(u){u.blocks.forEach((b,i)=>{const el=root.querySelector(`[data-b="${i}"]`);if(b.t=='gs')return gsMount(el,b);if(!el||b.t=='canvas'||b.t=='text'||b.t=='range'||b.t=='name'||b.t=='whose'||(b.t=='sling'&&P.slDrag))return;const h=block(b,i);if(el.dataset.h!==h){el.dataset.h=h;if(u.calm){const t=document.createElement('div');t.innerHTML=h;netMorph(el,t)}else el.innerHTML=h}})}
-  function full(){const u=ui(),old=root.firstElementChild,at=u.calm&&P.soft&&old?old.scrollTop:0;P.soft=u.calm?soft(u):null;const inp=root.querySelector('#nmIn'),typing=inp&&document.activeElement===inp?{v:inp.value,s:inp.selectionStart}:null;
+  function full(){const u=ui(),old=root.firstElementChild,at=(u.calm&&P.soft||P.drawn==u.key)&&old?old.scrollTop:0;P.drawn=u.key;P.soft=u.calm?soft(u):null;const inp=root.querySelector('#nmIn'),typing=inp&&document.activeElement===inp?{v:inp.value,s:inp.selectionStart}:null;
     let h=`<div class="nphT"><span>● ${dtEsc(myName())}${P.v.host?' · host':''}</span><span>${dtEsc(u.head||'')}</span></div>`;
     if(u.timer)h+=`<div class="dttime"><i class="dtfill"></i><b class="dtsec"></b></div>`;
     h+=u.blocks.map((b,i)=>`<div class="pb pb-${b.t}" data-b="${i}">${block(b,i)}</div>`).join('');
@@ -98,7 +98,7 @@ function NetUIPhone(root,tr,id,getName,room,kind){
         return `<div class="${side?'pcside':''}"><div class="pcvw" style="width:${sz}px;height:${sz}px"></div><div class="pctool">${b.ink?`<div class="pink"><i style="width:100%"></i></div>`:''}
           <div class="dtpal">${DTPAL.map(c=>`<button data-col="${c}" aria-label="Color" style="background:${c}" class="${c==P.col?'on':''}"></button>`).join('')}</div>
           <div class="dttools pt5">${DTSZ.map((s,j)=>`<button data-sz="${j}" aria-label="Brush size" class="${!P.fill&&P.sz==j?'on':''}"><i style="width:${4+j*6}px;height:${4+j*6}px;background:${P.col}"></i></button>`).join('')}<button data-a="fill" class="${P.fill?'on':''}" aria-label="Fill">🪣</button><button data-a="undo" aria-label="Undo">↶</button><button data-a="clear" aria-label="Clear">🗑</button></div></div></div>`}
-      case 'leave':return `<button class="nleave" data-a="leave">Leave the TV table</button>`;
+      case 'leave':return `<button class="nleave" data-a="leave">Leave the table</button>`;
       case 'html':return `<div class="phtml">${b.h}</div>`; // drawn by the TV page itself
       case 'grid':{const ok=new Set(b.ok||[]);return `<div class="pgrid"><i></i>${[...'ABCDEF'].map(L=>`<b>${L}</b>`).join('')}${b.cells.map((h,k)=>(k%6==0?`<b>${k/6+1}</b>`:'')+`<button data-a="${b.a}" data-val="${k}" class="${ok.has(k)?'ok':''}${k==b.hl?' bad':''}"${ok.has(k)?'':' disabled'}>${h}</button>`).join('')}</div>`}
       // match each answer to a name: tap an answer, then a name. A name goes to one answer; tapping it again moves it

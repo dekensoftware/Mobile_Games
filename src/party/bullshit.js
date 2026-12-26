@@ -95,4 +95,4 @@ function NetBSTV(root,tr,carry){
 addPartyGame({id:'bs',name:'Bullshit',icon:'🐂',min:1,players:'1 to 4 · computers fill empty seats',
     blurb:'Play cards face down, say what they are (maybe lying), and call each other out.',
     how:['Everyone gets 13 cards. Take turns playing 1 to 4 cards face down as the rank it’s your turn for: Aces, then 2s, 3s, up to Kings and around again.','You can lie. If you have none of that rank, you have to.','After each play, anyone can tap 🐂 Bullshit! on their phone before the bar runs out.','Caught lying? You pick up the whole pile. Called wrong? The caller picks it up. First to get rid of every card wins.'],tv:()=>NetBSTV,phone:()=>netUIPhone('bs'),
-    wall:['Card games',3],phonesOnly:true,ownTable:true});
+    wall:['Card games',3],phonesOnly:true});

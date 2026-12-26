@@ -15,4 +15,4 @@ NET_ENG.sarge={title:'Sergeant Major',vars:[['hm','12 tricks'],['hj','to +10']],
     how:['The dealer names trumps, throws out 4 cards and picks up the 4-card kitty.','Follow suit if you can. Highest trump wins, otherwise highest card of the suit led.','Targets: dealer 8, next player 5, last 3. Every trick over or under counts.','Next hand, players who were up swap their junk for the down players’ best cards.']};
 /* how it shows up in the Game Night list */
 addPartyGame({id:'sarge',name:NET_ENG.sarge.title,icon:'🎖️',min:1,players:'3 players · computers fill empty seats',blurb:NET_ENG.sarge.blurb,how:NET_ENG.sarge.how,tv:()=>NetEngTV('sarge'),phone:()=>netUIPhone('sarge'),
-    wall:['Card games',6],phonesOnly:true,ownTable:true});
+    wall:['Card games',6],phonesOnly:true});

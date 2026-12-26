@@ -54,7 +54,10 @@ function NetBlankTV(root,tr,carry){
     if(T.phase=='judge'){if(jd)return{ui:{key:'jj'+G.r,k:G.r,buzz:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:'Pick your favorite',h:q},{t:'pick',id:'w',go:1,opts:G.ord.map((j,k)=>[k,cA(G,G.subs[j])])}]}};
       return{ui:{key:'jw'+G.r,head:hd,timer:T.ck,blocks:[{t:'msg',h:`${jn} is judging…`,p:'Watch the TV'}]}}}
     const won=G.win==i;
-    return{ui:{key:'sh'+G.r,head:hd,blocks:[{t:'msg',h:won?'🏆 Your card won! +1':G.win>=0?`${G.names[G.win]} won this round`:'No cards this round',p:G.win>=0?cA(G,G.subs[G.win]):''},{t:'btn',a:'next',label:Math.max(...G.score)>=WIN?'Final scores':'Next round',gold:1}]}}};
+    return{ui:{key:'sh'+G.r,head:hd,blocks:[{t:'msg',h:won?'🏆 Your card won! +1':G.win>=0?`${G.names[G.win]} won this round`:'No cards this round',p:G.win>=0&&!netPocketOn?cA(G,G.subs[G.win]):''},{t:'btn',a:'next',label:Math.max(...G.score)>=WIN?'Final scores':'Next round',gold:1}]}}};
+  T.mid=i=>{const G=T.G,q=cQ(G,G.q),A=j=>cA(G,G.subs[j]);if(T.phase=='pick')return(i<0?pkQ(dtEsc(q)):'')+pkReady(T,G,j=>G.subs[j]!=null,[G.judge]);
+    if(T.phase=='judge')return i==G.judge?'':pkQ(dtEsc(q))+pkRows(G.ord.map((j,k)=>[dtEsc(A(j)),'','',k+1]));
+    if(T.phase=='show')return(G.win>=0?pkRows([G.win,...G.ord.filter(j=>j!=G.win)].map(j=>[j==G.win?fill(q,A(j)):dtEsc(A(j)),(j==G.win?'🏆 ':'')+dtEsc(G.names[j]),j==G.win?'win':''])):pkQ(dtEsc(q)))+pkScores(G.names,G.score,G.names.map((n,j)=>j==G.win?1:0),i)};
   // ---- the TV ----
   T.draw=()=>{const G=T.G;let h=`<div class="ntitle"><b>Fill the Blank</b><span>${G&&T.phase!='final'?`Round ${G.r+1} · first to ${WIN} · `:''}${(G?G.deck:CLS?'class':T.opts.deck)=='adult'?'Adults only · ':''}Room ${T.room}</span></div>`+T.banner();
     if(T.phase=='lobby'){T.paint(h+T.lobbyHtml(T.imp.m.on?'':`<p class="skm">Cards: <b>${CLS?'🏫 Classroom':DECKS.find(x=>x[0]==T.opts.deck)[1]}</b>${T.opts.nm=='on'?', with your names on some of them':''}</p>`));return}

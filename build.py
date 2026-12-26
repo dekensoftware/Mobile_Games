@@ -14,7 +14,7 @@ SRC = os.path.join(HERE, 'src')
 WEB = os.path.join(HERE, 'Mobile_Game')
 ORDER = {
     'css': '''app games/flush-rush-solo games/embers games/farm games/sudoku games/cryptogram games/trumps games/lawn games/arcade games/pet games/shows games/cat-tables table party/dominoes party/party party/kaboom party/overlays party/family party/menu party/caveman
-              party/fill-the-blank party/critter-pass party/tripoli party/flush-rush party/mao party/meow party/cat-cards'''.split(),
+              party/fill-the-blank party/critter-pass party/tripoli party/flush-rush party/phones-only party/mao party/meow party/cat-cards'''.split(),
     'js': '''core/state core/screen core/flow core/save core/input
              games/solitaire/deals games/solitaire/rules games/solitaire/hints
              games/klondike games/freecell games/spider games/tripeaks
@@ -27,7 +27,7 @@ ORDER = {
              games/pet/rules games/pet/art games/pet/post games/pet/view
              games/shows/quiz-data games/shows/quiz-wrong games/shows/pics-data games/shows/pics games/shows/wheel-data games/shows/survey-data games/shows/charts-data games/shows/template-data games/shows/rules games/shows/sheet games/shows/screens games/shows/sound games/shows/fx games/shows/solo
              core/celebrate core/dailies core/daily-share core/app core/picker core/install core/help core/welcome core/boot
-             net/qr net/transport net/kit net/houses net/phone
+             net/qr net/transport net/kit net/houses net/phone net/phones-only
              party/dominoes party/doodle-telephone party/great-minds party/import party/shows party/study party/most-likely party/live-sketch party/picture-reveal party/kaboom
              party/caveman party/fill-the-blank party/family-data party/family party/whose-lie party/critter-pass party/tripoli party/flush-rush
              party/trick-games party/bullshit party/card-table party/rummy party/canasta party/sergeant-major party/euchre party/pitch party/gin party/tripoli-phones party/poker party/cat-cards party/mao-rules party/mao party/meow-rules party/meow party/pictures

@@ -37,7 +37,7 @@
 .esbest{display:flex;flex-direction:column;gap:3px;font-size:14px;text-align:center;opacity:.95}
 /* phones at Game Night */
 .pph.pk-quiz,.pph.pk-wheel,.pph.pk-survey{background:radial-gradient(120% 90% at 50% 20%,#4a2350,#2a1230)}.pph.pk-wheel{background:radial-gradient(120% 90% at 50% 20%,#12716d,#073a3d)}.pph.pk-survey{background:radial-gradient(120% 90% at 50% 20%,#b5472f,#5e1f14)}
-.pb-gs{flex:1 1 auto!important;min-height:0;min-width:0;display:flex}.pb-gs .gsx{background:none;padding:4px 6px}.pph:has(.pb-gs){padding-bottom:12px;gap:8px}body.npocket .pph:has(.pb-gs){padding-bottom:12px}
+.pb-gs{flex:1 1 auto!important;min-height:0;min-width:0;display:flex}.pb-gs .gsx{background:none;padding:4px 6px}.pph:has(.pb-gs){padding-bottom:12px;gap:8px}
 .gsx.pad .gsbz{min-height:min(46vh,330px)!important;font-size:64px!important}.gsx.pad .gsp b{font-size:20px}.gsx.pad.p-read .gss,.gsx.pad.p-buzz .gss,.gsx.pad.p-toss .gss{flex:0 0 auto}.gsx.pad.p-read .gsc,.gsx.pad.p-buzz .gsc,.gsx.pad.p-toss .gsc{flex:1;justify-content:center}.gsx.pad .kac.pad{padding:12px}.gsx.pad .kac.pad small{font-size:18px}
 .gsx.lw.pad .llt{grid-template-columns:1fr}.gsx.lw.pad .llt .go{min-height:120px;font-size:44px}
 /* the TV stage */
@@ -54,7 +54,7 @@
 .tv .gsover{width:760px;gap:10px}.tv .gsover h1{font-size:70px}.tv .gsover>div{padding:10px 24px}.tv .gsover>div b{font-size:31px}.tv .gsover>div>span{font-size:27px}.tv .gsover em{font-size:42px}.tv .esbest{font-size:21px;gap:5px}
 @media(min-width:700px){#gs .gsx.full{padding:14px max(14px,calc(50% - 400px));gap:12px}#gs .kab h3{font-size:18px}#gs .kab button{font-size:32px}#gs .kac p{font-size:40px}#gs .gsp span{font-size:16px}#gs .gsp b{font-size:30px}#gs .esq{font-size:36px}#gs .esb .up b{font-size:21px}#gs .llk button{max-width:64px}}
 @media(max-height:660px){.full .gsbz{min-height:92px!important;font-size:34px!important}.full .kac p{font-size:25px}.kab{grid-template-rows:minmax(46px,auto) repeat(5,minmax(34px,1fr))}.gsbig.rdy>i{font-size:44px}.gsbig.rdy{gap:9px}.esb{grid-template-rows:repeat(var(--r),minmax(38px,1fr))}.gsx .llk button{min-height:42px}.full .esq{font-size:23px}.full.p-fshow .ess,.full.p-fm .ess{display:none}.full .esr{gap:4px}.full .esr span{font-size:13px;line-height:1.1}.full .esr b{min-height:38px;font-size:13.5px}.full .esr em{font-size:18px}.full.p-fshow .gsc{min-height:24px}.gsx.full .gss{min-height:auto}.full.lw .gsc{gap:6px}.full .llwh.bon{display:none}}
-body:has(.pb-gs) #ntblb{display:none!important}
+
 /* Off the Charts */
 .ocb s{text-decoration:none}.full .ocb s{display:none}.full.oc.typing .hb{letter-spacing:.04em}
 .ocb .hb,.och b{letter-spacing:.16em}.ocx button{min-height:52px!important}.och{display:flex;flex-direction:column;gap:6px;align-items:center;font-size:20px}

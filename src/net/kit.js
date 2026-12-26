@@ -3,7 +3,7 @@
    tv:()=>...  phone:()=>...                  its TV and its phone (most use netUIPhone, which draws whatever the TV describes)
    wall:[row, place]                          where it sits on the TV's wall of games
    phonesOnly:true                            it works without a TV
-   ownTable:true                              without a TV, each phone shows the whole table itself (so no Table button) */
+    A game that shows more on the TV than its phones do also sets T.mid (see phones-only.js) */
 const NET_GAMES=[],NET_ENG={},NET_ROWS=['Card games','Tiles & more','Draw & guess','Party & team'];
 function addPartyGame(g){NET_GAMES.push(g)}
 const netGame=id=>NET_GAMES.find(g=>g.id==id),netPhonesOnly=id=>{const g=netGame(id);return !!g&&!!g.phonesOnly};
@@ -55,7 +55,6 @@ function netBase(root,tr,carry,kind,title,cls){if(carry&&carry.solo)return ctBas
     if(m.type=='hello')T.sent[m.from]=null;
     if((!T.host||!T.alive(T.host)&&!T.holdHost())&&!c.bot&&!c.via&&!saved(m.from)){T.host=m.from;T.hostWas=null}
     if(m.type=='tmsg'){c.via||netMsgGot(T,m);return}
-    if(m.type=='tbl'){c.tbl=!!m.open;T.scr[m.from]='';return}
     if(m.type=='game'&&m.from==T.host&&T.phase=='lobby'&&m.game!=T.kind&&T.switchTo&&(!netPocketOn||netPhonesOnly(m.game))&&!(netClass()&&CLASS_NO.includes(m.game)))return T.switchTo(m.game);
     if(m.type=='endgame'&&m.from==T.host&&T.kind!='menu'&&T.switchTo)return T.switchTo('menu');
     if(m.type=='sethost'&&m.from==T.host&&T.alive(m.id)&&!T.cl[m.id].bot&&!T.cl[m.id].via){T.host=m.id;T.flash&&T.flash(`<b>${dtEsc(T.cl[m.id].name)}</b> is the host now`);T.push(true);return}
@@ -76,7 +75,7 @@ function netBase(root,tr,carry,kind,title,cls){if(carry&&carry.solo)return ctBas
       T.tr.stat({g:T.kind,n:hu.length,k:hu.filter(x=>T.cl[x].kid).length,b:(T.G&&T.G.ids?T.G.ids.filter(x=>!x).length:0)+Object.keys(T.cl).filter(x=>T.alive(x)&&T.cl[x].bot).length,m:netPocketOn?'phones':'tv'})}T.lastPh=T.phase}
     const tbl={pl:Object.keys(T.cl).filter(T.alive).map(x=>[x,T.cl[x].name,T.cl[x].bot?1:0,T.cl[x].kid?1:0,T.cl[x].via?1:0]),game:T.kind=='menu'?'':T.title};
     const lk=netPocketOn?netClass()?0:2:netLinked(T)?1:0; // 1: more than one TV, so phones can send them a message. 2: no TV, and messages go to everybody's phone (not in class)
-    const vs=[];for(const id in T.cl)if(T.alive(id)&&!T.cl[id].bot)vs.push([id,Object.assign(T.imp?T.imp.view(id,T.view(id)):T.view(id),{type:'view',to:id,kind:T.kind,room:T.room},id==T.host?{tbl}:{},lk?{lk}:{})]);netLookAt(T,vs);
+    const vs=[];for(const id in T.cl)if(T.alive(id)&&!T.cl[id].bot)vs.push([id,Object.assign((netPocketOn?pkView:(T,id,v)=>v)(T,id,T.imp?T.imp.view(id,T.view(id)):T.view(id)),{type:'view',to:id,kind:T.kind,room:T.room},id==T.host?{tbl}:{},lk?{lk}:{})]);netLookAt(T,vs);
     for(const [id,v] of vs){
       if(id==T.host&&!v.look&&netCanBack(T)){v.back=1;if(v.ui)v.ui=Object.assign({},v.ui,{blocks:[...v.ui.blocks,{t:'btn',a:'goback',label:'↩ Back to the last results'}]})}
       if(v.ui&&!v.look&&id==T.host&&T.kind!='menu'&&T.phase!='lobby'&&(T.isBreak?T.isBreak():/^(show|reveal|final)$/.test(T.phase)))v.ui=Object.assign({},v.ui,{blocks:[...v.ui.blocks,{t:'btn',a:'endgame',label:'End game · back to the game list',end:1}]});
@@ -85,9 +84,6 @@ function netBase(root,tr,carry,kind,title,cls){if(carry&&carry.solo)return ctBas
         const r2=T.bot(id);if(r2){const {wait,...msg}=r2;T.tr.on(Object.assign({from:id,room:T.room},msg))}},r.wait||1400)}
     T.autosave()});
   T.botT={};
-  T.scr={};
-  if(netPocketOn)T.scrT=setInterval(()=>{if(T.dead)return;let h=null; // phones only: whoever has the Table open gets a copy of this (hidden) TV screen
-    for(const id in T.cl){const c=T.cl[id];if(!c.tbl||c.bot||c.via||!T.alive(id))continue;if(h==null)h=T.stage.innerHTML;if(T.scr[id]!==h){T.scr[id]=h;T.send({type:'scr',to:id,cls:T.box.className,h})}}},800);
   T.beat=setInterval(()=>{T.send({type:'tv',all:true,room:T.room,from:'tv',now:Date.now(),game:T.kind,title:T.title,pocket:netPocketOn?1:0});
     for(const id in T.cl)if(!T.alive(id)&&Date.now()-T.cl[id].last>60000&&!(id==T.host&&T.holdHost()))delete T.cl[id];
     if(T.host&&!T.alive(T.host)&&!T.holdHost()){T.host=null;const k=(T.hostPick&&T.hostPick())||Object.keys(T.cl).find(id=>T.alive(id)&&!T.cl[id].bot);if(k)T.host=k}
@@ -124,22 +120,8 @@ function netBase(root,tr,carry,kind,title,cls){if(carry&&carry.solo)return ctBas
   return T;
 }
 const netSeats=()=>(D.set.netSeats||[]).filter(Boolean).slice(0,5); // other people playing on this phone
-/* Phones only: one phone quietly runs the table, and anyone can open a copy of the "TV" with the 📺 button.
-   The copy turns sideways on a phone held upright, so it's as big as it can be. */
-let netPocketOn=false;const netTbl={P:null,h:'',cls:'',open:false};
-function netTblBtn(P){netTbl.P=P;let b=document.getElementById('ntblb');document.body.classList.toggle('npocket',!!P.pocket);
-  if(!P.pocket){if(b)b.hidden=true;netTblClose();return}
-  if(!b){b=document.createElement('button');b.id='ntblb';b.innerHTML='📺<span>Table</span>';b.setAttribute('aria-label','Show the table');b.onclick=netTblOpen;document.body.appendChild(b);
-    setInterval(()=>{if(!document.getElementById('netPh')){b.hidden=true;document.body.classList.remove('npocket');netTblClose()}},1000)}
-  b.hidden=false}
-function netTblOpen(){const P=netTbl.P;if(!P)return;let v=document.getElementById('ntblv');
-  if(!v){v=document.createElement('div');v.id='ntblv';v.innerHTML='<div class="ntblbox"></div><p>Tap anywhere to go back</p>';v.onclick=netTblClose;document.body.appendChild(v);addEventListener('resize',netTblPaint)}
-  v.hidden=false;netTbl.open=true;P.send({type:'tbl',open:1,from:P.id});netTblPaint()}
-function netTblClose(){const v=document.getElementById('ntblv');if(v)v.hidden=true;if(netTbl.open&&netTbl.P)netTbl.P.send({type:'tbl',open:0,from:netTbl.P.id});netTbl.open=false}
-function netTblPaint(){const v=document.getElementById('ntblv');if(!v||v.hidden)return;const bx=v.firstChild,W=innerWidth,H=innerHeight,up=H>W,k=up?Math.min(H/1280,W/720):Math.min(W/1280,H/720);
-  bx.className='ntblbox '+(netTbl.cls||'ntv');bx.style.transform=`translate(-50%,-50%)${up?' rotate(90deg)':''} scale(${k})`;
-  if(!netTbl.h){bx.innerHTML='<div class="ntvin"><p class="ntblw">Getting the table…</p></div>';return}
-  if(bx._h!==netTbl.h){bx._h=netTbl.h;bx.innerHTML='<div class="ntvin">'+netTbl.h+'</div>'}}
+/* Phones only: one phone quietly runs the table, and everyone sees all of the game on their own phone (src/net/phones-only.js). */
+let netPocketOn=false;
 function netPocketStart(){ // this phone runs the table, then joins it like everyone else
   netPocketOn=true;const room=netRoom(),o=document.createElement('div');o.id='netPocket';document.body.appendChild(o);
   netTV=netMakeTV('menu',o,netFB({room,id:'tv',role:'tv'}),{room,cl:{},host:null});
@@ -193,15 +175,14 @@ function netGearFill(sh){const t=netG.t,me=netG.P.id;if(!t)return sh.remove();
 function netPhoneBase(P,kind,onView){ // what every phone shares: talking to the TV, keeping time with it, changing games with it
   P.off=0;P.send=m=>P.tr.send(Object.assign({from:P.as||P.id,to:'tv',name:P.asName||P.getName()},P.room?{room:P.room}:{},m));
   P.seats=()=>[{id:P.id,name:P.getName(),kid:!!D.set.netKid},...(P.seatsOK?netSeats().map((n,k)=>({id:P.id+'~'+(k+1),name:n,kid:!!(D.set.netKids||{})[n]})):[])];
-  P.tr.on=m=>{if(P.dead||m._server)return;if(m.type=='tv'){if(m.now&&(!P.room||m.room==P.room)){P.off=m.now-Date.now();{const pk=!!m.pocket&&!(netGame(m.game)||{}).ownTable;P.pocket=pk;if(pk!==netTbl.shown||netTbl.P!==P){netTbl.shown=pk;netTblBtn(P)}}}return}
+  P.tr.on=m=>{if(P.dead||m._server)return;if(m.type=='tv'){if(m.now&&(!P.room||m.room==P.room)){P.off=m.now-Date.now()}return}
     if(m.to!=P.id||P.room&&m.room&&m.room!=P.room)return;if(m.for&&m.for!=P.id&&!P.multi)return; // only game screens that can switch between people take the others' screens
     if(m.type=='setdata'){if(Array.isArray(m.rows)&&m.rows.length){kaKeep({n:String(m.n||'Class questions').slice(0,40),rows:m.rows});gsOpt().set=String(m.n||'Class questions').slice(0,40);save(false);toast('Saved. To study, open Games → Know It All')}return}
     if(m.type=='moved')return netMoved(P,m);
-    if(m.type=='scr'){netTbl.h=m.h;netTbl.cls=m.cls;netTblPaint();return}
     if(m.type=='say')return netSayShow(m);
     if(m.type=='view'&&(!m.for||m.for==P.id)){netGearSet(P,m.tbl||null);netSaySet(P,m.lk||null)}
     if(m.type=='kicked'){const sub=m.for&&m.for!=P.id?+String(m.for).split('~')[1]:0;
-      if(!sub){toast('The host took you off the TV table');return P.onLeave&&P.onLeave()}
+      if(!sub){toast('The host took you off the table');return P.onLeave&&P.onLeave()}
       const L=netSeats(),last=L.length,n=L[sub-1];if(n==null)return;L.splice(sub-1,1);D.set.netSeats=L;save(false);L.forEach((x,k)=>P.send({type:'ping',from:P.id+'~'+(k+1),name:x}));if(last>L.length)P.send({type:'leave',from:P.id+'~'+last});toast(`The host took ${n} off the table`);P.vk='';return}
     if((m.kind||'dom')!=kind){const g=NET_GAMES.find(x=>x.id==m.kind);if(g)netSwapPhone(P,g.phone(),m);return}
     onView(m)};

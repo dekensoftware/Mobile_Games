@@ -653,7 +653,7 @@ body:has(#em:not([hidden])){background:#0a0e18}
 .esbest{display:flex;flex-direction:column;gap:3px;font-size:14px;text-align:center;opacity:.95}
 /* phones at Game Night */
 .pph.pk-quiz,.pph.pk-wheel,.pph.pk-survey{background:radial-gradient(120% 90% at 50% 20%,#4a2350,#2a1230)}.pph.pk-wheel{background:radial-gradient(120% 90% at 50% 20%,#12716d,#073a3d)}.pph.pk-survey{background:radial-gradient(120% 90% at 50% 20%,#b5472f,#5e1f14)}
-.pb-gs{flex:1 1 auto!important;min-height:0;min-width:0;display:flex}.pb-gs .gsx{background:none;padding:4px 6px}.pph:has(.pb-gs){padding-bottom:12px;gap:8px}body.npocket .pph:has(.pb-gs){padding-bottom:12px}
+.pb-gs{flex:1 1 auto!important;min-height:0;min-width:0;display:flex}.pb-gs .gsx{background:none;padding:4px 6px}.pph:has(.pb-gs){padding-bottom:12px;gap:8px}
 .gsx.pad .gsbz{min-height:min(46vh,330px)!important;font-size:64px!important}.gsx.pad .gsp b{font-size:20px}.gsx.pad.p-read .gss,.gsx.pad.p-buzz .gss,.gsx.pad.p-toss .gss{flex:0 0 auto}.gsx.pad.p-read .gsc,.gsx.pad.p-buzz .gsc,.gsx.pad.p-toss .gsc{flex:1;justify-content:center}.gsx.pad .kac.pad{padding:12px}.gsx.pad .kac.pad small{font-size:18px}
 .gsx.lw.pad .llt{grid-template-columns:1fr}.gsx.lw.pad .llt .go{min-height:120px;font-size:44px}
 /* the TV stage */
@@ -670,7 +670,7 @@ body:has(#em:not([hidden])){background:#0a0e18}
 .tv .gsover{width:760px;gap:10px}.tv .gsover h1{font-size:70px}.tv .gsover>div{padding:10px 24px}.tv .gsover>div b{font-size:31px}.tv .gsover>div>span{font-size:27px}.tv .gsover em{font-size:42px}.tv .esbest{font-size:21px;gap:5px}
 @media(min-width:700px){#gs .gsx.full{padding:14px max(14px,calc(50% - 400px));gap:12px}#gs .kab h3{font-size:18px}#gs .kab button{font-size:32px}#gs .kac p{font-size:40px}#gs .gsp span{font-size:16px}#gs .gsp b{font-size:30px}#gs .esq{font-size:36px}#gs .esb .up b{font-size:21px}#gs .llk button{max-width:64px}}
 @media(max-height:660px){.full .gsbz{min-height:92px!important;font-size:34px!important}.full .kac p{font-size:25px}.kab{grid-template-rows:minmax(46px,auto) repeat(5,minmax(34px,1fr))}.gsbig.rdy>i{font-size:44px}.gsbig.rdy{gap:9px}.esb{grid-template-rows:repeat(var(--r),minmax(38px,1fr))}.gsx .llk button{min-height:42px}.full .esq{font-size:23px}.full.p-fshow .ess,.full.p-fm .ess{display:none}.full .esr{gap:4px}.full .esr span{font-size:13px;line-height:1.1}.full .esr b{min-height:38px;font-size:13.5px}.full .esr em{font-size:18px}.full.p-fshow .gsc{min-height:24px}.gsx.full .gss{min-height:auto}.full.lw .gsc{gap:6px}.full .llwh.bon{display:none}}
-body:has(.pb-gs) #ntblb{display:none!important}
+
 /* Off the Charts */
 .ocb s{text-decoration:none}.full .ocb s{display:none}.full.oc.typing .hb{letter-spacing:.04em}
 .ocb .hb,.och b{letter-spacing:.16em}.ocx button{min-height:52px!important}.och{display:flex;flex-direction:column;gap:6px;align-items:center;font-size:20px}
@@ -821,11 +821,8 @@ body.nsayon .nphT{padding-right:50px}body.nsayon.netcards header{padding-right:5
 .nname input{flex:1;min-width:0;height:46px;border-radius:12px;border:1px solid #c9d1cb;padding:0 12px;font:600 19px Barlow,sans-serif;color:#16181d}.nph .nname button{background:#11693f;color:#fff}
 .pgn{background:rgba(255,255,255,.08);border-radius:14px;padding:12px;margin-bottom:8px}.pgn p{margin:0 0 10px;font-size:15px;opacity:.9}.pgn .pgnstep{margin:12px 0 6px;opacity:1}.pgnurl{display:inline-block;margin-top:4px;padding:4px 10px;border-radius:8px;background:rgba(255,255,255,.14);font-size:15px;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}.pgnj{display:flex;gap:8px;margin-top:8px}.pgnj input{flex:0 0 7em;font:700 20px Barlow,sans-serif;letter-spacing:.15em;text-transform:uppercase;text-align:center;border-radius:10px;border:0;padding:8px;min-width:0}.pgnj .tbtn{flex:1}
 #netPocket{position:fixed;left:-30000px;top:0;width:1280px;height:720px;pointer-events:none;visibility:hidden}
-body.netcards footer>button,body.netcards #ntblb{display:none!important}body.netcards footer>#ncLeave{display:block!important}#ncLeave{display:none}
-#ntblb[hidden],#nsayb[hidden]{display:none!important}#ntblb{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:125;display:flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:10px 16px;background:#ffd75e;color:#16181d;font:700 18px "Barlow Condensed",sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.45)}
-body.npocket .nph{padding-bottom:84px}
-#ntblv{position:fixed;inset:0;z-index:150;background:#000}#ntblv p{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 6px);margin:0;text-align:center;color:#fff8;font:13px Barlow,sans-serif;pointer-events:none}
-.ntblbox{position:absolute;left:50%;top:50%;width:1280px;height:720px;overflow:hidden;transform-origin:50% 50%}.ntblbox .ntvin{transform:none!important}.ntblw{font-size:40px;text-align:center;margin-top:300px}
+body.netcards footer>button{display:none!important}body.netcards footer>#ncLeave{display:block!important}#ncLeave{display:none}
+#nsayb[hidden]{display:none!important}
 .npc .npcq{display:flex;gap:14px;align-items:center;margin-top:8px}.npc .npcq svg{width:120px;height:120px;flex:0 0 120px;border-radius:8px}.npc .npcq p{margin:0 0 4px;font-size:15px}.npcc{font:800 40px/1 "Barlow Condensed",sans-serif;letter-spacing:.12em}
 #netPill{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 84px);transform:translateX(-50%);z-index:60;border:0;border-radius:999px;padding:12px 20px;background:#ffd75e;color:#16181d;font:700 18px "Barlow Condensed",sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.4)}
 #netTest{position:fixed;inset:0;z-index:100;background:#0b2318;display:flex;flex-direction:column;color:#fff;font-family:Barlow,sans-serif}.ntbar{display:flex;gap:14px;align-items:center;padding:8px 14px}.ntbar span{opacity:.7;font-size:14px;flex:1}.ntbar button{flex:0 0 auto;width:auto;border:0;border-radius:10px;padding:8px 14px;background:#ffd75e;font:700 16px Barlow,sans-serif}
@@ -1308,6 +1305,16 @@ body.nettv>header,body.nettv>main,body.nettv>footer,body.nettv>#today{display:no
 .ncover{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;min-height:80vh}
 .ncover>*{flex:0 0 auto}.ncover button{min-height:64px;font-size:20px}.ncover p{font-size:22px;margin:0;opacity:.85}.ncover h1{font:700 54px/1.05 "Barlow Condensed",sans-serif;color:#ffd75e;margin:0 0 20px}.ncover button{max-width:320px}
 .kbic{position:relative;display:grid;place-items:center;width:1.15em;height:1.15em}.kbic svg{position:absolute;inset:-6%;width:112%!important;height:112%!important}.kbic i{position:relative;font-style:normal;font-size:.72em;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+/* No TV: the rest of the game, on each phone (src/net/phones-only.js) */
+.pkm{display:flex;flex-direction:column;gap:12px;font:17px/1.3 Barlow,sans-serif}.pkm small{font-size:15px;opacity:.85}.pkm p{margin:0}
+.nph:has(.pkm) .dtmsg{margin:0}.nph:has(.pkm) .dtmsg h2{font-size:32px;margin-bottom:4px}
+.pkq{text-align:center}.pkq small{display:block}.pkq b{font:700 25px/1.15 "Barlow Condensed",sans-serif}
+.pkl{display:flex;flex-direction:column;gap:8px}.pkl>div{display:flex;gap:10px;align-items:center;background:#fffaf0;color:#16181d;border-radius:12px;padding:10px 12px}.pkl p{flex:1;min-width:0;overflow-wrap:anywhere;font-size:18px;font-weight:600}.pkl small{display:block;font-weight:500;margin-top:3px;opacity:1;color:#444b48}
+.pkl i{flex:none;min-width:28px;height:28px;border-radius:14px;background:#16181d;color:#fff;display:grid;place-items:center;font:700 17px/1 "Barlow Condensed",sans-serif}.pkl .win{background:#ffd75e}.pkl .win small{color:#3b3212}.pkl .no{background:rgba(255,255,255,.14);color:#fff}.pkl .no small{color:#fff}
+.pks,.pkc{background:rgba(0,0,0,.24);border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:5px}.pks>div{display:flex;align-items:baseline;gap:8px}.pks span{min-width:16px;opacity:.75}.pks b{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600}.pks u,.pkc u{text-decoration:none;color:#8ff09a;font-weight:700}.pks em,.pkc em{font:700 20px/1.1 "Barlow Condensed",sans-serif}.pks .me b,.pks .me em{color:#ffd75e}
+.pkr{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.pkr small{flex-basis:100%;text-align:center}.pkr span,.pkk div span{background:rgba(255,255,255,.14);border-radius:9px;padding:4px 10px;font-weight:600;font-size:16px}.pkr .ok{background:#7ee787;color:#0d2b16}.pkr .gone,.pkk .gone{opacity:.45}
+.pkc>div{border-top:1px solid rgba(255,255,255,.18);padding-top:6px}.pkc>div>span,.pkc>div>small{display:block;margin-top:2px}.pkc p{display:flex;justify-content:space-between;gap:8px}
+.pkk p{display:flex;justify-content:space-between;gap:10px;font-size:16px}.pkk div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pkk .on{background:#ffd75e;color:#16181d}.pkm:has(.pkk){gap:0}.pklog p{padding:3px 0;opacity:.9}
 /* Mao */
 .ntv.mao,.pph.pk-mao{--m1:#1f7a4a;--m2:#0b3a22;background:radial-gradient(circle at 50% 45%,var(--m1),var(--m2) 78%);transition:--m1 .8s,--m2 .8s}
 @property --m1{syntax:'<color>';inherits:true;initial-value:#1f7a4a}@property --m2{syntax:'<color>';inherits:true;initial-value:#0b3a22}
@@ -12052,7 +12059,7 @@ const netImgOk=s=>typeof s=='string'&&(/^data:image\/(png|jpeg);base64,/.test(s)
    tv:()=>...  phone:()=>...                  its TV and its phone (most use netUIPhone, which draws whatever the TV describes)
    wall:[row, place]                          where it sits on the TV's wall of games
    phonesOnly:true                            it works without a TV
-   ownTable:true                              without a TV, each phone shows the whole table itself (so no Table button) */
+    A game that shows more on the TV than its phones do also sets T.mid (see phones-only.js) */
 const NET_GAMES=[],NET_ENG={},NET_ROWS=['Card games','Tiles & more','Draw & guess','Party & team'];
 function addPartyGame(g){NET_GAMES.push(g)}
 const netGame=id=>NET_GAMES.find(g=>g.id==id),netPhonesOnly=id=>{const g=netGame(id);return !!g&&!!g.phonesOnly};
@@ -12104,7 +12111,6 @@ function netBase(root,tr,carry,kind,title,cls){if(carry&&carry.solo)return ctBas
     if(m.type=='hello')T.sent[m.from]=null;
     if((!T.host||!T.alive(T.host)&&!T.holdHost())&&!c.bot&&!c.via&&!saved(m.from)){T.host=m.from;T.hostWas=null}
     if(m.type=='tmsg'){c.via||netMsgGot(T,m);return}
-    if(m.type=='tbl'){c.tbl=!!m.open;T.scr[m.from]='';return}
     if(m.type=='game'&&m.from==T.host&&T.phase=='lobby'&&m.game!=T.kind&&T.switchTo&&(!netPocketOn||netPhonesOnly(m.game))&&!(netClass()&&CLASS_NO.includes(m.game)))return T.switchTo(m.game);
     if(m.type=='endgame'&&m.from==T.host&&T.kind!='menu'&&T.switchTo)return T.switchTo('menu');
     if(m.type=='sethost'&&m.from==T.host&&T.alive(m.id)&&!T.cl[m.id].bot&&!T.cl[m.id].via){T.host=m.id;T.flash&&T.flash(`<b>${dtEsc(T.cl[m.id].name)}</b> is the host now`);T.push(true);return}
@@ -12125,7 +12131,7 @@ function netBase(root,tr,carry,kind,title,cls){if(carry&&carry.solo)return ctBas
       T.tr.stat({g:T.kind,n:hu.length,k:hu.filter(x=>T.cl[x].kid).length,b:(T.G&&T.G.ids?T.G.ids.filter(x=>!x).length:0)+Object.keys(T.cl).filter(x=>T.alive(x)&&T.cl[x].bot).length,m:netPocketOn?'phones':'tv'})}T.lastPh=T.phase}
     const tbl={pl:Object.keys(T.cl).filter(T.alive).map(x=>[x,T.cl[x].name,T.cl[x].bot?1:0,T.cl[x].kid?1:0,T.cl[x].via?1:0]),game:T.kind=='menu'?'':T.title};
     const lk=netPocketOn?netClass()?0:2:netLinked(T)?1:0; // 1: more than one TV, so phones can send them a message. 2: no TV, and messages go to everybody's phone (not in class)
-    const vs=[];for(const id in T.cl)if(T.alive(id)&&!T.cl[id].bot)vs.push([id,Object.assign(T.imp?T.imp.view(id,T.view(id)):T.view(id),{type:'view',to:id,kind:T.kind,room:T.room},id==T.host?{tbl}:{},lk?{lk}:{})]);netLookAt(T,vs);
+    const vs=[];for(const id in T.cl)if(T.alive(id)&&!T.cl[id].bot)vs.push([id,Object.assign((netPocketOn?pkView:(T,id,v)=>v)(T,id,T.imp?T.imp.view(id,T.view(id)):T.view(id)),{type:'view',to:id,kind:T.kind,room:T.room},id==T.host?{tbl}:{},lk?{lk}:{})]);netLookAt(T,vs);
     for(const [id,v] of vs){
       if(id==T.host&&!v.look&&netCanBack(T)){v.back=1;if(v.ui)v.ui=Object.assign({},v.ui,{blocks:[...v.ui.blocks,{t:'btn',a:'goback',label:'↩ Back to the last results'}]})}
       if(v.ui&&!v.look&&id==T.host&&T.kind!='menu'&&T.phase!='lobby'&&(T.isBreak?T.isBreak():/^(show|reveal|final)$/.test(T.phase)))v.ui=Object.assign({},v.ui,{blocks:[...v.ui.blocks,{t:'btn',a:'endgame',label:'End game · back to the game list',end:1}]});
@@ -12134,9 +12140,6 @@ function netBase(root,tr,carry,kind,title,cls){if(carry&&carry.solo)return ctBas
         const r2=T.bot(id);if(r2){const {wait,...msg}=r2;T.tr.on(Object.assign({from:id,room:T.room},msg))}},r.wait||1400)}
     T.autosave()});
   T.botT={};
-  T.scr={};
-  if(netPocketOn)T.scrT=setInterval(()=>{if(T.dead)return;let h=null; // phones only: whoever has the Table open gets a copy of this (hidden) TV screen
-    for(const id in T.cl){const c=T.cl[id];if(!c.tbl||c.bot||c.via||!T.alive(id))continue;if(h==null)h=T.stage.innerHTML;if(T.scr[id]!==h){T.scr[id]=h;T.send({type:'scr',to:id,cls:T.box.className,h})}}},800);
   T.beat=setInterval(()=>{T.send({type:'tv',all:true,room:T.room,from:'tv',now:Date.now(),game:T.kind,title:T.title,pocket:netPocketOn?1:0});
     for(const id in T.cl)if(!T.alive(id)&&Date.now()-T.cl[id].last>60000&&!(id==T.host&&T.holdHost()))delete T.cl[id];
     if(T.host&&!T.alive(T.host)&&!T.holdHost()){T.host=null;const k=(T.hostPick&&T.hostPick())||Object.keys(T.cl).find(id=>T.alive(id)&&!T.cl[id].bot);if(k)T.host=k}
@@ -12173,22 +12176,8 @@ function netBase(root,tr,carry,kind,title,cls){if(carry&&carry.solo)return ctBas
   return T;
 }
 const netSeats=()=>(D.set.netSeats||[]).filter(Boolean).slice(0,5); // other people playing on this phone
-/* Phones only: one phone quietly runs the table, and anyone can open a copy of the "TV" with the 📺 button.
-   The copy turns sideways on a phone held upright, so it's as big as it can be. */
-let netPocketOn=false;const netTbl={P:null,h:'',cls:'',open:false};
-function netTblBtn(P){netTbl.P=P;let b=document.getElementById('ntblb');document.body.classList.toggle('npocket',!!P.pocket);
-  if(!P.pocket){if(b)b.hidden=true;netTblClose();return}
-  if(!b){b=document.createElement('button');b.id='ntblb';b.innerHTML='📺<span>Table</span>';b.setAttribute('aria-label','Show the table');b.onclick=netTblOpen;document.body.appendChild(b);
-    setInterval(()=>{if(!document.getElementById('netPh')){b.hidden=true;document.body.classList.remove('npocket');netTblClose()}},1000)}
-  b.hidden=false}
-function netTblOpen(){const P=netTbl.P;if(!P)return;let v=document.getElementById('ntblv');
-  if(!v){v=document.createElement('div');v.id='ntblv';v.innerHTML='<div class="ntblbox"></div><p>Tap anywhere to go back</p>';v.onclick=netTblClose;document.body.appendChild(v);addEventListener('resize',netTblPaint)}
-  v.hidden=false;netTbl.open=true;P.send({type:'tbl',open:1,from:P.id});netTblPaint()}
-function netTblClose(){const v=document.getElementById('ntblv');if(v)v.hidden=true;if(netTbl.open&&netTbl.P)netTbl.P.send({type:'tbl',open:0,from:netTbl.P.id});netTbl.open=false}
-function netTblPaint(){const v=document.getElementById('ntblv');if(!v||v.hidden)return;const bx=v.firstChild,W=innerWidth,H=innerHeight,up=H>W,k=up?Math.min(H/1280,W/720):Math.min(W/1280,H/720);
-  bx.className='ntblbox '+(netTbl.cls||'ntv');bx.style.transform=`translate(-50%,-50%)${up?' rotate(90deg)':''} scale(${k})`;
-  if(!netTbl.h){bx.innerHTML='<div class="ntvin"><p class="ntblw">Getting the table…</p></div>';return}
-  if(bx._h!==netTbl.h){bx._h=netTbl.h;bx.innerHTML='<div class="ntvin">'+netTbl.h+'</div>'}}
+/* Phones only: one phone quietly runs the table, and everyone sees all of the game on their own phone (src/net/phones-only.js). */
+let netPocketOn=false;
 function netPocketStart(){ // this phone runs the table, then joins it like everyone else
   netPocketOn=true;const room=netRoom(),o=document.createElement('div');o.id='netPocket';document.body.appendChild(o);
   netTV=netMakeTV('menu',o,netFB({room,id:'tv',role:'tv'}),{room,cl:{},host:null});
@@ -12242,15 +12231,14 @@ function netGearFill(sh){const t=netG.t,me=netG.P.id;if(!t)return sh.remove();
 function netPhoneBase(P,kind,onView){ // what every phone shares: talking to the TV, keeping time with it, changing games with it
   P.off=0;P.send=m=>P.tr.send(Object.assign({from:P.as||P.id,to:'tv',name:P.asName||P.getName()},P.room?{room:P.room}:{},m));
   P.seats=()=>[{id:P.id,name:P.getName(),kid:!!D.set.netKid},...(P.seatsOK?netSeats().map((n,k)=>({id:P.id+'~'+(k+1),name:n,kid:!!(D.set.netKids||{})[n]})):[])];
-  P.tr.on=m=>{if(P.dead||m._server)return;if(m.type=='tv'){if(m.now&&(!P.room||m.room==P.room)){P.off=m.now-Date.now();{const pk=!!m.pocket&&!(netGame(m.game)||{}).ownTable;P.pocket=pk;if(pk!==netTbl.shown||netTbl.P!==P){netTbl.shown=pk;netTblBtn(P)}}}return}
+  P.tr.on=m=>{if(P.dead||m._server)return;if(m.type=='tv'){if(m.now&&(!P.room||m.room==P.room)){P.off=m.now-Date.now()}return}
     if(m.to!=P.id||P.room&&m.room&&m.room!=P.room)return;if(m.for&&m.for!=P.id&&!P.multi)return; // only game screens that can switch between people take the others' screens
     if(m.type=='setdata'){if(Array.isArray(m.rows)&&m.rows.length){kaKeep({n:String(m.n||'Class questions').slice(0,40),rows:m.rows});gsOpt().set=String(m.n||'Class questions').slice(0,40);save(false);toast('Saved. To study, open Games → Know It All')}return}
     if(m.type=='moved')return netMoved(P,m);
-    if(m.type=='scr'){netTbl.h=m.h;netTbl.cls=m.cls;netTblPaint();return}
     if(m.type=='say')return netSayShow(m);
     if(m.type=='view'&&(!m.for||m.for==P.id)){netGearSet(P,m.tbl||null);netSaySet(P,m.lk||null)}
     if(m.type=='kicked'){const sub=m.for&&m.for!=P.id?+String(m.for).split('~')[1]:0;
-      if(!sub){toast('The host took you off the TV table');return P.onLeave&&P.onLeave()}
+      if(!sub){toast('The host took you off the table');return P.onLeave&&P.onLeave()}
       const L=netSeats(),last=L.length,n=L[sub-1];if(n==null)return;L.splice(sub-1,1);D.set.netSeats=L;save(false);L.forEach((x,k)=>P.send({type:'ping',from:P.id+'~'+(k+1),name:x}));if(last>L.length)P.send({type:'leave',from:P.id+'~'+last});toast(`The host took ${n} off the table`);P.vk='';return}
     if((m.kind||'dom')!=kind){const g=NET_GAMES.find(x=>x.id==m.kind);if(g)netSwapPhone(P,g.phone(),m);return}
     onView(m)};
@@ -12497,7 +12485,7 @@ function NetUIPhone(root,tr,id,getName,room,kind){
   // a "calm" screen (Mao, Meow) goes from turn to turn without being drawn again: only what's different is touched, so nothing jumps or replays
   const soft=u=>u.blocks.map(b=>b.t).join()+!!u.timer;
   function patch(u){u.blocks.forEach((b,i)=>{const el=root.querySelector(`[data-b="${i}"]`);if(b.t=='gs')return gsMount(el,b);if(!el||b.t=='canvas'||b.t=='text'||b.t=='range'||b.t=='name'||b.t=='whose'||(b.t=='sling'&&P.slDrag))return;const h=block(b,i);if(el.dataset.h!==h){el.dataset.h=h;if(u.calm){const t=document.createElement('div');t.innerHTML=h;netMorph(el,t)}else el.innerHTML=h}})}
-  function full(){const u=ui(),old=root.firstElementChild,at=u.calm&&P.soft&&old?old.scrollTop:0;P.soft=u.calm?soft(u):null;const inp=root.querySelector('#nmIn'),typing=inp&&document.activeElement===inp?{v:inp.value,s:inp.selectionStart}:null;
+  function full(){const u=ui(),old=root.firstElementChild,at=(u.calm&&P.soft||P.drawn==u.key)&&old?old.scrollTop:0;P.drawn=u.key;P.soft=u.calm?soft(u):null;const inp=root.querySelector('#nmIn'),typing=inp&&document.activeElement===inp?{v:inp.value,s:inp.selectionStart}:null;
     let h=`<div class="nphT"><span>● ${dtEsc(myName())}${P.v.host?' · host':''}</span><span>${dtEsc(u.head||'')}</span></div>`;
     if(u.timer)h+=`<div class="dttime"><i class="dtfill"></i><b class="dtsec"></b></div>`;
     h+=u.blocks.map((b,i)=>`<div class="pb pb-${b.t}" data-b="${i}">${block(b,i)}</div>`).join('');
@@ -12529,7 +12517,7 @@ function NetUIPhone(root,tr,id,getName,room,kind){
         return `<div class="${side?'pcside':''}"><div class="pcvw" style="width:${sz}px;height:${sz}px"></div><div class="pctool">${b.ink?`<div class="pink"><i style="width:100%"></i></div>`:''}
           <div class="dtpal">${DTPAL.map(c=>`<button data-col="${c}" aria-label="Color" style="background:${c}" class="${c==P.col?'on':''}"></button>`).join('')}</div>
           <div class="dttools pt5">${DTSZ.map((s,j)=>`<button data-sz="${j}" aria-label="Brush size" class="${!P.fill&&P.sz==j?'on':''}"><i style="width:${4+j*6}px;height:${4+j*6}px;background:${P.col}"></i></button>`).join('')}<button data-a="fill" class="${P.fill?'on':''}" aria-label="Fill">🪣</button><button data-a="undo" aria-label="Undo">↶</button><button data-a="clear" aria-label="Clear">🗑</button></div></div></div>`}
-      case 'leave':return `<button class="nleave" data-a="leave">Leave the TV table</button>`;
+      case 'leave':return `<button class="nleave" data-a="leave">Leave the table</button>`;
       case 'html':return `<div class="phtml">${b.h}</div>`; // drawn by the TV page itself
       case 'grid':{const ok=new Set(b.ok||[]);return `<div class="pgrid"><i></i>${[...'ABCDEF'].map(L=>`<b>${L}</b>`).join('')}${b.cells.map((h,k)=>(k%6==0?`<b>${k/6+1}</b>`:'')+`<button data-a="${b.a}" data-val="${k}" class="${ok.has(k)?'ok':''}${k==b.hl?' bad':''}"${ok.has(k)?'':' disabled'}>${h}</button>`).join('')}</div>`}
       // match each answer to a name: tap an answer, then a name. A name goes to one answer; tapping it again moves it
@@ -12676,6 +12664,25 @@ function NetUIPhone(root,tr,id,getName,room,kind){
   root.innerHTML='<div class="nph pph"><p class="nwait">Finding the TV table…</p></div>';return P;
 }
 
+/* ===== No TV: whatever the TV would be showing goes right on everybody's phone, under their own part of the screen.
+   A game sets T.mid(i) to the html for player i (-1 is somebody who joined late and is watching). Return {top:html} for something that belongs above their cards, or {end:html,after:'submit'} to put it right after that part.
+   Games that draw their whole table on the phone (the card games, dominoes, the game shows, Mao and Meow) don't need one. ===== */
+const pkReady=(T,G,ok,skip=[])=>`<div class="pkr"><small>${G.players.filter((p,j)=>ok(j)&&!skip.includes(j)).length} of ${G.players.filter((p,j)=>!skip.includes(j)&&(ok(j)||T.alive(p))).length} ready</small>${G.players.map((p,j)=>skip.includes(j)?'':`<span class="${ok(j)?'ok':T.alive(p)?'':'gone'}">${ok(j)?'✓ ':''}${dtEsc(G.names[j])}</span>`).join('')}</div>`;
+const pkQ=(q,small='')=>`<div class="pkq">${small?`<small>${small}</small>`:''}<b>${q}</b></div>`;
+// rows: [what it says, the line under it, 'win' or 'no' or '', a number or letter]. The first two are html
+const pkRows=rows=>`<div class="pkl">${rows.map(([t,s,c,n])=>`<div class="${c||''}">${n!=null?`<i>${n}</i>`:''}<p>${t}${s?`<small>${s}</small>`:''}</p></div>`).join('')}</div>`;
+const pkScores=(names,score,gain,me=-1)=>{const o=names.map((n,j)=>j).sort((a,b)=>score[b]-score[a]);return `<div class="pks"><small>Scores</small>${o.map(j=>`<div class="${j==me?'me':''}"><span>${1+score.filter(x=>x>score[j]).length}</span><b>${dtEsc(names[j])}</b>${gain&&gain[j]?`<u>+${gain[j]}</u>`:''}<em>${score[j]}</em></div>`).join('')}</div>`};
+const pkWho=(G,l)=>l.map(j=>dtEsc(G.names[j])).join(', ');
+// words written for a room with a TV in it
+const pkText=s=>s==null?s:String(s).replace(/Watch the TV to see who said what/,'Here’s who said what').replace(/Watch the TV to see who survives/,'See who survives').replace(/Only the TV sees this for now/,'Nobody sees this yet').replace(/^Watch the TV[!.]?$/,'').replace(/\s*Watch the TV[!.]?/g,'')
+  .replace(/show(s)? on the TV/g,'show$1 on every phone').replace(/ on the TV/g,'');
+function pkView(T,id,v){const u=v.ui;if(!u||T.phase=='lobby'||v.sp||u.blocks.some(b=>b.t=='gs'))return v;const G=T.G,l=G&&(G.players||G.ids),i=l?l.indexOf(id):-1;
+  const bs=u.blocks.map(b=>b.t=='msg'||b.t=='prompt'||b.t=='note'?Object.assign({},b,b.t=='note'?{p:pkText(b.p)}:{h:pkText(b.h)||(b.t=='prompt'?'Waiting…':''),p:pkText(b.p)},b.small?{small:pkText(b.small)}:{}):b).filter(b=>b.t!='note'||b.p);
+  const add=(h,at)=>h&&bs.splice(at,0,{t:'html',h:`<div class="pkm">${h}</div>`});
+  let m=T.mid&&G&&T.mid(i);if(typeof m=='string')m={end:m};if(!m)m={};
+  if(T.phase=='final'&&G&&G.score&&G.players)m.end=pkScores(G.names,G.score,null,i)+(m.end||'');
+  const k=bs.findIndex(b=>b.t=='leave'||b.t=='btn'&&['next','again'].includes(b.a)||b.t=='note'&&/^The host can/.test(b.p));const q=m.after?bs.findIndex(b=>b.t==m.after)+1:0;add(m.end,q||(k<0?bs.length:k));add(m.top,0);
+  return Object.assign({},v,{ui:Object.assign({},u,{blocks:bs})})}
 /* ===== The TV: runs the game ===== */
 const NTVN=['Uncle Jed','Granny','Jethro','Elly May','Morticia','Gomez','Lurch','Uncle Fester','Frasier','Niles','Ross','Rachel','Phoebe','Joey','Monica','Chandler','Lucy','Ricky','Ethel','Fred','Aunt Bea','Opie','Barney','Gilligan','The Skipper','Ginger','Mary Ann','Marge','Homer','Kramer','Elaine','George','Sam Malone','Norm','Cliff','Coach','Fonzie','Potsie','Ralph','Alice','Archie','Edith','Lily Munster','Herman','Grandpa Munster','Samantha','Jeannie','Mork','Dwight','Michael Scott','Ron Swanson','Leslie Knope','Sheldon','Penny'];
 function NetTV(root,tr,carry){
@@ -12887,7 +12894,7 @@ function NetPhone(root,tr,id,getName,room){
       if(v.phase=='lobby')h+=`<div class="nrow">${me>=0?'<button class="ghost" data-a="stand">Stand up</button>':''}${v.host?'<button class="gold" data-a="start">Start the game</button>':''}</div>
         <p class="nnote">${v.host?'You’re the host. ':''}Stand up to go back and pick another seat.${v.host?'':' The host starts the game.'}</p>`;
       else if(v.host)h+=`<button class="nend" data-a="endgame">End game · back to the game list</button>`;
-      h+=`<button class="nleave" data-a="leave">Leave the TV table</button>`;
+      h+=`<button class="nleave" data-a="leave">Leave the table</button>`;
       root.innerHTML=`<div class="nph">${h}</div>`;return;
     }
     const my=g.phase=='play'&&g.turn==me,legal=legalSet(),tn=v.seats[g.turn]?v.seats[g.turn].name:'';
@@ -12922,7 +12929,7 @@ function NetPhone(root,tr,id,getName,room){
         <p class="nnote">Pressing it plays the tile. There’s no undo.</p><button class="ghost" data-a="unsel">Pick a different tile</button></div>`}
     if(v.drop)h+=`<div class="nshade"></div><div class="nsheet white"><h2>${v.drop.name}’s phone dropped out</h2><p>The game waits for ${v.drop.name} to come back, or for someone else to take the ${NSEAT[v.drop.seat]} seat. Either one closes this and play goes on.</p><button class="green" data-cpu="${v.drop.seat}">Let a computer play ${v.drop.name}’s seat</button></div>`;
     if(P.chart)h+=chartHtml(W,H,g);
-    if(P.menu)h+=`<div class="nshade"></div><div class="nsheet"><h2>Menu</h2><button class="ghost" data-a="leave">Leave the TV table</button><button class="gold" data-a="menu">Close</button></div>`;
+    if(P.menu)h+=`<div class="nshade"></div><div class="nsheet"><h2>Menu</h2><button class="ghost" data-a="leave">Leave the table</button><button class="gold" data-a="menu">Close</button></div>`;
     root.innerHTML=`<div class="nph">${h}</div>`;
   }
   function chartHtml(W,H,g){ // every tile, in the regular game's triangle: dark = played, yellow = yours, an L of color for each number 1–5
@@ -12974,7 +12981,7 @@ function NetPhone(root,tr,id,getName,room){
 addPartyGame({id:'dom',name:'Dominoes',icon:'<svg viewBox="0 0 40 40"><rect x="11" y="2" width="18" height="36" rx="4" fill="#fff8e8" stroke="#16181d" stroke-width="2"/><path d="M13 20h14" stroke="#16181d" stroke-width="2"/><g fill="#16181d"><circle cx="16" cy="8" r="2"/><circle cx="24" cy="14" r="2"/><circle cx="20" cy="11" r="2"/><circle cx="16" cy="26" r="2"/><circle cx="24" cy="26" r="2"/><circle cx="16" cy="33" r="2"/><circle cx="24" cy="33" r="2"/></g></svg>',min:1,players:'1–4 · computers fill in',
     blurb:'Partners dominoes on the TV. Your tiles stay secret on your phone.',opts:'Partners block or All Fives',
     how:['Pick a seat at the table. North & South play East & West.','Your tiles are on your phone. Tap a bright tile to play it; dim ones don’t fit.','Can’t play? Pass. The first team to go out (or block with the fewest pips) scores.','In All Fives, make the ends add up to a multiple of 5 for bonus points.'],tv:()=>NetTV,phone:()=>NetPhone,
-    wall:['Tiles & more',0],phonesOnly:true,ownTable:true});
+    wall:['Tiles & more',0],phonesOnly:true});
 /* ===== Doodle Telephone: draw it, pass it, guess it ===== */
 const DTW=('apple,airplane,alligator,angel,ant,astronaut,backpack,banana,band-aid,baseball,basketball,bathtub,bat,beach,bear,bed,bee,bicycle,birthday cake,blimp,boat,bone,book,bow tie,bowling,bridge,broom,bubble gum,bucket,bunny,burger,bus,butterfly,cactus,camel,camera,campfire,candle,candy cane,car wash,carrot,castle,cat,caterpillar,cheese,cherry,chicken,chimney,chocolate,church,circus,cloud,clown,coffee,comb,computer,cookie,corn,couch,cow,cowboy,crab,crayon,crown,cupcake,dentist,desert,diamond,dinosaur,doctor,dog,dolphin,donut,door,dragon,drum,duck,eagle,ear,egg,elephant,elevator,eyeglasses,fairy,farmer,feather,fence,fire truck,fireworks,fish,fishing,flag,flamingo,flashlight,flower,football,fork,fox,french fries,frog,ghost,giraffe,glove,goat,gold,golf,gorilla,grapes,grandma,guitar,hamburger,hammer,hat,haunted house,heart,helicopter,hippo,hockey,honey,horse,hot air balloon,hot dog,ice cream,igloo,island,jellyfish,juggler,kangaroo,key,king,kite,knight,ladder,lamp,lawn mower,lemon,lighthouse,lightning,lion,lipstick,lizard,lobster,lollipop,magician,mailbox,map,mermaid,microphone,milk,mirror,money,monkey,moon,mosquito,motorcycle,mountain,mouse,mummy,mushroom,necklace,ninja,nose,octopus,owl,paintbrush,palm tree,pancakes,panda,parachute,parrot,peanut,pear,penguin,piano,pickle,pig,pillow,pineapple,pirate,pizza,planet,popcorn,potato,present,pumpkin,queen,rabbit,raccoon,rain,rainbow,robot,rocket,roller coaster,rooster,sailboat,sandcastle,sandwich,santa,scarecrow,school bus,scissors,shark,sheep,shoe,skateboard,skeleton,skunk,sled,snail,snake,snowman,soccer,sock,spaceship,spider,spoon,squirrel,star,stop sign,strawberry,submarine,sun,sunglasses,superhero,swing,taco,teapot,teddy bear,teeth,telephone,tent,tiger,toaster,toilet,tomato,toothbrush,tornado,tractor,traffic light,train,trampoline,treasure,tree,truck,trumpet,turtle,umbrella,unicorn,vacuum,vampire,volcano,waffle,watch,waterfall,watermelon,whale,wheelchair,windmill,witch,wizard,worm,yo-yo,zebra,zombie,zipper,acorn,alarm clock,alien,ambulance,anchor,ant farm,apron,aquarium,archer,armadillo,arrow,avocado,axe,baby,bagpipes,bagel,bakery,balloon animal,ballerina,bandage,banjo,barbecue,barn,baseball cap,bathrobe,battery,beaver,beehive,bell,belt,bench,bicycle helmet,bird bath,bird nest,blender,blanket,blueberry,bobsled,bonfire,boomerang,boot,bottle,bow and arrow,bowl,boxing glove,bracelet,brain,bread,brick wall,bride,broccoli,bubble bath,buffalo,bulldozer,bumblebee,bunk bed,burrito,butter,cabin,cage,calculator,calendar,can opener,canoe,cannon,cape,car,cardinal,carousel,cash register,cauldron,cave,cell phone,centipede,chain,chair,chandelier,cheerleader,chef,chess,chick,chipmunk,chopsticks,clam,clock,closet,clothespin,coconut,coat,coffee mug,coin,compass,cookie jar,cooler,coral reef,cotton candy,crane,crib,crocodile,croissant,crossword,crutches,cucumber,cuckoo clock,cymbals,daisy,dandelion,dart board,deer,detective,dice,dishwasher,diver,doghouse,dollhouse,dominoes,doorbell,dragonfly,drill,drive-in,dumbbell,dump truck,dustpan,earmuffs,earring,earthquake,easel,eclipse,eel,eggplant,electric guitar,envelope,eraser,escalator,eyeball,face mask,fan,ferris wheel,fingerprint,fire hydrant,fireplace,firefly,first aid kit,fish tank,flip flops,floss,flute,fly swatter,fortune cookie,fountain,frying pan,funnel,garage,garden,garlic,gas station,gingerbread man,globe,goldfish,goggles,golf cart,goose,graduation,grasshopper,greenhouse,grill,guitar pick,gumball machine,hair dryer,hairbrush,halo,hammock,hamster,handcuffs,hanger,harp,headphones,hedgehog,high heels,hiker,hockey stick,hole puncher,hook,horseshoe,hospital,hot tub,hourglass,hula hoop,hummingbird,hurricane,ice cube,ice skates,iceberg,iguana,jack-o’-lantern,jail,jar,jeans,jet ski,jigsaw puzzle,jump rope,jungle,kayak,ketchup,kettle,kitten,koala,ladybug,lantern,laptop,lasso,lawn chair,leaf,leash,leprechaun,library,life jacket,lime,llama,lock,log cabin,luggage,lunchbox,magnet,magnifying glass,mailman,mask,matches,maze,meatball,medal,megaphone,melon,meteor,microscope,microwave,milkshake,mitten,mole,moose,mop,muffin,mustache,nachos,nail,napkin,needle,nest,net,newspaper,noodles,notebook,nurse,oar,ocean,onion,orange,ostrich,otter,oven,paddle,paint can,pajamas,pan,paper clip,parade,park bench,passport,peacock,peanut butter,pelican,pen,pencil,pepper,perfume,photographer,piggy bank,pinwheel,pizza cutter,plate,platypus,playground,plunger,police car,polar bear,pond,porcupine,postcard,pot,pretzel,printer,puddle,puppet,puppy,purse,pyramid,quilt,race car,radio,raft,rake,rattlesnake,recycling bin,reindeer,remote control,rhino,ring,river,road,rocking chair,roller skates,rose,rowboat,ruler,saddle,safe,salt shaker,satellite,saxophone,scale,scarf,screwdriver,scuba diver,seahorse,seal,seashell,seesaw,shopping cart,shovel,shower,sink,ski lift,skis,skyscraper,sleeping bag,slide,slingshot,sloth,slot machine,snorkel,snowflake,soap,soda,spaghetti,sparkler,spatula,sprinkler,stapler,starfish,statue,steak,stethoscope,stool,stopwatch,stove,straw,submarine sandwich,suitcase,sunflower,surfboard,sushi,swan,sweater,swimming pool,sword,syrup,table,tambourine,tape,teacup,telescope,television,tennis,thermometer,thumb,tic-tac-toe,tire,toad,toast,tongue,toolbox,toothpaste,tortoise,totem pole,towel,toy car,trash can,treehouse,triangle,trophy,tuba,tulip,tunnel,turkey,tuxedo,typewriter,ukulele,vase,violin,waiter,walrus,wand,washing machine,wasp,water gun,weather vane,wedding cake,wheelbarrow,whistle,wig,wolf,woodpecker,wreath,x-ray,yacht,yarn,yeti,zoo,airport,amusement park,anteater,anvil,apple pie,apple tree,arcade,armchair,artist,attic,baby bottle,baby carriage,baby shower,back scratcher,bacon and eggs,badminton,baguette,ball pit,bank robber,barbell,barber,barefoot,barrel,baseball bat,basketball hoop,bat cave,beach ball,beach umbrella,beanbag chair,beard,beekeeper,bellhop,bib,binoculars,bird cage,bird watching,birdhouse,birthday party,black hole,blacksmith,blindfold,blizzard,blowfish,board game,boat race,bookshelf,bookworm,bouncy castle,bouquet,bowling pin,boxing ring,bread box,broken heart,broken window,bubble wrap,bug spray,bull,bumper cars,bungee jump,bus stop,butler,button,cable car,cactus in a pot,candle holder,candy corn,candy store,cannonball dive,captain,car crash,card trick,carnival,carrot cake,cartwheel,cashew,cat burglar,cat nap,catapult,cat’s cradle,ceiling fan,cello,cereal,chalkboard,chameleon,cheetah,cheeseburger,chef hat,cherry pie,chicken coop,chicken nuggets,chili pepper,chimpanzee,chocolate chip cookie,Christmas lights,Christmas stocking,Christmas tree,cinnamon roll,classroom,cliff,clover,coat rack,cobra,cobweb,cockroach,coffee pot,colander,comet,comic book,conveyor belt,corn dog,corn maze,cornfield,couch potato,cowbell,cowgirl,coyote,crab claw,cradle,cricket,crossing guard,crow,crystal ball,cuckoo bird,cup of tea,curling iron,curtains,cyclops,dalmatian,dam,dance floor,dentist chair,deviled eggs,diaper,dice game,diner,dinner plate,dinosaur egg,disco ball,diving board,dog sled,dog walker,doorknob,double dutch,dove,dream catcher,dresser,drone,drum set,drumstick,duck pond,dungeon,easter bunny,easter egg,egg carton,Eiffel Tower,elbow,electric eel,elf,eyebrow,eye patch,eye chart,face paint,falcon,family tree,fanny pack,farmhouse,fast food,ferret,ferry,fire alarm,fire breather,fire escape,firefighter,fishbowl,fishhook,fist bump,flagpole,flat tire,flea,flower pot,flying carpet,flying saucer,fly fishing,foam finger,food fight,food truck,foosball,footprint,forest,forklift,fort,fossil,four-leaf clover,Frankenstein,freckles,freezer,frisbee,frog prince,frozen lake,fruit basket,fruit stand,furnace,garbage truck,garden gnome,garden hose,gas mask,gavel,gecko,genie,geyser,giant,gift shop,glacier,glue stick,go-kart,goalie,goatee,gold medal,golf ball,gondola,gong,gopher,graffiti,grandfather clock,grandpa,grape soda,grass skirt,gravy boat,groundhog,gymnast,hail,haircut,hall of mirrors,hand puppet,handshake,handstand,hang glider,harmonica,hay bale,headband,headless horseman,helmet,hermit crab,hiccups,hide and seek,high chair,high dive,high five,hill,hitchhiker,hobby horse,honeycomb,hopscotch,hot chocolate,hot pepper,hot sauce,house of cards,houseboat,hyena,ice cream cone,ice cream truck,ice fishing,icicle,ink,inchworm,inner tube,invisible man,iron,ironing board,jackhammer,janitor,javelin,jeep,jello,jelly beans,jester,jewelry box,joystick,judge,juice box,jukebox,jumping jacks,karaoke,karate chop,kazoo,ketchup bottle,keyboard,keychain,kitchen,kitchen sink,kiwi,knee pads,knitting,knot,Komodo dragon,lake,lasagna,laundry basket,lava lamp,leaf blower,leaf pile,leaning tower,lemonade stand,lemur,leopard,life preserver,lifeguard,light bulb,light switch,lily pad,limbo,limousine,lion tamer,litter box,Loch Ness monster,locker,log,log flume,love letter,lumberjack,lunch lady,magic carpet,magic lamp,magic trick,magic wand,mall,manatee,manhole cover,maple syrup,maracas,marathon,marching band,marshmallow,meat loaf,merry-go-round,mime,miner,minivan,minnow,mistletoe,moat,Mona Lisa,monocle,monorail,monster truck,moonwalk,mosquito bite,moth,mother duck,Mount Rushmore,mountain climber,mouse trap,mousepad,movie theater,moving truck,mud pie,muscles,museum,music box,music notes,nap time,narwhal,neck tie,nesting doll,nightlight,nightmare,noodle soup,nose ring,nutcracker,obstacle course,olive,omelet,opera singer,orangutan,orchestra,outhouse,outlet,oven mitt,oyster,pacifier,paint roller,panther,paper airplane,paper towels,parking lot,parking ticket,party hat,paw print,pea pod,peach,peanut butter and jelly,pearl,pegasus,penny,pet store,petting zoo,picnic,picnic table,pie in the face,pigeon,pillow fight,pin cushion,pinball machine,pine cone,pinky promise,pitchfork,pizza delivery,plank,playpen,pocket,pocket watch,pogo stick,poison ivy,police officer,pom-poms,ponytail,pool noodle,pool table,popcorn machine,pop-up book,popsicle,porch swing,poodle,pot of gold,potato chips,potato masher,pottery wheel,praying mantis,pretzel stand,propeller,pterodactyl,pudding,puffer fish,pull-up bar,pumpkin patch,pumpkin pie,punch bowl,punching bag,push-up,puzzle piece,quicksand,racetrack,railroad tracks,rain boots,raincoat,ram,ravioli,razor,reading in bed,record player,red carpet,referee,refrigerator,relay race,ribs,roadrunner,rock band,rock climbing,rock paper scissors,rodeo,roller blades,rolling pin,roof,rope bridge,rose bush,rowing machine,rubber band,rubber chicken,rubber duck,rug,rugby,sad clown,safety pin,sailor,salad,salmon,sandbox,sandpaper,Santa’s sleigh,sasquatch,saw,scorpion,scrambled eggs,screen door,sea lion,sea monster,secret agent,security guard,selfie,sewing machine,shadow puppet,shark cage,shark fin,shaving cream,sheriff,shield,ship in a bottle,shipwreck,shoelace,shooting star,shoulder ride,shower cap,shrimp,silo,singer,sinking ship,sit-up,skateboard ramp,sketchbook,sky diver,slam dunk,sledgehammer,slice of cake,slinky,slippers,sloppy joe,smoke detector,smoke signals,smoothie,s’mores,snack bar,snake charmer,sneakers,sneeze,snow angel,snow globe,snow shovel,snowball fight,snowboard,snowmobile,snowplow,sock puppet,solar panel,solar system,sombrero,spider web,spilled milk,spinning top,splinter,sponge,spray bottle,squid,squirt gun,staircase,stained glass,stamp,steamboat,steering wheel,step stool,stilts,stingray,Stonehenge,stork,storm cloud,strongman,subway,sugar cube,sumo wrestler,sundae,sundial,sunrise,sunscreen,surfer,suspenders,swamp,swim fins,swimmer,swing set,Swiss army knife,sword in the stone,synchronized swimming,T-shirt,tadpole,target,tarantula,Tasmanian devil,taxi,tea party,teacher,tennis racket,test tube,three little pigs,three-legged race,throne,tidal wave,tightrope walker,time machine,tin man,tiny house,toaster oven,toboggan,toe,toilet paper,tombstone,tooth fairy,toothpick,top hat,tortilla,toucan,tow truck,toy box,toy soldier,train conductor,train station,treadmill,treasure chest,treasure map,tricycle,triceratops,trombone,tug of war,tugboat,turnip,turtleneck,tweezers,twins,two-headed monster,UFO,umpire,unicycle,vampire bat,vending machine,vest,video game,Viking,visor,volleyball,vulture,waffle cone,waffle iron,walking the plank,wallet,walkie-talkie,warthog,washing dishes,wasp nest,water balloon,water bottle,water slide,water skiing,water wheel,watering can,weightlifter,werewolf,wheat,whisk,white rabbit,wilted flower,wind chimes,window,windshield wipers,winter hat,wishbone,wishing well,wooden leg,wrecking ball,wrench,wrestler,yak,yard sale,zeppelin,zip line,zookeeper').split(',');
 const DTS={draw:45,guess:30,look:8,fade:10,wall:45,vote:60}; // seconds
@@ -13294,6 +13301,8 @@ function NetMindTV(root,tr,carry){
       return{ui:{key:'ask'+G.r,k:G.r,buzz:1,head:`Question ${G.r+1} of ${G.qs.length}`,timer:T.ck,blocks:[{t:'prompt',h:G.qs[G.r],p:'One answer. Think like everyone else!'},{t:'text',id:'a',ph:'Your answer',need:'Type an answer first'},{t:'submit',label:'Send'}]}}}
     if(T.phase=='show'){const g=G.gain[i];return{ui:{key:'show'+G.r+host,head:`Question ${G.r+1} of ${G.qs.length}`,blocks:[{t:'msg',h:g?`+${g} point${g>1?'s':''}!`:G.ans[i]?'No match this time':'No answer',p:g?`${g} other${g>1?'s':''} said the same thing`:'Watch the TV'},{t:'btn',a:'next',label:G.r<G.qs.length-1?'Next question':'Final scores',gold:1}]}}}
     return{ui:T.finalUI(i,G.score,host)}};
+  T.mid=i=>{const G=T.G;if(T.phase=='ask')return(i<0||G.ans[i]!=null?pkQ(dtEsc(G.qs[G.r])):'')+pkReady(T,G,j=>G.ans[j]!=null);
+    if(T.phase=='show'){const no=G.players.map((p,j)=>j).filter(j=>!G.ans[j]);return pkQ(dtEsc(G.qs[G.r]))+pkRows([...G.groups.map(g=>[dtEsc(g.word),pkWho(G,g.who),g.who.length>1?'win':'',g.who.length]),...(no.length?[['No answer',pkWho(G,no),'no']]:[])])+pkScores(G.names,G.score,G.gain,i)}};
   T.draw=()=>{const G=T.G;let h=`<div class="ntitle"><b>Great Minds</b><span>${G&&T.phase!='final'?`Question ${G.r+1} of ${G.qs.length} · `:''}Room ${T.room}</span></div>`+T.banner();
     if(T.phase=='lobby')h+=T.lobbyHtml();
     else if(T.phase=='ask')h+=`<div class="pq"><h1>${dtEsc(G.qs[G.r])}</h1>${T.clockHtml()}</div><div class="dtchips">${G.players.map((id,j)=>`<span class="${G.ans[j]!=null?'ok':alive(id)?'':'gone'}">${G.ans[j]!=null?'✓ ':''}${dtEsc(G.names[j])}</span>`).join('')}</div>`;
@@ -13415,7 +13424,7 @@ const gsMine=v=>v.me>=0&&(['pick'].includes(v.ph)&&v.ctl==v.me||['bet','ans','fa
  ['wheel',2,'2 to 6 · or play the computer','Spin the wheel, call letters, and solve the puzzle for the money.',['A toss-up decides who goes first. Buzz in when you can read it.','Spin and call a consonant to win money for each one. Vowels cost $250.','Miss a letter, go bankrupt or lose a turn, and the next player goes.','Solve it to keep your money. The leader plays for a $25,000 bonus.','For a harder game, pick Scrambled: letters fill each word in the order they’re called. Pay $250 to put one where it belongs, or land on a ⭐.']],
  ['survey',3,'2 to 10 · two teams','Two teams guess what most people would say.',['Two players face off at the buzzer. The better answer decides who plays.','The team takes turns naming answers. Three strikes, and the other team can steal the points.','Later rounds are worth more. The leaders play a speed round for 200 points.','Nobody was really surveyed. The points are according to Claude: its best guess at what most people would say. If it judges an answer wrong, the host can fix it at the end of the round.']],
  ['charts',4,'2 to 6 · or play the computer','Name things on top 8 lists. Go deep for big points, or bank them.',['Most lists come from real records: baby names, hit songs, emergency rooms, UFO sightings and more. A few are just according to Claude.','Number 1 is worth 10 points and number 8 is worth 80, so the odd answers pay best.','Two misses and you lose this list’s points. Bank them any time on your turn, or use your one hint. Everyone sees it, and that answer is worth half.','The host can pick lists from way back, from lately, or from around the world, and can fix an answer the game judged wrong once the whole list is showing.']]
-].forEach(([k,n,players,blurb,how])=>addPartyGame({id:k,name:GS[k].title,icon:GS[k].icon,min:1,players,blurb,how,tv:()=>NetShowTV(k),phone:()=>netUIPhone(k),wall:['Party & team',n/10],phonesOnly:true,ownTable:true}));
+].forEach(([k,n,players,blurb,how])=>addPartyGame({id:k,name:GS[k].title,icon:GS[k].icon,min:1,players,blurb,how,tv:()=>NetShowTV(k),phone:()=>netUIPhone(k),wall:['Party & team',n/10],phonesOnly:true}));
 /* ===== Class Quiz: Know It All with your own questions, for a whole room =====
    The rules and the stage are Know It All's (src/games/shows), and its players are the teams. Each team sends one person up at a time, and that person's phone is the team's buzzer.
    The host is the teacher: they don't play, they see the answers, move things along, and can overrule any answer. Everyone who isn't up answers along on their own phone.
@@ -13522,6 +13531,8 @@ function NetLikelyTV(root,tr,carry){
       return{ui:{key:'ask'+G.r,k:G.r,buzz:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:`Who is ${LT()?'LEAST':'most'} likely to…`,h:G.qs[G.r]+'?'},{t:'pick',id:'v',go:1,opts:G.players.map((p,j)=>[j,j==i?G.names[j]+' (you)':G.names[j]])}]}}}
     if(T.phase=='show'){const g=G.gain[i];return{ui:{key:'show'+G.r+host,head:hd,blocks:[{t:'msg',h:g?'+1 point!':'Not this time',p:g?'You voted with the room':'Watch the TV'},{t:'btn',a:'next',label:G.r<G.qs.length-1?'Next question':'Final scores',gold:1}]}}}
     return{ui:T.finalUI(i,G.score,host)}};
+  T.mid=i=>{const G=T.G,q=pkQ(dtEsc(G.qs[G.r])+'?',`Who is ${LT()?'<u>least</u>':'most'} likely to…`);if(T.phase=='ask')return(i<0||G.vote[i]!=null?q:'')+pkReady(T,G,j=>G.vote[j]!=null);
+    if(T.phase=='show'){const o=G.players.map((p,j)=>j).filter(j=>G.count[j]>0).sort((a,b)=>G.count[b]-G.count[a]);return q+(o.length?pkRows(o.map(j=>[(G.top.includes(j)?'👑 ':'')+dtEsc(G.names[j]),'',G.top.includes(j)?'win':'',G.count[j]])):'<p class="nnote">Nobody voted!</p>')+pkScores(G.names,G.score,G.gain,i)}};
   T.draw=()=>{const G=T.G;let h=`<div class="ntitle"><b>Most Likely To</b><span>${G&&T.phase!='final'?`Question ${G.r+1} of ${G.qs.length} · `:''}Room ${T.room}</span></div>`+T.banner();
     if(T.phase=='lobby')h+=T.lobbyHtml();
     else if(T.phase=='ask')h+=`<div class="pq"><small>Who is ${LT()?'<b class="mlleast">least</b>':'most'} likely to…</small><h1>${dtEsc(G.qs[G.r])}?</h1>${T.clockHtml()}</div><div class="dtchips">${G.players.map((id,j)=>`<span class="${G.vote[j]!=null?'ok':alive(id)?'':'gone'}">${G.vote[j]!=null?'✓ ':''}${dtEsc(G.names[j])}</span>`).join('')}</div>`;
@@ -14048,6 +14059,8 @@ function NetKaboomTV(root,tr,carry){
     const got=G.got&&G.got.to==i?[{t:'note',p:`You got: ${KB[kind(G.got.c)][0]} ${KB[kind(G.got.c)][1]}`}]:[];
     if(me&&G.step=='play'&&!p)return{ui:{key:'turn'+G.tk+'-'+G.left+'-'+(G.nak||0),k:G.tk,buzz:1,head:hd,timer:T.ck,blocks:[...(G.nak&&G.nakMsg?[{t:'note',p:'✋ '+G.nakMsg}]:[]),{t:'prompt',small:'Play one card, or any matching pair to steal. Then draw',h:G.left>1?`Your turn (${G.left} to go)`:'Your turn!'},...peek,...got,{t:'hand',id:'sel',cards:hand,play:1},{t:'submit',label:'Play selected'},{t:'btn',a:'draw',label:'Draw a card (ends turn)',gold:1}]}};
     return{ui:{key:'wait'+(me?'m':'o')+(p?'p'+p.nopes:''),head:hd,timer:p&&p.until?T.ck:null,blocks:[{t:'prompt',small:p?`${nm(p.by)} played ${p.k=='pair'?'a pair':KB[p.k][1]}`:me?'Wait…':`${nm(G.turn)} is playing`,h:p?(p.nopes?`No Way! ×${p.nopes}`:'Anyone say No Way?'):G.step=='boom'?`💣 ${nm(G.turn)} drew a Kaboom!`:G.step=='give'?`${nm(G.giver)} is picking a card`:'Watch the TV'},...nope,...peek,...got,{t:'hand',id:'v',cards:hand,view:1}]}}};
+  T.mid=i=>{const G=T.G;if(T.phase=='final')return `<div class="pks"><small>Wins</small>${G.players.map((p,j)=>`<div class="${j==i?'me':''}"><b>${dtEsc(nm(j))}</b><em>${'★'.repeat(T.stars[p]||0)||'–'}</em></div>`).join('')}</div>`;if(T.phase!='play')return '';const c=G.disc[G.disc.length-1];
+    return{top:`<div class="pkk"><p><span>🂠 <b>${G.deck.length}</b> left to draw</span><span>${c!=null?`Last played: ${KB[kind(c)][0]} ${KB[kind(c)][1]}`:'Nothing played yet'}</span></p><div>${G.players.map((p,j)=>`<span class="${G.out[j]?'gone':j==G.turn?'on':''}">${G.out[j]?'💥 ':''}${dtEsc(nm(j))}${G.out[j]?'':` ${G.hands[j].length}`}</span>`).join('')}</div></div>`,end:i<0||G.out[i]?`<div class="pklog">${G.log.map(l=>`<p>${dtEsc(l)}</p>`).join('')}</div>`:''}};
   // ---- the TV picture ----
   const big=(c,cls='')=>{const k=kind(c),K=KB[k];return `<div class="kbc k-${k} ${cls}"><span>${K[0]}</span><b>${K[1]}</b></div>`};
   T.draw=()=>{const G=T.G;let h=`<div class="ntitle"><b>Kaboom!</b><span>Room ${T.room}</span></div>`+T.banner();
@@ -14261,7 +14274,10 @@ function NetBlankTV(root,tr,carry){
     if(T.phase=='judge'){if(jd)return{ui:{key:'jj'+G.r,k:G.r,buzz:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:'Pick your favorite',h:q},{t:'pick',id:'w',go:1,opts:G.ord.map((j,k)=>[k,cA(G,G.subs[j])])}]}};
       return{ui:{key:'jw'+G.r,head:hd,timer:T.ck,blocks:[{t:'msg',h:`${jn} is judging…`,p:'Watch the TV'}]}}}
     const won=G.win==i;
-    return{ui:{key:'sh'+G.r,head:hd,blocks:[{t:'msg',h:won?'🏆 Your card won! +1':G.win>=0?`${G.names[G.win]} won this round`:'No cards this round',p:G.win>=0?cA(G,G.subs[G.win]):''},{t:'btn',a:'next',label:Math.max(...G.score)>=WIN?'Final scores':'Next round',gold:1}]}}};
+    return{ui:{key:'sh'+G.r,head:hd,blocks:[{t:'msg',h:won?'🏆 Your card won! +1':G.win>=0?`${G.names[G.win]} won this round`:'No cards this round',p:G.win>=0&&!netPocketOn?cA(G,G.subs[G.win]):''},{t:'btn',a:'next',label:Math.max(...G.score)>=WIN?'Final scores':'Next round',gold:1}]}}};
+  T.mid=i=>{const G=T.G,q=cQ(G,G.q),A=j=>cA(G,G.subs[j]);if(T.phase=='pick')return(i<0?pkQ(dtEsc(q)):'')+pkReady(T,G,j=>G.subs[j]!=null,[G.judge]);
+    if(T.phase=='judge')return i==G.judge?'':pkQ(dtEsc(q))+pkRows(G.ord.map((j,k)=>[dtEsc(A(j)),'','',k+1]));
+    if(T.phase=='show')return(G.win>=0?pkRows([G.win,...G.ord.filter(j=>j!=G.win)].map(j=>[j==G.win?fill(q,A(j)):dtEsc(A(j)),(j==G.win?'🏆 ':'')+dtEsc(G.names[j]),j==G.win?'win':''])):pkQ(dtEsc(q)))+pkScores(G.names,G.score,G.names.map((n,j)=>j==G.win?1:0),i)};
   // ---- the TV ----
   T.draw=()=>{const G=T.G;let h=`<div class="ntitle"><b>Fill the Blank</b><span>${G&&T.phase!='final'?`Round ${G.r+1} · first to ${WIN} · `:''}${(G?G.deck:CLS?'class':T.opts.deck)=='adult'?'Adults only · ':''}Room ${T.room}</span></div>`+T.banner();
     if(T.phase=='lobby'){T.paint(h+T.lobbyHtml(T.imp.m.on?'':`<p class="skm">Cards: <b>${CLS?'🏫 Classroom':DECKS.find(x=>x[0]==T.opts.deck)[1]}</b>${T.opts.nm=='on'?', with your names on some of them':''}</p>`));return}
@@ -14379,6 +14395,8 @@ function NetSaidTV(root,tr,carry){
       return{ui:{key:'ma'+G.k,k:G.k,buzz:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:'Who said it?',h:G.qs[G.r]},{t:'match',id:'m',k:G.k,rows:G.rows.map((a,r)=>[r,G.ans[a],a==i?1:0]),names:G.cand.filter(j=>j!=i).map(j=>[j,G.names[j]])},{t:'submit',label:'Lock in my guesses'}]}}}
     const last=!(G.more&&G.more.length)&&G.r>=G.qs.length-1,g=G.gain?G.gain[i]:0;
     return{ui:{key:'sh'+G.k,head:hd,blocks:[{t:'msg',h:G.few?'Not enough answers':`${g} of ${G.rows.length} right`,p:G.few?'On to the next one':'Watch the TV to see who said what'},{t:'btn',a:'next',label:last?'Final scores':G.more&&G.more.length?'More answers':'Next question',gold:1}]}}};
+  T.mid=i=>{const G=T.G;if(T.phase=='qs'||T.phase=='ask')return(T.phase=='ask'&&(i<0||G.ans[i]!=null)?pkQ(dtEsc(G.qs[G.r])):'')+pkReady(T,G,j=>G.ans[j]!=null);if(T.phase=='match')return pkReady(T,G,j=>G.done[j]);
+    if(T.phase=='show')return pkQ(dtEsc(G.qs[G.r]))+(G.few?'':pkRows(G.rows.map((a,r)=>[dtEsc(G.ans[a]),`<b>${dtEsc(G.names[a])}</b> · ${G.got[r][0]?`${G.got[r][0]} of ${G.got[r][1]} knew`:'fooled everyone!'}`,'','ABCDEF'[r]])))+pkScores(G.names,G.score,G.gain,i)};
   T.draw=()=>{const G=T.G;let h=`<div class="ntitle"><b>Who Said It?</b><span>${G&&G.qs&&T.phase!='final'?`Question ${G.r+1} of ${G.qs.length} · `:''}Room ${T.room}</span></div>`+T.banner();
     if(T.phase=='lobby')h+=T.lobbyHtml(T.imp.m.on?'':`<p class="skm">Questions: <b>${CLS?'🏫 Classroom':PACKS.find(x=>x[0]==T.opts.pack)[1]}</b></p>`);
     else if(T.phase=='final')h+=T.finalHtml(G.names,G.score);
@@ -14431,6 +14449,9 @@ function NetTruthsTV(root,tr,carry){
     if(T.phase=='guess'){if(me)return{ui:{key:'me'+G.k,head:hd,timer:T.ck,blocks:[{t:'msg',h:'This one’s you!',p:'Act natural. You get a point for each person you fool, up to 3'}]}};if(G.g[i]!=null)return{ui:{key:'gd'+G.k,head:hd,blocks:[{t:'msg',h:'Locked in!',p:'Watch the TV'}]}};
       return{ui:{key:'gu'+G.k,k:G.k,buzz:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:G.names[G.by],h:'Which one is the lie?'},{t:'pick',id:'v',go:1,opts:G.o.map((x,r)=>[r,s[x]])}]}}}
     const g=G.gain[i];return{ui:{key:'sh'+G.k,head:hd,blocks:[{t:'msg',h:me?(g?`You fooled ${G.g.filter((v,j)=>j!=i&&v!=null&&v!==G.lie).length}!`:'Nobody fell for it'):g?'You spotted it! +1':'Fooled you!',p:`The lie: ${s[2]}`},{t:'btn',a:'next',label:G.r<G.q.length-1?'Next person':'Final scores',gold:1}]}}};
+  T.mid=i=>{const G=T.G;if(T.phase=='write')return pkReady(T,G,j=>G.st[j]!=null,G.players.map((p,j)=>j).filter(j=>!G.w.includes(j)));if(T.phase!='guess'&&T.phase!='show')return '';const s=G.st[G.by],sh=T.phase=='show';
+    if(!sh)return(i<0||i==G.by||G.g[i]!=null?pkQ(`Which one is ${dtEsc(G.names[G.by])}’s lie?`)+pkRows(G.o.map((x,r)=>[dtEsc(s[x]),'','',r+1])):'')+pkReady(T,G,j=>G.g[j]!=null,[G.by]);
+    return pkRows(G.o.map((x,r)=>[dtEsc(s[x]),`<b>${x==2?'🤥 The lie':'✓ True'}</b> · ${pkWho(G,G.players.map((p,j)=>j).filter(j=>j!=G.by&&G.g[j]===r))||'no guesses'}`,x==2?'win':'',r+1]))+pkScores(G.names,G.score,G.gain,i)};
   T.draw=()=>{const G=T.G;let h=`<div class="ntitle"><b>Two Truths and a Lie</b><span>${G&&G.q&&T.phase!='final'?`${G.r+1} of ${G.q.length} · `:''}Room ${T.room}</span></div>`+T.banner();
     if(T.phase=='lobby')h+=T.lobbyHtml();else if(T.phase=='final')h+=T.finalHtml(G.names,G.score);
     else if(T.phase=='write')h+=`<div class="pq famq"><small>On your phone</small><h1>Two true things about you, and one lie</h1>${T.clockHtml()}</div><div class="dtchips famch">${G.w.map(j=>`<span class="${G.st[j]!=null?'ok':alive(G.players[j])?'':'gone'}">${G.st[j]!=null?'✓ ':'✏️ '}${dtEsc(G.names[j])}</span>`).join('')}</div>`;
@@ -14563,6 +14584,8 @@ function NetWhoseTV(root,tr,carry){
       return{ui:{key:'gu'+G.k,k:G.k,buzz:1,head:HD,timer:T.ck,blocks:[{t:'prompt',small:'Everybody wrote two truths and a lie',h:'Is it true, and whose is it?',p:'You can change any of them until you send them'},{t:'whose',id:'m',k:G.k,rows:G.rows.map(([j,x],r)=>[r,G.st[j][x],j==i?1:0]),names:G.q.filter(j=>j!=i).sort((a,b)=>G.names[a].localeCompare(G.names[b])).map(j=>[j,G.names[j]])},{t:'submit',label:'Send my guesses'}]}}}
     const g=G.gain[i],me=G.by==i,w=G.got.filter(x=>x.who.includes(i)).length,l=G.got.filter(x=>x.tl.includes(i)).length;
     return{ui:{key:'sh'+G.k,head:`${G.r+1} of ${G.q.length}`,blocks:[{t:'msg',h:`${me?'You':G.names[G.by]}: +${g}`,p:me?(g?`Most people didn’t know ${g} of these ${g==1?'was':'were'} yours`:'They know you too well'):`Knew whose: ${w} of 3. True or lie: ${l} of 3`},{t:'btn',a:'next',label:G.r<G.q.length-1?'Next person':'Final scores',gold:1}]}}};
+  T.mid=i=>{const G=T.G;if(T.phase=='write')return pkReady(T,G,j=>G.st[j]!=null,G.players.map((p,j)=>j).filter(j=>!G.w.includes(j)));if(T.phase=='guess')return pkReady(T,G,j=>G.done[j]);
+    if(T.phase=='show')return pkQ(`These were ${dtEsc(G.names[G.by])}’s`)+pkRows(G.mine.map((r,k)=>{const lie=G.rows[r][1]==2,g=G.got[k];return[dtEsc(G.st[G.by][G.rows[r][1]]),`<b>${lie?'🤥 The lie':'✓ True'}</b> · ${g.who.length?'knew who: '+pkWho(G,g.who):'nobody knew who it was'} · ${g.tl.length} of ${g.of} ${lie?'caught the lie':'said true'}`,lie?'win':'',r+1]}))+pkScores(G.names,G.score,G.gain,i)};
   T.draw=()=>{const G=T.G;let h=`<div class="ntitle"><b>${HD}</b><span>${T.phase=='show'?`${G.r+1} of ${G.q.length} · `:''}Room ${T.room}</span></div>`+T.banner();
     if(T.phase=='lobby')h+=T.lobbyHtml();else if(T.phase=='final')h+=T.finalHtml(G.names,G.score);
     else if(T.phase=='write')h+=`<div class="pq famq"><small>On your phone</small><h1>Two true things about you, and one lie</h1>${T.clockHtml()}</div><div class="dtchips famch">${G.w.map(j=>`<span class="${G.st[j]!=null?'ok':alive(G.players[j])?'':'gone'}">${G.st[j]!=null?'✓ ':'✏️ '}${dtEsc(G.names[j])}</span>`).join('')}</div>`;
@@ -14661,6 +14684,8 @@ function NetCritterTV(root,tr,carry){
       return{ui:{key:'pk'+G.turn+'-'+(G.nak[i]||0),k:G.turn,buzz:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:`${G.hands[i].length} cards · the rest go to ${G.names[(i+1)%G.n]}`,h:pw?'Keep 1 card (or 2 with 🐾)':'Keep 1 card'},
         ...(G.nak[i]?[{t:'note',p:pw?'✋ Pick one card, or two to use your Grabby Paws':'✋ Pick just one card'}]:[]),{t:'hand',id:'sel',one:pw?0:1,cards:G.hands[i].map(c=>card(G,c))},{t:'submit',label:'Keep it'},{t:'html',h:guide(G,i)},mine]}}}
     return{ui:{key:'sc'+G.round,head:hd,blocks:[{t:'msg',h:`Round ${G.round+1}: +${G.rpts[i]}`,p:G.rdet[i].join(' · ')||'No points this round'},{t:'btn',a:'next',label:G.round<2?'Next round':'Final scores',gold:1}]}}};
+  T.mid=me=>{const G=T.G;if(T.phase=='final')return G.tdet&&G.tdet.some(x=>x)?`<p class="nnote">🧸 Teddies: ${G.players.map((p,i)=>G.tdet[i]?`${dtEsc(G.names[i])} ${G.tdet[i]>0?'+':''}${G.tdet[i]}`:'').filter(Boolean).join(' · ')}</p>`:'';const pk=T.phase=='pick',o=G.players.map((p,j)=>j);
+    const h=`<div class="pkc"><small>${pk?'What everyone has':`Round ${G.round+1}`}</small>${[...o.slice(me+1),...o.slice(0,Math.max(0,me)),...(me>=0&&!pk?[me]:[])].filter((j,k,a)=>a.indexOf(j)==k).map(j=>`<div><p><b>${pk&&G.picks[j]!=null?'✓ ':''}${dtEsc(G.names[j])}</b><em>${G.score[j]}${pk?'':` <u>+${G.rpts[j]}</u>`}</em></p><span>${G.tab[j].length?sum(G,j):'Nothing yet'}</span>${pk?'':`<small>${G.rdet[j].join(' · ')||'No points'}</small>`}</div>`).join('')}</div>`;return{end:h,after:'submit'}};
   // ---- the TV ----
   T.draw=()=>{const G=T.G;let h=`<div class="ntitle"><b>Critter Pass</b><span>${G&&T.phase!='final'?`Round ${G.round+1} of 3 · `:''}Room ${T.room}</span></div>`+T.banner();
     if(T.phase=='lobby'){T.paint(h+T.lobbyHtml(`<p class="skm">Keep one card and pass the rest. 2 to 8 players.</p>`));return}
@@ -14850,7 +14875,7 @@ function NetTriTV(root,tr,carry){
 addPartyGame({id:'tri',name:'Tripoli',icon:'💰',min:2,players:'2 to 8 · computers can join',
     blurb:'Pennies in the jars, a dead hand for sale, poker for the Pot, then runs for the hearts.',opts:'5, 8 or 12 hands, or until someone’s broke',
     how:['Everyone puts a penny in each jar. The dealer takes the dead hand or sells it to the highest bidder.','Poker: bet, call or fold. The best five-card hand wins the Pot.','Runs: the lowest card starts. Play up in suit; whoever has the next card plays it. A dead end means the last player starts a run of the other color.','Play A♥ K♥ Q♥ J♥ 10♥ to win their jars, K♥ Q♥ together, or 8-9-10 of a suit. Go out first to win the kitty plus a penny per card left in everyone’s hand.'],tv:()=>netPocketOn?NetEngTV('tri'):NetTriTV,phone:()=>netUIPhone('tri'),
-    wall:['Tiles & more',1],phonesOnly:true,ownTable:true});
+    wall:['Tiles & more',1],phonesOnly:true});
 /* ===== Flush Rush: everyone works together to lay pipe from the tap to the sewer through every drain,
    before the poops fill up their pipe. Drains and the toilet are placed first by rolling a column die and a row die ===== */
 const FR_N=6,FR_COL='ABCDEF',FR_OPP={1:4,2:8,4:1,8:2},FR_ROT=m=>((m<<1)|(m>>3))&15;
@@ -14935,6 +14960,9 @@ function NetFlushTV(root,tr,carry){
     return{ui:{key:'pl'+G.deck.length+'-'+G.card.m+(rp?'r':'')+(G.rep?'':'x'),turn:1,head:hd,blocks:[{t:'html',h:`<div class="frcard"><div class="frbig">${frSvg(G.card.m,'')}</div><button data-a="rot" class="frrot">↻ Turn it</button></div>`},
       {t:'note',p:rp?(ok.length?'🔧 Tap a glowing pipe to swap it out':'No pipe can be swapped for this one. Try turning it'):ok.length?'Tap a glowing square to lay the pipe':'It doesn’t fit anywhere. Try turning it, use the 🔧 Replace, or toss it.'},grid(G,ok),
       G.rep?{t:'btn',a:'rep',label:rp?'Cancel the Replace':'🔧 Replace an old pipe (1 per game)',gold:rp?0:!valid(G,G.card.m).length?1:0}:{t:'note',p:'🔧 The Replace is used'},{t:'btn',a:'toss',label:'Toss it (can’t use it)'}]}}};
+  T.mid=i=>{const G=T.G,c=conn(G),dr=G.cells.map((cl,j)=>cl.it=='drain'?j:-1).filter(j=>j>=0),me=i>=0&&(i==G.turn||!T.alive(G.players[G.turn])),g=()=>{const x=grid(G,[]);return `<div class="pgrid"><i></i>${[...'ABCDEF'].map(L=>`<b>${L}</b>`).join('')}${x.cells.map((h,k)=>(k%6==0?`<b>${k/6+1}</b>`:'')+`<button disabled>${h}</button>`).join('')}</div>`};
+    if(T.phase=='final')return g();const st=T.phase=='play'?`<p class="nnote">Drains hooked up: <b>${dr.filter(j=>c.has(j)).length} of ${dr.length}</b> · ${c.has(END)?'sewer reached ✓':'sewer not reached yet'}${G.flushed?' · 🚽 flushed':''}</p>`:'';
+    return(T.phase=='setup'&&!me?(G.roll?`<p class="nnote">Rolled <b>${FR_COL[G.roll.c]}${G.roll.r+1}</b></p>`:'')+g():i<0||me&&(T.phase=='setup'?!G.roll||G.roll.taken:!G.card||G.card.k=='P')?g():'')+st};
   // ---- the TV ----
   T.draw=()=>{const G=T.G;let h=`<div class="ntitle"><b>Flush Rush</b><span>${T.phase=='setup'?'Setting up · ':T.phase=='play'?'Everyone together · ':''}Room ${T.room}</span></div>`+T.banner();
     if(T.phase=='lobby'){T.layer('fx','');T.layer('flush','');T.paint(h+T.lobbyHtml(`<p class="skm">Work together to lay pipe to the sewer before the poops win! <b>${LENS.find(x=>x[0]==T.opts.len)[1]}</b></p>`));return}
@@ -15122,17 +15150,17 @@ function NetTricksTV(kind){return function(root,tr,carry){
 addPartyGame({id:'hearts',name:'Hearts',icon:'♥️',min:1,players:'1 to 4 · computers fill empty seats',
     blurb:'Pass three cards, then dodge the hearts and the Queen of Spades. Lowest score wins.',
     how:['Everyone gets 13 cards on their phone. Pick 3 to pass (left, right, then across; every fourth hand nobody passes).','The 2♣ leads. Follow suit if you can; cards you can’t play are greyed out.','Each heart you take is 1 point and the Q♠ is 13. Take all of them to shoot the moon: everyone else gets 26!','When someone reaches 100, the lowest score wins.'],tv:()=>NetTricksTV('hearts'),phone:()=>netUIPhone('hearts'),
-    wall:['Card games',0],phonesOnly:true,ownTable:true});
+    wall:['Card games',0],phonesOnly:true});
 /* how it shows up in the Game Night list */
 addPartyGame({id:'spades',name:'Spades',icon:'♠️',min:1,players:'1 to 4 · partners · computers fill empty seats',
     blurb:'Partners bid the tricks they’ll take. Spades are trump. First team to 500 wins.',
     how:['Partners sit across from each other. The host can mix up the partners before starting.','Bid how many tricks you’ll take (Nil means none). Your team’s bids add up.','Follow suit if you can. Spades beat everything, and can’t be led until one has been played.','Make your bid: 10 a trick, 1 for each extra (a bag). 10 bags costs 100. Nil is worth 100, blind nil 200.'],tv:()=>NetTricksTV('spades'),phone:()=>netUIPhone('spades'),
-    wall:['Card games',1],phonesOnly:true,ownTable:true});
+    wall:['Card games',1],phonesOnly:true});
 /* how it shows up in the Game Night list */
 addPartyGame({id:'ohell',name:'Oh Hell',icon:'🤬',min:1,players:'1 to 4 · computers fill empty seats',
     blurb:'Bid exactly how many tricks you’ll take. Hit it and score; miss by one and get nothing.',
     how:['Round 1 is one card each, then 2, up to 12 with a card turned up for trump. Then 13 cards down to 1, with no trump.','Everyone bids how many tricks they’ll take. The dealer bids last and can’t make the bids add up to the number of tricks.','Follow suit if you can; otherwise trump or throw anything.','Take exactly your bid: 10 points plus your bid. Anything else: 0. Highest score after 25 rounds wins.'],tv:()=>NetTricksTV('ohell'),phone:()=>netUIPhone('ohell'),
-    wall:['Card games',2],phonesOnly:true,ownTable:true});
+    wall:['Card games',2],phonesOnly:true});
 /* ===== Bullshit at the TV: play cards face down as the rank it's your turn for, lie if you like, and anyone can call it =====
    The computer players use the single-player brains (bsPick, bsLieOdds), pointed at this table's game for a moment. */
 function NetBSTV(root,tr,carry){
@@ -15230,7 +15258,7 @@ function NetBSTV(root,tr,carry){
 addPartyGame({id:'bs',name:'Bullshit',icon:'🐂',min:1,players:'1 to 4 · computers fill empty seats',
     blurb:'Play cards face down, say what they are (maybe lying), and call each other out.',
     how:['Everyone gets 13 cards. Take turns playing 1 to 4 cards face down as the rank it’s your turn for: Aces, then 2s, 3s, up to Kings and around again.','You can lie. If you have none of that rank, you have to.','After each play, anyone can tap 🐂 Bullshit! on their phone before the bar runs out.','Caught lying? You pick up the whole pile. Called wrong? The caller picks it up. First to get rid of every card wins.'],tv:()=>NetBSTV,phone:()=>netUIPhone('bs'),
-    wall:['Card games',3],phonesOnly:true,ownTable:true});
+    wall:['Card games',3],phonesOnly:true});
 /* ===== Card games from the single-player app at a Game Night table: Rummy, Canasta, Sergeant Major, Poker =====
    The table runs the single-player rules itself (netHL: nothing drawn, timers its own, any seat can be a person).
    Each phone gets the single-player screen, turned so it sits at the bottom, with cards it can't see swapped for stand-ins.
@@ -15355,7 +15383,7 @@ NET_ENG.rummy={title:'Rummy',vars:[['hr','2 players'],['hq','4 players']],make:m
     how:['Take the top card of the pile or the discard.','Put down sets (3 or 4 of a rank) and runs (3+ in a suit). Add cards to any meld on the table.','End your turn by throwing a card away. Get rid of every card to go out.','Going out scores the cards left in everyone else’s hands. First to 100 wins.']};
 /* how it shows up in the Game Night list */
 addPartyGame({id:'rummy',name:NET_ENG.rummy.title,icon:'♦️',min:1,players:'2 or 4 players · computers fill empty seats',blurb:NET_ENG.rummy.blurb,how:NET_ENG.rummy.how,tv:()=>NetEngTV('rummy'),phone:()=>netUIPhone('rummy'),
-    wall:['Card games',4],phonesOnly:true,ownTable:true});
+    wall:['Card games',4],phonesOnly:true});
 /* Canasta at a Game Night table: the rules are the single-player ones (src/games); this says who may do what, and how to turn the table for each phone */
 NET_ENG.canasta={title:'Canasta',vars:[['hk','4 players'],['hn','2 players']],make:m=>caNew(null,m),seats:st=>caSeats(st),kick:()=>caKick(),
     next:()=>{S.handNo++;caDeal(S)},sort:caSort,arr:['hands','melded'],one:['turn','out'],team:['scores','melds','red3'],tm:(st,p)=>caTeam(p,st),
@@ -15368,7 +15396,7 @@ NET_ENG.canasta={title:'Canasta',vars:[['hk','4 players'],['hn','2 players']],ma
     how:['Draw (or take the whole discard pile if you can meld its top card), meld, then throw one away.','Melds are 3+ cards of one rank; 2s and jokers are wild (no more than 3 in a meld).','A meld of 7 is a canasta: 500 natural, 300 with wilds. You need one to go out.','Red 3s are bonus cards. First team to 5,000 wins.']};
 /* how it shows up in the Game Night list */
 addPartyGame({id:'canasta',name:NET_ENG.canasta.title,icon:CAN_ICON,min:1,players:'2 or 4 players · partners · computers fill empty seats',blurb:NET_ENG.canasta.blurb,how:NET_ENG.canasta.how,tv:()=>NetEngTV('canasta'),phone:()=>netUIPhone('canasta'),
-    wall:['Card games',5],phonesOnly:true,ownTable:true});
+    wall:['Card games',5],phonesOnly:true});
 /* Sergeant Major at a Game Night table: the rules are the single-player ones (src/games); this says who may do what, and how to turn the table for each phone */
 const smSwapped=(x,name)=>`${name(x.from)} swapped ${x.gave.length} card${x.gave.length>1?'s':''} with ${name(x.to)}`;
 NET_ENG.sarge={title:'Sergeant Major',vars:[['hm','12 tricks'],['hj','to +10']],make:m=>smNew(null,m),seats:()=>SM_P,kick:()=>smKick(),max:3,
@@ -15386,7 +15414,7 @@ NET_ENG.sarge={title:'Sergeant Major',vars:[['hm','12 tricks'],['hj','to +10']],
     how:['The dealer names trumps, throws out 4 cards and picks up the 4-card kitty.','Follow suit if you can. Highest trump wins, otherwise highest card of the suit led.','Targets: dealer 8, next player 5, last 3. Every trick over or under counts.','Next hand, players who were up swap their junk for the down players’ best cards.']};
 /* how it shows up in the Game Night list */
 addPartyGame({id:'sarge',name:NET_ENG.sarge.title,icon:'🎖️',min:1,players:'3 players · computers fill empty seats',blurb:NET_ENG.sarge.blurb,how:NET_ENG.sarge.how,tv:()=>NetEngTV('sarge'),phone:()=>netUIPhone('sarge'),
-    wall:['Card games',6],phonesOnly:true,ownTable:true});
+    wall:['Card games',6],phonesOnly:true});
 /* Euchre at a Game Night table: the rules are the single-player ones (src/games); this says who may do what, and how to turn the table for each phone */
 NET_ENG.euchre={title:'Euchre',vars:[['hu','Standard'],['hv','Stick the dealer']],partners:true,make:m=>euNew(null,m),seats:()=>[0,1,2,3],kick:()=>euKick(),
     next:()=>{S.handNo++;euDeal(S)},sort:(h,st)=>euSort(h,st.trump),arr:['hands','won','tk','bids','voids'],one:['turn','dealer','maker'],team:['ts'],tm:(st,p)=>p%2,
@@ -15401,7 +15429,7 @@ NET_ENG.euchre={title:'Euchre',vars:[['hu','Standard'],['hv','Stick the dealer']
     blurb:'Partners sit across the table. Name trumps and take three of the five tricks. The jacks are the top trumps. First team to 10.',
     how:['Only the 9s through aces are used, and everyone gets five cards. One more is turned up.','Going around, order it up to make that suit trumps (the dealer picks the card up), or pass. If everyone passes, you can name another suit.','The jack of trumps is highest, and the other jack of that color is next. Follow suit if you can.','Three or four tricks score 1, all five score 2, and all five going alone score 4. Take fewer than three and the other team scores 2.']};
 addPartyGame({id:'euchre',name:NET_ENG.euchre.title,icon:'🎺',min:1,players:'1 to 4 · partners · computers fill empty seats',blurb:NET_ENG.euchre.blurb,how:NET_ENG.euchre.how,tv:()=>NetEngTV('euchre'),phone:()=>netUIPhone('euchre'),
-    wall:['Card games',8],phonesOnly:true,ownTable:true});
+    wall:['Card games',8],phonesOnly:true});
 /* Pitch at a Game Night table: the rules are the single-player ones (src/games); this says who may do what, and how to turn the table for each phone */
 NET_ENG.pitch={title:'Pitch',vars:[['hp','10 points'],['hi','High, Low, Jack, Game']],partners:true,make:m=>pnNew(null,m),seats:()=>[0,1,2,3],kick:()=>pnKick(),
     next:()=>{S.handNo++;pnDeal(S)},sort:(h,st)=>pnSort(h,st.trump,pnTen(st)),arr:['hands','won','bids','voids','played'],one:['turn','dealer'],team:['ts','cap'],tm:(st,p)=>p%2,
@@ -15416,7 +15444,7 @@ NET_ENG.pitch={title:'Pitch',vars:[['hp','10 points'],['hi','High, Low, Jack, Ga
     blurb:'Partners sit across the table. Bid how many points your team will take, name trumps, then win the cards that score.',
     how:['10 points: nine cards each, bid 5 to 10. The winner names trumps, then everyone trades the rest of their cards for new ones.','The ace, jack, off-jack, both jokers, 10 and 2 of trumps are worth a point each, and the 3 is worth three. First team to 52.','High, Low, Jack, Game: six cards each, bid 2 to 4. The first card led sets trumps. First team to 11.','Follow suit or play a trump. Miss your bid and lose that many points.']};
 addPartyGame({id:'pitch',name:NET_ENG.pitch.title,icon:'🎯',min:1,players:'1 to 4 · partners · computers fill empty seats',blurb:NET_ENG.pitch.blurb,how:NET_ENG.pitch.how,tv:()=>NetEngTV('pitch'),phone:()=>netUIPhone('pitch'),
-    wall:['Card games',9],phonesOnly:true,ownTable:true});
+    wall:['Card games',9],phonesOnly:true});
 /* Gin Rummy at a Game Night table: the rules are the single-player ones (src/games); this says who may do what, and how to turn the table for each phone */
 NET_ENG.gin={title:'Gin Rummy',vars:[['hg','To 100']],make:m=>giNew(null,m),seats:()=>GI_P,kick:()=>giKick(),max:2,
     next:()=>{S.handNo++;giDeal(S)},sort:h=>giSort(h),arr:['hands','scores','know'],one:['turn','dealer','winner'],
@@ -15429,7 +15457,7 @@ NET_ENG.gin={title:'Gin Rummy',vars:[['hg','To 100']],make:m=>giNew(null,m),seat
     blurb:'For two. Sort your ten cards into sets and runs, and knock when what’s left over adds up to 10 or less. First to 100 wins.',
     how:['Take the top card of the pile or the discard, then throw one away. Your sets and runs stay in your hand.','A set is 3 or 4 of a rank. A run is 3 or more in a row in a suit, with the ace always low.','With 10 or less left over you can knock. You score the difference, but if the other player has the same or less, they score it plus 25.','Nothing left over is gin: score what they have left over, plus 25.']};
 addPartyGame({id:'gin',name:NET_ENG.gin.title,icon:'🍸',min:1,players:'2 players · or play the computer',blurb:NET_ENG.gin.blurb,how:NET_ENG.gin.how,tv:()=>NetEngTV('gin'),phone:()=>netUIPhone('gin'),
-    wall:['Card games',10],phonesOnly:true,ownTable:true});
+    wall:['Card games',10],phonesOnly:true});
 /* Tripoli at a Game Night table: the rules are the single-player ones (src/games); this says who may do what, and how to turn the table for each phone */
 NET_ENG.tri={title:'Tripoli',vars:[['pr','4 seats']],make:()=>trNew(null),seats:()=>[0,1,2,3],kick:()=>trKick(),
     next:()=>{if(S.phase=='done')trDeal(S)},sort:hsort,arr:['hands','stacks','out','say','gain','start','persona'],one:['turn','dealer','last','outP','swapped'],
@@ -15453,7 +15481,7 @@ NET_ENG.poker={title:'Poker',vars:[['pt','Texas Hold’em'],['pd','Five-Card Dra
     how:['Everyone pays the ante, then gets their cards.','On your turn: check or call, raise, or fold. Raises are limited, and the limit grows as the game goes on.','Texas Hold’em: 2 cards each plus 5 shared. Five-Card Draw: swap up to 3. Seven-Card Stud: some cards face up.','Best five-card hand takes the pot. Run out of pennies and you’re out.']};
 /* how it shows up in the Game Night list */
 addPartyGame({id:'poker',name:NET_ENG.poker.title,icon:'🪙',min:1,players:'1 to 4 players · computers fill empty seats',blurb:NET_ENG.poker.blurb,how:NET_ENG.poker.how,tv:()=>NetEngTV('poker'),phone:()=>netUIPhone('poker'),
-    wall:['Card games',7],phonesOnly:true,ownTable:true});
+    wall:['Card games',7],phonesOnly:true});
 /* ---------- The cat deck that Meow and Mao both play with: four colors, each with its own little picture (yarn, fish, mouse, bell) so nobody has to tell the colors apart.
    Numbers sit on a cat's face. Meow has its action cards; Mao has a kitten, a queen and a tom where other decks have a jack, a queen and a king. Two of the kittens have only one eye, like the jacks. ---------- */
 const CAT_HX=['#e0454b','#2f78db','#2c9956','#f0b21c'],CAT_C=['red','blue','green','yellow'];
@@ -15862,17 +15890,17 @@ function NetMenuPhone(root,tr,id,getName,room){
     const g=P.sel&&NET_GAMES.find(x=>x.id==P.sel);let h=`<div class="nphT"><span>● ${dtEsc(getName())}${v.host?' · host':''}</span><span>Game Night</span></div>`;
     if(g){const shot=(NET_SHOT)[g.id],few=v.pl.length<g.min;
       h+=`<button class="nback" data-a="back">← All games</button><div class="mnd"><div class="mndh"><i class="mnic">${netIcon(g)}</i><div><h2>${g.name}</h2><small>${g.players}</small></div></div>
-        ${shot?`<img src="${shot}" alt="What ${g.name} looks like on the TV">`:''}<p class="mnbl">${g.blurb}</p><h3>How to play</h3><ol>${g.how.map(x=>`<li>${x}</li>`).join('')}</ol>${g.opts?`<p class="mnop"><b>Choices:</b> ${g.opts}</p>`:''}</div>
+        ${shot?`<img src="${shot}" alt="What ${g.name} looks like on the TV">`:''}<p class="mnbl">${v.pocket?pkText(g.blurb):g.blurb}</p><h3>How to play</h3><ol>${g.how.map(x=>`<li>${v.pocket?pkText(x):x}</li>`).join('')}</ol>${g.opts?`<p class="mnop"><b>Choices:</b> ${g.opts}</p>`:''}</div>
         ${v.host?`<button class="gold" data-a="play">Play ${g.name}</button>${few?`<p class="nnote">You need at least ${g.min} players to start it.</p>`:''}`:`<p class="nnote">${v.hostName?dtEsc(v.hostName)+' (the host)':'The host'} picks the game.</p>`}
         <button class="ghost" data-a="back">Back to the list</button>`}
     else{const cats=netCats(x=>!x.hidden&&(!v.pocket||x.phonesOnly)&&!(v.cls&&CLASS_NO.includes(x.id))),cat=cats.find(c=>c[0]==netCat)||cats[0]||['',[]];if(v.pocket){let qr='';try{qr=qrSvg(location.origin+location.pathname+'?table='+v.pocket,4)}catch(e){}
-        h+=`<div class="ncard npc"><b>No TV tonight: everyone plays on their phone</b><div class="npcq">${qr}<div><p>Others scan this, or open Games → Game Night and type</p><b class="npcc">${v.pocket}</b></div></div><p class="nnote">Tap 📺 Table any time to see the board and scores.${v.host?' Keep this phone on the game: it runs the table.':''}</p></div>`}
+        h+=`<div class="ncard npc"><b>No TV tonight: everyone plays on their phone</b><div class="npcq">${qr}<div><p>Others scan this, or open Games → Game Night and type</p><b class="npcc">${v.pocket}</b></div></div><p class="nnote">${v.host?'Keep this phone on the game: it runs the table.':'Everything you need shows up right here.'}</p></div>`}
       h+=`<div class="ncard"><label for="nmIn"><b>Your name${v.host?' · you’re the host':''}</b></label><div class="nname"><input id="nmIn" maxlength="16" value="${dtEsc(getName())}" autocomplete="off"><button data-a="rename">Save</button></div><button class="nkid${D.set.netKid?' on':''}" data-a="kid">${D.set.netKid?'🧒 Kid mode is on: more time, easier spelling':'🧒 I’m a kid'}</button></div>
         <div class="ncard"><b>Also playing on this phone</b>${netSeats().length?`<div class="nseats">${netSeats().map((n,k)=>`<span>${dtEsc(n)}<button class="nkidS${(D.set.netKids||{})[n]?' on':''}" data-a="seatkid" data-k="${k}" aria-label="${dtEsc(n)} is a kid">🧒</button><button data-a="rmseat" data-k="${k}" aria-label="Remove ${dtEsc(n)}">✕</button></span>`).join('')}</div><p class="nnote">Tap 🧒 for anyone who’s a kid.</p>`:'<p class="nnote">Sharing a phone? Add the other people here. When it’s their turn, the phone says who to pass it to.</p>'}
           ${netSeats().length<5?`<div class="nname"><input id="nmSeat" maxlength="16" placeholder="Their name" autocomplete="off"><button data-a="addseat">Add</button></div>`:''}</div>
         <div class="ncard"><small>At the table (${v.pl.length})</small><div class="dtlist">${v.pl.map((n,i)=>`<span>${dtEsc(n)}${v.host&&v.pid&&v.pid[i]&&!String(v.pid[i]).startsWith(P.id)?`<button class="nkick" data-a="kick" data-id="${dtEsc(v.pid[i])}" data-n="${dtEsc(n)}" aria-label="Take ${dtEsc(n)} off the table">✕</button>`:''}</span>`).join('')}</div>${v.host&&v.pl.length>1?'<p class="nnote">Tap ✕ to take someone off the table.</p>':''}</div>
         ${v.host?`<div class="ncard"><b>🏫 Classroom mode${v.cls?' is on':''}</b><p class="nnote">${v.cls?'Kind questions only, no adult cards, and rude words are blanked. In Who Said It? and Two Truths, you check the answers first. Drawings can’t be checked, so keep an eye on those.':'For playing with students: kinder questions, no adult cards or gambling games, and you see what people type before the class does.'}</p><button class="nhun" data-a="cls">${v.cls?'Turn it off':'Turn it on'}</button></div>`:''}${netHouseCard(v,P)}<h3 class="mnh">${v.host?'Pick a game to play':'Look through the games'}</h3>${cats.length>1?`<div class="mntabs">${cats.map(([n])=>`<button data-cat="${n}" class="${n==cat[0]?'on':''}">${n}</button>`).join('')}</div>`:''}<div class="mnlist">${cat[1].map(x=>`<button class="mnb" data-g="${x.id}"><i class="mnic">${netIcon(x)}</i><span><b>${x.name}</b><small>${x.players}</small><em>${x.blurb}</em></span></button>`).join('')}</div>
-        <button class="nleave" data-a="leave">Leave the TV table</button>`}
+        <button class="nleave" data-a="leave">Leave the table</button>`}
     root.innerHTML=`<div class="nph mnph">${h}</div>`;const n=root.querySelector('.nph');if(n&&!P.jump)n.scrollTop=top;P.jump=0;
     if(typing&&typing.id){const x=root.querySelector('#'+typing.id);if(x){x.value=typing.v;x.focus();try{x.setSelectionRange(typing.s,typing.s)}catch(e){}}}}
   root.addEventListener('click',e=>{if(P.dead)return;const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
@@ -15971,7 +15999,7 @@ function netJoin(){netKeepAwake();if(netSeenRoom&&!netPocketOn)netKeepSeat(1);
   const g=NET_GAMES.find(x=>x.id==netSeenGame)||NET_GAMES.find(x=>x.id=='menu'),room=netSeenRoom;
   // nobody has answered yet: say so, with a way out (the first thing the table sends takes this off again)
   setTimeout(()=>{if(o.isConnected&&!o.querySelector('button,input'))o.innerHTML=`<div class="nph mnph"><div class="ncard"><b>Looking for table ${dtEsc(room||'')}…</b><p class="nnote">If the TV or phone running it is closed, there’s nothing to join yet.</p></div><button class="nleave" data-a="leave">Leave the table</button></div>`},2500);
-  netPh=g.phone()(o,netTransport({room,id:netId,role:'phone'}),netId,netName,room);netPh.setName=n=>{D.set.netName=n;save(false)};netPh.onLeave=function(){netKeepSeat(0);this.stop();o.remove();netPh=null;netTblBtn({});netSaySet(null,null);netGearSet(null,null);if(netPocketOn){netPocketOn=false;try{netTV&&netTV.stop()}catch(e){}netTV=null;const q=document.getElementById('netPocket');if(q)q.remove()}};
+  netPh=g.phone()(o,netTransport({room,id:netId,role:'phone'}),netId,netName,room);netPh.setName=n=>{D.set.netName=n;save(false)};netPh.onLeave=function(){netKeepSeat(0);this.stop();o.remove();netPh=null;netSaySet(null,null);netGearSet(null,null);if(netPocketOn){netPocketOn=false;try{netTV&&netTV.stop()}catch(e){}netTV=null;const q=document.getElementById('netPocket');if(q)q.remove()}};
 }
 const NTDEV=[['iPhone 15',393,852],['Pixel 8',412,915],['iPhone 15 Pro Max',430,932]];
 function netTest(n=3){ // the test table: the TV and three phones side by side in this window

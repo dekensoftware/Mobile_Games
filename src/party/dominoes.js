@@ -209,7 +209,7 @@ function NetPhone(root,tr,id,getName,room){
       if(v.phase=='lobby')h+=`<div class="nrow">${me>=0?'<button class="ghost" data-a="stand">Stand up</button>':''}${v.host?'<button class="gold" data-a="start">Start the game</button>':''}</div>
         <p class="nnote">${v.host?'You’re the host. ':''}Stand up to go back and pick another seat.${v.host?'':' The host starts the game.'}</p>`;
       else if(v.host)h+=`<button class="nend" data-a="endgame">End game · back to the game list</button>`;
-      h+=`<button class="nleave" data-a="leave">Leave the TV table</button>`;
+      h+=`<button class="nleave" data-a="leave">Leave the table</button>`;
       root.innerHTML=`<div class="nph">${h}</div>`;return;
     }
     const my=g.phase=='play'&&g.turn==me,legal=legalSet(),tn=v.seats[g.turn]?v.seats[g.turn].name:'';
@@ -244,7 +244,7 @@ function NetPhone(root,tr,id,getName,room){
         <p class="nnote">Pressing it plays the tile. There’s no undo.</p><button class="ghost" data-a="unsel">Pick a different tile</button></div>`}
     if(v.drop)h+=`<div class="nshade"></div><div class="nsheet white"><h2>${v.drop.name}’s phone dropped out</h2><p>The game waits for ${v.drop.name} to come back, or for someone else to take the ${NSEAT[v.drop.seat]} seat. Either one closes this and play goes on.</p><button class="green" data-cpu="${v.drop.seat}">Let a computer play ${v.drop.name}’s seat</button></div>`;
     if(P.chart)h+=chartHtml(W,H,g);
-    if(P.menu)h+=`<div class="nshade"></div><div class="nsheet"><h2>Menu</h2><button class="ghost" data-a="leave">Leave the TV table</button><button class="gold" data-a="menu">Close</button></div>`;
+    if(P.menu)h+=`<div class="nshade"></div><div class="nsheet"><h2>Menu</h2><button class="ghost" data-a="leave">Leave the table</button><button class="gold" data-a="menu">Close</button></div>`;
     root.innerHTML=`<div class="nph">${h}</div>`;
   }
   function chartHtml(W,H,g){ // every tile, in the regular game's triangle: dark = played, yellow = yours, an L of color for each number 1–5
@@ -296,4 +296,4 @@ function NetPhone(root,tr,id,getName,room){
 addPartyGame({id:'dom',name:'Dominoes',icon:'<svg viewBox="0 0 40 40"><rect x="11" y="2" width="18" height="36" rx="4" fill="#fff8e8" stroke="#16181d" stroke-width="2"/><path d="M13 20h14" stroke="#16181d" stroke-width="2"/><g fill="#16181d"><circle cx="16" cy="8" r="2"/><circle cx="24" cy="14" r="2"/><circle cx="20" cy="11" r="2"/><circle cx="16" cy="26" r="2"/><circle cx="24" cy="26" r="2"/><circle cx="16" cy="33" r="2"/><circle cx="24" cy="33" r="2"/></g></svg>',min:1,players:'1–4 · computers fill in',
     blurb:'Partners dominoes on the TV. Your tiles stay secret on your phone.',opts:'Partners block or All Fives',
     how:['Pick a seat at the table. North & South play East & West.','Your tiles are on your phone. Tap a bright tile to play it; dim ones don’t fit.','Can’t play? Pass. The first team to go out (or block with the fewest pips) scores.','In All Fives, make the ends add up to a multiple of 5 for bonus points.'],tv:()=>NetTV,phone:()=>NetPhone,
-    wall:['Tiles & more',0],phonesOnly:true,ownTable:true});
+    wall:['Tiles & more',0],phonesOnly:true});

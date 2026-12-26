@@ -148,14 +148,14 @@ function NetTricksTV(kind){return function(root,tr,carry){
 addPartyGame({id:'hearts',name:'Hearts',icon:'♥️',min:1,players:'1 to 4 · computers fill empty seats',
     blurb:'Pass three cards, then dodge the hearts and the Queen of Spades. Lowest score wins.',
     how:['Everyone gets 13 cards on their phone. Pick 3 to pass (left, right, then across; every fourth hand nobody passes).','The 2♣ leads. Follow suit if you can; cards you can’t play are greyed out.','Each heart you take is 1 point and the Q♠ is 13. Take all of them to shoot the moon: everyone else gets 26!','When someone reaches 100, the lowest score wins.'],tv:()=>NetTricksTV('hearts'),phone:()=>netUIPhone('hearts'),
-    wall:['Card games',0],phonesOnly:true,ownTable:true});
+    wall:['Card games',0],phonesOnly:true});
 /* how it shows up in the Game Night list */
 addPartyGame({id:'spades',name:'Spades',icon:'♠️',min:1,players:'1 to 4 · partners · computers fill empty seats',
     blurb:'Partners bid the tricks they’ll take. Spades are trump. First team to 500 wins.',
     how:['Partners sit across from each other. The host can mix up the partners before starting.','Bid how many tricks you’ll take (Nil means none). Your team’s bids add up.','Follow suit if you can. Spades beat everything, and can’t be led until one has been played.','Make your bid: 10 a trick, 1 for each extra (a bag). 10 bags costs 100. Nil is worth 100, blind nil 200.'],tv:()=>NetTricksTV('spades'),phone:()=>netUIPhone('spades'),
-    wall:['Card games',1],phonesOnly:true,ownTable:true});
+    wall:['Card games',1],phonesOnly:true});
 /* how it shows up in the Game Night list */
 addPartyGame({id:'ohell',name:'Oh Hell',icon:'🤬',min:1,players:'1 to 4 · computers fill empty seats',
     blurb:'Bid exactly how many tricks you’ll take. Hit it and score; miss by one and get nothing.',
     how:['Round 1 is one card each, then 2, up to 12 with a card turned up for trump. Then 13 cards down to 1, with no trump.','Everyone bids how many tricks they’ll take. The dealer bids last and can’t make the bids add up to the number of tricks.','Follow suit if you can; otherwise trump or throw anything.','Take exactly your bid: 10 points plus your bid. Anything else: 0. Highest score after 25 rounds wins.'],tv:()=>NetTricksTV('ohell'),phone:()=>netUIPhone('ohell'),
-    wall:['Card games',2],phonesOnly:true,ownTable:true});
+    wall:['Card games',2],phonesOnly:true});

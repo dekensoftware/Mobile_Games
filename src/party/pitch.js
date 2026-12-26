@@ -12,4 +12,4 @@ NET_ENG.pitch={title:'Pitch',vars:[['hp','10 points'],['hi','High, Low, Jack, Ga
     blurb:'Partners sit across the table. Bid how many points your team will take, name trumps, then win the cards that score.',
     how:['10 points: nine cards each, bid 5 to 10. The winner names trumps, then everyone trades the rest of their cards for new ones.','The ace, jack, off-jack, both jokers, 10 and 2 of trumps are worth a point each, and the 3 is worth three. First team to 52.','High, Low, Jack, Game: six cards each, bid 2 to 4. The first card led sets trumps. First team to 11.','Follow suit or play a trump. Miss your bid and lose that many points.']};
 addPartyGame({id:'pitch',name:NET_ENG.pitch.title,icon:'🎯',min:1,players:'1 to 4 · partners · computers fill empty seats',blurb:NET_ENG.pitch.blurb,how:NET_ENG.pitch.how,tv:()=>NetEngTV('pitch'),phone:()=>netUIPhone('pitch'),
-    wall:['Card games',9],phonesOnly:true,ownTable:true});
+    wall:['Card games',9],phonesOnly:true});

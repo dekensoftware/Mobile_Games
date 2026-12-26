@@ -9,4 +9,4 @@ NET_ENG.poker={title:'Poker',vars:[['pt','Texas Hold’em'],['pd','Five-Card Dra
     how:['Everyone pays the ante, then gets their cards.','On your turn: check or call, raise, or fold. Raises are limited, and the limit grows as the game goes on.','Texas Hold’em: 2 cards each plus 5 shared. Five-Card Draw: swap up to 3. Seven-Card Stud: some cards face up.','Best five-card hand takes the pot. Run out of pennies and you’re out.']};
 /* how it shows up in the Game Night list */
 addPartyGame({id:'poker',name:NET_ENG.poker.title,icon:'🪙',min:1,players:'1 to 4 players · computers fill empty seats',blurb:NET_ENG.poker.blurb,how:NET_ENG.poker.how,tv:()=>NetEngTV('poker'),phone:()=>netUIPhone('poker'),
-    wall:['Card games',7],phonesOnly:true,ownTable:true});
+    wall:['Card games',7],phonesOnly:true});

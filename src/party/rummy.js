@@ -10,4 +10,4 @@ NET_ENG.rummy={title:'Rummy',vars:[['hr','2 players'],['hq','4 players']],make:m
     how:['Take the top card of the pile or the discard.','Put down sets (3 or 4 of a rank) and runs (3+ in a suit). Add cards to any meld on the table.','End your turn by throwing a card away. Get rid of every card to go out.','Going out scores the cards left in everyone else’s hands. First to 100 wins.']};
 /* how it shows up in the Game Night list */
 addPartyGame({id:'rummy',name:NET_ENG.rummy.title,icon:'♦️',min:1,players:'2 or 4 players · computers fill empty seats',blurb:NET_ENG.rummy.blurb,how:NET_ENG.rummy.how,tv:()=>NetEngTV('rummy'),phone:()=>netUIPhone('rummy'),
-    wall:['Card games',4],phonesOnly:true,ownTable:true});
+    wall:['Card games',4],phonesOnly:true});
