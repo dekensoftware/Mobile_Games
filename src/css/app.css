@@ -7,6 +7,10 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
+/* Opened from a Home Screen icon, iPhones start the page one status bar too short, which leaves a white band along the bottom.
+   Asking for a page as tall as the screen makes them stretch it. If a band is ever left anyway, it's green */
+html{background:var(--felt2)}
+@media (display-mode:standalone){html{min-height:min(100lvh,calc(100% + env(safe-area-inset-top,0px)))}}
 body{margin:0;background:radial-gradient(120% 80% at 50% 30%,var(--felt),var(--felt2));color:#fff;font:16px/1.4 Barlow,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;position:fixed;left:0;right:0;top:var(--vt,0px);height:var(--vh,100dvh);user-select:none;-webkit-user-select:none;touch-action:manipulation}
 header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:calc(env(safe-area-inset-top) + var(--appTop,0px) + 8px) max(14px,env(safe-area-inset-right)) 6px max(14px,env(safe-area-inset-left))}
 h1{margin:-3px 0;font:700 22px/1.3 "Barlow Condensed",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
