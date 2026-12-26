@@ -75,7 +75,7 @@ function netBase(root,tr,carry,kind,title,cls){if(carry&&carry.solo)return ctBas
     if(T.kind!='menu'&&T.phase!=T.lastPh){if(T.lastPh=='lobby'&&T.phase!='lobby'&&T.tr.stat){const hu=Object.keys(T.cl).filter(x=>T.alive(x)&&!T.cl[x].bot);
       T.tr.stat({g:T.kind,n:hu.length,k:hu.filter(x=>T.cl[x].kid).length,b:(T.G&&T.G.ids?T.G.ids.filter(x=>!x).length:0)+Object.keys(T.cl).filter(x=>T.alive(x)&&T.cl[x].bot).length,m:netPocketOn?'phones':'tv'})}T.lastPh=T.phase}
     const tbl={pl:Object.keys(T.cl).filter(T.alive).map(x=>[x,T.cl[x].name,T.cl[x].bot?1:0,T.cl[x].kid?1:0,T.cl[x].via?1:0]),game:T.kind=='menu'?'':T.title};
-    const lk=netLinked(T)?1:0; // more than one TV: phones can send the others a message
+    const lk=netPocketOn?netClass()?0:2:netLinked(T)?1:0; // 1: more than one TV, so phones can send them a message. 2: no TV, and messages go to everybody's phone (not in class)
     const vs=[];for(const id in T.cl)if(T.alive(id)&&!T.cl[id].bot)vs.push([id,Object.assign(T.imp?T.imp.view(id,T.view(id)):T.view(id),{type:'view',to:id,kind:T.kind,room:T.room},id==T.host?{tbl}:{},lk?{lk}:{})]);netLookAt(T,vs);
     for(const [id,v] of vs){
       if(id==T.host&&!v.look&&netCanBack(T)){v.back=1;if(v.ui)v.ui=Object.assign({},v.ui,{blocks:[...v.ui.blocks,{t:'btn',a:'goback',label:'↩ Back to the last results'}]})}
@@ -198,6 +198,7 @@ function netPhoneBase(P,kind,onView){ // what every phone shares: talking to the
     if(m.type=='setdata'){if(Array.isArray(m.rows)&&m.rows.length){kaKeep({n:String(m.n||'Class questions').slice(0,40),rows:m.rows});gsOpt().set=String(m.n||'Class questions').slice(0,40);save(false);toast('Saved. To study, open Games → Know It All')}return}
     if(m.type=='moved')return netMoved(P,m);
     if(m.type=='scr'){netTbl.h=m.h;netTbl.cls=m.cls;netTblPaint();return}
+    if(m.type=='say')return netSayShow(m);
     if(m.type=='view'&&(!m.for||m.for==P.id)){netGearSet(P,m.tbl||null);netSaySet(P,m.lk||null)}
     if(m.type=='kicked'){const sub=m.for&&m.for!=P.id?+String(m.for).split('~')[1]:0;
       if(!sub){toast('The host took you off the TV table');return P.onLeave&&P.onLeave()}
