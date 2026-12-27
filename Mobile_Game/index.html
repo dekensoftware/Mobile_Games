@@ -1043,6 +1043,8 @@ body.nettv>header,body.nettv>main,body.nettv>footer,body.nettv>#today{display:no
 .nmsgs{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:30}.nmsgs>div{position:absolute;left:40px;right:40px;bottom:0;text-align:center;color:#fff;animation:nmsg 8s linear both;text-shadow:0 0 6px #000,0 4px 0 rgba(0,0,0,.75),0 0 34px rgba(0,0,0,.95)}
 .nmsgs i{display:block;font:normal 96px/1.1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;text-shadow:none}.nmsgs p{margin:0;font:800 104px/1.02 "Barlow Condensed",sans-serif;-webkit-text-stroke:10px rgba(0,0,0,.72);paint-order:stroke fill;overflow-wrap:anywhere}.nmsgs p.lg{font-size:70px}.nmsgs small{display:inline-block;margin-top:12px;font:700 34px/1.2 Barlow,sans-serif;color:#1b1d22;background:#ffd75e;border-radius:99px;padding:4px 26px;text-shadow:none}
 @keyframes nmsg{0%{opacity:0;transform:translateY(60%)}8%{opacity:1}72%{opacity:1}100%{opacity:0;transform:translateY(-560px)}}
+/* the end of a game: these two stay in sight, however long the scores are */
+.pfin{position:sticky;bottom:-20px;z-index:3;flex:none;margin:auto -20px -20px;padding:12px 20px calc(env(safe-area-inset-bottom) + 14px);display:flex;gap:10px;background:rgba(12,24,48,.94);box-shadow:0 -8px 18px rgba(0,0,0,.28)}.pfin .pb{flex:1}
 /* Who Said It?, Two Truths and a Lie, Who's in the Photo? */
 .ntv.fam{background:radial-gradient(120% 90% at 50% 40%,#2f5d8a,#132a44)}.ntv.fam.truths{background:radial-gradient(120% 90% at 50% 40%,#6a3f7f,#2a1636)}.ntv.fam.photo{background:radial-gradient(120% 90% at 50% 40%,#3f4a58,#171c23)}
 .pq.famq{top:140px}.pq.famq h1{font-size:62px}.famch.many{gap:9px;bottom:44px}.famch.many span{font-size:20px;padding:7px 13px}
@@ -11502,18 +11504,22 @@ const llSvg={};function llWheel(mix){mix=mix?1:0;if(llSvg[mix])return llSvg[mix]
   return llSvg[mix]=`<svg viewBox="0 0 200 200" font-family="Barlow Condensed,sans-serif" font-weight="800"><circle cx="100" cy="100" r="99.500" fill="#5b2a12"/>${h}<circle cx="100" cy="100" r="17" fill="#fff8e6" stroke="#5b2a12" stroke-width="3"/><text x="100" y="105" text-anchor="middle" font-size="14" fill="#c0392b">LL</text></svg>`}
 const gsHtml=(v,m)=>GSUI[v.k](v,m);
 /* put a screen on the page, touching only what changed, so nobody loses what they were typing */
-function gsPaint(el,v,m){const h=gsHtml(v,m);if(el._h!==h){el._h=h;const t=document.createElement('div');t.innerHTML=h;netMorph(el,t)}gsAfter(el)}
+function gsPaint(el,v,m){const h=gsHtml(v,m);if(el._h!==h){el._h=h;const t=document.createElement('div');t.innerHTML=h;netMorph(el,t)}gsAfter(el,m)}
 /* on a phone, make each category name as big as its longest word allows */
 let kaCx;function kaFit(el){if(innerWidth>=700)return;el.querySelectorAll('.kab h3').forEach(h=>{const W=h.clientWidth-3;if(W<20)return;kaCx=kaCx||document.createElement('canvas').getContext('2d');kaCx.font='700 100px '+getComputedStyle(h).fontFamily;const s=Math.min(15,W/Math.max(...h.textContent.split(' ').map(t=>kaCx.measureText(t).width))*100).toFixed(1)+'px';if(h.style.fontSize!=s)h.style.fontSize=s})}
-function gsAfter(el){el.querySelectorAll('input[data-k]').forEach(i=>{if(i._k===i.dataset.k)return;i._k=i.dataset.k;if(i.type=='range'){i.value=i.getAttribute('value');const l=el.querySelector('[data-gsl]');if(l)l.textContent=gsM(+i.value);return}i.value='';if(!el._f||el._f!=i.dataset.k.split('d')[0]){el._f=i.dataset.k.split('d')[0];try{i.focus({preventScroll:true})}catch(e){}}});
+/* what's been typed in each box and not sent yet. A phone can draw the whole screen again (its keyboard opening is enough), and the words go back where they were */
+let gsTy={},gsTyK=null;
+function gsAfter(el,m){if(m&&m!='tv'&&!el.querySelector('input[data-gsi]')){gsTy={};gsTyK=null}
+  const K=gsTyK,kept=K&&el.querySelector(`input[data-k="${K}"]`);el.querySelectorAll('input[data-k]').forEach(i=>{if(i._k===i.dataset.k)return;i._k=i.dataset.k;if(i.type=='range'){i.value=i.getAttribute('value');const l=el.querySelector('[data-gsl]');if(l)l.textContent=gsM(+i.value);return}i.value=gsTy[i.dataset.k]||'';if(kept){if(i!=kept)return;el._f=i.dataset.k.split('d')[0];try{i.focus({preventScroll:true})}catch(e){}return}if(!el._f||el._f!=i.dataset.k.split('d')[0]){el._f=i.dataset.k.split('d')[0];try{i.focus({preventScroll:true})}catch(e){}}});
   gsCount(el);kaFit(el);const w=el.querySelector('.llw');if(w){const r=+w.dataset.rot,sp=w.dataset.sp;if(w._sp===undefined||w._sp===sp){if(w._sp===undefined&&w.dataset.spin=='1'){w._r=r-1080}else{if(!w._an){w._r=r;w.style.transform=`rotate(${r}deg)`}w._sp=sp;return}}
     const from=w._r||0;w._sp=sp;w._r=r;w.style.transform=`rotate(${r}deg)`;if(w.animate&&r!=from){el._deg=r-from;w._an=w.animate([{transform:`rotate(${from}deg)`},{transform:`rotate(${r}deg)`}],{duration:3500,easing:'cubic-bezier(.12,.6,.1,1)'});w._an.onfinish=()=>{w._an=null};const p=el.querySelector('.ptr');if(p)p.animate([...Array(22)].map((_,i)=>({transform:`rotate(${i%2?0:-16+i*.4}deg)`})).concat({transform:'rotate(0)'}),{duration:3300,easing:'cubic-bezier(.3,.5,.4,1)'})}}}
 /* what the person did goes to send(what,x) */
-function gsBind(el,send){if(el._gs){el._gs=send;return}el._gs=send;const go=(a,x)=>el._gs(a,x),say=id=>{const i=el.querySelector(`[data-gsi="${id}"]`);if(!i||!i.value.trim())return i&&i.focus();const t=i.value.trim();go('say',t);i.value=''};
+function gsBind(el,send){if(el._gs){el._gs=send;return}el._gs=send;const go=(a,x)=>el._gs(a,x),say=id=>{const i=el.querySelector(`[data-gsi="${id}"]`);if(!i||!i.value.trim())return i&&i.focus();const t=i.value.trim();go('say',t);i.value='';delete gsTy[i.dataset.k]};
   el.addEventListener('pointerdown',e=>{const b=e.target.closest('button[data-now]');if(b&&!b.disabled){e.preventDefault();b._t=1;go(b.dataset.gs,null)}});
   el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();if(b.disabled||b._t){b._t=0;return}const d=b.dataset;
     if(d.gsay)return say(d.gsay);if(d.gsq!=null){const r=el.querySelector('[data-gsr]');r.value=d.gsq;el.querySelector('[data-gsl]').textContent=gsM(+r.value);return}if(d.gsbet)return go(d.gsbet,+el.querySelector('[data-gsr]').value);if(d.gs)go(d.gs,d.x==null?null:JSON.parse(d.x))});
-  el.addEventListener('input',e=>{const i=e.target;if(i.dataset.gsr!=null){el.querySelector('[data-gsl]').textContent=gsM(+i.value);return}if(/^d\d$/.test(i.dataset.gsi||'')){clearTimeout(i._d);i._d=setTimeout(()=>go('draft',[+i.dataset.gsi[1],i.value]),250)}});
+  el.addEventListener('focusin',e=>{const i=e.target;if(i.dataset&&i.dataset.gsi)gsTyK=i.dataset.k});
+  el.addEventListener('input',e=>{const i=e.target;if(i.dataset.gsi)gsTy[i.dataset.k]=i.value;if(i.dataset.gsr!=null){el.querySelector('[data-gsl]').textContent=gsM(+i.value);return}if(/^d\d$/.test(i.dataset.gsi||'')){clearTimeout(i._d);i._d=setTimeout(()=>go('draft',[+i.dataset.gsi[1],i.value]),250)}});
   el.addEventListener('keydown',e=>{const i=e.target;if(!i.dataset||!i.dataset.gsi)return;e.stopPropagation();if(e.key!='Enter')return;e.preventDefault();if(i.dataset.gsi=='say')return say('say');clearTimeout(i._d);go('draft',[+i.dataset.gsi[1],i.value]);const n=el.querySelector(`[data-gsi="d${+i.dataset.gsi[1]+1}"]`);n?n.focus():i.blur()})}
 /* every clock on the page runs from here. el._now is the time where the game is being run */
 setInterval(()=>{document.querySelectorAll('.gst[data-end]').forEach(c=>{const h=c.closest('[data-gsroot]'),now=h&&h._now?h._now():Date.now(),q=Math.max(0,Math.min(1,(c.dataset.end-now)/c.dataset.dur));c.firstChild.style.width=q*100+'%';c.classList.toggle('low',(c.dataset.end-now)<5000);const n=Math.ceil((c.dataset.end-now)/1000);if(n!==c._n){c._n=n;if(n>0&&n<=5&&h&&h._loud&&!document.hidden&&/p-(ans|fans|bet|fbet|play|steal|face|fm|tsolve|turn|letter|vowel|solve|bpick|bsolve)\b/.test(c.parentNode.className))gsTick5(n)}})},100);
@@ -12541,6 +12547,14 @@ function netLookAt(T,vs){const now=Date.now();let sig=T.lookSig?T.lookSig():null
 const netLocked=(T,m)=>(m.type=='next'||m.type=='again')&&T.lk.sig!=null&&Date.now()<T.lk.until;
 function netStep(T,m){const go=T.snap&&T.restore&&(m.type=='next'&&T.phase!='play'||m.type=='gs'&&m.a=='next'&&T.G&&T.G.ph=='src')&&!(T.noBack&&T.noBack()),was=go&&JSON.stringify(T.snap()),q=T.handle&&T.handle(m);if(go&&JSON.stringify(T.snap())!=was)T.back={st:was,at:Date.now(),ph:T.phase};return q}
 const netCanBack=T=>!!T.back&&T.phase==T.back.ph&&Date.now()-T.back.at<NET_LOOK.back;
+/* The game's over: everybody's phone (just the teacher's in class) can start another one or go back to the game list. Whoever does is the host from then on, so nobody is stuck because the host put their phone down */
+const netOver=T=>T.kind!='menu'&&(T.over?T.over():T.phase=='final'||T.phase=='over'),netAgain=()=>netClass()?'The host taps Play again on their phone.':'Anyone can tap Play again on their phone.';
+const NET_HOSTCAN=/^The host can start another/;
+const NET_IDLE=window.__netIdle||20000; // with nobody touching anything, the end of a game goes back to the game list by itself (never in class)
+function netIdle(T){if(!netOver(T)||netClass()||!T.host){T.idle=0;return}const now=Date.now();if(!T.idle)T.idle=now+NET_IDLE+(T.lk.sig!=null?NET_LOOK.ms:0);else if(now>=T.idle&&T.switchTo){T.idle=0;T.switchTo('menu')}}
+function netEnd(T,id,v){const u=v.ui,can=!netClass()||id==T.host;if(can&&!v.look&&T.idle)v.till=T.idle;if(!u){if(can&&!v.look)v.fin=1;return}
+  if(v.look){if(can&&netPocketOn)v.ui=Object.assign({},u,{blocks:u.blocks.filter(b=>!(b.t=='note'&&NET_HOSTCAN.test(b.p)))});return}if(!can)return;
+  const bs=u.blocks.filter(b=>!(b.t=='note'&&NET_HOSTCAN.test(b.p))&&!(b.t=='btn'&&b.a=='again'));v.ui=Object.assign({},u,{fin:1,blocks:[...bs,{t:'btn',a:'again',label:'Play again',gold:1},{t:'btn',a:'endgame',label:'All games'}]})}
 function netBase(root,tr,carry,kind,title,cls){if(carry&&carry.solo)return ctBase(carry,kind,title); // one person against the computer (src/games/cat-tables.js)
   const T={root,tr,kind,title,impWas:carry&&carry.imp,room:carry&&carry.room||netRoom(),cl:carry&&carry.cl||{},host:carry&&carry.host||null,phase:'lobby',tok:0,n:0,sent:{},lk:{sig:null,until:0},back:null,wrap:f=>f()};
   // the host keeps their place for a few seconds after the TV reloads, and in class for five minutes, so the teacher's screen never lands on a student's phone because the teacher's went to sleep
@@ -12560,6 +12574,7 @@ function netBase(root,tr,carry,kind,title,cls){if(carry&&carry.solo)return ctBas
     if((!T.host||!T.alive(T.host)&&!T.holdHost())&&!c.bot&&!c.via&&!saved(m.from)){T.host=m.from;T.hostWas=null}
     if(m.type=='tmsg'){c.via||netMsgGot(T,m);return}
     if(m.type=='game'&&m.from==T.host&&T.phase=='lobby'&&m.game!=T.kind&&T.switchTo&&(!netPocketOn||netPhonesOnly(m.game))&&!(netClass()&&CLASS_NO.includes(m.game)))return T.switchTo(m.game);
+    if((m.type=='again'||m.type=='endgame')&&m.from!=T.host&&netOver(T)&&!netClass()&&!netLocked(T,m)){if(c.via||c.bot)m=Object.assign({},m,{from:T.host});else T.host=m.from}
     if(m.type=='endgame'&&m.from==T.host&&T.kind!='menu'&&T.switchTo)return T.switchTo('menu');
     if(m.type=='sethost'&&m.from==T.host&&T.alive(m.id)&&!T.cl[m.id].bot&&!T.cl[m.id].via){T.host=m.id;T.flash&&T.flash(`<b>${dtEsc(T.cl[m.id].name)}</b> is the host now`);T.push(true);return}
     if(m.type=='kick'&&m.from==T.host&&m.id&&m.id!=T.host&&T.cl[m.id]){const ids=[m.id,...Object.keys(T.cl).filter(x=>T.cl[x].via==m.id)];
@@ -12571,6 +12586,7 @@ function netBase(root,tr,carry,kind,title,cls){if(carry&&carry.solo)return ctBas
       return T.push()}
     if(T.imp&&T.imp.msg(m))return T.push();
     if(netLocked(T,m))return;if(m.type=='goback'){if(m.from==T.host&&netCanBack(T)&&T.restore)T.restore(JSON.parse(T.back.st));return}
+    if(m.type=='stir'){if(T.idle)T.idle=Math.max(T.idle,Date.now()+NET_IDLE);return T.push()}
     const quiet=netStep(T,m)=='quiet'; // live drawing strokes don't need every phone's screen rechecked
     if(m.type=='leave'){delete T.cl[m.from];if(T.host==m.from)T.host=null}
     if(!quiet)T.push()});
@@ -12580,9 +12596,9 @@ function netBase(root,tr,carry,kind,title,cls){if(carry&&carry.solo)return ctBas
     const tbl={pl:Object.keys(T.cl).filter(T.alive).map(x=>[x,T.cl[x].name,T.cl[x].bot?1:0,T.cl[x].kid?1:0,T.cl[x].via?1:0]),game:T.kind=='menu'?'':T.title};
     const lk=netPocketOn?netClass()?0:2:netLinked(T)?1:0; // 1: more than one TV, so phones can send them a message. 2: no TV, and messages go to everybody's phone (not in class)
     const vs=[];for(const id in T.cl)if(T.alive(id)&&!T.cl[id].bot)vs.push([id,Object.assign((netPocketOn?pkView:(T,id,v)=>v)(T,id,T.imp?T.imp.view(id,T.view(id)):T.view(id)),{type:'view',to:id,kind:T.kind,room:T.room},id==T.host?{tbl}:{},lk?{lk}:{})]);netLookAt(T,vs);
-    for(const [id,v] of vs){
+    netIdle(T);if(T.dead)return;for(const [id,v] of vs){
       if(id==T.host&&!v.look&&netCanBack(T)){v.back=1;if(v.ui)v.ui=Object.assign({},v.ui,{blocks:[...v.ui.blocks,{t:'btn',a:'goback',label:'↩ Back to the last results'}]})}
-      if(v.ui&&!v.look&&id==T.host&&T.kind!='menu'&&T.phase!='lobby'&&(T.isBreak?T.isBreak():/^(show|reveal|final)$/.test(T.phase)))v.ui=Object.assign({},v.ui,{blocks:[...v.ui.blocks,{t:'btn',a:'endgame',label:'End game · back to the game list',end:1}]});
+      if(netOver(T))netEnd(T,id,v);else if(v.ui&&!v.look&&id==T.host&&T.kind!='menu'&&T.phase!='lobby'&&(T.isBreak?T.isBreak():/^(show|reveal|final)$/.test(T.phase)))v.ui=Object.assign({},v.ui,{blocks:[...v.ui.blocks,{t:'btn',a:'endgame',label:'End game · back to the game list',end:1}]});
       const k=JSON.stringify(v);if(force||T.sent[id]!=k){T.sent[id]=k;T.send(v)}}
     if(T.bot)for(const id in T.cl)if(T.cl[id].bot&&!T.botT[id]){const r=T.bot(id);if(r)T.botT[id]=setTimeout(()=>{T.botT[id]=0;if(T.dead||!T.cl[id])return; // a computer player "thinks" a moment, then looks again before it acts
         const r2=T.bot(id);if(r2){const {wait,...msg}=r2;T.tr.on(Object.assign({from:id,room:T.room},msg))}},r.wait||1400)}
@@ -12678,6 +12694,9 @@ function netGearFill(sh){const t=netG.t,me=netG.P.id;if(!t)return sh.remove();
     ${t.game?`<button class="ngend" data-g="end">End ${dtEsc(t.game)} · back to the game list</button>`:'<p class="ngn">Pick a game from the list to play.</p>'}</div>`}
 function netPhoneBase(P,kind,onView){ // what every phone shares: talking to the TV, keeping time with it, changing games with it
   P.off=0;P.send=m=>P.tr.send(Object.assign({from:P.as||P.id,to:'tv',name:P.asName||P.getName()},P.room?{room:P.room}:{},m));
+  // the end of a game: count down on the button, and tell the table somebody's still reading
+  let stir=0;const st=()=>{if(P.dead)return;if(P.v&&P.v.till&&Date.now()-stir>2500){stir=Date.now();P.send({type:'stir'})}};for(const e of ['pointerdown','scroll','touchmove'])P.root.addEventListener(e,st,{capture:true,passive:true});
+  const cnt=setInterval(()=>{if(P.dead)return clearInterval(cnt);const t=P.v&&P.v.till;if(!t||P.v.ui&&!P.v.ui.fin)return;const b=P.root.querySelector('.nph [data-a="endgame"]'),n=Math.max(0,Math.ceil((t-Date.now()-P.off)/1000)),s=n>15?'All games':`All games (${n})`;if(b&&b.textContent!=s)b.textContent=s},300);
   P.seats=()=>[{id:P.id,name:P.getName(),kid:!!D.set.netKid},...(P.seatsOK?netSeats().map((n,k)=>({id:P.id+'~'+(k+1),name:n,kid:!!(D.set.netKids||{})[n]})):[])];
   P.tr.on=m=>{if(P.dead||m._server)return;if(m.type=='tv'){if(m.now&&(!P.room||m.room==P.room)){P.off=m.now-Date.now()}return}
     if(m.to!=P.id||P.room&&m.room&&m.room!=P.room)return;if(m.for&&m.for!=P.id&&!P.multi)return; // only game screens that can switch between people take the others' screens
@@ -12880,7 +12899,7 @@ function netPartyKit(T,min,blurb){ // lobby, scores and clock helpers shared by 
   T.watchUI=()=>({key:'watch',head:T.title,blocks:[{t:'msg',h:'A game is going',p:'You’ll play in the next one. Watch the TV!'},{t:'leave'}]});
   T.board=(names,scores,gain)=>`<div class="dtsb">${names.map((n,j)=>`<span><b>${dtEsc(n)}</b> ${scores[j]}${gain&&gain[j]?`<em>+${gain[j]}</em>`:''}</span>`).join('')}</div>`;
   T.finalHtml=(names,scores)=>{const ord=names.map((n,j)=>j).sort((a,b)=>scores[b]-scores[a]),top=scores[ord[0]],win=ord.filter(j=>scores[j]==top);
-    return `<div class="dtfin${names.length>7?' many':''}" style="--fr:${Math.ceil(Math.min(18,names.length)/2)}"><h1>${win.length>1?'It’s a tie!':'🏆 '+dtEsc(names[win[0]])+' wins!'}</h1>${ord.slice(0,18).map(j=>`<div class="${scores[j]==top?'w':''}"><span>${1+scores.filter(x=>x>scores[j]).length}</span><b>${dtEsc(names[j])}</b><em>${scores[j]}</em></div>`).join('')}<p class="nsmall">The host taps Play again on their phone.</p></div>`};
+    return `<div class="dtfin${names.length>7?' many':''}" style="--fr:${Math.ceil(Math.min(18,names.length)/2)}"><h1>${win.length>1?'It’s a tie!':'🏆 '+dtEsc(names[win[0]])+' wins!'}</h1>${ord.slice(0,18).map(j=>`<div class="${scores[j]==top?'w':''}"><span>${1+scores.filter(x=>x>scores[j]).length}</span><b>${dtEsc(names[j])}</b><em>${scores[j]}</em></div>`).join('')}<p class="nsmall">${netAgain()}</p></div>`};
   T.finalUI=(i,scores,host)=>{const pl=1+scores.filter(x=>x>scores[i]).length;
     return{key:'final',head:T.title,blocks:[{t:'msg',h:pl==1?'🏆 You won!':'You came in '+(['','1st','2nd','3rd'][pl]||pl+'th'),p:`${scores[i]} point${scores[i]==1?'':'s'}`},host?{t:'btn',a:'again',label:'Play again',gold:1}:{t:'note',p:'The host can start another game.'}]}};
   T.clockHtml=()=>T.ck&&T.ck.end?`<div class="pclkw"><span class="dtclk">${Math.max(0,Math.ceil((T.ck.end-Date.now())/1000))}</span><div class="dttv"><i class="dttvf" style="width:${Math.max(0,100*(T.ck.end-Date.now())/T.ck.dur)}%"></i></div></div>`:'';
@@ -12939,7 +12958,8 @@ function NetUIPhone(root,tr,id,getName,room,kind){
   function full(){const u=ui(),old=root.firstElementChild,at=(u.calm&&P.soft||P.drawn==u.key)&&old?old.scrollTop:0;P.drawn=u.key;P.soft=u.calm?soft(u):null;const inp=root.querySelector('#nmIn'),typing=inp&&document.activeElement===inp?{v:inp.value,s:inp.selectionStart}:null;
     let h=`<div class="nphT"><span>● ${dtEsc(myName())}${P.v.host?' · host':''}</span><span>${dtEsc(u.head||'')}</span></div>`;
     if(u.timer)h+=`<div class="dttime"><i class="dtfill"></i><b class="dtsec"></b></div>`;
-    h+=u.blocks.map((b,i)=>`<div class="pb pb-${b.t}" data-b="${i}">${block(b,i)}</div>`).join('');
+    const one=(b,i)=>`<div class="pb pb-${b.t}" data-b="${i}">${block(b,i)}</div>`,k=u.fin?u.blocks.length-2:u.blocks.length;
+    h+=u.blocks.slice(0,k).map(one).join('')+(u.fin?`<div class="pfin">${u.blocks.slice(k).map((b,i)=>one(b,i+k)).join('')}</div>`:'');
     root.innerHTML=`<div class="nph pph pk-${kind}${isTurn(u)?' myturn':''}">${h}</div>`;
     if(at)root.firstElementChild.scrollTop=at;root.querySelectorAll('[data-b]').forEach(el=>{el.dataset.h=el.innerHTML});u.blocks.forEach((b,i)=>{const el=root.querySelector(`[data-b="${i}"]`);if(b.t=='gs')gsMount(el,b);if(b.t=='ar')arMount(el,b)});
     const w=root.querySelector('.pcvw');if(w)w.appendChild(picture(u.blocks.find(b=>b.t=='canvas')));
@@ -13109,10 +13129,10 @@ function NetUIPhone(root,tr,id,getName,room,kind){
     if(a=='leave'){P.seats().forEach(x=>P.send({type:'leave',from:x.id}));return P.onLeave&&P.onLeave()}
     if(a=='submit')return submit(false);
     if(b.dataset.ask&&!confirm(b.dataset.ask))return;
-    if(a=='endgame'&&!confirm('End this game for everyone and go back to the game list?'))return;
+    if(a=='endgame'&&!ui().fin&&!confirm('End this game for everyone and go back to the game list?'))return;
     if(a)send({type:a,val:b.dataset.val,...(b.dataset.n!=null?{n:+b.dataset.n}:{})});
   });
-  P.ro=new ResizeObserver(()=>{const u=ui();if(u&&!u.blocks.some(b=>b.t=='canvas'||b.t=='text'||b.t=='sling'||b.t=='photo'||b.t=='whose'||b.t=='sets'))full()});P.ro.observe(root);
+  P.ro=new ResizeObserver(()=>{const u=ui();if(u&&u.blocks.some(b=>b.t=='gs'))return P.cover||patch(u);if(u&&!u.blocks.some(b=>b.t=='canvas'||b.t=='text'||b.t=='sling'||b.t=='photo'||b.t=='whose'||b.t=='sets'))full()});P.ro.observe(root);
   P.halt=()=>{P.dead=true;clearInterval(P.ping);clearInterval(P.tick);clearInterval(P.fl);clearInterval(P.coolT);P.pho=null;P.ro.disconnect()};
   P.stop=()=>{P.halt();P.tr.close&&P.tr.close()};
   root.innerHTML='<div class="nph pph"><p class="nwait">Finding the TV table…</p></div>';return P;
@@ -13369,7 +13389,7 @@ function NetTV(root,tr,carry){
       lastId:g.lastId==null?-1:g.lastId,lastP:g.lastP==null?null:r(g.lastP),turn:r(g.turn),lead:r(g.lead),persona:[],
       last:g.last?{tw:g.last.tw==mt?0:1,why:g.last.why,tp:RT(g.last.tp),pts:g.last.pts,w:r(g.last.w)}:null,
       names:R([0,1,2,3].map(nm)).map((n,k)=>k?n:'You'),room:T.room,game:T.match.game,wins:RT(T.match.wins),title:'Dominoes'}}
-  T.view=view;T.draw=()=>render();const push=f=>T.push(f);
+  T.over=()=>!!T.g&&T.phase!='lobby'&&T.g.phase=="match";T.view=view;T.draw=()=>render();const push=f=>T.push(f);
   T.hostPick=()=>{const s=T.seats.find(s=>s&&!s.cpu&&alive(s.id));return s&&s.id};
   const stage=T.stage,inn=T.inn,popL=T.popL;
   const SP=[[490,100],[133,456],[825,623],[1147,264]]; // seats turned around the table: South lower right, West lower left, North upper left, East upper right
@@ -13493,7 +13513,7 @@ function NetPhone(root,tr,id,getName,room){
       root.innerHTML=`<div class="nph">${h}</div>`;return}
     else if(g.phase=='play'&&my)st=legal.size?`<h2 class="gold">Your turn</h2><span>Tap a bright tile<br><em>dim ones don’t fit</em></span>`:`<h2 class="gold">Nothing fits</h2><button class="gold" data-a="pass">Pass</button>`;
     else if(g.phase=='play')st=`<h2>${tn} is playing…</h2><span>Drag tiles to arrange</span>`;
-    else st=`<h2>${g.phase=='match'?'Set over':g.phase=='game'?'Game over':'Round over'}</h2>${v.look?'<p class="nnote">Look at the TV!</p>':`<button class="gold" data-a="next">${g.phase=='match'?'New set':'Next'}</button>`}${v.host?`<button class="nend" data-a="endgame">End game · back to the game list</button>`:''}`;
+    else st=`<h2>${g.phase=='match'?'Set over':g.phase=='game'?'Game over':'Round over'}</h2>${v.look?'<p class="nnote">Look at the TV!</p>':`<button class="gold" data-a="next">${g.phase=='match'?'New set':g.phase=='game'?'Next game':'Next'}</button>`}${v.fin?'<button data-a="endgame">All games</button>':v.host?`<button class="nend" data-a="endgame">End game · back to the game list</button>`:''}`;
     h+=top+`<div class="nstat${my?' on':''}">${st}</div>`;
     // nine spots for your tiles, as big as they fit
     const availH=H-24*2-20-16-70-16-60-16-12,colW=(W-40-2*14)/3,sz=Math.max(24,Math.floor(Math.min(colW*.86,(availH/3-14)/2)));
@@ -13534,7 +13554,7 @@ function NetPhone(root,tr,id,getName,room){
     if(a=='kid'){D.set.netKid=!D.set.netKid;save(false);P.send({type:'ping',kid:D.set.netKid?1:0});b.classList.toggle('on',!!D.set.netKid);b.textContent=D.set.netKid?'🧒 Kid mode is on: more time, easier spelling':'🧒 I’m a kid';return toast(D.set.netKid?'Kid mode on: more time, and close spelling counts':'Kid mode off')}
     if(a=='rename'){const n=(root.querySelector('#nmIn').value||'').trim().slice(0,16);if(!n)return toast('Type a name first');P.setName&&P.setName(n);P.vk='';send({type:'ping'});render();return toast('Name saved')}
     if(b.dataset.pick!=null)return send({type:'pick',id:+b.dataset.pick});
-    if(a=='lucky'){const g=v.g,free=(g.spread||[]).filter(t=>!g.picks.includes(t.id));if(free.length)send({type:'pick',id:free[Math.floor(Math.random()*free.length)].id});return}if(a=='start')return send({type:'start'});if(a=='pass')return send({type:'pass'});if(a=='endgame'&&!confirm('End this game for everyone and go back to the game list?'))return;if(a=='next'||a=='endgame')return send({type:a});
+    if(a=='lucky'){const g=v.g,free=(g.spread||[]).filter(t=>!g.picks.includes(t.id));if(free.length)send({type:'pick',id:free[Math.floor(Math.random()*free.length)].id});return}if(a=='start')return send({type:'start'});if(a=='pass')return send({type:'pass'});if(a=='endgame'&&!v.fin&&!confirm('End this game for everyone and go back to the game list?'))return;if(a=='next'||a=='endgame')return send({type:a});
     if(a=='leave'){send({type:'leave'});P.menu=false;return P.onLeave&&P.onLeave()}
     if(a=='menu'){P.menu=!P.menu;return render()}
     if(a=='unsel'){P.sel=null;return render()}
@@ -13722,7 +13742,7 @@ function NetDrawTV(root,tr,carry){
         const now_=tally(T.rv.c,sh),was=tally(T.rv.c,sh-1);
         h+=`<div class="dtsb">${G.players.map((id,j)=>`<span><b>${dtEsc(nm(j))}</b> ${now_[j]}${now_[j]>was[j]?`<em>+${now_[j]-was[j]}</em>`:''}</span>`).join('')}</div>`}
       else{const p=tally(G.n,8),ord=G.players.map((id,j)=>j).sort((a,b)=>p[b]-p[a]),top=p[ord[0]],win=ord.filter(j=>p[j]==top);
-        h+=`<div class="dtfin"><h1>${win.length>1?'It’s a tie!':'🏆 '+dtEsc(nm(win[0]))+' wins!'}</h1>${ord.map(j=>`<div class="${p[j]==top?'w':''}"><span>${1+p.filter(x=>x>p[j]).length}</span><b>${dtEsc(nm(j))}</b><em>${p[j]}</em></div>`).join('')}<p class="nsmall">The host taps Play again on their phone.</p></div>`}}
+        h+=`<div class="dtfin"><h1>${win.length>1?'It’s a tie!':'🏆 '+dtEsc(nm(win[0]))+' wins!'}</h1>${ord.map(j=>`<div class="${p[j]==top?'w':''}"><span>${1+p.filter(x=>x>p[j]).length}</span><b>${dtEsc(nm(j))}</b><em>${p[j]}</em></div>`).join('')}<p class="nsmall">${netAgain()}</p></div>`}}
     T.paint(h)}
   T.mck=()=>T.G&&T.G.end&&(T.phase=='play'||T.phase=='vote')?T.G:null;
   T.onPause=()=>{T.rtok++;clearInterval(T.clk)};
@@ -13818,7 +13838,7 @@ function NetDrawPhone(root,tr,id,getName,room){
         <div class="dtvl">${v.items.map(it=>`<button data-vote="${it.id}" class="${P.votes.has(it.id)?'on':''}"><b>#${it.id+1}</b><span>${dtEsc(it.target)} <i>→</i> ${dtEsc(it.text)}</span><em>${P.votes.has(it.id)?'Counts ✓':'Doesn’t count'}</em></button>`).join('')}</div>
         <p class="nnote">Numbers match the drawings on the TV.</p><button class="gold" data-a="vsend">Done voting</button>`}
     else if(v.phase=='reveal')h+=`<div class="dtmsg"><h2>Watch the TV!</h2><p>Chain ${v.c+1} of ${v.of}</p></div>${v.look?'':`<button class="gold" data-a="next">${!v.all?'Show the rest':v.c<v.of-1?'Next chain':'Final scores'}</button>${v.host?`<button class="nend" data-a="endgame">End game · back to the game list</button>`:''}`}`;
-    else if(v.phase=='final')h+=`<div class="dtmsg"><h2>${v.place==1?'🏆 You won!':'You came in '+(['','1st','2nd','3rd'][v.place]||v.place+'th')}</h2><p>${v.score} point${v.score==1?'':'s'}</p></div>${v.look?'':v.host?'<button class="gold" data-a="again">Play again</button>':'<p class="nnote">The host can start another game.</p>'}`;
+    else if(v.phase=='final')h+=`<div class="dtmsg"><h2>${v.place==1?'🏆 You won!':'You came in '+(['','1st','2nd','3rd'][v.place]||v.place+'th')}</h2><p>${v.score} point${v.score==1?'':'s'}</p></div>${v.look?'':v.fin?'<button class="gold" data-a="again">Play again</button><button data-a="endgame">All games</button>':'<p class="nnote">The host can start another game.</p>'}`;
     if(v.back)h+='<button data-a="goback">↩ Back to the last results</button>';
     root.innerHTML=`<div class="nph dtph">${h}</div>`;
     const w=root.querySelector('.dtcvw');if(w)w.appendChild(picture());
@@ -13828,7 +13848,7 @@ function NetDrawPhone(root,tr,id,getName,room){
     if(a=='kid'){D.set.netKid=!D.set.netKid;save(false);P.send({type:'ping',kid:D.set.netKid?1:0});b.classList.toggle('on',!!D.set.netKid);b.textContent=D.set.netKid?'🧒 Kid mode is on: more time, easier spelling':'🧒 I’m a kid';return toast(D.set.netKid?'Kid mode on: more time, and close spelling counts':'Kid mode off')}
     if(a=='rename'){const n=(root.querySelector('#nmIn').value||'').trim().slice(0,16);if(!n)return toast('Type a name first');P.setName&&P.setName(n);P.vk='';P.key='';send({type:'ping'});render();return toast('Name saved')}
     if(b.dataset.game){if(b.dataset.game!='draw')send({type:'game',game:b.dataset.game});return}
-    if(a=='endgame'&&!confirm('End this game for everyone and go back to the game list?'))return;if(a=='start'||a=='next'||a=='goback'||a=='again'||a=='endgame')return send({type:a});
+    if(a=='endgame'&&!v.fin&&!confirm('End this game for everyone and go back to the game list?'))return;if(a=='start'||a=='next'||a=='goback'||a=='again'||a=='endgame')return send({type:a});
     if(a=='leave'){send({type:'leave'});return P.onLeave&&P.onLeave()}
     if(b.dataset.col){P.col=b.dataset.col;if(!P.fill)0;root.querySelectorAll('[data-col]').forEach(x=>x.classList.toggle('on',x==b));root.querySelectorAll('[data-sz] i').forEach(i=>i.style.background=P.col);return}
     if(b.dataset.sz){P.sz=+b.dataset.sz;P.fill=false;root.querySelectorAll('[data-sz],[data-a="fill"]').forEach(x=>x.classList.toggle('on',x==b));return}
@@ -14270,7 +14290,7 @@ function NetSketchTV(root,tr,carry){
   T.draw=()=>{const G=T.G;layout();T.layer('skw',G&&G.mode=='teams'&&T.phase=='teams'&&!G.shown?`<div class="skwait"><b>${dtEsc(G.names[G.drawers[G.tt]])}</b> is drawing the first part…<small>It shows here when they finish</small></div>`:'');let h=`<div class="ntitle"><b>Live Sketch</b><span>${G&&T.phase!='final'?(G.mode=='teams'?`Round ${G.r+1} of ${LSK.rounds} · ${G.trio&&G.gs!=null?`🗣 ${dtEsc(G.names[G.gs])} guesses (${G.score[G.gs]} pts) · `:''}`:`Turn ${G.t+1} of ${G.order.length} · `):''}Room ${T.room}</span></div>`+T.banner();
     if(T.phase=='lobby')h+=T.lobbyHtml(`<p class="skm">Playing: <b>${MODES.find(x=>x[0]==T.opts.mode)[1]}</b>${T.opts.mode=='teams'?' (3 players: two artists and a guesser · 4 or more: two teams)':''}</p>`);
     else if(T.phase=='final'){if(G.mode=='teams'&&!G.trio){const w=G.tscore[0]==G.tscore[1]?-1:G.tscore[0]>G.tscore[1]?0:1;
-        h+=`<div class="dtfin"><h1>${w<0?'It’s a tie!':'🏆 The '+TN[w]+' wins!'}</h1>${[0,1].map(t=>`<div class="${t==w?'w':''}"><span style="color:${TC[t]}">●</span><b>${TN[t]}: ${G.teams[t].map(j=>dtEsc(G.names[j])).join(', ')}</b><em>${G.tscore[t]}</em></div>`).join('')}<p class="nsmall">The host taps Play again on their phone.</p></div>`}
+        h+=`<div class="dtfin"><h1>${w<0?'It’s a tie!':'🏆 The '+TN[w]+' wins!'}</h1>${[0,1].map(t=>`<div class="${t==w?'w':''}"><span style="color:${TC[t]}">●</span><b>${TN[t]}: ${G.teams[t].map(j=>dtEsc(G.names[j])).join(', ')}</b><em>${G.tscore[t]}</em></div>`).join('')}<p class="nsmall">${netAgain()}</p></div>`}
       else h+=T.finalHtml(G.names,G.score)}
     else if(G.mode=='teams'){
       if(T.phase=='pick')h+=`<div class="pq"><h1>Round ${G.r+1}</h1><p class="skp">${[0,1].map(t=>`<span style="color:${TC[t]}">${dtEsc(G.names[G.drawers[t]])}</span>`).join(' and ')} ${G.trio?`draw · <b>${dtEsc(G.names[G.gs])}</b> guesses`:'draw for their teams'}</p>${T.clockHtml()}</div>`;
@@ -14648,7 +14668,7 @@ function NetKaboomTV(root,tr,carry){
   T.draw=()=>{const G=T.G;let h=`<div class="ntitle"><b>Kaboom!</b><span>Room ${T.room}</span></div>`+T.banner();
     if(T.phase!='play')['pend','boom','ex','drew'].forEach(n=>T.layer(n,''));
     if(T.phase=='lobby'){T.paint(h+T.lobbyHtml());return}
-    if(T.phase=='final'){h+=`<div class="kbfin"><span>🏆</span><h1>${dtEsc(nm(G.winner))} survived!</h1><p>${G.players.map((p,j)=>`${dtEsc(nm(j))} ${'★'.repeat(T.stars[p]||0)}`).join(' · ')}</p><p class="nsmall">The host taps Play again on their phone.</p></div>`;T.paint(h);return}
+    if(T.phase=='final'){h+=`<div class="kbfin"><span>🏆</span><h1>${dtEsc(nm(G.winner))} survived!</h1><p>${G.players.map((p,j)=>`${dtEsc(nm(j))} ${'★'.repeat(T.stars[p]||0)}`).join(' · ')}</p><p class="nsmall">${netAgain()}</p></div>`;T.paint(h);return}
     const p=G.pend,top=G.disc[G.disc.length-1],fresh=G.drew&&Date.now()-G.drew.t<1500&&kind(G.drew.c)!='boom';
     h+=`<div class="kbturn">${G.step=='boom'?`💣 <b>${dtEsc(nm(G.turn))}</b> drew a Kaboom!`:G.step=='hide'?`🤫 <b>${dtEsc(nm(G.turn))}</b> is hiding the Kaboom…`:G.step=='give'?`🤲 <b>${dtEsc(nm(G.giver))}</b> is choosing a card to give`:`<b>${dtEsc(nm(G.turn))}</b>’s turn${G.left>1?` · ${G.left} turns`:''}`}</div>`;
     h+=`<div class="kbpile${G.shuf&&Date.now()-G.shuf<1200?' shuf':''}"><div class="kbback"><i></i><i></i><i></i><b>${G.deck.length}</b></div><small>Draw pile</small></div>`;
@@ -14779,7 +14799,7 @@ function NetCaveTV(root,tr,carry){
     if(G&&G.bonk&&Date.now()-G.bonk.t<2200)T.later(()=>{},2300);
     if(T.phase=='lobby'){T.paint(h+T.lobbyHtml(`<p class="skm">Playing: <b>${MODES.find(x=>x[0]==T.opts.mode)[1]}</b>${T.opts.mode=='teams'?' (4 or more players)':''}</p>`));return}
     if(T.phase=='final'){if(G.mode=='teams'){const w=G.tscore[0]==G.tscore[1]?-1:G.tscore[0]>G.tscore[1]?0:1;
-        h+=`<div class="dtfin"><h1>${w<0?'It’s a tie!':'🏆 The '+TN[w]+' wins!'}</h1>${[0,1].map(t=>`<div class="${t==w?'w':''}"><span style="color:${TC[t]}">●</span><b>${TN[t]}: ${G.teams[t].map(j=>dtEsc(G.names[j])).join(', ')}</b><em>${G.tscore[t]}</em></div>`).join('')}<p class="nsmall">The host taps Play again on their phone.</p></div>`}
+        h+=`<div class="dtfin"><h1>${w<0?'It’s a tie!':'🏆 The '+TN[w]+' wins!'}</h1>${[0,1].map(t=>`<div class="${t==w?'w':''}"><span style="color:${TC[t]}">●</span><b>${TN[t]}: ${G.teams[t].map(j=>dtEsc(G.names[j])).join(', ')}</b><em>${G.tscore[t]}</em></div>`).join('')}<p class="nsmall">${netAgain()}</p></div>`}
       else h+=T.finalHtml(G.names,G.score);T.paint(h);return}
     const gt=team(G,G.giver),col=gt>=0?TC[gt]:'#ffd75e';
     h+=`<div class="cvtop" style="--tc:${col}"><span class="cvman">${CV_MAN}</span><div><small>${T.phase=='ready'?'Up next':'Giving clues'}${gt>=0?' for the '+TN[gt]:''}</small><b>${dtEsc(G.names[G.giver])}</b></div>${T.clockHtml()}</div>`;
@@ -15723,7 +15743,7 @@ function NetTricksTV(kind){return function(root,tr,carry){
       else if(SPD)t=`<table><tr><th></th><th>Bid</th><th>Won</th><th>Hand</th><th>Total</th></tr>${[0,1].map(tm=>`<tr><td>${dtEsc(teamName(tm))}</td><td>${[tm,tm+2].map(q=>r.bids[q]===0?(r.blind[q]?'blind nil':'nil'):r.bids[q]).join(' + ')}</td><td>${[tm,tm+2].map(q=>r.tk[q]).join(' + ')}</td><td>${r.add[tm]>0?'+':''}${r.add[tm]}</td><td>${st.ts[tm]}</td></tr>`).join('')}</table>${r.note.length?`<p>${dtEsc(r.note.join('. '))}</p>`:''}`;
       else t=`${r.moon>=0?`<p class="tkmoon">🌙 ${dtEsc(seatName(r.moon))} shot the moon!</p>`:''}<table><tr><th></th><th>This hand</th><th>Total</th></tr>${G.names.map((n,q)=>`<tr><td>${dtEsc(n)}</td><td>${r.add[q]}</td><td>${st.scores[q]}</td></tr>`).join('')}</table>`;
       const win=T.phase=='over'?(SPD?teamName(st.ts[0]>st.ts[1]?0:1):seatName(st.scores.indexOf(OH?Math.max(...st.scores):Math.min(...st.scores)))):'';
-      h+=`<div class="tkres"><h1>${win?'🏆 '+dtEsc(win)+(SPD?' win!':' wins!'):`${OH?'Round':'Hand'} ${st.handNo+1} done`}</h1>${t}<p class="nsmall">${win?'The host taps Play again on their phone.':'Anyone can tap Next hand on their phone.'}</p></div>`}
+      h+=`<div class="tkres"><h1>${win?'🏆 '+dtEsc(win)+(SPD?' win!':' wins!'):`${OH?'Round':'Hand'} ${st.handNo+1} done`}</h1>${t}<p class="nsmall">${win?netAgain():'Anyone can tap Next hand on their phone.'}</p></div>`}
     T.paint(h)};
   T.snap=()=>T.G&&T.phase!='lobby'?{phase:T.phase=='collect'?'play':T.phase,G:T.G}:null;
   const sv=carry&&carry.state;if(sv&&sv.G){T.G=sv.G;T.phase=sv.phase;if(T.phase=='play'&&T.G.st.trick.length==4){T.phase='collect';T.later(collect,800)}kick()}
@@ -15829,7 +15849,7 @@ function NetBSTV(root,tr,carry){
     if(T.phase=='call')h+=`<div class="bsclaim"><small>${dtEsc(seatName(L_.p))} says</small><b>${claim(L_.n,L_.rank)}</b><div class="bsbarw"><i style="animation-duration:${G.callMs}ms;animation-delay:-${Math.max(0,G.callMs-(G.callEnd-Date.now()))}ms"></i></div><p>Anyone can tap 🐂 Bullshit! on their phone</p></div>`;
     if(G.log&&T.phase!='call')h+=`<div class="tklog">${dtEsc(G.log)}</div>`;
     h+=`<div class="tksb">${G.names.map((n,q)=>`<div><b>${dtEsc(n)}</b><em>${st.hands[q].length}</em></div>`).join('')}<p>Cards left · first to 0 wins</p></div>`;
-    if(T.phase=='over')h+=`<div class="tkres"><h1>🏆 ${dtEsc(seatName(G.winner))} wins!</h1><p>${dtEsc(G.log)}</p><p class="nsmall">The host taps Play again on their phone.</p></div>`;
+    if(T.phase=='over')h+=`<div class="tkres"><h1>🏆 ${dtEsc(seatName(G.winner))} wins!</h1><p>${dtEsc(G.log)}</p><p class="nsmall">${netAgain()}</p></div>`;
     T.paint(h)};
   T.snap=()=>T.G&&T.phase!='lobby'?{phase:T.phase=='over'?'over':'play',G:T.G}:null;
   const sv=carry&&carry.state;if(sv&&sv.G){T.G=sv.G;T.phase=sv.phase;const st=T.G.st;
@@ -15947,7 +15967,7 @@ function netEngTable(kind,G,ph){if(kind=='tri')return '<p class="skm">Playing on
     else if(C.result)t=C.result(st,TM);
     else t=`<table>${O.map(q=>`<tr><td>${nm(q)}</td><td>${st.scores[q]}</td></tr>`).join('')}</table>`;
     const w=ph=='over'?(kind=='poker'?O.reduce((a,q)=>st.stacks[q]>st.stacks[a]?q:a,O[0]):kind=='canasta'?null:st.winner):null;
-    h+=`<div class="tkres ecres"><h1>${ph=='over'?'🏆 '+(kind=='canasta'?O.filter(q=>caTeam(q,st)==st.winner).map(nm).join(' & ')+' win!':C.partners?TM(st.winner)+' win!':nm(w)+' wins!'):kind=='poker'?'Hand over':`Hand ${st.handNo+1} over`}</h1>${ph=='over'?'':`<p>${C.say2?dtEsc(C.say2(st,q=>G.names[q])):hum(st.msg)}</p>`}${t}<p class="nsmall">${ph=='over'?'The host taps Play again on their phone.':kind=='poker'?'The next hand starts in a few seconds.':'Anyone can tap Next hand on their phone.'}</p></div>`}
+    h+=`<div class="tkres ecres"><h1>${ph=='over'?'🏆 '+(kind=='canasta'?O.filter(q=>caTeam(q,st)==st.winner).map(nm).join(' & ')+' win!':C.partners?TM(st.winner)+' win!':nm(w)+' wins!'):kind=='poker'?'Hand over':`Hand ${st.handNo+1} over`}</h1>${ph=='over'?'':`<p>${C.say2?dtEsc(C.say2(st,q=>G.names[q])):hum(st.msg)}</p>`}${t}<p class="nsmall">${ph=='over'?netAgain():kind=='poker'?'The next hand starts in a few seconds.':'Anyone can tap Next hand on their phone.'}</p></div>`}
   else{const sc=kind=='poker'?null:C.partners?[0,1].map(t=>[TM(t),String(st.ts[t]).replace('-','−')]):kind=='canasta'?[0,1].map(t=>[O.filter(q=>caTeam(q,st)==t).map(nm).join(' & '),st.scores[t]]):O.map(q=>[nm(q),kind=='sarge'?(st.scores[q]>0?'+':'')+st.scores[q]:st.scores[q]]);
     if(sc)h+=`<div class="tksb">${sc.map(([n,v])=>`<div><b>${n}</b><em>${v}</em></div>`).join('')}<p>${C.goal?C.goal(st):kind=='rummy'?'First to 100':kind=='canasta'?'First to 5,000':st.mode=='hm'?'12 tricks in a hand wins':'First to +10'}</p></div>`}
   return h}
@@ -16289,7 +16309,7 @@ function NetMaoTV(root,tr,carry){
     if(T.phase!='play'||G.phase!='play')['pen','show','last','quit','clue'].forEach(n=>T.layer(n,''));
     if(T.phase=='lobby'){T.paint(h+T.lobbyHtml());return}
     if(T.phase=='final'){const o=G.names.map((_,i)=>i).sort((a,b)=>G.score[a]-G.score[b]),w=o.filter(i=>G.score[i]==G.score[o[0]]);
-      T.paint(h+`<div class="mfin"><div class="l"><h1>🏆 ${w.length>2?'It’s a tie!':w.map(nm).join(' & ')+(w.length>1?' tie!':' wins!')}</h1><div class="mscore${o.length>9?' many':''}">${o.map(i=>`<div class="${w.includes(i)?'w':''}"><span>${standing(G,G.score[i])}</span><b>${nm(i)}</b><em>${G.score[i]}</em></div>`).join('')}</div><p>Cards left over, all four rounds. The host taps Play again.</p></div><div class="r"><h2>Here’s what the rules were</h2>${rules(G)}</div></div>`);return}
+      T.paint(h+`<div class="mfin"><div class="l"><h1>🏆 ${w.length>2?'It’s a tie!':w.map(nm).join(' & ')+(w.length>1?' tie!':' wins!')}</h1><div class="mscore${o.length>9?' many':''}">${o.map(i=>`<div class="${w.includes(i)?'w':''}"><span>${standing(G,G.score[i])}</span><b>${nm(i)}</b><em>${G.score[i]}</em></div>`).join('')}</div><p>Cards left over, all four rounds. ${netAgain()}</p></div><div class="r"><h2>Here’s what the rules were</h2>${rules(G)}</div></div>`);return}
     if(G.phase=='told'){T.paint(h+`<div class="mfin"><div class="l"><h1>Everybody gives up!</h1><div class="mscore${G.n>9?' many':''}">${G.names.map((_,i)=>i).sort((a,b)=>G.score[a]-G.score[b]).map(i=>`<div><b>${nm(i)}</b><span>+${G.left[i]}</span><em>${G.score[i]}</em></div>`).join('')}</div><p>The next round gets new secret rules. The host deals it.</p></div><div class="r"><h2>Here’s what the rules were</h2>${rules(G)}</div></div>`);return}
     if(G.phase!='play'){h+=`<div class="mbt"><h1>${G.won<0?'Out of time!':`${nm(G.won)} went out!`}</h1><p>${G.phase=='add'?`<b>${nm(G.pick)}</b> has the most cards, and is adding a secret rule…`:`<b>${nm(G.pick)}</b> added a rule. Round ${G.round+1} is next!`}</p><div class="mscore${G.n>8?' many':''}">${G.names.map((_,i)=>i).sort((a,b)=>G.score[a]-G.score[b]).map(i=>`<div class="${i==G.pick?'p':''}"><b>${nm(i)}</b><span>+${G.left[i]}</span><em>${G.score[i]}</em></div>`).join('')}</div></div>`;T.paint(h);return}
     const from=p=>{const s=p<0?DK:seat(G,p);return `--fx:${s[0]-492}px;--fy:${s[1]-318}px`};
@@ -16402,7 +16422,7 @@ function NetMeowTV(root,tr,carry){
   T.draw=()=>{const G=T.G,t=now();let h=`<div class="ntitle"><b>Meow</b><span>${G&&T.phase=='play'&&G.rounds>1?`Round ${G.round} of ${G.rounds} · `:''}Room ${T.room}</span></div>`+T.banner();
     if(T.phase!='play'||G.phase!='play')T.layer('pen','');if(T.phase=='lobby'){T.paint(h+T.lobbyHtml());return}
     if(T.phase=='final'||G.phase!='play'){const f=T.phase=='final',w=order(G).filter(i=>place(G,i)==1);
-      T.paint(h+`<div class="mbt"><h1>${f?`🏆 ${w.length>2?'It’s a tie!':w.map(nm).join(' & ')+(w.length>1?' tie!':' wins!')}`:G.won<0?'Out of time!':`${nm(G.won)} went out!`}</h1><p>${f?'Fewest cards left over. The host taps Play again on their phone.':`Round ${G.round+1} is next!`}</p>${board(G,G.n>8?' many':'')}</div>`);return}
+      T.paint(h+`<div class="mbt"><h1>${f?`🏆 ${w.length>2?'It’s a tie!':w.map(nm).join(' & ')+(w.length>1?' tie!':' wins!')}`:G.won<0?'Out of time!':`${nm(G.won)} went out!`}</h1><p>${f?'Fewest cards left over. '+netAgain():`Round ${G.round+1} is next!`}</p>${board(G,G.n>8?' many':'')}</div>`);return}
     const p=G.pile,top=meowTop(G),from=G.by>=0?seat(G,G.by):MID,c=G.ask&&G.ask.k=='col'?-1:G.col;
     h+=ring(G,` style="--rc:${c<0?'rgba(255,255,255,.5)':CAT_HX[c]}"`)+`<div class="mdeck">${catBack().repeat(3)}</div><div class="mpile">${p.slice(-4,-1).map((x,k,a)=>meowFace(x,' u'+(p.length-a.length+k)%4)).join('')}${meowFace(top,' top t'+G.plays%2,` style="--fx:${from[0]-694}px;--fy:${from[1]-352}px"`)}</div>`;
     h+=`<div class="mstat">${G.ask?`<span><b>${nm(G.ask.p)}</b>is choosing ${G.ask.k=='col'?'a color':'who to swap with'}…</span>`:`${c>=0?`<i class="mnow c${c}">${CAT_MK[c]}${MEOW_C[c][0].toUpperCase()+MEOW_C[c].slice(1)}</i>`:''}${G.due?`<em>+${G.due}</em>`:''}`}</div>`;T.paint(h+seats(G,1));

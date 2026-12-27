@@ -139,7 +139,7 @@ function NetTricksTV(kind){return function(root,tr,carry){
       else if(SPD)t=`<table><tr><th></th><th>Bid</th><th>Won</th><th>Hand</th><th>Total</th></tr>${[0,1].map(tm=>`<tr><td>${dtEsc(teamName(tm))}</td><td>${[tm,tm+2].map(q=>r.bids[q]===0?(r.blind[q]?'blind nil':'nil'):r.bids[q]).join(' + ')}</td><td>${[tm,tm+2].map(q=>r.tk[q]).join(' + ')}</td><td>${r.add[tm]>0?'+':''}${r.add[tm]}</td><td>${st.ts[tm]}</td></tr>`).join('')}</table>${r.note.length?`<p>${dtEsc(r.note.join('. '))}</p>`:''}`;
       else t=`${r.moon>=0?`<p class="tkmoon">🌙 ${dtEsc(seatName(r.moon))} shot the moon!</p>`:''}<table><tr><th></th><th>This hand</th><th>Total</th></tr>${G.names.map((n,q)=>`<tr><td>${dtEsc(n)}</td><td>${r.add[q]}</td><td>${st.scores[q]}</td></tr>`).join('')}</table>`;
       const win=T.phase=='over'?(SPD?teamName(st.ts[0]>st.ts[1]?0:1):seatName(st.scores.indexOf(OH?Math.max(...st.scores):Math.min(...st.scores)))):'';
-      h+=`<div class="tkres"><h1>${win?'🏆 '+dtEsc(win)+(SPD?' win!':' wins!'):`${OH?'Round':'Hand'} ${st.handNo+1} done`}</h1>${t}<p class="nsmall">${win?'The host taps Play again on their phone.':'Anyone can tap Next hand on their phone.'}</p></div>`}
+      h+=`<div class="tkres"><h1>${win?'🏆 '+dtEsc(win)+(SPD?' win!':' wins!'):`${OH?'Round':'Hand'} ${st.handNo+1} done`}</h1>${t}<p class="nsmall">${win?netAgain():'Anyone can tap Next hand on their phone.'}</p></div>`}
     T.paint(h)};
   T.snap=()=>T.G&&T.phase!='lobby'?{phase:T.phase=='collect'?'play':T.phase,G:T.G}:null;
   const sv=carry&&carry.state;if(sv&&sv.G){T.G=sv.G;T.phase=sv.phase;if(T.phase=='play'&&T.G.st.trick.length==4){T.phase='collect';T.later(collect,800)}kick()}

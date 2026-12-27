@@ -156,7 +156,7 @@ function NetDrawTV(root,tr,carry){
         const now_=tally(T.rv.c,sh),was=tally(T.rv.c,sh-1);
         h+=`<div class="dtsb">${G.players.map((id,j)=>`<span><b>${dtEsc(nm(j))}</b> ${now_[j]}${now_[j]>was[j]?`<em>+${now_[j]-was[j]}</em>`:''}</span>`).join('')}</div>`}
       else{const p=tally(G.n,8),ord=G.players.map((id,j)=>j).sort((a,b)=>p[b]-p[a]),top=p[ord[0]],win=ord.filter(j=>p[j]==top);
-        h+=`<div class="dtfin"><h1>${win.length>1?'It’s a tie!':'🏆 '+dtEsc(nm(win[0]))+' wins!'}</h1>${ord.map(j=>`<div class="${p[j]==top?'w':''}"><span>${1+p.filter(x=>x>p[j]).length}</span><b>${dtEsc(nm(j))}</b><em>${p[j]}</em></div>`).join('')}<p class="nsmall">The host taps Play again on their phone.</p></div>`}}
+        h+=`<div class="dtfin"><h1>${win.length>1?'It’s a tie!':'🏆 '+dtEsc(nm(win[0]))+' wins!'}</h1>${ord.map(j=>`<div class="${p[j]==top?'w':''}"><span>${1+p.filter(x=>x>p[j]).length}</span><b>${dtEsc(nm(j))}</b><em>${p[j]}</em></div>`).join('')}<p class="nsmall">${netAgain()}</p></div>`}}
     T.paint(h)}
   T.mck=()=>T.G&&T.G.end&&(T.phase=='play'||T.phase=='vote')?T.G:null;
   T.onPause=()=>{T.rtok++;clearInterval(T.clk)};
@@ -252,7 +252,7 @@ function NetDrawPhone(root,tr,id,getName,room){
         <div class="dtvl">${v.items.map(it=>`<button data-vote="${it.id}" class="${P.votes.has(it.id)?'on':''}"><b>#${it.id+1}</b><span>${dtEsc(it.target)} <i>→</i> ${dtEsc(it.text)}</span><em>${P.votes.has(it.id)?'Counts ✓':'Doesn’t count'}</em></button>`).join('')}</div>
         <p class="nnote">Numbers match the drawings on the TV.</p><button class="gold" data-a="vsend">Done voting</button>`}
     else if(v.phase=='reveal')h+=`<div class="dtmsg"><h2>Watch the TV!</h2><p>Chain ${v.c+1} of ${v.of}</p></div>${v.look?'':`<button class="gold" data-a="next">${!v.all?'Show the rest':v.c<v.of-1?'Next chain':'Final scores'}</button>${v.host?`<button class="nend" data-a="endgame">End game · back to the game list</button>`:''}`}`;
-    else if(v.phase=='final')h+=`<div class="dtmsg"><h2>${v.place==1?'🏆 You won!':'You came in '+(['','1st','2nd','3rd'][v.place]||v.place+'th')}</h2><p>${v.score} point${v.score==1?'':'s'}</p></div>${v.look?'':v.host?'<button class="gold" data-a="again">Play again</button>':'<p class="nnote">The host can start another game.</p>'}`;
+    else if(v.phase=='final')h+=`<div class="dtmsg"><h2>${v.place==1?'🏆 You won!':'You came in '+(['','1st','2nd','3rd'][v.place]||v.place+'th')}</h2><p>${v.score} point${v.score==1?'':'s'}</p></div>${v.look?'':v.fin?'<button class="gold" data-a="again">Play again</button><button data-a="endgame">All games</button>':'<p class="nnote">The host can start another game.</p>'}`;
     if(v.back)h+='<button data-a="goback">↩ Back to the last results</button>';
     root.innerHTML=`<div class="nph dtph">${h}</div>`;
     const w=root.querySelector('.dtcvw');if(w)w.appendChild(picture());
@@ -262,7 +262,7 @@ function NetDrawPhone(root,tr,id,getName,room){
     if(a=='kid'){D.set.netKid=!D.set.netKid;save(false);P.send({type:'ping',kid:D.set.netKid?1:0});b.classList.toggle('on',!!D.set.netKid);b.textContent=D.set.netKid?'🧒 Kid mode is on: more time, easier spelling':'🧒 I’m a kid';return toast(D.set.netKid?'Kid mode on: more time, and close spelling counts':'Kid mode off')}
     if(a=='rename'){const n=(root.querySelector('#nmIn').value||'').trim().slice(0,16);if(!n)return toast('Type a name first');P.setName&&P.setName(n);P.vk='';P.key='';send({type:'ping'});render();return toast('Name saved')}
     if(b.dataset.game){if(b.dataset.game!='draw')send({type:'game',game:b.dataset.game});return}
-    if(a=='endgame'&&!confirm('End this game for everyone and go back to the game list?'))return;if(a=='start'||a=='next'||a=='goback'||a=='again'||a=='endgame')return send({type:a});
+    if(a=='endgame'&&!v.fin&&!confirm('End this game for everyone and go back to the game list?'))return;if(a=='start'||a=='next'||a=='goback'||a=='again'||a=='endgame')return send({type:a});
     if(a=='leave'){send({type:'leave'});return P.onLeave&&P.onLeave()}
     if(b.dataset.col){P.col=b.dataset.col;if(!P.fill)0;root.querySelectorAll('[data-col]').forEach(x=>x.classList.toggle('on',x==b));root.querySelectorAll('[data-sz] i').forEach(i=>i.style.background=P.col);return}
     if(b.dataset.sz){P.sz=+b.dataset.sz;P.fill=false;root.querySelectorAll('[data-sz],[data-a="fill"]').forEach(x=>x.classList.toggle('on',x==b));return}

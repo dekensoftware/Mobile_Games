@@ -84,7 +84,7 @@ function NetBSTV(root,tr,carry){
     if(T.phase=='call')h+=`<div class="bsclaim"><small>${dtEsc(seatName(L_.p))} says</small><b>${claim(L_.n,L_.rank)}</b><div class="bsbarw"><i style="animation-duration:${G.callMs}ms;animation-delay:-${Math.max(0,G.callMs-(G.callEnd-Date.now()))}ms"></i></div><p>Anyone can tap 🐂 Bullshit! on their phone</p></div>`;
     if(G.log&&T.phase!='call')h+=`<div class="tklog">${dtEsc(G.log)}</div>`;
     h+=`<div class="tksb">${G.names.map((n,q)=>`<div><b>${dtEsc(n)}</b><em>${st.hands[q].length}</em></div>`).join('')}<p>Cards left · first to 0 wins</p></div>`;
-    if(T.phase=='over')h+=`<div class="tkres"><h1>🏆 ${dtEsc(seatName(G.winner))} wins!</h1><p>${dtEsc(G.log)}</p><p class="nsmall">The host taps Play again on their phone.</p></div>`;
+    if(T.phase=='over')h+=`<div class="tkres"><h1>🏆 ${dtEsc(seatName(G.winner))} wins!</h1><p>${dtEsc(G.log)}</p><p class="nsmall">${netAgain()}</p></div>`;
     T.paint(h)};
   T.snap=()=>T.G&&T.phase!='lobby'?{phase:T.phase=='over'?'over':'play',G:T.G}:null;
   const sv=carry&&carry.state;if(sv&&sv.G){T.G=sv.G;T.phase=sv.phase;const st=T.G.st;

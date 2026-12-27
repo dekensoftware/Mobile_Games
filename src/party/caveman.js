@@ -88,7 +88,7 @@ function NetCaveTV(root,tr,carry){
     if(G&&G.bonk&&Date.now()-G.bonk.t<2200)T.later(()=>{},2300);
     if(T.phase=='lobby'){T.paint(h+T.lobbyHtml(`<p class="skm">Playing: <b>${MODES.find(x=>x[0]==T.opts.mode)[1]}</b>${T.opts.mode=='teams'?' (4 or more players)':''}</p>`));return}
     if(T.phase=='final'){if(G.mode=='teams'){const w=G.tscore[0]==G.tscore[1]?-1:G.tscore[0]>G.tscore[1]?0:1;
-        h+=`<div class="dtfin"><h1>${w<0?'It’s a tie!':'🏆 The '+TN[w]+' wins!'}</h1>${[0,1].map(t=>`<div class="${t==w?'w':''}"><span style="color:${TC[t]}">●</span><b>${TN[t]}: ${G.teams[t].map(j=>dtEsc(G.names[j])).join(', ')}</b><em>${G.tscore[t]}</em></div>`).join('')}<p class="nsmall">The host taps Play again on their phone.</p></div>`}
+        h+=`<div class="dtfin"><h1>${w<0?'It’s a tie!':'🏆 The '+TN[w]+' wins!'}</h1>${[0,1].map(t=>`<div class="${t==w?'w':''}"><span style="color:${TC[t]}">●</span><b>${TN[t]}: ${G.teams[t].map(j=>dtEsc(G.names[j])).join(', ')}</b><em>${G.tscore[t]}</em></div>`).join('')}<p class="nsmall">${netAgain()}</p></div>`}
       else h+=T.finalHtml(G.names,G.score);T.paint(h);return}
     const gt=team(G,G.giver),col=gt>=0?TC[gt]:'#ffd75e';
     h+=`<div class="cvtop" style="--tc:${col}"><span class="cvman">${CV_MAN}</span><div><small>${T.phase=='ready'?'Up next':'Giving clues'}${gt>=0?' for the '+TN[gt]:''}</small><b>${dtEsc(G.names[G.giver])}</b></div>${T.clockHtml()}</div>`;

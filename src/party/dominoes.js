@@ -102,7 +102,7 @@ function NetTV(root,tr,carry){
       lastId:g.lastId==null?-1:g.lastId,lastP:g.lastP==null?null:r(g.lastP),turn:r(g.turn),lead:r(g.lead),persona:[],
       last:g.last?{tw:g.last.tw==mt?0:1,why:g.last.why,tp:RT(g.last.tp),pts:g.last.pts,w:r(g.last.w)}:null,
       names:R([0,1,2,3].map(nm)).map((n,k)=>k?n:'You'),room:T.room,game:T.match.game,wins:RT(T.match.wins),title:'Dominoes'}}
-  T.view=view;T.draw=()=>render();const push=f=>T.push(f);
+  T.over=()=>!!T.g&&T.phase!='lobby'&&T.g.phase=="match";T.view=view;T.draw=()=>render();const push=f=>T.push(f);
   T.hostPick=()=>{const s=T.seats.find(s=>s&&!s.cpu&&alive(s.id));return s&&s.id};
   const stage=T.stage,inn=T.inn,popL=T.popL;
   const SP=[[490,100],[133,456],[825,623],[1147,264]]; // seats turned around the table: South lower right, West lower left, North upper left, East upper right
@@ -226,7 +226,7 @@ function NetPhone(root,tr,id,getName,room){
       root.innerHTML=`<div class="nph">${h}</div>`;return}
     else if(g.phase=='play'&&my)st=legal.size?`<h2 class="gold">Your turn</h2><span>Tap a bright tile<br><em>dim ones don’t fit</em></span>`:`<h2 class="gold">Nothing fits</h2><button class="gold" data-a="pass">Pass</button>`;
     else if(g.phase=='play')st=`<h2>${tn} is playing…</h2><span>Drag tiles to arrange</span>`;
-    else st=`<h2>${g.phase=='match'?'Set over':g.phase=='game'?'Game over':'Round over'}</h2>${v.look?'<p class="nnote">Look at the TV!</p>':`<button class="gold" data-a="next">${g.phase=='match'?'New set':'Next'}</button>`}${v.host?`<button class="nend" data-a="endgame">End game · back to the game list</button>`:''}`;
+    else st=`<h2>${g.phase=='match'?'Set over':g.phase=='game'?'Game over':'Round over'}</h2>${v.look?'<p class="nnote">Look at the TV!</p>':`<button class="gold" data-a="next">${g.phase=='match'?'New set':g.phase=='game'?'Next game':'Next'}</button>`}${v.fin?'<button data-a="endgame">All games</button>':v.host?`<button class="nend" data-a="endgame">End game · back to the game list</button>`:''}`;
     h+=top+`<div class="nstat${my?' on':''}">${st}</div>`;
     // nine spots for your tiles, as big as they fit
     const availH=H-24*2-20-16-70-16-60-16-12,colW=(W-40-2*14)/3,sz=Math.max(24,Math.floor(Math.min(colW*.86,(availH/3-14)/2)));
@@ -267,7 +267,7 @@ function NetPhone(root,tr,id,getName,room){
     if(a=='kid'){D.set.netKid=!D.set.netKid;save(false);P.send({type:'ping',kid:D.set.netKid?1:0});b.classList.toggle('on',!!D.set.netKid);b.textContent=D.set.netKid?'🧒 Kid mode is on: more time, easier spelling':'🧒 I’m a kid';return toast(D.set.netKid?'Kid mode on: more time, and close spelling counts':'Kid mode off')}
     if(a=='rename'){const n=(root.querySelector('#nmIn').value||'').trim().slice(0,16);if(!n)return toast('Type a name first');P.setName&&P.setName(n);P.vk='';send({type:'ping'});render();return toast('Name saved')}
     if(b.dataset.pick!=null)return send({type:'pick',id:+b.dataset.pick});
-    if(a=='lucky'){const g=v.g,free=(g.spread||[]).filter(t=>!g.picks.includes(t.id));if(free.length)send({type:'pick',id:free[Math.floor(Math.random()*free.length)].id});return}if(a=='start')return send({type:'start'});if(a=='pass')return send({type:'pass'});if(a=='endgame'&&!confirm('End this game for everyone and go back to the game list?'))return;if(a=='next'||a=='endgame')return send({type:a});
+    if(a=='lucky'){const g=v.g,free=(g.spread||[]).filter(t=>!g.picks.includes(t.id));if(free.length)send({type:'pick',id:free[Math.floor(Math.random()*free.length)].id});return}if(a=='start')return send({type:'start'});if(a=='pass')return send({type:'pass'});if(a=='endgame'&&!v.fin&&!confirm('End this game for everyone and go back to the game list?'))return;if(a=='next'||a=='endgame')return send({type:a});
     if(a=='leave'){send({type:'leave'});P.menu=false;return P.onLeave&&P.onLeave()}
     if(a=='menu'){P.menu=!P.menu;return render()}
     if(a=='unsel'){P.sel=null;return render()}

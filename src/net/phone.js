@@ -13,7 +13,7 @@ function netPartyKit(T,min,blurb){ // lobby, scores and clock helpers shared by 
   T.watchUI=()=>({key:'watch',head:T.title,blocks:[{t:'msg',h:'A game is going',p:'You’ll play in the next one. Watch the TV!'},{t:'leave'}]});
   T.board=(names,scores,gain)=>`<div class="dtsb">${names.map((n,j)=>`<span><b>${dtEsc(n)}</b> ${scores[j]}${gain&&gain[j]?`<em>+${gain[j]}</em>`:''}</span>`).join('')}</div>`;
   T.finalHtml=(names,scores)=>{const ord=names.map((n,j)=>j).sort((a,b)=>scores[b]-scores[a]),top=scores[ord[0]],win=ord.filter(j=>scores[j]==top);
-    return `<div class="dtfin${names.length>7?' many':''}" style="--fr:${Math.ceil(Math.min(18,names.length)/2)}"><h1>${win.length>1?'It’s a tie!':'🏆 '+dtEsc(names[win[0]])+' wins!'}</h1>${ord.slice(0,18).map(j=>`<div class="${scores[j]==top?'w':''}"><span>${1+scores.filter(x=>x>scores[j]).length}</span><b>${dtEsc(names[j])}</b><em>${scores[j]}</em></div>`).join('')}<p class="nsmall">The host taps Play again on their phone.</p></div>`};
+    return `<div class="dtfin${names.length>7?' many':''}" style="--fr:${Math.ceil(Math.min(18,names.length)/2)}"><h1>${win.length>1?'It’s a tie!':'🏆 '+dtEsc(names[win[0]])+' wins!'}</h1>${ord.slice(0,18).map(j=>`<div class="${scores[j]==top?'w':''}"><span>${1+scores.filter(x=>x>scores[j]).length}</span><b>${dtEsc(names[j])}</b><em>${scores[j]}</em></div>`).join('')}<p class="nsmall">${netAgain()}</p></div>`};
   T.finalUI=(i,scores,host)=>{const pl=1+scores.filter(x=>x>scores[i]).length;
     return{key:'final',head:T.title,blocks:[{t:'msg',h:pl==1?'🏆 You won!':'You came in '+(['','1st','2nd','3rd'][pl]||pl+'th'),p:`${scores[i]} point${scores[i]==1?'':'s'}`},host?{t:'btn',a:'again',label:'Play again',gold:1}:{t:'note',p:'The host can start another game.'}]}};
   T.clockHtml=()=>T.ck&&T.ck.end?`<div class="pclkw"><span class="dtclk">${Math.max(0,Math.ceil((T.ck.end-Date.now())/1000))}</span><div class="dttv"><i class="dttvf" style="width:${Math.max(0,100*(T.ck.end-Date.now())/T.ck.dur)}%"></i></div></div>`:'';
@@ -72,7 +72,8 @@ function NetUIPhone(root,tr,id,getName,room,kind){
   function full(){const u=ui(),old=root.firstElementChild,at=(u.calm&&P.soft||P.drawn==u.key)&&old?old.scrollTop:0;P.drawn=u.key;P.soft=u.calm?soft(u):null;const inp=root.querySelector('#nmIn'),typing=inp&&document.activeElement===inp?{v:inp.value,s:inp.selectionStart}:null;
     let h=`<div class="nphT"><span>● ${dtEsc(myName())}${P.v.host?' · host':''}</span><span>${dtEsc(u.head||'')}</span></div>`;
     if(u.timer)h+=`<div class="dttime"><i class="dtfill"></i><b class="dtsec"></b></div>`;
-    h+=u.blocks.map((b,i)=>`<div class="pb pb-${b.t}" data-b="${i}">${block(b,i)}</div>`).join('');
+    const one=(b,i)=>`<div class="pb pb-${b.t}" data-b="${i}">${block(b,i)}</div>`,k=u.fin?u.blocks.length-2:u.blocks.length;
+    h+=u.blocks.slice(0,k).map(one).join('')+(u.fin?`<div class="pfin">${u.blocks.slice(k).map((b,i)=>one(b,i+k)).join('')}</div>`:'');
     root.innerHTML=`<div class="nph pph pk-${kind}${isTurn(u)?' myturn':''}">${h}</div>`;
     if(at)root.firstElementChild.scrollTop=at;root.querySelectorAll('[data-b]').forEach(el=>{el.dataset.h=el.innerHTML});u.blocks.forEach((b,i)=>{const el=root.querySelector(`[data-b="${i}"]`);if(b.t=='gs')gsMount(el,b);if(b.t=='ar')arMount(el,b)});
     const w=root.querySelector('.pcvw');if(w)w.appendChild(picture(u.blocks.find(b=>b.t=='canvas')));
@@ -242,10 +243,10 @@ function NetUIPhone(root,tr,id,getName,room,kind){
     if(a=='leave'){P.seats().forEach(x=>P.send({type:'leave',from:x.id}));return P.onLeave&&P.onLeave()}
     if(a=='submit')return submit(false);
     if(b.dataset.ask&&!confirm(b.dataset.ask))return;
-    if(a=='endgame'&&!confirm('End this game for everyone and go back to the game list?'))return;
+    if(a=='endgame'&&!ui().fin&&!confirm('End this game for everyone and go back to the game list?'))return;
     if(a)send({type:a,val:b.dataset.val,...(b.dataset.n!=null?{n:+b.dataset.n}:{})});
   });
-  P.ro=new ResizeObserver(()=>{const u=ui();if(u&&!u.blocks.some(b=>b.t=='canvas'||b.t=='text'||b.t=='sling'||b.t=='photo'||b.t=='whose'||b.t=='sets'))full()});P.ro.observe(root);
+  P.ro=new ResizeObserver(()=>{const u=ui();if(u&&u.blocks.some(b=>b.t=='gs'))return P.cover||patch(u);if(u&&!u.blocks.some(b=>b.t=='canvas'||b.t=='text'||b.t=='sling'||b.t=='photo'||b.t=='whose'||b.t=='sets'))full()});P.ro.observe(root);
   P.halt=()=>{P.dead=true;clearInterval(P.ping);clearInterval(P.tick);clearInterval(P.fl);clearInterval(P.coolT);P.pho=null;P.ro.disconnect()};
   P.stop=()=>{P.halt();P.tr.close&&P.tr.close()};
   root.innerHTML='<div class="nph pph"><p class="nwait">Finding the TV table…</p></div>';return P;

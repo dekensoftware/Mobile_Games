@@ -122,7 +122,7 @@ function NetKaboomTV(root,tr,carry){
   T.draw=()=>{const G=T.G;let h=`<div class="ntitle"><b>Kaboom!</b><span>Room ${T.room}</span></div>`+T.banner();
     if(T.phase!='play')['pend','boom','ex','drew'].forEach(n=>T.layer(n,''));
     if(T.phase=='lobby'){T.paint(h+T.lobbyHtml());return}
-    if(T.phase=='final'){h+=`<div class="kbfin"><span>🏆</span><h1>${dtEsc(nm(G.winner))} survived!</h1><p>${G.players.map((p,j)=>`${dtEsc(nm(j))} ${'★'.repeat(T.stars[p]||0)}`).join(' · ')}</p><p class="nsmall">The host taps Play again on their phone.</p></div>`;T.paint(h);return}
+    if(T.phase=='final'){h+=`<div class="kbfin"><span>🏆</span><h1>${dtEsc(nm(G.winner))} survived!</h1><p>${G.players.map((p,j)=>`${dtEsc(nm(j))} ${'★'.repeat(T.stars[p]||0)}`).join(' · ')}</p><p class="nsmall">${netAgain()}</p></div>`;T.paint(h);return}
     const p=G.pend,top=G.disc[G.disc.length-1],fresh=G.drew&&Date.now()-G.drew.t<1500&&kind(G.drew.c)!='boom';
     h+=`<div class="kbturn">${G.step=='boom'?`💣 <b>${dtEsc(nm(G.turn))}</b> drew a Kaboom!`:G.step=='hide'?`🤫 <b>${dtEsc(nm(G.turn))}</b> is hiding the Kaboom…`:G.step=='give'?`🤲 <b>${dtEsc(nm(G.giver))}</b> is choosing a card to give`:`<b>${dtEsc(nm(G.turn))}</b>’s turn${G.left>1?` · ${G.left} turns`:''}`}</div>`;
     h+=`<div class="kbpile${G.shuf&&Date.now()-G.shuf<1200?' shuf':''}"><div class="kbback"><i></i><i></i><i></i><b>${G.deck.length}</b></div><small>Draw pile</small></div>`;
