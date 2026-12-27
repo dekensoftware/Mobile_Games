@@ -56,7 +56,7 @@ function gsLights(T,kind){const c=document.createElement('canvas'),W=c.width=960
   requestAnimationFrame(draw);T.bgl=c;return c}
 /* phones: the two soft beams behind the show use the same picture */
 const gsPhoneBeam=()=>{const r=document.documentElement;if(!r.style.getPropertyValue('--gsbeam'))r.style.setProperty('--gsbeam',`url(${gsBeam('255,255,255').toDataURL()})`)};
-const gsMood=v=>v.ph=='over'||['won','bend'].includes(v.ph)&&v.who>=0&&v.bw!==0||v.ph=='show'&&v.ok||v.ph=='end'&&v.k=='survey'?'win':gsBedFor(v)?'tense':v.ph=='intro'?'open':'';
+const gsMood=v=>v.ph=='over'||['won','bend'].includes(v.ph)&&v.who>=0&&v.bw!==0||v.ph=='show'&&v.ok||v.ph=='end'&&v.k=='survey'?'win':gsBedFor(v)?'tense':v.ph=='intro'||v.ph=='cats'?'open':'';
 
 function gsShow(v,id,el,m,o={}){const vol=o.vol||1,chk=o.chk||(()=>el.isConnected&&!document.hidden);el._loud=m!='pad';if(m=='full')gsPhoneBeam();if(o.lights){const c=`gsbg ${GS_LOOK[v.k]} ${gsMood(v)}`;if(o.lights.className!=c)o.lights.className=c}
   if(o.bed)gsBedSet(gsBedFor(v),o.bed,chk);

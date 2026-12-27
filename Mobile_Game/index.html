@@ -567,6 +567,10 @@ body:has(#em:not([hidden])){background:#0a0e18}
 .mjt.no{animation:mjno .26s}
 @keyframes mjhi{to{background:#fff}}@keyframes mjno{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
 @media(prefers-reduced-motion:reduce){.mjt{transition:none}.mjt.no,.mjt.hi svg{animation:none}}
+.mjw.z{display:flex;overflow:auto;touch-action:pan-x pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}.mjw.z .mjb{flex:none;margin:auto}.mjw.z .mjt{touch-action:pan-x pan-y}
+.mjp{display:flex;align-items:center;gap:10px;font-weight:600}.mjp svg{width:33px;height:43px;border-radius:4px;background:#fdf8ea}
+.mjt.sel{--mt:#ffd75e}.mjt.hi{--mt:#fff}
+#mjSample{display:flex;gap:6px;justify-content:center;margin:12px 0 4px}#mjSample svg{width:38px;height:50px;border-radius:5px;background:linear-gradient(135deg,#fffdf5,#f3ead0);box-shadow:2px 3px 0 #b98232}
 /* Euchre and Pitch: rows of buttons for bids and suits */
 .hmsg .eus{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%}.hmsg .eus.four{grid-template-columns:repeat(4,1fr)}.hmsg .eus.bidn{grid-template-columns:repeat(auto-fit,minmax(44px,1fr))}
 .hmsg.ru .eus button{font-size:26px;padding:6px 4px;min-height:44px;width:100%}.hmsg.ru .eus.al button{font-size:15px;min-height:38px;background:#fff3c4;color:#16181d}.hmsg.ru .eus.al button.rs{color:#c8102e}
@@ -619,6 +623,7 @@ body:has(#em:not([hidden])){background:#0a0e18}
 .gfc{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;margin:8px 0;font:700 16px/1 "Barlow Condensed",sans-serif}.gfc span{background:#efe6cf;border-radius:5px;padding:5px 0}.gfc small{display:block;font:500 12px/1.2 Barlow,sans-serif;opacity:.75}.gfc .u{background:#bfe3c6}.gfc .o{background:#f6cfc6}.gfc .e{opacity:.4}
 #bw .acbar{display:block;padding:4px 6px}.bws{display:grid;grid-template-columns:repeat(9,1fr) 1.35fr;gap:2px;font:700 15px/1 "Barlow Condensed",sans-serif;text-align:center}.bws+.bws{margin-top:3px}.bws>b{grid-column:1/-1;text-align:left;font:600 14px/1.2 Barlow,sans-serif}.bws span{background:rgba(255,255,255,.1);border-radius:4px;padding:3px 0 4px}.bws i{display:flex;justify-content:center;gap:4px;font-style:normal;min-height:15px;color:#ffd75e}.bws em{display:block;font-style:normal;min-height:16px;font-size:16px;margin-top:2px}.bws .now{box-shadow:inset 0 0 0 2px #ffd75e}.bws.off{opacity:.55}
 .aco .bx .bws span{background:#efe6cf}.aco .bx .bws i{color:#c0392b}
+.sptw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 14px}#si .sptw button{min-height:46px;border-radius:10px;border:2px solid #b9a98a;background:#fff;color:#4a3b28;font:600 15px Barlow,sans-serif;padding:4px}#si .sptw button.on{background:#ffd75e;border-color:#ffd75e;color:#16181d}
 /* Little Monster */
 #pt{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;background:#2b2140;color:#fff;font:500 15px/1.35 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;overflow:hidden}#pt[hidden],#pt [hidden]{display:none!important}#pt i{font-style:normal}
 .ptm{flex:none;display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 10px;box-sizing:border-box}.ptm div{flex:1;display:flex;align-items:center;gap:4px;min-width:0}.ptm i{font-size:17px}.ptm u{flex:1;height:11px;border-radius:6px;background:rgba(255,255,255,.18);overflow:hidden}.ptm s{display:block;height:100%;background:#7fdc7a;border-radius:6px}.ptm .lo s{background:#ff6b6b}.ptm .lo i{animation:ptlo .7s infinite alternate}@keyframes ptlo{to{transform:scale(1.3)}}.ptm b{font:800 19px "Barlow Condensed",sans-serif;white-space:nowrap;color:#ffe27a}
@@ -766,6 +771,11 @@ ka-pic{display:block;height:min(24vh,190px);max-width:100%;box-sizing:border-box
 .llb.mix i.on{background:#ffd75e}.llb.mix i.on.lo{background:#e9f7f3}
 .llpl{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.llpl button{min-width:52px;min-height:52px;font:800 28px/1 "Barlow Condensed",sans-serif}
 .llt.four{grid-template-columns:1fr 1fr}.gsx.lw.pad .llt.four{grid-template-columns:1fr 1fr}.gsx.lw.pad .llt.four .go{min-height:64px;font-size:26px}
+/* Know It All: each category is introduced before the board opens */
+.kacat{gap:14px;width:100%;box-sizing:border-box}.kacat h1{font-size:52px;text-wrap:balance;overflow-wrap:anywhere}.gsbig.kacat p{font-size:22px;max-width:520px;text-wrap:balance}.gsbig>div.kadot{gap:9px;margin-top:14px}.kadot i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.25)}.kadot .on{background:var(--gold)}
+.tv .gsbig.kacat h1{font-size:118px}.tv .gsbig.kacat p{font-size:44px;max-width:1050px}.tv .kadot i{width:18px;height:18px}
+.kacat.k0 h1,.kacat.k0 p{animation:kacat0 .5s cubic-bezier(.2,.9,.3,1.1) both}.kacat.k1 h1,.kacat.k1 p{animation:kacat1 .5s cubic-bezier(.2,.9,.3,1.1) both}.kacat.k0 p,.kacat.k1 p{animation-delay:.28s}
+@keyframes kacat0{from{opacity:0;transform:translateY(34px) scale(.9)}}@keyframes kacat1{from{opacity:0;transform:translateY(34px) scale(.9)}}
 /* Mao and Meow alone: the phone screen from Game Night, inside the app */
 #ct{position:relative;flex:1;min-height:0;overflow:hidden;background:#0b3a22}#ct[hidden]{display:none!important}.ctp{position:absolute;inset:0}#ct .nph{padding:10px 14px 12px}#ct .nphT{display:none}
 .ctfx{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;pointer-events:none;z-index:5}.ctfx .mfly,.ctfx .mpop,.ctfx .mjump{display:none}
@@ -1350,6 +1360,11 @@ body.nettv>header,body.nettv>main,body.nettv>footer,body.nettv>#today{display:no
 .art.side{position:absolute;left:884px;right:36px;top:104px;bottom:36px;font-size:23px;overflow:hidden}.art.side span{font-size:19px}.art.side em{font-size:28px}.art.side.many{gap:3px;font-size:18px}.art.side.many>div{padding:2px 10px}.art.side.many span{font-size:15px}.art.side.many em{font-size:20px}
 .arsh{position:absolute;left:36px;width:820px;top:614px;height:70px;display:flex;gap:5px}.arsh span{flex:1;background:rgba(0,0,0,.32);border-radius:9px;text-align:center;padding:6px 0;font:700 24px/1.15 "Barlow Condensed",sans-serif}.arsh i,.arsh em{display:block;font-style:normal;min-height:28px}.arsh i{color:#ffd75e}
 .arres{position:absolute;left:140px;right:140px;top:110px;bottom:30px;text-align:center}.arres h1{font:700 60px/1 "Barlow Condensed",sans-serif;margin:0 0 20px}.arres .art{font-size:27px;text-align:left}.arres .art span{font-size:22px}.arres .art em{font-size:34px;min-width:54px}.arres .art.two{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:min-content;gap:7px 16px;font-size:22px}.arres .art.two span{font-size:17px}.arres .art.two em{font-size:27px}
+/* Alien Invasion */
+.ar-space{background:#0a0d26}.ar-space .acbar{display:block;padding:5px 10px}.ar-space .acbar>div{display:flex;align-items:center;gap:12px}.arch4{display:flex;gap:4px}.arch4 i{width:13px;height:13px;border-radius:50%;border:2px solid #ffd75e}.arch4 i.on{background:#ffd75e}.ar-space .arv{gap:6px;overflow-x:auto;font-size:13px;padding-top:4px}.arv span{flex:none;background:rgba(255,255,255,.14);border-radius:8px;padding:2px 8px}.arv .out{opacity:.5}
+.arfoot{flex:none;display:grid;grid-template-columns:repeat(6,1fr);gap:5px;padding:6px 6px calc(env(safe-area-inset-bottom) + 6px);touch-action:none}.arfoot:empty{display:none}.arfoot button{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;padding:6px 0 5px;border-radius:11px;border:2px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:rgba(255,255,255,.6);font:600 12px/1.15 Barlow,sans-serif;white-space:nowrap}.arfoot i{font:22px/1.1 sans-serif;font-style:normal;opacity:.55}.arfoot small{font-size:9px;letter-spacing:1px}.arfoot .on{background:#ffd75e;border-color:#ffd75e;color:#16181d}.arfoot .on i{opacity:1}
+.spnews{position:absolute;left:430px;right:36px;top:30px;text-align:right;font-size:27px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.spnews b{color:#ffd75e}
+.spg{position:absolute;left:36px;right:36px;top:90px;bottom:24px;display:grid;gap:14px;grid-template-columns:repeat(var(--n),minmax(0,420px));justify-content:center}.spg.sg8{grid-template-rows:1fr 1fr;gap:8px 14px}.spbx{display:flex;flex-direction:column;min-height:0;border-radius:16px;overflow:hidden;background:#0a0d26;border:4px solid rgba(255,255,255,.16)}.spbx.hit{border-color:#ff5a4f}.spbx.out{opacity:.45}.spbx p{margin:0;display:flex;gap:10px;align-items:center;padding:4px 12px;font-size:23px;background:rgba(255,255,255,.1)}.spbx p b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.spbx p em{font-style:normal;font-weight:700}.spg.sg8 p{font-size:18px;padding:2px 8px}.spw{flex:1;display:grid;place-items:center;font-size:26px}.ntv .spbx .arbox{position:static;width:auto;height:auto;flex:1;border-radius:0}
 /* Mao */
 .ntv.mao,.pph.pk-mao{--m1:#1f7a4a;--m2:#0b3a22;background:radial-gradient(circle at 50% 45%,var(--m1),var(--m2) 78%);transition:--m1 .8s,--m2 .8s}
 @property --m1{syntax:'<color>';inherits:true;initial-value:#1f7a4a}@property --m2{syntax:'<color>';inherits:true;initial-value:#0b3a22}
@@ -1498,6 +1513,10 @@ body.nettv>header,body.nettv>main,body.nettv>footer,body.nettv>#today{display:no
   <label class="sw" id="rowProg"><span>Raise the limit every 5 hands</span><input type="checkbox" id="sProg"><i></i></label>
   <p class="note">Changes start with the next hand.</p>
   </div>
+  <div id="sgMJ"><div class="row"><span>Tile size</span><div class="seg" id="segMjz"><button data-v="1">Fit</button><button data-v="1.5">Big</button><button data-v="2">Bigger</button></div></div>
+  <div class="row"><span>Tiles</span><div class="seg" id="segMjs" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button data-v="0">Classic</button><button data-v="1">Simple</button></div></div>
+  <div id="mjSample" aria-hidden="true"></div>
+  <p class="note">With big tiles, slide a finger to move around the board. Simple tiles have large numbers and a color for each family.</p></div>
   <p class="note" id="sgNone">This game has no settings of its own.</p>
   <h3>Record</h3>
   <button class="wide" id="sList">Your stats</button>
@@ -1924,7 +1943,7 @@ function syncSettings(){
   const g=gm(),hints=!!g.autoHint,side=g.settings=='side',fc=g.settings=='freecell'&&!S.daily,pk=/^poker/.test(g.settings||'');$('sgPK').hidden=!pk;$('rowAnte').hidden=$('rowProg').hidden=g.settings=='poker-limit';
   if(pk){const ps=pkSet();document.querySelectorAll('#segAnte button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v==ps.ante));document.querySelectorAll('#segMax button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v==ps.max));$('sProg').checked=ps.prog}
   $('sGameH').textContent=g.name+' settings';
-  $('sgHints').hidden=!hints;$('sgSide').hidden=!side;$('sgFC').hidden=!fc;$('sgNone').hidden=hints||side||fc||pk;
+  $('sgHints').hidden=!hints;$('sgSide').hidden=!side;$('sgFC').hidden=!fc;const mj=g.settings=='mahjong';$('sgMJ').hidden=!mj;if(mj)mjSync();$('sgNone').hidden=hints||side||fc||pk||mj;
   $('sHintNote').textContent=g.hintNote||'Highlights every card with a move that makes progress, after you stop playing for that long. Moves to an empty column aren’t shown.';
   $('sfcCount').textContent=done.size.toLocaleString()+' of 32,000';
 }
@@ -3850,19 +3869,33 @@ const MJ_ART=(()=>{const R='#c22b2b',G='#1c7a45',B='#1d4f9e',K='#16181d',cjk='fo
   const DR=[`<text x="30" y="56" font-size="48" ${cjk} fill="${R}">中</text>`,`<text x="30" y="56" font-size="46" ${cjk} fill="${G}">發</text>`,`<rect x="11" y="13" width="38" height="52" rx="3" fill="none" stroke="${B}" stroke-width="5"/><rect x="18" y="20" width="24" height="38" rx="2" fill="none" stroke="${B}" stroke-width="2"/>`];
   const sp=(l,n,c)=>l.map((e,k)=>`<rect width="60" height="78" fill="${c}" opacity=".18"/><text x="30" y="49" font-size="37" ${emo}>${e}</text><rect y="59" width="60" height="19" fill="${c}"/><text x="30" y="73.500" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="16" text-anchor="middle" fill="#fff">${n}</text>`);
   return[...D9,...B9,...C9,...W,...DR,...sp(['🌸','🌻','🌹','🌷'],'FLOWER','#b3367f'),...sp(['🌱','🌞','🍁','⛄'],'SEASON','#1d5fae')]})();
+/* the simple set: big numbers, and a color and a mark for each family. Tiles that match look exactly the same, flowers and seasons too */
+const MJ_SIMPLE=(()=>{const big=(t,c,s=60,y=53)=>`<text x="30" y="${y}" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="${s}" text-anchor="middle" fill="${c}">${t}</text>`,bg=c=>`<rect width="60" height="78" style="fill:var(--mt,${c})"/>`,word=(t,c)=>`<rect y="60" width="60" height="18" fill="${c}"/><text x="30" y="74" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="16" text-anchor="middle" fill="#fff">${t}</text>`;
+  const fam=(b,c,mark)=>[...'123456789'].map(n=>bg(b)+big(n,c)+mark),B='#1346a8',G='#0d6b33',R='#b3201d',V='#6a2a9c';
+  return[...fam('#cfe2ff',B,`<circle cx="30" cy="67" r="7" fill="${B}"/>`),...fam('#cdf2d3',G,`<rect x="12" y="63" width="36" height="8" rx="4" fill="${G}"/>`),...fam('#ffd6d2',R,`<path d="M30 58l9 9-9 9-9-9z" fill="${R}"/>`),
+    ...[['E','EAST'],['S','SOUTH'],['W','WEST'],['N','NORTH']].map(([l,w])=>bg('#ead9fb')+big(l,V)+word(w,V)),
+    ...[['RED','#d42a22'],['GREEN','#178a45'],['WHITE','#7b8494']].map(([w,c])=>`${bg('#fff')}<path d="M30 6l22 24-22 24L8 30z" fill="${w=='WHITE'?'#fff':c}" stroke="${c}" stroke-width="5" stroke-linejoin="round"/>`+word(w,c)),
+    ...Array(4).fill(bg('#ffe0f2')+`<g fill="#d6338a">${[0,72,144,216,288].map(a=>`<circle cx="30" cy="18" r="9.500" transform="rotate(${a} 30 31)"/>`).join('')}</g><circle cx="30" cy="31" r="7" fill="#ffd23f"/>`+word('FLOWER','#b3186c')),
+    ...Array(4).fill(bg('#ffedb8')+`<g stroke="#d98200" stroke-width="5" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>`<path d="M30 8v5" transform="rotate(${a} 30 31)"/>`).join('')}</g><circle cx="30" cy="31" r="12" fill="#f5a300"/>`+word('SEASON','#a86200'))]})();
+const mjArt=()=>D.set.mjSet?MJ_SIMPLE:MJ_ART,mjZoom=()=>+D.set.mjZoom||1;
 const MJ_NAME=[...'123456789'].map(n=>n+' of dots').concat([...'123456789'].map(n=>n+' of bamboo'),[...'123456789'].map(n=>n+' of characters'),['East wind','South wind','West wind','North wind','Red dragon','Green dragon','White dragon'],['Cherry blossom','Sunflower','Rose','Tulip'].map(x=>x+', a flower'),['Spring','Summer','Fall','Winter'].map(x=>x+', a season'));
 
 /* ---------- the board ---------- */
 const mjB=$('mj');let mjKey='',mjEl=[],mjSel=-1,mjHi=[],mjStuck=false;
-function mjBuild(){const L=mjL(),k=[S.mode,S.num,S.tall,S.daily||''].join();if(k!=mjKey||!mjB.firstChild){mjKey=k;mjSel=-1;mjHi=[];
-    mjB.innerHTML=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${MJ_ART.map((a,i)=>`<g id="mjf${i}">${a}</g>`).join('')}</defs></svg><div class="mjm" role="status"></div><div class="mjw"><div class="mjb">${L.map(([x,y,z],i)=>`<div class="mjt" data-i="${i}" role="button" style="left:calc(var(--w)*${x/2} + var(--d)*${L.z-z});top:calc(var(--h)*${y/2} + var(--d)*${L.z-z})"><svg viewBox="0 0 60 78"><use/></svg></div>`).join('')}</div></div>`;
+function mjBuild(){const L=mjL(),k=[S.mode,S.num,S.tall,S.daily||'',D.set.mjSet?1:0].join();if(k!=mjKey||!mjB.firstChild){mjKey=k;mjSel=-1;mjHi=[];
+    mjB.innerHTML=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${mjArt().map((a,i)=>`<g id="mjf${i}">${a}</g>`).join('')}</defs></svg><div class="mjm" role="status"></div><div class="mjw"><div class="mjb">${L.map(([x,y,z],i)=>`<div class="mjt" data-i="${i}" role="button" style="left:calc(var(--w)*${x/2} + var(--d)*${L.z-z});top:calc(var(--h)*${y/2} + var(--d)*${L.z-z})"><svg viewBox="0 0 60 78"><use/></svg></div>`).join('')}</div></div>`;
     mjEl=[...mjB.querySelectorAll('.mjt')];mjEl.forEach(e=>{e.className='mjt now'});requestAnimationFrame(()=>requestAnimationFrame(()=>mjEl.forEach(e=>e.classList.remove('now'))))}
-  const b=mjB.querySelector('.mjw'),D_=.11,w=Math.max(18,Math.min(76,(b.clientWidth-4)/(L.w+D_*(L.z+1)),(b.clientHeight-4)/(L.h*1.3+D_*(L.z+1)))),s=mjB.querySelector('.mjb').style;
-  s.setProperty('--w',w.toFixed(2)+'px');s.setProperty('--h',(w*1.3).toFixed(2)+'px');s.setProperty('--d',(w*D_).toFixed(2)+'px');s.width=w*(L.w+D_*(L.z+1))+'px';s.height=w*(L.h*1.3+D_*(L.z+1))+'px'}
+  const b=mjB.querySelector('.mjw'),D_=.11,z=mjZoom(),fit=Math.max(18,Math.min(76,(b.clientWidth-4)/(L.w+D_*(L.z+1)),(b.clientHeight-4)/(L.h*1.3+D_*(L.z+1)))),w=Math.min(fit*z,Math.max(fit,120)),s=mjB.querySelector('.mjb').style,was=b._w,at=[(b.scrollLeft+b.clientWidth/2)/(b.scrollWidth||1),(b.scrollTop+b.clientHeight/2)/(b.scrollHeight||1)];b.classList.toggle('z',z>1);
+  s.setProperty('--w',w.toFixed(2)+'px');s.setProperty('--h',(w*1.3).toFixed(2)+'px');s.setProperty('--d',(w*D_).toFixed(2)+'px');s.width=w*(L.w+D_*(L.z+1))+'px';s.height=w*(L.h*1.3+D_*(L.z+1))+'px';
+  if(was!==w){b._w=w;const [x,y]=was?at:[.5,.5];b.scrollLeft=x*b.scrollWidth-b.clientWidth/2;b.scrollTop=y*b.scrollHeight-b.clientHeight/2}}
+/* bring tiles into view: both at once if they fit, or one and then the other */
+let mjPan=0;
+function mjShow(l){const b=mjB.querySelector('.mjw');if(mjZoom()<=1)return;clearTimeout(mjPan);const B=b.getBoundingClientRect(),r=l.map(i=>mjEl[i].getBoundingClientRect()),x0=Math.min(...r.map(q=>q.left)),x1=Math.max(...r.map(q=>q.right)),y0=Math.min(...r.map(q=>q.top)),y1=Math.max(...r.map(q=>q.bottom));
+  if(x0>=B.left&&x1<=B.right&&y0>=B.top&&y1<=B.bottom)return;if(l.length>1&&(x1-x0>B.width||y1-y0>B.height)){mjShow([l[0]]);mjPan=setTimeout(()=>mjShow([l[1]]),1500);return}b.scrollBy({left:(x0+x1)/2-B.left-B.width/2,top:(y0+y1)/2-B.top-B.height/2,behavior:'smooth'})}
 function mjRender(){const L=mjL(),dim=D.set.mjdim!==0,op=mjOpen(),n=mjLeft(),pairs=op.reduce((a,l)=>a+(l.length>>1),0);mjStuck=!won&&!S.gaveUp&&n>0&&!op.length;
   mjEl.forEach((e,i)=>{const gone=S.g[i]=='1',f=!gone&&mjFree(L,S.g,i),id=mjId(S.t[i]),u=e.querySelector('use');if(e._f!=id){e._f=id;u.setAttribute('href','#mjf'+id)}
     ['gone','sel','hi','dim'].forEach((c,k)=>e.classList.toggle(c,[gone,i==mjSel,mjHi.includes(i),dim&&!gone&&!f&&!S.gaveUp][k]));e.setAttribute('aria-label',MJ_NAME[id]+(f?'':', blocked'));e.setAttribute('aria-hidden',gone)});
-  const m=mjB.querySelector('.mjm'),h=won||S.gaveUp?'':mjStuck?`<b>No matches left.</b><button data-mj="sh">Shuffle</button><button data-mj="un"${hist.length?'':' disabled'}>Undo</button>`:`<span>${n} tiles left · ${pairs} ${pairs==1?'match':'matches'} open${S.sh?` · ${S.sh} shuffle${S.sh>1?'s':''}`:''}</span>`;if(m._h!=h){m._h=h;m.innerHTML=h}}
+  const m=mjB.querySelector('.mjm'),h=won||S.gaveUp?'':mjStuck?`<b>No matches left.</b><button data-mj="sh">Shuffle</button><button data-mj="un"${hist.length?'':' disabled'}>Undo</button>`:mjZoom()>1&&mjSel>=0?`<span class="mjp"><svg viewBox="0 0 60 78"><use href="#mjf${mjId(S.t[mjSel])}"/></svg>Find the match</span>`:`<span>${n} tiles left · ${pairs} ${pairs==1?'match':'matches'} open${S.sh?` · ${S.sh} shuffle${S.sh>1?'s':''}`:''}</span>`;if(m._h!=h){m._h=h;m.innerHTML=h}}
 function mjNo(i,t){const e=mjEl[i];e.classList.remove('no');void e.offsetWidth;e.classList.add('no');if(t)toast(t)}
 let mjTold=0;
 function mjTap(i){if(won||S.gaveUp||S.g[i]=='1')return;const L=mjL();touched=true;startTimer();mjHi=[];
@@ -3876,14 +3909,17 @@ function mjWin(){won=true;stopTimer();if(!S.daily)ngDone[S.mode].add(S.num);D.wi
 function mjShuffle(){if(won||!mjStuck)return;const by={};[...S.t].forEach((c,i)=>{if(S.g[i]=='0')(by[mjKin(c)]=by[mjKin(c)]||[]).push(c)});const pr=[];Object.values(by).forEach(l=>{while(l.length>1)pr.push([l.pop(),l.pop()])});
   const o=mjFill(mjL(),S.g,pr,Math.random);if(!o)return toast('Shuffling can’t help here, because the last tiles are stacked up. Undo a few moves instead.');snap();S.t=[...S.t].map((c,i)=>S.g[i]=='0'?o[i]:c).join('');S.sh++;moves++;mjSel=-1;mjHi=[];
   mjEl.forEach((e,i)=>{if(S.g[i]=='0'){e.style.animation='none';void e.offsetWidth;e.style.animation=`rvl .38s ease-out ${i%12*14}ms both`;setTimeout(()=>{e.style.animation=''},800)}});render();save()}
-mjB.addEventListener('pointerdown',e=>{const t=e.target.closest('.mjt');if(t&&!t.classList.contains('gone')){e.preventDefault();mjTap(+t.dataset.i)}});
-mjB.addEventListener('click',e=>{const b=e.target.closest('[data-mj]');if(b)b.dataset.mj=='sh'?mjShuffle():$('bUndo').click()});
+mjB.addEventListener('pointerdown',e=>{if(mjZoom()>1)return;const t=e.target.closest('.mjt');if(t&&!t.classList.contains('gone')){e.preventDefault();mjTap(+t.dataset.i)}});
+mjB.addEventListener('click',e=>{const t=mjZoom()>1&&e.target.closest('.mjt');if(t&&!t.classList.contains('gone'))return mjTap(+t.dataset.i); // big tiles: a slide moves the board, so only a real tap counts
+  const b=e.target.closest('[data-mj]');if(b)b.dataset.mj=='sh'?mjShuffle():$('bUndo').click()});
 let mjHn=0;
-function mjHint(){if(won||S.gaveUp)return;const op=mjOpen();if(!op.length)return toast('No matches left. Undo, or shuffle the rest.');mjSel=-1;const L=mjL(),l=op[mjHn++%op.length].slice().sort((a,b)=>L[b][2]-L[a][2]);mjHi=l.slice(0,2);touched=true;startTimer();mjRender()}
+function mjHint(){if(won||S.gaveUp)return;const op=mjOpen();if(!op.length)return toast('No matches left. Undo, or shuffle the rest.');mjSel=-1;const L=mjL(),l=op[mjHn++%op.length].slice().sort((a,b)=>L[b][2]-L[a][2]);mjHi=l.slice(0,2);touched=true;startTimer();mjRender();mjShow(mjHi)}
+function mjSync(){for(const [id,v] of [['segMjz',mjZoom()],['segMjs',D.set.mjSet?1:0]])document.querySelectorAll(`#${id} button`).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v==v));$('mjSample').innerHTML=[2,13,23,28,31,34,38].map(i=>`<svg viewBox="0 0 60 78">${mjArt()[i]}</svg>`).join('')}
+$('segMjz').onclick=$('segMjs').onclick=e=>{const b=e.target.closest('button');if(!b)return;D.set[b.parentNode.id=='segMjz'?'mjZoom':'mjSet']=+b.dataset.v;touched=true;syncSettings();save(false);if(gm().id=='mahjong')render()};
 addGame({
   id:'mahjong',name:'Mahjong',cat:'Solitaire',
   modes:{i1:['Mahjong · Turtle','Turtle'],i2:['Mahjong · Cat','Cat'],i3:['Mahjong · Castle','Castle'],i4:['Mahjong · Crab','Crab'],i5:['Mahjong · Spider','Spider'],i6:['Mahjong · Dragon','Dragon']},
-  view:'mj',undo:true,numbered:true,
+  view:'mj',settings:'mahjong',undo:true,numbered:true,
   svg:'<svg viewBox="0 0 44 44"><rect x="9" y="7" width="29" height="35" rx="4" fill="#b98232"/><rect x="6" y="4" width="29" height="35" rx="4" fill="#fdf8ea"/><g fill="none" stroke-width="3"><circle cx="20.500" cy="13" r="5" stroke="#1c7a45"/><circle cx="20.500" cy="30" r="5" stroke="#c22b2b"/></g><circle cx="20.500" cy="13" r="1.600" fill="#1c7a45"/><circle cx="20.500" cy="30" r="1.600" fill="#c22b2b"/></svg>',
   deal(mode,num){return mjNew(mode,num)},
   daily(mode,{dn}){return mjNew(mode,1000000+dn)},
@@ -3905,7 +3941,7 @@ addGame({
   pic({win,t}){return `🀄 ${NAMES[S.mode].split(' · ')[1]} ${win?`cleared in ⏱ ${t} ✓`:`${144-mjLeft()} of 144 tiles`}`},
   help:()=>({t:'Mahjong',goal:'Clear the board by taking off matching tiles, two at a time.',
  rules:['You can take a tile when nothing is on top of it and its left or right side is open.','The two tiles have to be the same, except that any flower goes with any other flower, and any season with any other season.','There are four of every other tile. When you can see three or four of one, think about which two to take first.','Every deal can be cleared, but not in every order.'],
- ui:['Tap one tile, then the one that matches it.','Tiles you can’t take yet are dimmed. The Dim button turns that off for a harder game.','Hint shows a match. Tap it again to see another.','If you run out of matches, undo or shuffle the rest. Only games without a shuffle count for your best time.','Choose from six shapes. The Turtle stands up on a phone and lies down on a wide screen, so its deals are different there.']})
+ ui:['Tap one tile, then the one that matches it.','Tiles you can’t take yet are dimmed. The Dim button turns that off for a harder game.','Hint shows a match. Tap it again to see another.','Settings has bigger tiles, which you slide around with a finger, and a simple set with large numbers and a color for each family.','If you run out of matches, undo or shuffle the rest. Only games without a shuffle count for your best time.','Choose from six shapes. The Turtle stands up on a phone and lies down on a wide screen, so its deals are different there.']})
 });
 /* ---------- Hearts ---------- */
 const SEAT=['You','West','North','East'],PASSDIR=['to West','to East','across to North',''];
@@ -8978,44 +9014,75 @@ bwPtr($('bw'),f=>f());$('bw').addEventListener('click',e=>{const b=e.target.clos
    The sky is 100 across and 140 tall. The aliens march side to side together, drop a step at each edge, and get faster as there are fewer of them ---------- */
 const SP_W=100,SP_H=140,SP_Y=124,SP_COLS=8,SP_PTS=[30,20,20,10,10],SP_DX=10.2,SP_DY=8.6,SP_SH=1.4;
 const SP_UP=['twin','rapid','guard','big'],SP_UPN={twin:'Double shot',rapid:'Rapid fire',guard:'Shield',big:'Power shot',life:'Extra ship'};
-function spNew(plus){return{plus:plus?1:0,x:50,want:50,wave:0,lives:3,score:0,ship:0,next:2000,shots:[],bombs:[],drops:[],up:{},ev:[],t:0,cool:0,hurt:0,ufo:null,ufoIn:14}}
-function spWave(G,rnd=Math.random){G.wave++;const boss=G.plus&&G.wave%5==0;G.al=[];if(boss){G.boss={x:50,y:26,hp:26+G.wave*3,max:26+G.wave*3,t:0,dir:1};for(let c=0;c<6;c++)G.al.push({c:c+1,r:3,k:2})}else{G.boss=null;for(let r=0;r<5;r++)for(let c=0;c<SP_COLS;c++)G.al.push({c,r,k:r==0?0:r<3?1:2})}
+/* retro: 36 aliens in a 6 by 6 block, three shields, one shot at a time and no extra ships. retro is a string of the twists that are on: m moving shields, z zigzag bombs, f fast bombs, i invisible aliens */
+const SP_RPTS=[30,25,20,15,10,5];
+function spNew(plus,retro){const G=spNew0(plus);if(retro!=null)Object.assign(G,{retro:'r'+retro,next:1e12});return G}
+function spNew0(plus){return{plus:plus?1:0,x:50,want:50,wave:0,lives:3,score:0,ship:0,next:2000,shots:[],bombs:[],drops:[],up:{},ev:[],t:0,cool:0,hurt:0,ufo:null,ufoIn:14}}
+function spWave(G,rnd=Math.random){if(G.retro)return spRetro(G);G.wave++;const boss=G.plus&&G.wave%5==0;G.al=[];if(boss){G.boss={x:50,y:26,hp:26+G.wave*3,max:26+G.wave*3,t:0,dir:1};for(let c=0;c<6;c++)G.al.push({c:c+1,r:3,k:2})}else{G.boss=null;for(let r=0;r<5;r++)for(let c=0;c<SP_COLS;c++)G.al.push({c,r,k:r==0?0:r<3?1:2})}
   G.ox=14.3;G.oy=22+Math.min(5,(G.wave-1)%5)*4.3;G.dir=1;G.n0=G.al.length;G.mt=.8;G.beat=0;G.shots=[];G.bombs=[];G.drops=[];G.ufo=null;G.intro=1.5;
   G.sh=[14,38,62,86].map(x=>({x:x-7,y:106,m:['0111111110','1111111111','1111111111','1111111111','1111111111','1110000111','1100000011'].map(r=>[...r].map(Number))}))}
-const spAt=(G,a)=>[G.ox+a.c*SP_DX,G.oy+a.r*SP_DY];
+function spRetro(G){G.wave++;G.boss=null;G.al=[];for(let r=0;r<6;r++)for(let c=0;c<6;c++)G.al.push({c,r,k:r});Object.assign(G,{ox:20,oy:20+Math.min(5,G.wave-1)*3.6,dx:12,dy:8,dir:1,n0:36,mt:.8,beat:0,shots:[],bombs:[],drops:[],ufo:null,intro:1.5,seen:3.5});
+  G.sh=[22,50,78].map(x=>({x:x-7,x0:x-7,y:105,m:['0011111100','0111111110','1111111111','1111111111','1111111111','1111111111','1111111111'].map(r=>[...r].map(Number))}))}
+const spAt=(G,a)=>[G.ox+a.c*(G.dx||SP_DX),G.oy+a.r*(G.dy||SP_DY)];
 /* knock a hole in a shield. True if there was anything there */
 function spDent(G,x,y,r){for(const s of G.sh){const i=Math.floor((x-s.x)/SP_SH),j=Math.floor((y-s.y)/SP_SH);if(j<0||j>6||i<0||i>9||!s.m[j][i])continue;for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++)if(s.m[j+b]&&s.m[j+b][i+a]&&Math.hypot(a,b)<=r)s.m[j+b][i+a]=0;return true}return false}
 function spGain(G,n,x,y){G.score+=n;if(G.score>=G.next){G.next+=G.next<3000?3000:5000;G.lives++;G.ev.push(['life'])}}
+/* ---- against other people (src/party/space.js): everybody has aliens of their own, and earns charges to make trouble with.
+   A charge comes from every 8 aliens, each saucer and each wave, and you can hold 4. G.vs: this is one of those games. G.foes: ships somebody sent ---- */
+const SP_ATK={hurry:['⏩','Hurry',1,'Their aliens speed up'],rain:['☄️','Bombs',1,'Twice the bombs'],drop:['⬇️','Drop',1,'Their aliens drop two steps'],dive:['🦅','Divers',2,'Three ships dive at them'],row:['👾','New row',2,'Another row of aliens'],bomber:['🛸','Bomber',3,'A tough bomber, low down']};
+function spCharge(G,n=1){if(!G.vs)return;const o=G.ch||0;G.ch=Math.min(4,o+n);if(G.ch>o)G.ev.push(['charge'])}
+function spPay(G,k){const a=SP_ATK[k];if(!a||(G.ch||0)<a[2]||G.lives<=0)return false;G.ch-=a[2];return true}
+function spLow(G){let l=0;for(const a of G.al)l=Math.max(l,spAt(G,a)[1]);return l}
+/* somebody's trouble arrives. It waits until there's a wave on the screen and a ship to bother */
+function spHit(G,k){(G.inq=G.inq||[]).push(k)}
+function spArrive(G,rnd){const k=G.inq.shift();G.ev.push(['atk',k]);G.fx=G.fx||{};G.foes=G.foes||[];if(k=='hurry'||k=='rain')G.fx[k]=(G.fx[k]||0)+7;
+  if(k=='drop')G.oy+=Math.max(0,Math.min(7.2,SP_Y-14-spLow(G))); // it can bring them close, but not land them
+  if(k=='row'){const top=Math.min(...G.al.map(a=>a.r))-1;for(let c=0;c<(G.retro?6:SP_COLS);c++)G.al.push({c,r:top,k:0});const y=spAt(G,{c:0,r:top})[1];if(y<18)G.oy+=Math.max(0,Math.min(18-y,SP_Y-14-spLow(G)));G.n0=Math.max(G.n0,G.al.length)}
+  if(k=='dive')for(let i=0;i<3;i++)G.foes.push({k,x:15+rnd()*70,y:-4,wait:i*.8,hp:1,t:rnd()*6});
+  if(k=='bomber'){const l=rnd()<.5;G.foes.push({k,x:l?-10:110,y:Math.max(44,Math.min(94,spLow(G)+11)),v:l?27:-27,hp:4,n:4,t:0,b:.6})}}
+function spFoes(G,d,rnd){for(const f of G.foes){f.t+=d;if(f.wait>0){f.wait-=d;continue}
+    if(f.k=='dive'){f.y+=40*d;f.x+=(Math.max(-1,Math.min(1,(G.x-f.x)/8))*15+Math.sin(f.t*5)*16)*d;if(f.y>SP_Y+8)f.dead=1;else if(spDent(G,f.x,f.y+2,1.5)){f.dead=1;G.ev.push(['tick',f.x,f.y])}else if(Math.abs(f.x-G.x)<5.6&&Math.abs(f.y-SP_Y)<5&&!G.safe){f.dead=1;spHurt(G);break}}
+    else{f.x+=f.v*d;if((f.x>104&&f.v>0)||(f.x<-4&&f.v<0)){f.v*=-1;if(--f.n<=0)f.dead=1}if((f.b-=d)<=0&&f.x>4&&f.x<96){f.b=.62;G.bombs.push({x:f.x,y:f.y+4,v:44,k:0,t:0})}}}
+  G.foes=G.foes.filter(f=>!f.dead)}
+function spHurt(G){if(G.up.guard){delete G.up.guard;G.safe=1;G.ev.push(['guard']);return}G.lives--;G.up={};G.hurt=1.6;G.shots=[];if(G.foes)G.foes=G.foes.filter(f=>f.k!='dive');G.ev.push(['hurt',G.x,SP_Y]);if(G.lives<=0)G.ev.push(['dead'])}
+/* the computer's player: line up with an alien, and get out of the way most of the time. M is its memory. Returns what it wants to send, if anything */
+function spBot(G,M,dt,rnd=Math.random){if((M.t=(M.t||0)-dt)<=0){M.t=.12+rnd()*.1;const bad=[...G.bombs,...(G.foes||[]).filter(f=>f.k=='dive')].filter(b=>b.y>84&&Math.abs(b.x-G.x)<8);if(bad.length&&rnd()<.85){const b=bad[0];G.want=G.x+(G.x>=b.x?9:-9);if(G.want<6)G.want=G.x+14;if(G.want>94)G.want=G.x-14}
+    else{let best=null;for(const a of G.al||[]){const [x,y]=spAt(G,a),q=Math.abs(x-G.x)-y*.2;if(!best||q<best.q)best={q,x}}const f=(G.foes||[]).find(f=>f.k=='bomber');G.want=f?f.x+f.v*.25:best?best.x+G.dir*3+(rnd()-.5)*4:50}}
+  spStep(G,dt,true,rnd);if((M.a=(M.a??6)-dt)>0||!G.ch)return null;M.a=2+rnd()*4;if(G.ch<2&&rnd()<.5)return null;const l=Object.keys(SP_ATK).filter(k=>SP_ATK[k][2]<=G.ch),k=l[Math.floor(rnd()*l.length)];return spPay(G,k)?k:null}
 function spStep(G,dt,fire,rnd=Math.random){if(G.lives<=0)return;for(let n=Math.ceil(dt/.0125),d=dt/n;n--&&G.lives>0;)spSub(G,d,fire,rnd)}
 function spSub(G,d,fire,rnd){G.t+=d;if(G.hurt>0){G.hurt-=d;if(G.hurt<=0){G.bombs=[];G.safe=2;G.x=G.want=50}return}if(G.intro>0)G.intro-=d;G.safe=Math.max(0,(G.safe||0)-d);
+  if(G.retro){G.seen=Math.max(0,G.seen-d);if(G.retro.includes('m'))for(const s of G.sh)s.x=s.x0+Math.sin(G.t*.9)*13}
   G.want=Math.max(5,Math.min(95,G.want));const mv=105*d;G.x+=Math.max(-mv,Math.min(mv,G.want-G.x));for(const k in G.up)if(k!='guard'&&(G.up[k]-=d)<=0)delete G.up[k];
   G.cool-=d;const max=G.plus?G.up.rapid?6:3:1;if(fire&&G.cool<=0&&G.intro<=.4&&G.shots.length+(G.up.twin?1:0)<=max-(G.up.twin?0:1)+(G.up.twin?1:0)){const y=SP_Y-4;if(G.up.twin)G.shots.push({x:G.x-2.6,y},{x:G.x+2.6,y});else G.shots.push({x:G.x,y});if(G.up.big)G.shots.forEach(s=>{if(s.y==y)s.big=1});G.cool=G.plus?G.up.rapid?.13:.3:.14;G.ev.push(['shoot'])}
-  const live=G.al;if(live.length&&G.intro<=0){G.mt-=d;if(G.mt<=0){const q=live.length/G.n0;G.mt=(.045+.62*q*q*.55+.3*q)*Math.max(.55,1.06-G.wave*.05);let lo=99,hi=0,low=0;for(const a of live){const [x,y]=spAt(G,a);lo=Math.min(lo,x);hi=Math.max(hi,x);low=Math.max(low,y)}
+  if(G.vs){if(G.inq&&G.inq.length&&G.intro<=0&&!G.done&&G.al.length&&!(G.gap>0)){G.gap=.7;spArrive(G,rnd)}G.gap=Math.max(0,(G.gap||0)-d);if(G.fx)for(const k in G.fx)if((G.fx[k]-=d)<=0)delete G.fx[k];if(G.foes&&G.foes.length)spFoes(G,d,rnd);if(G.hurt>0||G.lives<=0)return;
+    if(G.rush&&G.intro<=0&&(G.rt=(G.rt??9)-d)<=0){G.rt=9;spHit(G,'drop')}}
+  const live=G.al;if(live.length&&G.intro<=0){G.mt-=d;if(G.mt<=0){const q=live.length/G.n0;G.mt=(.045+.62*q*q*.55+.3*q)*Math.max(.55,1.06-G.wave*.05)*(G.fx&&G.fx.hurry?.42:1)*(G.rush?.7:1);let lo=99,hi=0,low=0;for(const a of live){const [x,y]=spAt(G,a);lo=Math.min(lo,x);hi=Math.max(hi,x);low=Math.max(low,y)}
       if(G.dir>0&&hi+2>95||G.dir<0&&lo-2<5){G.dir*=-1;G.oy+=3.6;if(low+3.6>98)for(const s of G.sh)s.m=s.m.map((r,j)=>s.y+j*SP_SH<low+7?r.map(()=>0):r);if(low+3.6>SP_Y-5){G.lives=0;G.ev.push(['landed']);return}}else G.ox+=2*G.dir;G.beat++;G.ev.push(['march',G.beat%4])}}
-  if(G.intro<=0){const max=Math.min(9,2+Math.floor(G.wave/2)+(G.boss?2:0));G.bt=(G.bt??1)-d;if(G.bt<=0&&G.bombs.length<max){G.bt=(.35+rnd()*1.1)*Math.max(.5,1.1-G.wave*.05);if(live.length){const near=rnd()<.35,cols=[...new Set(live.map(a=>a.c))],c=near?cols.reduce((b,c)=>Math.abs(G.ox+c*SP_DX-G.x)<Math.abs(G.ox+b*SP_DX-G.x)?c:b):cols[Math.floor(rnd()*cols.length)],a=live.filter(a=>a.c==c).reduce((b,a)=>a.r>b.r?a:b),[x,y]=spAt(G,a);G.bombs.push({x,y:y+3,v:36+Math.min(26,G.wave*2.4)+rnd()*8,k:Math.floor(rnd()*3),t:0})}if(G.boss)for(const q of [-9,9])G.bombs.push({x:G.boss.x+q,y:G.boss.y+8,v:40+G.wave,vx:q*.9,k:1,t:0})}}
+  if(G.intro<=0){const max=Math.min(9,2+Math.floor(G.wave/2)+(G.boss?2:0))+(G.fx&&G.fx.rain?4:0);G.bt=(G.bt??1)-d;if(G.bt<=0&&G.bombs.length<max){G.bt=(.35+rnd()*1.1)*Math.max(.5,1.1-G.wave*.05)*(G.fx&&G.fx.rain?.4:1);if(live.length){const near=rnd()<.35,cols=[...new Set(live.map(a=>a.c))],c=near?cols.reduce((b,c)=>Math.abs(G.ox+c*(G.dx||SP_DX)-G.x)<Math.abs(G.ox+b*(G.dx||SP_DX)-G.x)?c:b):cols[Math.floor(rnd()*cols.length)],a=live.filter(a=>a.c==c).reduce((b,a)=>a.r>b.r?a:b),[x,y]=spAt(G,a);const rf=G.retro||'';G.bombs.push({x,y:y+3,z:rf.includes('z')?1:0,v:(36+Math.min(26,G.wave*2.4)+rnd()*8)*(rf.includes('f')?1.5:1),k:Math.floor(rnd()*3),t:0})}if(G.boss)for(const q of [-9,9])G.bombs.push({x:G.boss.x+q,y:G.boss.y+8,v:40+G.wave,vx:q*.9,k:1,t:0})}}
   if(!G.ufo&&!G.boss&&G.intro<=0&&(G.ufoIn-=d)<=0){const l=rnd()<.5;G.ufo={x:l?-8:108,v:l?19:-19};G.ufoIn=17+rnd()*12;G.ev.push(['ufo'])}if(G.ufo){G.ufo.x+=G.ufo.v*d;if(G.ufo.x<-9||G.ufo.x>109)G.ufo=null}
   if(G.boss){const b=G.boss;b.t+=d;b.x+=b.dir*(13+G.wave*.6)*d;if(b.x>80)b.dir=-1;if(b.x<20)b.dir=1;b.y=26+Math.sin(b.t*1.3)*5}
   for(const s of G.shots){s.y-=(G.plus?128:118)*d;if(s.y<4){s.dead=1;continue}
-    if(G.ufo&&Math.abs(s.x-G.ufo.x)<6.5&&Math.abs(s.y-13)<3.5){const p=[50,100,150,300][Math.floor(rnd()*4)];G.ev.push(['ufohit',G.ufo.x,13,p]);if(G.plus)G.drops.push({x:Math.max(8,Math.min(92,G.ufo.x)),y:16,k:SP_UP[Math.floor(rnd()*4)]});G.ufo=null;spGain(G,p);s.dead=1;continue}
+    if(G.ufo&&Math.abs(s.x-G.ufo.x)<6.5&&Math.abs(s.y-13)<3.5){const p=G.retro?200:[50,100,150,300][Math.floor(rnd()*4)];G.ev.push(['ufohit',G.ufo.x,13,p]);if(G.plus)G.drops.push({x:Math.max(8,Math.min(92,G.ufo.x)),y:16,k:SP_UP[Math.floor(rnd()*4)]});G.ufo=null;spGain(G,p);spCharge(G);s.dead=1;continue}
+    if(G.foes&&G.foes.length){const f=G.foes.find(f=>!(f.wait>0)&&Math.abs(s.x-f.x)<(f.k=='dive'?4.4:7.5)&&Math.abs(s.y-f.y)<4);if(f){s.dead=1;if(--f.hp<=0){G.foes=G.foes.filter(x=>x!=f);const p=f.k=='dive'?50:200;spGain(G,p);G.ev.push(['ufohit',f.x,f.y,p])}else G.ev.push(['tick',s.x,s.y]);continue}}
     if(G.boss&&Math.abs(s.x-G.boss.x)<14&&Math.abs(s.y-G.boss.y)<7.5){G.boss.hp-=s.big?3:1;s.dead=1;G.ev.push(['tick',s.x,s.y]);if(G.boss.hp<=0){G.ev.push(['boss',G.boss.x,G.boss.y]);spGain(G,1000);G.drops.push({x:G.boss.x,y:G.boss.y,k:'life'});G.boss=null}continue}
-    let hit=false;for(const a of live){if(a.dead)continue;const [x,y]=spAt(G,a);if(Math.abs(s.x-x)<(s.big?5.4:3.9)&&Math.abs(s.y-y)<3.4){a.dead=1;hit=true;const p=SP_PTS[a.r];spGain(G,p);G.ev.push(['pop',x,y,a.k,p]);if(G.plus&&rnd()<.055)G.drops.push({x,y,k:SP_UP[Math.floor(rnd()*4)]});if(!s.big){s.dead=1;break}}}if(hit&&s.big&&(s.big=(s.big||1)+1)>3)s.dead=1;if(s.dead)continue;
+    let hit=false;for(const a of live){if(a.dead)continue;const [x,y]=spAt(G,a);if(Math.abs(s.x-x)<(s.big?5.4:3.9)&&Math.abs(s.y-y)<3.4){a.dead=1;hit=true;const p=(G.retro?SP_RPTS:SP_PTS)[Math.max(0,a.r)];if(G.vs&&(G.kc=(G.kc||0)+1)%8==0)spCharge(G);if(G.retro)G.seen=.7;spGain(G,p);G.ev.push(['pop',x,y,a.k,p]);if(G.plus&&rnd()<.055)G.drops.push({x,y,k:SP_UP[Math.floor(rnd()*4)]});if(!s.big){s.dead=1;break}}}if(hit&&s.big&&(s.big=(s.big||1)+1)>3)s.dead=1;if(s.dead)continue;
     if(spDent(G,s.x,s.y,1)){s.dead=1;continue}for(const b of G.bombs)if(!b.dead&&Math.abs(b.x-s.x)<1.5&&Math.abs(b.y-s.y)<2.6){b.dead=1;if(!s.big)s.dead=1;G.ev.push(['tick',b.x,b.y]);break}}
   if(live.some(a=>a.dead))G.al=live.filter(a=>!a.dead);G.shots=G.shots.filter(s=>!s.dead);
-  for(const b of G.bombs){if(b.dead)continue;b.t+=d;b.y+=b.v*d;b.x+=(b.vx||0)*d;if(b.y>SP_Y+7){b.dead=1;continue}if(spDent(G,b.x,b.y+1.5,1.5)){b.dead=1;G.ev.push(['tick',b.x,b.y]);continue}
-    if(Math.abs(b.x-G.x)<4.6&&b.y>SP_Y-3&&b.y<SP_Y+4&&!G.safe){b.dead=1;if(G.up.guard){delete G.up.guard;G.safe=1;G.ev.push(['guard'])}else{G.lives--;G.up={};G.hurt=1.6;G.shots=[];G.ev.push(['hurt',G.x,SP_Y]);if(G.lives<=0)G.ev.push(['dead']);break}}}
+  for(const b of G.bombs){if(b.dead)continue;b.t+=d;b.y+=b.v*d;b.x+=((b.vx||0)+(b.z?Math.cos(b.t*6)*42:0))*d;if(b.y>SP_Y+7){b.dead=1;continue}if(spDent(G,b.x,b.y+1.5,1.5)){b.dead=1;G.ev.push(['tick',b.x,b.y]);continue}
+    if(Math.abs(b.x-G.x)<4.6&&b.y>SP_Y-3&&b.y<SP_Y+4&&!G.safe){b.dead=1;spHurt(G);if(G.hurt>0)break}}
   G.bombs=G.bombs.filter(b=>!b.dead);for(const p of G.drops){p.y+=25*d;if(p.y>SP_H)p.dead=1;else if(Math.abs(p.x-G.x)<6.5&&Math.abs(p.y-SP_Y)<5){p.dead=1;if(p.k=='life')G.lives++;else G.up[p.k]=p.k=='guard'?1:11;G.ev.push(['got',p.k])}}G.drops=G.drops.filter(p=>!p.dead);
-  if(!G.al.length&&!G.boss&&!G.done){G.done=1.1;G.ev.push(['clear'])}if(G.done&&(G.done-=d)<=0){G.done=0;spWave(G,rnd)}}
+  if(!G.al.length&&!G.boss&&!G.done){G.done=1.1;spCharge(G);G.ev.push(['clear'])}if(G.done&&(G.done-=d)<=0){G.done=0;spWave(G,rnd)}}
 /* ---------- Alien Invasion on the screen ---------- */
 let spD=null,spKeys={},spSky=null;
 const spView=g=>{const s=Math.min(g.W/SP_W,g.H/SP_H);return{s,x:(g.W-SP_W*s)/2,y:(g.H-SP_H*s)/2}};
-function spBegin(){S.phase='play';acPause=false;acFx=[];spD=null;touched=true;S.G=spNew(S.mode=='z6');spWave(S.G);startTimer();acBox();ui();save()}
+function spBegin(){S.phase='play';acPause=false;acFx=[];spD=null;touched=true;S.G=spNew(S.mode=='z6',S.mode=='z7'?D.set.spV||'':null);spWave(S.G);startTimer();acBox();ui();save()}
 function spFx(){const G=S.G;for(const e of G.ev.splice(0)){const [k,x,y,a,p]=e;
   if(k=='shoot')acTone('s',[[880,320,.11,'square',.05]],60);if(k=='march')acTone('m',[[[98,87,78,73][x],[70,64,58,55][x],.09,'square',.09]],20);
-  if(k=='pop'){acTone('p',[[520,110,.14,'sawtooth',.08],[900,300,.06,'square',.05]],30);acPop('boom',x,y,.4,{c:SP_COL[a][0]});acPop('pts',x,y,.7,{s:p})}
+  if(k=='pop'){acTone('p',[[520,110,.14,'sawtooth',.08],[900,300,.06,'square',.05]],30);acPop('boom',x,y,.4,{c:S.G.retro?SP_RC[a]:SP_COL[a][0]});acPop('pts',x,y,.7,{s:p})}
   if(k=='ufo')acTone('u',[[500,760,.18,'sine',.09],[760,500,.18,'sine',.09,.18],[500,760,.18,'sine',.09,.36],[760,500,.18,'sine',.09,.54]]);if(k=='ufohit'){acTone('h',[[300,1200,.3,'square',.09],[1200,200,.3,'sawtooth',.08,.25]]);acPop('boom',x,y,.7,{c:'#ff6f9c',big:1});acPop('pts',x,y,1.3,{s:a,big:1})}
   if(k=='tick'){acTone('t',[[260,120,.05,'triangle',.08]],40);acPop('boom',x,y,.2,{c:'#fff'})}if(k=='hurt'){acTone('d',[[220,40,.7,'sawtooth',.18],[90,30,.8,'square',.1]]);acPop('boom',x,y,1.1,{c:'#7fe3ff',big:1})}
   if(k=='boss'){acTone('b',[[200,40,1,'sawtooth',.18],[523,1046,.5,'square',.08,.4]]);acPop('boom',x,y,1.4,{c:'#ffd75e',big:2})}if(k=='got'){acTone('g',[[520,1040,.18,'triangle',.18]]);acPop('say',50,70,1.3,{s:SP_UPN[x]})}if(k=='guard'){acTone('g',[[900,200,.25,'square',.1]]);acPop('say',50,70,1.1,{s:'Shield used!'})}
-  if(k=='life'){acTone('l',AC_WIN);acPop('say',50,70,1.4,{s:'Extra ship!'})}if(k=='clear')acTone('c',AC_WIN);if(k=='landed'||k=='dead'){acTone('o',AC_LOSE);S.end=k=='landed'?'They landed!':'';S.hold=1.4}}}
+  if(k=='life'){acTone('l',AC_WIN);acPop('say',50,70,1.4,{s:'Extra ship!'})}if(k=='clear')acTone('c',AC_WIN);if(k=='charge')acTone('g',[[660,1320,.14,'triangle',.14]]);if(k=='atk'){acTone('a',[[880,440,.16,'square',.1],[880,440,.16,'square',.1,.2]]);acPop('say',50,66,1.5,{s:SP_ATK[x][1]+'!'})}if(k=='landed'||k=='dead'){acTone('o',AC_LOSE);if(S.G.vs)continue;S.end=k=='landed'?'They landed!':'';S.hold=1.4}}}
 const SP_COL=[['#ff7ac0','#a3246b'],['#7ee787','#1f7a35'],['#ffc34d','#a35b06']];
 /* three kinds of alien, 7 across: a one-eyed jelly, a two-eyed beetle, and a mushroom with three. f: which foot is down */
 function spAlien(c,k,f){const [a,b]=SP_COL[k],eye=(x,y,r)=>{c.fillStyle='#fff';c.beginPath();c.arc(x,y,r,0,7);c.fill();c.fillStyle='#16181d';c.beginPath();c.arc(x+(f?.25:-.25)*r,y+.2*r,r*.52,0,7);c.fill()};c.fillStyle=a;c.strokeStyle=b;c.lineWidth=.55;c.beginPath();
@@ -9023,13 +9090,33 @@ function spAlien(c,k,f){const [a,b]=SP_COL[k],eye=(x,y,r)=>{c.fillStyle='#fff';c
   else if(k==1){c.save();c.lineWidth=.7;for(const s of [-1,1]){c.beginPath();c.moveTo(s*1.2,-2);c.lineTo(s*(f?2.3:1.8),-3.4);c.moveTo(s*2.6,.3);c.lineTo(s*3.7,f?-.9:1.4);c.moveTo(s*1.6,2);c.lineTo(s*(f?2.6:1.6),3.2);c.stroke()}c.restore();c.beginPath();c.ellipse(0,0,3,2.4,0,0,7);c.fill();c.stroke();eye(-1.15,-.3,.85);eye(1.15,-.3,.85)}
   else{c.moveTo(-3.6,.2);c.bezierCurveTo(-3.4,-4.2,3.4,-4.2,3.6,.2);c.closePath();c.fill();c.stroke();c.beginPath();c.moveTo(-1.8,.3);c.lineTo(f?-2.3:-1.5,3);c.lineTo(0,1.7);c.lineTo(f?2.3:1.5,3);c.lineTo(1.8,.3);c.closePath();c.fill();c.stroke();eye(-1.7,-1.1,.62);eye(0,-1.5,.75);eye(1.7,-1.1,.62)}}
 function spShip(c){c.fillStyle='#7fe3ff';c.strokeStyle='#1b5f7a';c.lineWidth=.6;c.beginPath();c.moveTo(0,-4.4);c.lineTo(1.3,-1.2);c.lineTo(4.8,1.4);c.lineTo(4.8,3.2);c.lineTo(-4.8,3.2);c.lineTo(-4.8,1.4);c.lineTo(-1.3,-1.2);c.closePath();c.fill();c.stroke();c.fillStyle='#ffd75e';c.beginPath();c.ellipse(0,.4,1.1,1.6,0,0,7);c.fill()}
-function spDraw(c,g,t){const G=S.G,v=spView(g);if(!spSky||spSky.W!=g.W||spSky.H!=g.H){const R=prng(77);spSky={W:g.W,H:g.H,l:Array.from({length:110},()=>[R()*g.W,R()*g.H,.5+R()*1.4,R()*6])}}
+/* Retro: big square dots, one flat color to a row. Six aliens of our own, eight dots across, each with two poses */
+const SP_RC=['#e86a5a','#e8a04a','#e6d35a','#8fd16a','#5ab8d8','#b48ae0'],SP_RB=[
+  [['...##...','..####..','.##..##.','.##..##.','..####..','.#....#.'],['...##...','..####..','.##..##.','.##..##.','..####..','..#..#..']],
+  [['...##...','.######.','#.####.#','########','#.#..#.#','..#..#..'],['...##...','.######.','#.####.#','########','.#.##.#.','.#....#.']],
+  [['##....##','.######.','.#.##.#.','.######.','##.##.##','#......#'],['.#....#.','.######.','.#.##.#.','.######.','.######.','..#..#..']],
+  [['.######.','##....##','#.#..#.#','##....##','.######.','.##..##.'],['.######.','##....##','#.#..#.#','##....##','.######.','##....##']],
+  [['#......#','##.##.##','.######.','.#.##.#.','..####..','.#.##.#.'],['........','.######.','########','##.##.##','..####..','#..##..#']],
+  [['.#....#.','..#..#..','########','#..##..#','#..##..#','########'],['#......#','.#....#.','########','#.#..#.#','#.#..#.#','########']]];
+function spDots(c,x,y,rows,w,h){rows.forEach((r,j)=>{for(let i=0;i<r.length;i++)if(r[i]=='#')c.fillRect(x+(i-r.length/2)*w,y+(j-rows.length/2)*h,w+.05,h+.05)})}
+function spRetroDraw(c,g,t){const G=S.G,v=spView(g),q=x=>Math.round(x*2)/2;c.fillStyle='#000';c.fillRect(0,0,g.W,g.H);c.save();c.translate(v.x,v.y);c.scale(v.s,v.s);c.fillStyle='#5c7a2a';c.fillRect(-v.x/v.s,129,g.W/v.s,g.H);
+  if(G.al){c.fillStyle='#d8743a';for(const s of G.sh)s.m.forEach((r,j)=>r.forEach((z,i)=>{if(z)c.fillRect(q(s.x)+i*SP_SH,s.y+j*SP_SH,SP_SH+.06,SP_SH+.06)}));
+    if(!G.retro.includes('i')||G.seen>0)for(const a of G.al){const [x,y]=spAt(G,a);c.fillStyle=SP_RC[a.k];spDots(c,x,y,SP_RB[a.k][G.beat%2],.95,.85)}
+    if(G.ufo){c.fillStyle='#e07ac0';spDots(c,q(G.ufo.x),13,['...####...','.########.','##.##.##.#'.slice(0,10),'##########','..##..##..'],1.2,.95)}
+    for(const f of G.foes||[])if(!(f.wait>0)){c.fillStyle='#ff5a4f';f.k=='dive'?spDots(c,f.x,f.y,['##...##','.#####.','..###..','...#...'],1.2,1.6):spDots(c,f.x,f.y,['...######...','############','#'.repeat(2+f.hp*2).padEnd(12,'.'),'.##.####.##.'],1.2,1.3)}
+    c.fillStyle='#fff';for(const s of G.shots)c.fillRect(s.x-.5,s.y-2,1,4);for(const b of G.bombs)c.fillRect(b.x-.5,b.y-2.2,1,4.4);
+    if(G.hurt<=0&&G.lives>0&&!(G.safe&&Math.floor(t*8)%2)){c.fillStyle='#6ad06a';spDots(c,q(G.x),SP_Y,['....#....','...###...','.#######.','#########','#########'],1.05,1.35)}}
+  for(const f of acFx){const u=f.t/f.life;if(f.k=='boom'){c.fillStyle=f.big?'#fff':f.c;spDots(c,f.x,f.y,Math.floor(u*4)%2?['#..#..#','..#.#..','#..#..#']:['.#.#.#.','#..#..#','.#.#.#.'],f.big?1.9:1.1,f.big?2:1.3)}if(f.k=='say'){c.fillStyle='#fff';c.font='700 8px monospace';c.textAlign='center';c.fillText(f.s,f.x,f.y)}if(f.k=='pts'&&f.big){c.fillStyle='#fff';c.font='700 6px monospace';c.textAlign='center';c.fillText(f.s,f.x,f.y+2)}}
+  if(G.al&&G.intro>0&&S.phase=='play'){c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.font='700 9px monospace';c.fillText('WAVE '+G.wave,50,86);if(G.wave==1){c.font='700 3.4px monospace';c.fillText('Hold a finger down to fire. Slide it to move.',50,96)}}c.restore()}
+const SP_TW=[['m','Moving shields'],['z','Zigzag bombs'],['f','Fast bombs'],['i','Invisible aliens']];
+function spDraw(c,g,t){if(S.mode=='z7')return spRetroDraw(c,g,t);const G=S.G,v=spView(g);if(!spSky||spSky.W!=g.W||spSky.H!=g.H){const R=prng(77);spSky={W:g.W,H:g.H,l:Array.from({length:110},()=>[R()*g.W,R()*g.H,.5+R()*1.4,R()*6])}}
   const B=c.createLinearGradient(0,0,0,g.H);B.addColorStop(0,'#0a0d26');B.addColorStop(.75,'#1c1a4a');B.addColorStop(1,'#3a2358');c.fillStyle=B;c.fillRect(0,0,g.W,g.H);for(const [x,y,r,p] of spSky.l){c.globalAlpha=.45+.4*Math.sin(t*1.5+p);c.fillStyle='#fff';c.fillRect(x,y,r,r)}c.globalAlpha=1;
   c.save();c.translate(v.x,v.y);c.scale(v.s,v.s);c.fillStyle='#2b4a3a';c.fillRect(-v.x/v.s,129,g.W/v.s,g.H);c.fillStyle='#3f6b50';c.fillRect(-v.x/v.s,129,g.W/v.s,.8);
   if(G.al){for(const s of G.sh){c.fillStyle='#5fe39a';s.m.forEach((r,j)=>r.forEach((q,i)=>{if(q)c.fillRect(s.x+i*SP_SH,s.y+j*SP_SH,SP_SH+.06,SP_SH+.06)}))}
     const f=G.beat%2,inn=Math.max(0,G.intro-.5);for(const a of G.al){const [x,y]=spAt(G,a);c.save();c.translate(x,y-inn*60);spAlien(c,a.k,f);c.restore()}
     if(G.boss){const b=G.boss;c.save();c.translate(b.x,b.y-inn*60);c.scale(3.7,3.1);spAlien(c,1,Math.floor(t*3)%2);c.restore();c.fillStyle='rgba(0,0,0,.5)';c.fillRect(20,9,60,2.6);c.fillStyle='#ff6f9c';c.fillRect(20,9,60*Math.max(0,b.hp/b.max),2.6)}
     if(G.ufo){c.save();c.translate(G.ufo.x,13);c.fillStyle='#cfe6ff';c.beginPath();c.arc(0,-.6,2.6,3.14,0);c.fill();c.fillStyle='#ff6f9c';c.strokeStyle='#8a1745';c.lineWidth=.5;c.beginPath();c.ellipse(0,0,6,1.9,0,0,7);c.fill();c.stroke();for(let i=-2;i<3;i++){c.fillStyle=(Math.floor(t*8)+i)%2?'#ffd75e':'#fff';c.beginPath();c.arc(i*2,.2,.5,0,7);c.fill()}c.restore()}
+    for(const f of G.foes||[])if(!(f.wait>0)){c.save();c.translate(f.x,f.y);if(f.k=='dive'){c.fillStyle='#ff5a4f';c.strokeStyle='#7a1010';c.lineWidth=.6;c.beginPath();c.moveTo(0,4.4);c.lineTo(4.6,-3);c.lineTo(1.4,-1.6);c.lineTo(0,-3.6);c.lineTo(-1.4,-1.6);c.lineTo(-4.6,-3);c.closePath();c.fill();c.stroke();c.fillStyle='#ffd75e';c.beginPath();c.arc(0,.4,1,0,7);c.fill()}else{c.fillStyle='#8a94a8';c.strokeStyle='#2b3142';c.lineWidth=.7;c.beginPath();c.roundRect(-7.5,-2.4,15,5,2.2);c.fill();c.stroke();c.fillStyle='#ff5a4f';for(let i=0;i<4;i++){c.globalAlpha=i<f.hp?1:.2;c.beginPath();c.arc(-4.8+i*3.2,.1,1,0,7);c.fill()}c.globalAlpha=1;c.fillStyle='#cfe6ff';c.beginPath();c.arc(0,-2.4,2.6,3.14,0);c.fill();c.stroke()}c.restore()}
     for(const s of G.shots){c.fillStyle=s.big?'#ffd75e':'#fff';const w=s.big?1.8:.9;c.fillRect(s.x-w/2,s.y-2,w,4)}
     c.lineWidth=.8;for(const b of G.bombs){c.strokeStyle=['#ff9d5c','#ff6f9c','#c9a3ff'][b.k];c.beginPath();const p=Math.floor(b.t*12)%2?1:-1;c.moveTo(b.x+p*.8,b.y-2.4);c.lineTo(b.x-p*.8,b.y-.8);c.lineTo(b.x+p*.8,b.y+.8);c.lineTo(b.x-p*.8,b.y+2.4);c.stroke()}
     for(const p of G.drops){c.fillStyle='#ffd75e';c.strokeStyle='#8f4d06';c.lineWidth=.5;c.beginPath();c.roundRect(p.x-3.6,p.y-2.6,7.2,5.2,1.6);c.fill();c.stroke();c.fillStyle='#16181d';c.font='800 4px Barlow,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText({twin:'2×',rapid:'»',guard:'◆',big:'!!',life:'+1'}[p.k],p.x,p.y+.2)}
@@ -9040,7 +9127,7 @@ function spDraw(c,g,t){const G=S.G,v=spView(g);if(!spSky||spSky.W!=g.W||spSky.H!
   if(G.al&&G.intro>0&&S.phase=='play'){c.fillStyle='#ffd75e';c.font='800 13px "Barlow Condensed",sans-serif';c.fillText(G.boss?'Big one!':`Wave ${G.wave}`,50,74);if(G.wave==1){c.fillStyle='#fff';c.font='600 4.6px Barlow,sans-serif';c.fillText('Hold a finger down to fire. Slide it to move.',50,86)}}c.restore()}
 addGame({
   id:'space',name:'Alien Invasion',cat:'Arcade and Strategy',
-  modes:{z5:['Alien Invasion · Classic','Classic'],z6:['Alien Invasion · Power-ups','Power-ups']},
+  modes:{z5:['Alien Invasion · Classic','Classic'],z6:['Alien Invasion · Power-ups','Power-ups'],z7:['Alien Invasion · Retro','Retro']},
   view:'si',plainSave:true,noDaily:true,
   svg:'<svg viewBox="0 0 44 44"><rect x="2" y="2" width="40" height="40" rx="8" fill="#14143a"/><g stroke="#1f7a35" stroke-width="1.800" fill="#7ee787"><path d="M17 9l-3-4M27 9l3-4M11 17l-5-4M33 17l5-4M16 23l-3 4M28 23l3 4" fill="none"/><ellipse cx="22" cy="16" rx="12" ry="9"/></g><g fill="#fff"><circle cx="17.500" cy="15" r="3.200"/><circle cx="26.500" cy="15" r="3.200"/></g><g fill="#16181d"><circle cx="18" cy="15.700" r="1.600"/><circle cx="27" cy="15.700" r="1.600"/></g><path d="M22 28v4" stroke="#fff" stroke-width="2"/><path d="M22 33l2 3 6 2v2H14v-2l6-2z" fill="#7fe3ff"/></svg>',
   deal(mode){acPause=false;spD=null;return{mode,phase:'ready',hold:0,end:'',G:{}}},
@@ -9049,18 +9136,18 @@ addGame({
   head(B){$('ttl').textContent=NAMES[S.mode];$('stat').textContent=acBest().s?`Best: ${acBest().s}`:'';B('bHint',false)},
   arcade:{step(dt){const G=S.G,k=(spKeys.r?1:0)-(spKeys.l?1:0);if(k)G.want=G.x+k*8;spStep(G,dt,!!spD||!!spKeys.f);spFx();if(S.hold&&(S.hold-=dt)<=0){S.hold=0;acOver(G.score,G.wave)}},draw:spDraw,
     bar(){const G=S.G;return S.phase=='ready'||!G.al?'':`<span class="acn">${G.score}</span><span>Wave ${G.wave}</span><span style="flex:1">${G.lives>5?'🚀×'+G.lives:'🚀'.repeat(Math.max(0,G.lives))}</span>${S.phase=='play'?`<button data-w="pause" aria-label="Pause">${acPause?'▶':'❚❚'}</button>`:''}`},
-    panel(){const o=acBest();if(S.phase=='ready')return `<h2>Alien Invasion</h2><p>Stop the aliens before they land. They speed up as you thin them out.</p><p>Hold a finger down to fire, and slide it to move.</p>${S.mode=='z6'?'<p>Catch what falls: double shots, rapid fire, shields and power shots. Every fifth wave is a big one.</p>':''}<button class="go" data-w="go">Start</button>${o.s?`<p class="sm">Best: ${o.s} · wave ${o.l}</p>`:''}`;
+    panel(){const o=acBest();if(S.phase=='ready')return `<h2>Alien Invasion</h2><p>Stop the aliens before they land. They speed up as you thin them out.</p><p>Hold a finger down to fire, and slide it to move.</p>${S.mode=='z6'?'<p>Catch what falls: double shots, rapid fire, shields and power shots. Every fifth wave is a big one.</p>':''}${S.mode=='z7'?`<p>The living room version: 36 aliens, three shields, one shot at a time, and no extra ships. Add a twist if you like:</p><div class="sptw">${SP_TW.map(([k,n])=>`<button data-tw="${k}" class="${(D.set.spV||'').includes(k)?'on':''}" aria-pressed="${(D.set.spV||'').includes(k)}">${n}</button>`).join('')}</div>`:''}<button class="go" data-w="go">Start</button>${o.s?`<p class="sm">Best: ${o.s} · wave ${o.l}</p>`:''}`;
       return `<h2>${S.end||'Game over'}</h2><p><b>${S.G.score}</b> points, and you made it to wave ${S.G.wave}.</p><p>${S.rec?'<b>That’s your best yet!</b>':`Your best is ${o.s}.`}</p><button class="go" data-w="new">Play again</button>`}},
   resumed(){spD=null;spKeys={};acFx=[];if(S.phase=='play'){if(S.G.lives<=0)S.hold=S.hold||.1;acPause=true;acBox()}},
   freshStart(){return true},ended(){return S.phase=='over'},busy(){return S.phase=='play'},begun(x){return x.phase=='play'},
   help:()=>({t:'Alien Invasion',goal:'Shoot the aliens before they reach the ground, and don’t get hit.',
-    rules:['Aliens in the top row are worth 30, the next two rows 20, and the bottom two 10. The saucer is worth 50 to 300.','The fewer that are left, the faster they come. If they get down to your ship, the game is over.','The green shields stop shots, yours too, and wear away.','You start with three ships. You get another at 2,000 points, at 5,000, and every 5,000 after that.','In Classic you can only have one shot in the air. Power-ups gives you more, and drops things to catch.'],
+    rules:['Aliens in the top row are worth 30, the next two rows 20, and the bottom two 10. The saucer is worth 50 to 300.','The fewer that are left, the faster they come. If they get down to your ship, the game is over.','The green shields stop shots, yours too, and wear away.','You start with three ships. You get another at 2,000 points, at 5,000, and every 5,000 after that.','In Classic you can only have one shot in the air. Power-ups gives you more, and drops things to catch.','Retro plays like the old home consoles: six rows worth 5 to 30, a 200-point saucer, and no extra ships. Its twists are moving shields, zigzag bombs, fast bombs, and aliens you only see when one gets hit.'],
     ui:['Hold a finger anywhere to fire, and slide it to move the ship. Your finger doesn’t have to be on the ship.','On a keyboard: the left and right arrows move, and the space bar fires.','The ❚❚ button pauses.']})
 });
 {const el=$('si');el.addEventListener('pointerdown',e=>{if(e.target.tagName!='CANVAS'||S.phase!='play'||acPause||!acG||spD)return;e.preventDefault();spD={id:e.pointerId,x:e.clientX,w:S.G.want};try{e.target.setPointerCapture(e.pointerId)}catch(_){}});
   el.addEventListener('pointermove',e=>{if(!spD||e.pointerId!=spD.id||S.phase!='play')return;const w=spD.w+(e.clientX-spD.x)/spView(acG).s*1.25;S.G.want=Math.max(5,Math.min(95,w));if(w!=S.G.want){spD.w=S.G.want;spD.x=e.clientX}});
   for(const t of ['pointerup','pointercancel'])el.addEventListener(t,e=>{if(spD&&e.pointerId==spD.id)spD=null});
-  el.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b)b.dataset.w=='go'?spBegin():acClick(b.dataset.w)});
+  el.addEventListener('click',e=>{const w=e.target.closest('[data-tw]');if(w){const k=w.dataset.tw,o=D.set.spV||'';D.set.spV=o.includes(k)?o.replace(k,''):o+k;save(false);acBox();return}const b=e.target.closest('[data-w]');if(b)b.dataset.w=='go'?spBegin():acClick(b.dataset.w)});
   const key=on=>e=>{const k={ArrowLeft:'l',ArrowRight:'r',a:'l',d:'r',' ':'f'}[e.key];if(!k)return;if(!on){spKeys[k]=0;return}if(!S||S.view||el.hidden||gm().id!='space'||S.phase!='play'||acPause||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName)||acCovered())return;e.preventDefault();spKeys[k]=1};addEventListener('keydown',key(true));addEventListener('keyup',key(false))}
 /* ---------- Little Monster: the rules, with no screens in here (tests/pet.js raises a few hundred).
    It lives in real time. Nothing runs while the app is closed; petCatch works out what happened since last time, five minutes at a stretch.
@@ -9644,6 +9731,18 @@ Cat Got Your Tongue|They say a falling cat always lands on these=Feet/its feet/p
 Flag Day|{flag:ie}Whose flag is this?=Ireland|{flag:se}Whose flag is this?=Sweden|{flag:ua}Whose flag is this?=Ukraine|{flag:th}Whose flag is this?=Thailand|{flag:et}Whose flag is this?=Ethiopia
 Pin the State|{us:GA}The red one is this state=Georgia|{us:OH}The red one is this state=Ohio|{us:MS}The red one is this state=Mississippi|{us:NE}The red one is this state=Nebraska|{us:DE}The red one is this state=Delaware
 Emoji Books|{emo:🕷️ 🐷 🕸️}Name the book=Charlotte’s Web/charlottes web|{emo:🟢 🍳 🍖}Name the Dr. Seuss book=Green Eggs and Ham|{emo:👨‍🦳 🐋 ⚓}Name the book=Moby-Dick/moby dick|{emo:🐭 🐭 👨 👨}Name the Steinbeck book=Of Mice and Men|{emo:👴 🎣 🌊}Name the Hemingway book=The Old Man and the Sea/old man and the sea
+Opposite Titles|“Hold Perfectly Still,” Not by Taylor Swift=Shake It Off|“Blue-Eyed Boy,” Not by Van Morrison=Brown Eyed Girl/browneyed girl|“Elevator to the Basement,” Not by Led Zeppelin=Stairway to Heaven|“Campground Maine,” Not by the Eagles=Hotel California|“Forward in White,” Not by AC/DC=Back in Black
+Opposite Titles: Side B|“Fire Fire Grandpa,” Not by Vanilla Ice=Ice Ice Baby|“New City Sidewalk,” Not by Lil Nas X=Old Town Road|“Yellow Drought,” Not by Prince=Purple Rain|“Sour Grown-Up of Yours,” Not by Guns N’ Roses=Sweet Child o’ Mine/sweet child of mine|“Black Funeral,” Not by Billy Idol=White Wedding
+Opposite Titles: Flip It Again|“Here Goes the Moon,” Not by the Beatles=Here Comes the Sun|“Ring of Ice,” Not by Johnny Cash=Ring of Fire|“Start Doubting,” Not by Journey=Don’t Stop Believin’/dont stop believing|“Morning Chill,” Not by the Bee Gees=Night Fever|“The Noise of Talking,” Not by Simon & Garfunkel=The Sound of Silence/sounds of silence
+Opposite Titles: Upside Down|“We Won’t Soothe You,” Not by Queen=We Will Rock You|“Boys Only Want to Be Bored,” Not by Cyndi Lauper=Girls Just Want to Have Fun/girls just wanna have fun|“Cold Blooded,” Not by Foreigner=Hot Blooded|“Good Sun Setting,” Not by Creedence Clearwater Revival=Bad Moon Rising|“Kind Winter,” Not by Bananarama=Cruel Summer
+Opposite Songs|“Nobody teased him, and his ordinary nose was no help at all,” Not by Gene Autry=Rudolph the Red-Nosed Reindeer/rudolph|“You’re on your own, pal. And I’d never ask you for help, either,” Not by Bill Withers=Lean on Me|“It’s a slow morning, nobody asked for a tune, and everyone at the bar is thrilled with their life,” Not by Billy Joel=Piano Man|“The stranger on the train kept his advice to himself,” Not by Kenny Rogers=The Gambler/gambler|“It’s been dry for weeks, and I’ve never cared for that continent,” Not by Toto=Africa
+Opposite Songs: The Remix|“I’m keeping all my feelings bottled up. Also, could somebody bring me a sweater?” Not by Idina Menzel=Let It Go|“We’ve known each other for years. Here’s a fake number, so please don’t use it,” Not by Carly Rae Jepsen=Call Me Maybe|“The lab was quiet, everybody stayed in their coffins, and the new dance never caught on,” Not by Bobby “Boris” Pickett=Monster Mash/the monster mash|“I’ll tell you exactly who this is about. It’s you, and you’re far too humble to have guessed,” Not by Carly Simon=You’re So Vain/youre so vain|“The ship had a lovely, calm trip across the lake and got in early,” Not by Gordon Lightfoot=The Wreck of the Edmund Fitzgerald/edmund fitzgerald/wreck of the edmund fitzgerald
+Opposite Songs: Unplugged|“Skip that place, fella. There’s nothing to do, and nobody knows the arm movements,” Not by the Village People=Y.M.C.A./ymca|“No hurry on the jewelry. We can date forever,” Not by Beyoncé=Single Ladies/put a ring on it/single ladies put a ring on it|“You’re not that pretty, and I’m not worried. Take him if you want him,” Not by Dolly Parton=Jolene|“I know exactly what my horse is called, and it rained the whole trip,” Not by the band America=A Horse with No Name/horse with no name|“The plane landed safely, and the music is doing fine,” Not by Don McLean=American Pie
+Opposite Songs: Played Backward|“The whole fish family kept quiet, and nobody got it stuck in their head,” Not by Pinkfong=Baby Shark|“I’m a wreck without you, and I’ll never get over it. Please move back in,” Not by Gloria Gaynor=I Will Survive|“I’d walk to the mailbox for you. Maybe. If it’s not raining,” Not by the Proclaimers=I’m Gonna Be (500 Miles)/500 miles/im gonna be/five hundred miles/i would walk 500 miles|“That old place in New Orleans was a fine influence, and I’d send my kids there,” Not by the Animals=House of the Rising Sun/the house of the rising sun|“We got rid of the Thanksgiving trash the proper way, and the police never called,” Not by Arlo Guthrie=Alice’s Restaurant/alices restaurant massacree
+Opposite Movies|“The whole family remembered to bring the boy, and the burglars picked another house.” Did not come out in 1990=Home Alone|“The ship missed the iceberg, and there was plenty of room on the door.” Didn’t win Best Picture for 1997=Titanic|“The beach was perfectly safe, and their boat was plenty big.” Not directed by Steven Spielberg=Jaws|“He never ran, never met anybody famous, and hated shrimp.” Didn’t win Best Picture for 1994=Forrest Gump|“The FBI trainee cracked the case with no help from anybody in prison.” Didn’t win Best Picture for 1991=The Silence of the Lambs/silence of the lambs
+Opposite Movies: The Sequel|“The toys just sat there, and the cowboy was thrilled about the new guy.” Did not come out in 1995=Toy Story|“The weather was lovely all over Kansas, so the girl and her dog stayed put.” Not starring Judy Garland=The Wizard of Oz/wizard of oz|“The fences held, the power stayed on, and every animal at the park was a goat.” Did not come out in 1993=Jurassic Park|“The boxer from Philadelphia slept in and took the elevator.” Didn’t win Best Picture for 1976=Rocky|“The family business was perfectly legal, and everybody could refuse the offers.” Didn’t win Best Picture for 1972=The Godfather/godfather
+Opposite Movies: Director’s Cut|“The cub had a calm childhood and got along great with his uncle.” Did not come out in 1994=The Lion King/lion king|“New York was completely normal, so nobody called anybody.” Did not come out in 1984=Ghostbusters/ghost busters|“Every day was brand new, and the weatherman loved small towns.” Did not come out in 1993=Groundhog Day|“The children hated singing, and the governess went right back to being a nun.” Didn’t win Best Picture for 1965=The Sound of Music/sound of music|“The café owner kept the travel papers for himself, and she missed the plane.” Didn’t win Best Picture for 1943=Casablanca
+Opposite Movies: Straight to Video|“The ogre loved company, and the donkey never said a word.” Didn’t win the first Oscar for Best Animated Feature=Shrek|“The little clownfish stayed close to Dad, and they never left the reef.” Did not come out in 2003=Finding Nemo/nemo|“The farmer ignored the voice and had a wonderful corn harvest.” Not starring Kevin Costner=Field of Dreams|“The Roman general retired quietly, and the crowd was not entertained.” Didn’t win Best Picture for 2000=Gladiator|“Everybody in the jury room agreed right away and went home early.” Not starring Henry Fonda=12 Angry Men/twelve angry men
 `.trim().split('\n').map(l=>{const p=l.split('|'),x=p.length>6?p.pop().slice(1).split(','):[];const [n,s]=p[0].split('@');return{n,s,q:p.slice(1).map(s=>{const i=s.lastIndexOf('='),m=s.match(/^\{(.+?)\}/),q=s.slice(m?m[0].length:0,i),a=s.slice(i+1).split('/');return m?{q,a,pic:m[1]}:{q,a}}),x}});
 const KA_FINAL=`
 World Geography|This is the only continent with land in all four hemispheres=Africa|~Asia,South America,Europe
@@ -10065,7 +10164,361 @@ Clover,Thistle,Crabgrass|Swan,Duck,Goose|Rabbit,Skunk,Squirrel|Phosphorus,Potass
 Tail,Back,Head|Ears,Claws,Paws|Greece,Rome,Persia|Female,Left-handed,Deaf|Salty,Sour,Bitter
 Italy,Ivory Coast,India|Norway,Finland,Denmark|Sweden,Poland,Kazakhstan|Costa Rica,Cambodia,Netherlands|Ghana,Bolivia,Senegal
 Alabama,South Carolina,Florida|Indiana,Pennsylvania,Michigan|Alabama,Louisiana,Arkansas|Kansas,South Dakota,Iowa|New Jersey,Maryland,Connecticut
-Babe,Animal Farm,James and the Giant Peach|Hop on Pop,The Lorax,Fox in Socks|Jaws,Treasure Island,Robinson Crusoe|East of Eden,Cannery Row,The Pearl|A Farewell to Arms,The Sun Also Rises,To Have and Have Not`.split('\n').map(l=>l.split('|').map(c=>c.split(c.includes(';')?';':/,(?! |\d{3}(?!\d))/)));
+Babe,Animal Farm,James and the Giant Peach|Hop on Pop,The Lorax,Fox in Socks|Jaws,Treasure Island,Robinson Crusoe|East of Eden,Cannery Row,The Pearl|A Farewell to Arms,The Sun Also Rises,To Have and Have Not
+Blank Space,Love Story,Bad Blood|Moondance,Gloria,Domino|Kashmir,Black Dog,Whole Lotta Love|Take It Easy,Desperado,Lyin’ Eyes|Highway to Hell,Thunderstruck,Hells Bells
+Play That Funky Music,Ninja Rap,Cool as Ice|Industry Baby,Panini,Montero|When Doves Cry,Little Red Corvette,Raspberry Beret|Paradise City,Welcome to the Jungle,November Rain|Rebel Yell,Dancing with Myself,Eyes Without a Face
+Yesterday,Let It Be,Hey Jude|Folsom Prison Blues,I Walk the Line,Hurt|Faithfully,Open Arms,Any Way You Want It|Stayin’ Alive,Jive Talkin’,More Than a Woman|Mrs. Robinson,The Boxer,Cecilia
+We Are the Champions,Bohemian Rhapsody,Another One Bites the Dust|Time After Time,True Colors,She Bop|Cold as Ice,Double Vision,Juke Box Hero|Proud Mary,Fortunate Son,Down on the Corner|Venus,I Heard a Rumour,Robert De Niro’s Waiting
+Frosty the Snowman,Here Comes Santa Claus,Back in the Saddle Again|Ain’t No Sunshine,Lovely Day,Use Me|Uptown Girl,Only the Good Die Young,Vienna|Lucille,Coward of the County,Lady|Rosanna,Hold the Line,I Won’t Hold You Back
+Into the Unknown,Show Yourself,Defying Gravity|I Really Like You,Good Time,Run Away with Me|Thriller,Ghostbusters,The Purple People Eater|Anticipation,Nobody Does It Better,Mockingbird|Sundown,If You Could Read My Mind,Early Morning Rain
+Macho Man,In the Navy,Go West|Halo,Crazy in Love,Irreplaceable|9 to 5,Coat of Many Colors,Here You Come Again|Ventura Highway,Sister Golden Hair,Tin Man|Vincent,Castles in the Air,And I Love You So
+The Wheels on the Bus,Five Little Monkeys,Old MacDonald|Never Can Say Goodbye,I Am What I Am,Reach Out I’ll Be There|Letter from America,Sunshine on Leith,Walking on Sunshine|We Gotta Get Out of This Place,It’s My Life,Don’t Let Me Be Misunderstood|City of New Orleans,The Motorcycle Song,Coming into Los Angeles
+Elf,The Santa Clause,Uncle Buck|The Poseidon Adventure,Cast Away,The Perfect Storm|E.T.,Jurassic Park,Raiders of the Lost Ark|The Shawshank Redemption,Pulp Fiction,Rain Man|JFK,Bugsy,The Fugitive
+Babe,Jumanji,Pocahontas|Meet Me in St. Louis,Easter Parade,A Star Is Born|Godzilla,King Kong,Westworld|Raging Bull,Cinderella Man,Million Dollar Baby|Goodfellas,Scarface,The Untouchables
+The Jungle Book,Tarzan,Bambi|Gremlins,Beetlejuice,Casper|Ghostbusters,Scrooged,Stripes|Mary Poppins,My Fair Lady,Annie|The Maltese Falcon,Citizen Kane,Key Largo
+Monsters, Inc.,Ice Age,Toy Story 3|The Little Mermaid,Shark Tale,Moana|Bull Durham,The Untouchables,Dances with Wolves|Spartacus,Ben-Hur,Troy|The Grapes of Wrath,On Golden Pond,Mister Roberts`.split('\n').map(l=>l.split('|').map(c=>c.split(c.includes(';')?';':/,(?! |\d{3}(?!\d))/)));
+/* Know It All: what’s said about a category when it’s introduced, before the board opens. Name | line. It shouldn’t give away an answer (tests/intros.js checks). The holiday ones are listed without their “@” */
+const KA_INTRO={};`Opposite Titles|We turned a song title around. Name the real song.
+Opposite Songs|This says the reverse of what the song is about. Name the real song.
+Opposite Movies|This is the reverse of what happened. Name the real movie.
+World Capitals|We describe the city. You name it.
+Animal Babies|We name the grown-up. You name the little one.
+The Human Body|You brought all the answers with you.
+Fifty States|Name the state. You have fifty to pick from.
+In the Kitchen|Things you’d chop, cook or taste.
+Out in Space|Look up. Way up.
+Nursery Rhymes|Finish them, or name who’s in them.
+U.S. Presidents|Name the man in the big chair.
+Ball Games|If it bounces, rolls or flies, it’s in here.
+Under the Sea|Name the creature. Try not to get wet.
+Fairy Tales|Name who or what the story’s about.
+Tools of the Trade|Name the tool. Please put it back when you’re done.
+Simple Machines|The basic ways to make work easier.
+Seven Letters|Every answer has exactly seven letters.
+Rivers|Go with the flow, and name the river.
+Around the Farm|Things you’d find past the mailbox.
+Classic Cars|Name the car, or who made it.
+Board Games|We describe it. You name the game.
+Money, Money|Who’s on it, who uses it, and what it’s called.
+Musical Instruments|We describe it. You name the instrument.
+Weather Report|Bring an umbrella.
+American History|People and moments from our past.
+Inventors|We name the invention. You name the inventor.
+Shapes and Numbers|Count the sides.
+Colors|Every answer is a color, or close to it.
+Birds|Name the bird.
+Famous Landmarks|You’ve seen these on postcards.
+Snack Time|Don’t play this one hungry.
+In the Garden|Flowers, dirt and things with roots.
+At the Olympics|Rings, rules and record breakers.
+Dinosaurs|Big, old and hard to spell. We’re easy on spelling.
+Languages|Name the language.
+On the Road|Buckle up.
+Bugs|Six legs or more. Shoes ready.
+Shakespeare|His plays, and the people in them.
+Elements|We give a clue. You name the element.
+Holidays|Special days, and the things that go with them.
+Mythology|Gods, heroes and monsters.
+Sea to Shining Sea|Famous places around the U.S.A.
+Kids’ Books|Name the character or the book.
+Doubles|Every answer says something twice.
+Ships and Boats|If it floats, it counts. If it sank, that counts too.
+Engineering|How things are built, and why they stay up.
+Computers|Have you tried turning it off and on again?
+Dogs|Name the breed. They’re all good.
+At the Movies|Popcorn not included.
+Mountains|Name the peak or the range.
+Clothes Closet|Name what you’d wear.
+Fruit Stand|Every answer is a fruit.
+Airplanes|The parts, the people and how it stays up there.
+Opposites|We give a word. You give its opposite.
+Bread Basket|Name the bread.
+Famous Firsts|Somebody had to go first. Name who, or what.
+Baseball|Rules, records and the hometown team.
+Countries|Name the country.
+Islands|Land with water on every side.
+Cheese, Please|Name the cheese. No crackers provided.
+Say It in Spanish|We say it in English. You say it in Spanish.
+Measuring Up|How big, how long and how much.
+Rock and Roll|Name the singer, the band or the song.
+Cartoon Animals|They talk, they trip, and they never age.
+Fast Food|We describe it. You name the chain or the order.
+Coins and Bills|Check your pockets for hints.
+Spiders and Snakes|Eight legs or none. Nothing in between.
+Superheroes|Name who’s behind the mask, or the mask.
+In the Toolbox|Things Dad can never find.
+Breakfast Time|The most important category of the day.
+Baby Shower|Words for the smallest people in the room.
+Weather Words|We describe it. You give the word for it.
+Name That Sport|We describe it. You name the sport.
+The Solar System|Our own little neighborhood.
+Famous Pairs|We name one. You name the other.
+Dogs and Cats|Can’t we all get along?
+At the Circus|Step right up!
+Under Construction|Pardon our dust.
+Electricity|This one could shock you.
+Science Class|There will be a quiz. This is it.
+Math Class|Show your work. Just kidding.
+The Old West|This category’s big enough for all of us.
+Ancient Egypt|Tombs, gods and a very long river.
+The Middle Ages|Not a joke about anybody’s birthday.
+Fish Stories|The ones that got away, and some that were made up.
+TV Classics|From back when you had to get up to change the channel.
+Toys and Games|Things you’ve stepped on in the dark.
+On the Table|Setting it, and what’s on it.
+Vegetables|Eat them before dessert.
+Candy Counter|Name the candy.
+Hair Today|Cuts, curls and what’s gone tomorrow.
+The Letter Q|Every answer starts with Q.
+Starts With Z|Every answer starts with Z.
+Four Letters|Every answer has four letters. Clean ones.
+Rhymes With Cat|Every answer rhymes with cat.
+Body Parts Say What|Name the body part.
+Doctor, Doctor|We describe the job. You name the doctor.
+Commanders in Chief|Name the president.
+State Nicknames|We give the nickname. You name the state.
+City Nicknames|We give the nickname. You name the city.
+U.S. Cities|Name the city.
+Flags|Stars, stripes and leaves.
+Dances|You don’t have to do them. You can, though.
+On the Farm Again|More from past the mailbox.
+Trees|This one’s got roots.
+Gems and Rocks|Some cost a fortune, and some are in your shoe.
+Volcanoes and Earthquakes|The ground’s not as steady as it looks.
+Oceans and Seas|Big water. Name it.
+Movies of the Eighties|Be kind, and rewind.
+Disney Movies|Name the movie or who’s in it.
+Wizards and Hobbits|Long beards, big feet.
+Musical Terms|Words you’d hear at rehearsal.
+Country Music|Trucks, trains and heartbreak.
+Football|The kind with helmets.
+Basketball|Points, players and legends.
+Around the World in Food|We name the dish. You name where it’s from.
+Clocks and Calendars|No time like the present.
+Trains and Trucks|Things that need a lot of room to stop.
+Inventions and Machines|Somebody had a very good idea.
+Robots and Space Travel|Real ones and movie ones.
+Finish the Saying|We start it. You finish it.
+How Many|Every answer is a number.
+Mixed-Up Nature|Groups, babies and other odd animal facts.
+More World Capitals|You’ve warmed up. Here are some more cities.
+State Capitals|We name the state. You name the capital.
+Bones and Muscles|What’s holding you up right now.
+Inside You|It’s busy in there.
+Presidents Again|Four more years.
+First Ladies|We describe her. You name her.
+On the Court|Rackets, nets and squeaky shoes.
+Sea Creatures|Name what’s swimming under the boat.
+Once Upon a Time|Name the character. Happily ever after is extra.
+Workshop Talk|Words you’d hear over the table saw.
+Physics|Why things move, and why they stop.
+Nine Letters|Every answer has exactly nine letters.
+Great Lakes and Others|Big ones, deep ones and one with a rumor.
+Farm Machines|Name the machine. Stay clear of the moving parts.
+Under the Hood|Parts of a car, and what they do.
+Card Games|Deal us in.
+World Money|We name the country. You name what they spend.
+Strike Up the Band|Name the instrument.
+Storm Warning|Take cover.
+Early America|Before there were fifty states.
+American History II|The story continues.
+More Inventors|More people with very good ideas.
+Geometry|Lines, angles and circles.
+In Living Color|Name the color.
+Feathered Friends|Name the bird that’s being described.
+Wonders of the World|People built these. Without power tools.
+What’s for Lunch|Name what’s on the plate.
+Plant Life|How things grow while standing still.
+Olympic Gold|Champions, and what they were champions of.
+Prehistoric|Before anybody was writing it down.
+How Do You Say Hello?|We say hello. You name the language.
+Rules of the Road|Your driver’s test, with prizes.
+Creepy Crawlies|Things you’d rather not find in your sock.
+More Shakespeare|To play, or not to play.
+Chemistry Set|Formulas, gases and please wear goggles.
+Holiday Traditions|What we do, and which day we do it.
+Greek to Me|Names and creatures from the old myths.
+National Parks|Name the park.
+More Kids’ Books|Name who’s in the story.
+Say It Twice|The word repeats itself. Repeats itself.
+Sailors and Ships|Know your way around the deck.
+Bridges and Buildings|Tall, long and holding up fine.
+Tech Talk|Ask a grandkid.
+More Dogs|Because five weren’t enough.
+Blockbusters|Movies everybody stood in line for.
+Peaks and Valleys|The high points and the low points.
+What to Wear|Name the item. Fashion advice not included.
+More Fruit|Name the fruit.
+On the Wing|People and machines that got off the ground.
+Word Pairs|We start the phrase. You supply the partner.
+Pass the Bread|Name the bread or the baking word.
+Pioneers|People who went where nobody had gone.
+Ballpark|Peanuts, popcorn and baseball talk.
+Around the Globe|Name the country.
+Isle Be There|Name the island. Sorry about the pun.
+Spanish 101|We say it in English. You say it in Spanish.
+French 101|We say it in English. You say it in French.
+Weights and Measures|How many of these are in one of those?
+Name the Band|We drop the hints. You name the band.
+Cartoon Classics|Saturday mornings, in your pajamas.
+Drive-Thru|May I take your order? Name the place.
+Mint Condition|About what’s jingling in your pocket.
+Slither and Crawl|Scales, shells and cold blood.
+Capes and Cowls|Name the hero.
+Hardware Store|You went in for one thing.
+Rise and Shine|Things on the breakfast table.
+Out of This World|Planets, moons and what goes around what.
+Stargazing|What’s up there on a clear night.
+Dynamic Duos|We name one. You name the partner.
+Meow|All about cats. They don’t care if you get it right.
+Under the Big Top|Acts, tents and peanuts.
+Built to Last|Walls, beams and what holds up the roof.
+Shocking|Power, wires and safety first.
+Lab Coats|Science, with safety goggles on.
+Number Crunching|Do the math. In your head.
+Cowboy Up|Outlaws, cattle and trail talk.
+Ancient Rome|When in Rome, answer these.
+Knights and Castles|Lords, ladies and things to joust with.
+Gone Fishing|Tackle, bait and what’s on the line.
+Must-See TV|Name the show.
+Toy Box|Name the toy.
+Chef’s Table|Cooking words, some of them fancy.
+Veggie Tales|Name the vegetable.
+Sweet Tooth|We give the slogan or a hint. You name the treat.
+Hats Off|Every answer goes on a head.
+Starts With X or Y|Every answer starts with X or Y.
+Five Letters|Every answer has five letters.
+Rhymes With Moon|Every answer rhymes with moon.
+Figures of Speech|Not to be taken literally.
+House Calls|What’s in the doctor’s bag, and who’s carrying it.
+Historic Speeches|We quote it. You name the speaker.
+State Symbols|Flags, mottos and state everything. Name the state.
+Missouri Made|People, places and food from our state.
+American Cities|Name the city.
+Seeing Stars and Stripes|All about our flag.
+Dance Floor|Steps, shoes and slides.
+Out in the Pasture|Who’s out there, and what they’re doing.
+Into the Woods|Trees, and what comes from them.
+Rock Collection|It rocks.
+Shaking Ground|Hold on to something.
+Seven Seas|Name the water, or what’s in it.
+Totally Eighties|Big hair, small computers.
+Pixar and Pals|Name the character or the movie.
+Worlds of Magic|Name the place, the person or the spell.
+At the Symphony|Composers, voices and who sits where.
+Country Roads|Name the country singer.
+Gridiron|Football, from the end zone to the hall of fame.
+Hoop Dreams|Basketball words and stars.
+World Cup and More|Soccer, and a few of its cousins.
+Food From Far Away|We name the dish. You name the country.
+Time After Time|Clocks, calendars and leap years.
+All Aboard|Everything about trains, tall tales included.
+Machine Shop|It cuts, drills or spins. Name it.
+Final Frontier|Astronauts, and what they flew.
+Wise Words|We start the advice. You finish it.
+Count on It|Every answer is a number.
+Animal Groups|We name the animal. You name the gang.
+Nature’s Extremes|The biggest, fastest and strangest.
+Up in the Attic|Things nobody’s thrown out yet.
+Laws and Judges|All rise.
+Queens, But Make It Weird|Royal clues, with a twist in every one.
+Capture the Flag|We show the flag. You name the country.
+Flag on the Play|We show the flag. You name the country.
+Red Flags|They all have red in them. Name the country.
+Raise the Flag|We show the flag. You name the country.
+States in Bad Shape|We show the outline. You name the state.
+State of the Union|We show the outline. You name the state.
+Outline of Order|We show the outline. You name the state.
+You Are Here|One state on the map is red. Name it.
+Little Red States|One state on the map is red. Name it.
+Country Club|We show the outline. You name the country.
+Shape-Shifters|We show the outline. You name the country.
+Foreign Bodies|We show the outline. You name the place.
+Connect the Stars|We show the stars. You name what people see in them.
+Signs of the Times|Road signs, with the words left off.
+Follow the Signs|What’s this sign trying to tell you?
+Short Circuit|Name the symbol from a wiring drawing.
+Sheet Music|Name the symbol you see on the page.
+Know When to Hold ’Em|We show the cards. You name the hand.
+Shape Up|Name the shape or the angle.
+A Question of Angles|Name the shape or the angle.
+Chart Toppers|We show the chart. You say what kind it is.
+Bird’s-Eye View|We show the field from above. You name the game.
+What Time Is It?|Read the clock. The kind with hands.
+Elementary|We show the symbol. You name the element.
+Dots and Dashes|Read the Morse code.
+Emoji Movies|Read the emoji. Name the movie.
+Emoji Movies: The Sequel|Read the emoji. Name the movie.
+Emoji Movies: Popcorn Edition|Read the emoji. Name the movie or who’s in it.
+Emoji Sayings|Read the emoji. Say the saying.
+Emoji Story Time|Read the emoji. Name who’s in the story.
+Emoji Music|Read the emoji. Name the song.
+Emoji Compounds|Put two pictures together to make one word.
+Emoji Places|Read the emoji. Name the place.
+Baby Pictures|We show the parent. You name the baby.
+Party Animals|We show one. You name a whole group of them.
+What’s the Sound?|We show the animal. You make the noise.
+Deck the Halls|It’s beginning to look a lot like a quiz.
+Santa’s Workshop|He knows if you’ve been guessing.
+Here We Come A-Caroling|Name the carol, or fill in what’s missing.
+Christmas at the Movies|Holiday movies you’ve seen thirty times.
+Christmas Everywhere|How it’s done in other places.
+Snow Business|Cold, white and all over the driveway.
+Happy New Year|Stay up late for this one.
+Trick or Treat|Costumes, candy and scary things.
+Monster Mash|Things that go bump in the night.
+Turkey Day|Loosen your belt.
+Be Mine|All about Valentine’s Day.
+Luck of the Irish|Wear the right color, or else.
+Hop to It|Baskets, bunnies and spring.
+Star-Spangled Summer|All about the Fourth of July.
+Officially Missouri|We have a state everything. Name it.
+Missouri’s Own|People from the Show-Me State.
+Gateway City|All about St. Louis.
+Cape Escape|All about Cape Girardeau and nearby.
+Show-Me the Way|Places around Missouri.
+Sock Hop|Back to the fifties.
+Groovy, Man|Back to the sixties.
+Disco Fever|Back to the seventies.
+The Big Hair Decade|Back to the eighties.
+Nineties Kids|You had to be there. Some of you were.
+As If! The Nineties|More from the decade of dial-up.
+New Millennium|From the year 2000 on.
+Kids’ Table|Grown-ups, let them have a chance.
+Playground Rules|No cutting in line.
+Pajama Party|Things you’d do or need at a sleepover.
+Dad Jokes|We tell the joke. You give the punch line. Sorry.
+Dad Jokes: He’s Still Going|We tell the joke. You give the punch line. Sorry again.
+The Throne Room|Yes, it’s about the bathroom.
+Grandma’s Kitchen|Things she never needed a recipe for.
+Also Known As|We give one name. You give the other.
+British for Beginners|They say it one way. You say it ours.
+Knock on Wood|Good luck, bad luck and what to do about it.
+Fear Itself|We name the phobia, or describe it.
+Alpha, Bravo|The way pilots spell things out loud.
+Cleared for Takeoff|Everything about flying but the peanuts.
+Layer by Layer|All about 3D printing.
+Mind the Gears|Machines, and how they turn.
+Forwards and Backwards|Every answer reads the same both ways.
+Sounds Like|Two words that sound alike.
+Ology 101|We name the subject. You name the study of it.
+Named for a Person|It’s a thing now, but it was somebody first.
+Pizza Party|One category, eight slices.
+Happy Campers|Tents, fires and bug spray.
+Secret Ingredients|We name the food. You name what’s in it.
+School Daze|There’s no hall pass for this one.
+Laundry Day|It’s never really done.
+Texts From Grandma|She’s learning. Say what she means.
+Odd Jobs|We describe the work. You name the job.
+It’s Raining Records|Extreme weather, by the numbers.
+Out With the Old|Saying goodbye to the year.
+Things Engineers Say|You’ll hear these on any job site.
+Get Off My Lawn|Yard work, and the pests that ruin it.
+Cat Got Your Tongue|More cat facts. You’re welcome.
+Flag Day|We show the flag. You name the country.
+Pin the State|One state on the map is red. Name it.
+Emoji Books|Read the emoji. Name the book.`.split('\n').forEach(l=>{const i=l.indexOf('|');KA_INTRO[l.slice(0,i)]=l.slice(i+1)});
+const kaIntro=n=>KA_INTRO[n]||KA_INTRO[n.split(':')[0]]||'';
 /* Pictures for Know It All. Flags are from flag-icons (MIT). State shapes are from the U.S. Census and country shapes from Natural Earth, both public domain, by way of us-atlas and world-atlas.
    KP_US has every state on one map 9750 wide and 6100 high; KP_LAND has each country about 1000 across */
 const KP_FLAG={"jp":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><defs><clipPath id=\"jp-a\"><path fill-opacity=\".7\" d=\"M-88 32h640v480H-88z\"/></clipPath></defs><g fill-rule=\"evenodd\" stroke-width=\"1pt\" clip-path=\"url(#jp-a)\" transform=\"translate(88 -32)\"><path fill=\"#fff\" d=\"M-128 32h720v480h-720z\"/><circle cx=\"523.1\" cy=\"344.1\" r=\"194.9\" fill=\"#bc002d\" transform=\"translate(-168.4 8.6)scale(.76554)\"/></g></svg>","ca":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><path fill=\"#fff\" d=\"M150.2 0h339.7v480H150.2z\"/><path fill=\"#d52b1e\" d=\"M0 0h150.2v480H0zm489.9 0H640v480H489.9zM326.2 374l-3-59.7a6.6 6.6 0 0 1 7.6-6.8l59.5 10.4-8-22.1a5 5 0 0 1 1.3-5l65.2-52.8-14.8-7a4.5 4.5 0 0 1-2.4-5.5l13-39.6-37.6 8a4.5 4.5 0 0 1-5-2.6l-7.3-17.1-29.3 31.4a4.5 4.5 0 0 1-7.7-4l14.1-72.8-22.6 13.1a4.5 4.5 0 0 1-6.3-1.9L320 95l-23 45.1a4.5 4.5 0 0 1-6.3 2l-22.6-13.2 14.1 72.9a4.5 4.5 0 0 1-7.7 3.9l-29.3-31.4-7.2 17a4.5 4.5 0 0 1-5 2.7l-37.6-8 12.9 39.6a4.5 4.5 0 0 1-2.4 5.5l-14.7 6.9 65.2 52.7a5 5 0 0 1 1.4 5l-8 22.2 59.4-10.4a6.6 6.6 0 0 1 7.7 6.8l-3.1 59.7z\"/></svg>","gb":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><path fill=\"#012169\" d=\"M0 0h640v480H0z\"/><path fill=\"#fff\" d=\"M0 0h80l560 420v60h-80L0 60Zm560 0h80v60L80 480H0v-60Z\"/><path fill=\"#c8102e\" d=\"M373.3 240 640 440v40L320 240ZM320 280 53.3 480H0l320-240ZM0 0l320 240h-53.3L0 40Zm586.7 0H640L320 240v-40Z\"/><path fill=\"#fff\" d=\"M240 0v480h160V0zM0 160v160h640V160z\"/><path fill=\"#c8102e\" d=\"M272 0v480h96V0zM0 192v96h640v-96z\"/></svg>","kr":"<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 640 480\"><defs><clipPath id=\"kr-a\"><path fill-opacity=\".7\" d=\"M-95.8-.4h682.7v512H-95.8z\"/></clipPath></defs><g fill-rule=\"evenodd\" clip-path=\"url(#kr-a)\" transform=\"translate(89.8 .4)scale(.9375)\"><path fill=\"#fff\" d=\"M-95.8-.4H587v512H-95.8Z\"/><g transform=\"rotate(-56.3 361.6 -101.3)scale(10.66667)\"><g id=\"kr-c\"><path id=\"kr-b\" fill=\"#000001\" d=\"M-6-26H6v2H-6Zm0 3H6v2H-6Zm0 3H6v2H-6Z\"/><use xlink:href=\"#kr-b\" width=\"100%\" height=\"100%\" y=\"44\"/></g><path stroke=\"#fff\" d=\"M0 17v10\"/><path fill=\"#cd2e3a\" d=\"M0-12a12 12 0 0 1 0 24Z\"/><path fill=\"#0047a0\" d=\"M0-12a12 12 0 0 0 0 24A6 6 0 0 0 0 0Z\"/><circle cy=\"-6\" r=\"6\" fill=\"#cd2e3a\"/></g><g transform=\"rotate(236.3 191.2 62.2)scale(10.66667)\"><use xlink:href=\"#kr-c\" width=\"100%\" height=\"100%\"/><path stroke=\"#fff\" d=\"M0-23.5v3M0 17v3.5m0 3v3\"/></g></g></svg>","za":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><defs><clipPath id=\"za-a\"><path fill-opacity=\".7\" d=\"M-71.9 0h682.7v512H-71.9z\"/></clipPath></defs><g clip-path=\"url(#za-a)\" transform=\"translate(67.4)scale(.93748)\"><g fill-rule=\"evenodd\" stroke-width=\"1pt\"><path fill=\"#000001\" d=\"M-71.9 407.8V104.4L154 256.1z\"/><path fill=\"#000c8a\" d=\"m82.2 512.1 253.6-170.6H696V512H82.2z\"/><path fill=\"#e1392d\" d=\"M66 0h630v170.8H335.7S69.3-1.7 66 0\"/><path fill=\"#ffb915\" d=\"M-71.9 64v40.4L154 256-72 407.8v40.3l284.5-192z\"/><path fill=\"#007847\" d=\"M-71.9 64V0h95l301.2 204h371.8v104.2H324.3L23 512h-94.9v-63.9l284.4-192L-71.8 64z\"/><path fill=\"#fff\" d=\"M23 0h59.2l253.6 170.7H696V204H324.3zm0 512.1h59.2l253.6-170.6H696v-33.2H324.3L23 512z\"/></g></g></svg>","it":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><g fill-rule=\"evenodd\" stroke-width=\"1pt\"><path fill=\"#fff\" d=\"M0 0h640v480H0z\"/><path fill=\"#009246\" d=\"M0 0h213.3v480H0z\"/><path fill=\"#ce2b37\" d=\"M426.7 0H640v480H426.7z\"/></g></svg>","ch":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><g fill-rule=\"evenodd\" stroke-width=\"1pt\"><path fill=\"red\" d=\"M0 0h640v480H0z\"/><g fill=\"#fff\"><path d=\"M170 195h300v90H170z\"/><path d=\"M275 90h90v300h-90z\"/></g></g></svg>","in":"<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 640 480\"><path fill=\"#f93\" d=\"M0 0h640v160H0z\"/><path fill=\"#fff\" d=\"M0 160h640v160H0z\"/><path fill=\"#128807\" d=\"M0 320h640v160H0z\"/><g transform=\"matrix(3.2 0 0 3.2 320 240)\"><circle r=\"20\" fill=\"#008\"/><circle r=\"17.5\" fill=\"#fff\"/><circle r=\"3.5\" fill=\"#008\"/><g id=\"in-d\"><g id=\"in-c\"><g id=\"in-b\"><g id=\"in-a\" fill=\"#008\"><circle r=\".9\" transform=\"rotate(7.5 -8.8 133.5)\"/><path d=\"M0 17.5.6 7 0 2l-.6 5z\"/></g><use xlink:href=\"#in-a\" width=\"100%\" height=\"100%\" transform=\"rotate(15)\"/></g><use xlink:href=\"#in-b\" width=\"100%\" height=\"100%\" transform=\"rotate(30)\"/></g><use xlink:href=\"#in-c\" width=\"100%\" height=\"100%\" transform=\"rotate(60)\"/></g><use xlink:href=\"#in-d\" width=\"100%\" height=\"100%\" transform=\"rotate(120)\"/><use xlink:href=\"#in-d\" width=\"100%\" height=\"100%\" transform=\"rotate(-120)\"/></g></svg>","gr":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><path fill=\"#0d5eaf\" fill-rule=\"evenodd\" d=\"M0 0h640v53.3H0z\"/><path fill=\"#fff\" fill-rule=\"evenodd\" d=\"M0 53.3h640v53.4H0z\"/><path fill=\"#0d5eaf\" fill-rule=\"evenodd\" d=\"M0 106.7h640V160H0z\"/><path fill=\"#fff\" fill-rule=\"evenodd\" d=\"M0 160h640v53.3H0z\"/><path fill=\"#0d5eaf\" d=\"M0 0h266.7v266.7H0z\"/><path fill=\"#0d5eaf\" fill-rule=\"evenodd\" d=\"M0 213.3h640v53.4H0z\"/><path fill=\"#fff\" fill-rule=\"evenodd\" d=\"M0 266.7h640V320H0z\"/><path fill=\"#0d5eaf\" fill-rule=\"evenodd\" d=\"M0 320h640v53.3H0z\"/><path fill=\"#fff\" fill-rule=\"evenodd\" d=\"M0 373.3h640v53.4H0z\"/><g fill=\"#fff\" fill-rule=\"evenodd\" stroke-width=\"1.3\"><path d=\"M106.7 0H160v266.7h-53.3z\"/><path d=\"M0 106.7h266.7V160H0z\"/></g><path fill=\"#0d5eaf\" d=\"M0 426.7h640V480H0z\"/></svg>","cu":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><defs><clipPath id=\"cu-a\"><path fill-opacity=\".7\" d=\"M-32 0h682.7v512H-32z\"/></clipPath></defs><g fill-rule=\"evenodd\" clip-path=\"url(#cu-a)\" transform=\"translate(30)scale(.94)\"><path fill=\"#002a8f\" d=\"M-32 0h768v512H-32z\"/><path fill=\"#fff\" d=\"M-32 102.4h768v102.4H-32zm0 204.8h768v102.4H-32z\"/><path fill=\"#cb1515\" d=\"m-32 0 440.7 255.7L-32 511z\"/><path fill=\"#fff\" d=\"M161.8 325.5 114.3 290l-47.2 35.8 17.6-58.1-47.2-36 58.3-.4 18.1-58 18.5 57.8 58.3.1-46.9 36.3z\"/></g></svg>","cn":"<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 640 480\"><defs><path id=\"cn-a\" fill=\"#ff0\" d=\"M-.6.8 0-1 .6.8-1-.3h2z\"/></defs><path fill=\"#ee1c25\" d=\"M0 0h640v480H0z\"/><use xlink:href=\"#cn-a\" width=\"30\" height=\"20\" transform=\"matrix(71.9991 0 0 72 120 120)\"/><use xlink:href=\"#cn-a\" width=\"30\" height=\"20\" transform=\"rotate(239 133.7 -44)scale(23.99992 23.99978)\"/><use xlink:href=\"#cn-a\" width=\"30\" height=\"20\" transform=\"rotate(-98.1 185.6 -77)scale(24 23.9997)\"/><use xlink:href=\"#cn-a\" width=\"30\" height=\"20\" transform=\"rotate(-74 255.4 -107)scale(23.99998 23.99972)\"/><use xlink:href=\"#cn-a\" width=\"30\" height=\"20\" transform=\"rotate(-51.3 344.8 -141.8)scale(23.99989 23.99982)\"/></svg>","tr":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><path fill=\"#e30a17\" d=\"M0 0h640v480H0z\"/><circle cx=\"256\" cy=\"240\" r=\"120\" fill=\"#fff\"/><circle cx=\"286\" cy=\"240\" r=\"96\" fill=\"#e30a17\"/><path fill=\"#fff\" d=\"m350 240 108.5-35.3-67 92.4V182.9l67 92.4z\"/></svg>","vn":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><defs><clipPath id=\"vn-a\"><path fill-opacity=\".7\" d=\"M-85.3 0h682.6v512H-85.3z\"/></clipPath></defs><g fill-rule=\"evenodd\" clip-path=\"url(#vn-a)\" transform=\"translate(80)scale(.9375)\"><path fill=\"#da251d\" d=\"M-128 0h768v512h-768z\"/><path fill=\"#ff0\" d=\"M349.6 381 260 314.3l-89 67.3L204 272l-89-67.7 110.1-1 34.2-109.4L294 203l110.1.1-88.5 68.4 33.9 109.6z\"/></g></svg>","dk":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><path fill=\"#c8102e\" d=\"M0 0h640.1v480H0z\"/><path fill=\"#fff\" d=\"M205.7 0h68.6v480h-68.6z\"/><path fill=\"#fff\" d=\"M0 205.7h640.1v68.6H0z\"/></svg>","ma":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><path fill=\"#c1272d\" d=\"M640 0H0v480h640z\"/><path fill=\"none\" stroke=\"#006233\" stroke-width=\"11.7\" d=\"M320 179.4 284.4 289l93.2-67.6H262.4l93.2 67.6z\"/></svg>","fr":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><path fill=\"#002654\" d=\"M0 0h213.3v480H0z\"/><path fill=\"#fff\" d=\"M213.3 0h213.4v480H213.3z\"/><path fill=\"#ce1126\" d=\"M426.7 0H640v480H426.7z\"/></svg>","de":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><path fill=\"#ffce00\" d=\"M0 320h640v160H0z\"/><path fill=\"#000001\" d=\"M0 0h640v160H0z\"/><path fill=\"#dd0000\" d=\"M0 160h640v160H0z\"/></svg>","il":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><defs><clipPath id=\"il-a\"><path fill-opacity=\".7\" d=\"M-87.6 0H595v512H-87.6z\"/></clipPath></defs><g fill-rule=\"evenodd\" clip-path=\"url(#il-a)\" transform=\"translate(82.1)scale(.94)\"><path fill=\"#fff\" d=\"M619.4 512H-112V0h731.4z\"/><path fill=\"#0038b8\" d=\"M619.4 115.2H-112V48h731.4zm0 350.5H-112v-67.2h731.4zm-483-275 110.1 191.6L359 191.6z\"/><path fill=\"#fff\" d=\"m225.8 317.8 20.9 35.5 21.4-35.3z\"/><path fill=\"#0038b8\" d=\"M136 320.6 246.2 129l112.4 190.8z\"/><path fill=\"#fff\" d=\"m225.8 191.6 20.9-35.5 21.4 35.4zM182 271.1l-21.7 36 41-.1-19.3-36zm-21.3-66.5 41.2.3-19.8 36.3zm151.2 67 20.9 35.5-41.7-.5zm20.5-67-41.2.3 19.8 36.3zm-114.3 0L189.7 256l28.8 50.3 52.8 1.2 32-51.5-29.6-52z\"/></g></svg>","jm":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><g fill-rule=\"evenodd\"><path fill=\"#000001\" d=\"m0 0 320 240L0 480zm640 0L320 240l320 240z\"/><path fill=\"#007749\" d=\"m0 0 320 240L640 0zm0 480 320-240 320 240z\"/><path fill=\"#ffb81c\" d=\"M640 0h-59.6L0 435.3V480h59.6L640 44.7z\"/><path fill=\"#ffb81c\" d=\"M0 0v44.7L580.4 480H640v-44.7L59.6 0z\"/></g></svg>","np":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><g fill-rule=\"evenodd\"><path fill=\"#ce0000\" stroke=\"#000063\" stroke-width=\"12.8\" d=\"M6.5 473.5H357L127.6 241l238 .3L6.5 11.8z\"/><path fill=\"#fff\" d=\"m167.7 349.8-25 8.3 19.6 18.4-26.4-1.7 10.8 24.2-23.5-11.3.4 26.4-17.4-19.3-9.9 24.6-8.5-24.3L69 414l1.7-25.6L45.8 399l11.7-23-27.2.5 20-17-25.3-9.7 25-8.3-19.7-18.3 26.2 1.6-10.7-24.2L69.5 312l-.5-26.5 17.4 19.3 10-24.6 8.3 24.4 19-19.1-1.8 25.6 25-10.5-11.8 23.1 27.2-.5-19.9 16.9zm-30-170.9-10.5 7.8 5.2 4.2a87 87 0 0 0 28.4-33.3c1.7 19.7-16.4 63.9-63.6 64.3a65.3 65.3 0 0 1-66.1-65c9.2 16.8 15 25 29.6 33.8l4.3-4.1-9.8-8.2L68 175l-6.8-11.5 13.3 1-1.7-13.4 11.7 6.9 3.7-12.5 8.3 10 7.9-9.5 4.2 13 11-7.7-1.4 13.3 13.1-1.6-6.2 12.2z\"/></g></svg>","ie":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><g fill-rule=\"evenodd\" stroke-width=\"1pt\"><path fill=\"#fff\" d=\"M0 0h640v480H0z\"/><path fill=\"#169b62\" d=\"M0 0h213.3v480H0z\"/><path fill=\"#ff883e\" d=\"M426.7 0H640v480H426.7z\"/></g></svg>","se":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><path fill=\"#005293\" d=\"M0 0h640v480H0z\"/><path fill=\"#fecb00\" d=\"M176 0v192H0v96h176v192h96V288h368v-96H272V0z\"/></svg>","ua":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><g fill-rule=\"evenodd\" stroke-width=\"1pt\"><path fill=\"#0057b8\" d=\"M0 0h640v240H0z\"/><path fill=\"gold\" d=\"M0 240h640v240H0z\"/></g></svg>","th":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><g fill-rule=\"evenodd\"><path fill=\"#f4f5f8\" d=\"M0 0h640v480H0z\"/><path fill=\"#2d2a4a\" d=\"M0 162.5h640v160H0z\"/><path fill=\"#a51931\" d=\"M0 0h640v82.5H0zm0 400h640v80H0z\"/></g></svg>","et":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 480\"><defs><clipPath id=\"et-a\"><path fill-opacity=\".7\" d=\"M-61.3 0h682.7v512H-61.3z\"/></clipPath></defs><path fill=\"#078930\" d=\"M0 0h640v160H0z\"/><path fill=\"#fcdd09\" d=\"M0 160h640v160H0z\"/><path fill=\"#da121a\" d=\"M0 320h640v160H0z\"/><g fill-rule=\"evenodd\" stroke-width=\"1pt\" clip-path=\"url(#et-a)\" transform=\"matrix(.94 0 0 .94 74 -8.5)\"><circle cx=\"534.2\" cy=\"353\" r=\"199.7\" fill=\"#0f47af\" transform=\"matrix(.54 0 0 .54 -25.8 74)\"/><path fill=\"#fcdd09\" d=\"m214.3 188.2-6.5 4.5 23.5 33 6.3-4zm29.4 78-9.7-6.8 4-12.7-48.1.7-14-10.7 65.7-.7 12.2-36.9 6.6 15zm76.5-70.7-6.3-4.8-24.3 32.4 5.6 4.7zM254.8 247l3.5-11.2h13.3L256.4 190l6-16.5 20.5 62.4 38.8.5-12.2 10.7zm90.6 51.2 2.7-7.4-38.3-13.3-2.8 7zm-69.1-46.4 11.7-.1 4.1 12.6 38.8-28.5 17.6.6-53.1 38.7 11.5 37.2-14-8.4zm-19.8 102 7.9.2.3-40.5-7.4-.5zm22-80.3 3.8 11.1-10.7 8 39.4 27.7 5 16.8-53.6-38-31.5 22.7 3.5-16 44-32.3zm-103.3 13 2.3 7.5 38.7-12.2-2-7.2zm83.2-4-9.4 7.1-10.8-7.7-14.2 46-14.4 10 19.5-62.7-31.4-23 16.3-1.6z\"/></g></svg>"};
@@ -11070,13 +11523,15 @@ const KA_ROW=[200,400,600,800,1000];
 /* what time of year it is, for the holiday categories ("Name@xmas" in quiz-data.js) */
 const gsSeason=(d=new Date())=>{const n=(d.getMonth()+1)*100+d.getDate();return Object.entries({xmas:[1201,1231],newyear:[1227,1231],halloween:[1001,1031],thanks:[1101,1130],valentine:[201,214],patrick:[301,317],easter:[318,425],july:[620,707]}).filter(([k,[a,b]])=>n>=a&&n<=b||k=='newyear'&&n<108).map(e=>e[0])};
 const gsCat=(G,c)=>c>=1000?G.cx[c-1000]:KA_CATS[c],gsFinQ=G=>G.cx?G.fx:KA_FINAL[G.fin];
+/* the upside-down categories (Opposite Titles, Songs and Movies): one of them is on the first board about half the time, and never two in a game */
+const kaFlip=i=>/^Opposite (Titles|Songs|Movies)/.test(KA_CATS[i].n);
 GS.quiz={title:'Know It All',icon:'💡',min:3,max:6,
   make(P,o,used=[],set=null){if(set)return this.own(P,o,set);const N=o.len=='full'&&!o.run?2:1,c=this.cats(N,used);
     const R_=[...Array(N)].map((_,r)=>{const cats=c.slice(r*6,r*6+6),bet=[];while(bet.length<r+1){const k=gsRnd(6)+6*(1+gsRnd(4));if(!bet.some(b=>b%6==k%6))bet.push(k)}return{cats,done:Array(30).fill(0),bet}});
     return{k:'quiz',o,P,sc:P.map(()=>0),R:R_,rd:0,ctl:gsRnd(P.length),fin:gsRnd(KA_FINAL.length),used:c,cell:-1,who:-1,out:[],lock:P.map(()=>0),ps:[],run:o.run?1:0,left:10,x:0,streak:0,log:o.run?[]:undefined}},
   /* six categories for each board, new ones first. One on every board has picture clues, and one fits the time of year if there is one. Holiday categories are scarce the rest of the year */
   cats(N,used=[],on=gsSeason()){const all=gsMix(KA_CATS.map((_,i)=>i)),s=i=>KA_CATS[i].s,fresh=all.filter(i=>!used.includes(i)&&(!s(i)||on.includes(s(i))||Math.random()<.2)),rest=used.filter(i=>KA_CATS[i]).concat(all.filter(i=>!used.includes(i)&&!fresh.includes(i))),out=[];
-    for(let r=0;r<N;r++){const b=[],take=f=>{for(const l of [fresh,rest]){const k=l.findIndex(f);if(k>=0){b.push(l.splice(k,1)[0]);return}}},want=f=>{const k=fresh.findIndex(f);if(k>=0)b.push(fresh.splice(k,1)[0])};want(i=>on.includes(s(i)));take(i=>KA_CATS[i].q.every(q=>q.pic));while(b.length<6)take(i=>on.includes(s(i))?b.filter(j=>s(j)).length<2:1);out.push(...gsMix(b))}return out},
+    for(let r=0;r<N;r++){const b=[],take=f=>{for(const l of [fresh,rest]){const k=l.findIndex(f);if(k>=0){b.push(l.splice(k,1)[0]);return}}},want=f=>{const k=fresh.findIndex(f);if(k>=0)b.push(fresh.splice(k,1)[0])};want(i=>on.includes(s(i)));if(!r&&Math.random()<.5)want(kaFlip);take(i=>KA_CATS[i].q.every(q=>q.pic));while(b.length<6)take(i=>kaFlip(i)?!b.concat(out).some(kaFlip):on.includes(s(i))?b.filter(j=>s(j)).length<2:1);out.push(...gsMix(b))}return out},
   own(P,o,set){const R=[];for(let r=0;r*6<set.cx.length;r++){const cats=set.cx.slice(r*6,r*6+6).map((_,i)=>1000+r*6+i),done=[...Array(30)].map((_,k)=>set.cx[r*6+k%6]&&k%6<cats.length&&set.cx[r*6+k%6].q[k/6|0]?0:1),open=gsMix(done.map((d,k)=>d||k<6?-1:k).filter(k=>k>=0)),bet=done.filter(d=>!d).length>=10&&!o.all?open.slice(0,1):[];R.push({cats,done,bet})}
     return{k:'quiz',o,P,sc:P.map(()=>0),R,rd:0,ctl:gsRnd(P.length),used:[],cx:set.cx,fx:set.fx,cell:-1,who:-1,out:[],lock:P.map(()=>0),ps:[],run:o.run?1:0,left:o.all?R[0].done.filter(d=>!d).length:10,x:0,streak:0,cn:0,log:[]}},
   most:(G,p)=>G.o.study?Math.max(500,G.sc[p]):G.sc[p], // in class every team plays the final, even with nothing
@@ -11104,16 +11559,21 @@ GS.quiz={title:'Know It All',icon:'💡',min:3,max:6,
   next(G,now){G.bet=0;G.who=-1;if(G.R[G.rd].done.every(Boolean)||G.run&&(G.left<=0||G.x>=3)){if(G.rd+1<G.R.length){G.rd++;G.ctl=G.sc.indexOf(Math.min(...G.sc));G.cell=-1;gsEv(G,'intro');return gsGo(G,'intro',3200,now)}
       G.fp=G.sc.map((s,i)=>s>0||G.o.study?i:-1).filter(i=>i>=0);G.fb=G.P.map(()=>null);G.fa=G.P.map(()=>null);G.opt=G.o.ans=='pick'?gsFinQ(G)?gsMix([gsFinQ(G).a[0],...gsFinQ(G).x]):null:null;if(!G.fp.length||!gsFinQ(G)||G.o.all){gsEv(G,'over');return gsGo(G,'over',0,now)}gsEv(G,'bet');return gsGo(G,'fbet',G.run?0:G.o.study?60000:30000,now)}
     G.cell=-1;gsGo(G,'pick',G.run?0:G.o.study?45000:25000,now)},
-  time(G,now){const R_=G.R[G.rd];switch(G.ph){case 'intro':case 'show':return this.next2(G,now);
+  time(G,now){const R_=G.R[G.rd];switch(G.ph){case 'intro':case 'cats':case 'show':return this.next2(G,now);
       case 'pick':{const l=R_.done.map((d,i)=>d?-1:i).filter(i=>i>=0);return this.pick(G,l[0],now)}
       case 'bet':G.bet=G.bet||Math.min(this.top(G),this.val(G));gsEv(G,'open');return gsGo(G,'ans',this.rdc(G)+(G.o.study?45000:22000),now);
       case 'read':gsEv(G,'go');return gsGo(G,'buzz',G.o.study?15000:8000,now);case 'buzz':gsEv(G,'none');return gsGo(G,'show',G.o.study?0:3400,now);case 'ans':return this.judge(G,'',now);
       case 'miss':G.who=-1;gsEv(G,'go');return gsGo(G,'buzz',G.o.study?10000:6000,now);
       case 'fbet':G.fp.forEach(p=>{if(G.fb[p]==null)G.fb[p]=0});gsEv(G,'open');return gsGo(G,'fans',this.read(gsFinQ(G).q)+(G.o.study?60000:32000),now);
       case 'fans':G.ord=G.fp.slice().sort((a,b)=>G.sc[a]-G.sc[b]);G.fi=-1;return this.fnext(G,now);case 'fshow':return this.fnext(G,now)}},
-  next2(G,now){if(G.ph=='intro'){G.cell=-1;gsGo(G,'pick',G.run?0:G.o.study?45000:25000,now)}else this.next(G,now)},
+  /* before a board opens, its categories come up one at a time, with a line about each (quiz-intros.js). Somebody's own questions go straight to the board */
+  cat(G,i,now){const c=G.R[G.rd].cats;if(i>=c.length)return this.board(G,now);G.ci=i;gsEv(G,'cat');gsGo(G,'cats',1900+kaIntro(gsCat(G,c[i]).n).length*26,now)},
+  skip(G,now){if(G.ph!='cats'&&G.ph!='intro')return false;this.board(G,now)},
+  board(G,now){G.ph='intro';G.ci=-1;this.next2(G,now)},
+  next2(G,now){if(G.ph=='intro'&&!G.cx&&G.ci!==-1)return this.cat(G,0,now);if(G.ph=='cats')return this.cat(G,G.ci+1,now);if(G.ph=='intro'){G.ci=null;G.cell=-1;gsGo(G,'pick',G.run?0:G.o.study?45000:25000,now)}else this.next(G,now)},
   fnext(G,now){G.fi++;if(G.fi>=G.ord.length){gsEv(G,'over');return gsGo(G,'over',0,now)}const p=G.ord[G.fi];G.ok=!!G.fa[p]&&this.same(G,G.fa[p],gsFinQ(G).a);G.sc[p]+=G.ok?G.fb[p]:-G.fb[p];gsEv(G,G.ok?'right':'wrong');gsGo(G,'fshow',G.o.study?0:this.can(Object.assign({},G,{ph:'fshow'}))?6500:4200,now)},
-  act:{pick(G,p,k,now){if(G.ph!='pick'||p!=G.ctl)return false;return GS.quiz.pick(G,+k,now)},
+  act:{skip(G,p,x,now){return GS.quiz.skip(G,now)},
+    pick(G,p,k,now){if(G.ph!='pick'||p!=G.ctl)return false;return GS.quiz.pick(G,+k,now)},
     buzz(G,p,x,now){if(G.ph=='read'){G.lock[p]=now+700;return false}if(G.ph!='buzz'||G.out.includes(p)||G.ps[p]||now<G.lock[p])return false;G.who=p;gsEv(G,'buzz');gsGo(G,'ans',G.o.study?G.o.ans=='loud'?60000:G.opt?20000:40000:G.opt?9000:18000,now)}, // too early costs you a moment
     pass(G,p){if(G.ph!='read'&&G.ph!='buzz'||G.o.study||G.run||G.out.includes(p)||G.ps[p])return false;G.ps[p]=1},
     bet(G,p,n,now){if(G.ph!='bet'||p!=G.who)return false;G.bet=Math.max(5,Math.min(GS.quiz.top(G),Math.round(+n)||5));gsEv(G,'open');gsGo(G,'ans',GS.quiz.rdc(G)+(G.o.study?45000:22000),now)},
@@ -11127,7 +11587,7 @@ GS.quiz={title:'Know It All',icon:'💡',min:3,max:6,
     if(G.ph=='ans'&&p==G.who){const ok=Math.random()<(G.bet?.6:.84);return['say',ok?this.clue(G).a[0]:wrong(),(G.bet?this.rdc(G):0)+1700+gsRnd(1800)]}
     if(G.ph=='fbet'&&G.fp.includes(p))return['fbet',Math.round(G.sc[p]*(.2+Math.random()*.7)/100)*100,2500+gsRnd(4000)];
     if(G.ph=='fans'&&G.fp.includes(p))return['say',Math.random()<.5?gsFinQ(G).a[0]:gsMix(gsFinQ(G).x)[0],7000+gsRnd(9000)];return null},
-  hide(v,p,G){const R_=v.R[v.rd];v.cats=R_.cats.map(c=>gsCat(G,c).n);if(G.cx){v.nr=Math.max(...R_.cats.map(c=>gsCat(G,c).q.length));if(G.swap)v.ph='swap'}v.done=R_.done;v.rds=v.R.length;v.val=G.cell>=0?this.val(G):0;v.bb=G.cell>=0&&R_.bet.includes(G.cell);delete v.R;delete v.used;
+  hide(v,p,G){const R_=v.R[v.rd];v.cats=R_.cats.map(c=>gsCat(G,c).n);if(G.ph=='cats')v.cd=kaIntro(v.cats[G.ci]);if(G.cx){v.nr=Math.max(...R_.cats.map(c=>gsCat(G,c).q.length));if(G.swap)v.ph='swap'}v.done=R_.done;v.rds=v.R.length;v.val=G.cell>=0?this.val(G):0;v.bb=G.cell>=0&&R_.bet.includes(G.cell);delete v.R;delete v.used;
     const f=/^f|over/.test(G.ph)&&gsFinQ(G)&&G.fp;if(f&&G.fp.length){v.cat=gsFinQ(G).n;v.q=G.ph=='fbet'?'':gsFinQ(G).q;const s=G.fi>=G.ord?.length-1||G.ph=='over';v.a=G.ph=='over'||G.ph=='fshow'&&(G.fi>=G.ord.length-1||G.ok)?gsFinQ(G).a[0]:'';
       const seen=new Set(G.ord?G.ord.slice(0,(G.fi==null?-1:G.fi)+1):[]);v.fin1=G.fb.map(x=>x!=null);v.fin2=G.fa.map(x=>x!=null);v.fb=G.fb.map((x,i)=>i==p||seen.has(i)?x:null);v.fa=G.fa.map((x,i)=>i==p||seen.has(i)?x:null)}
     else if(G.cell>=0&&!f){v.cat=v.cats[G.cell%6];v.q=G.ph=='bet'?'':this.clue(G).q;if(v.q&&this.clue(G).pic)v.pic=this.clue(G).pic;v.a=G.ph=='show'?this.clue(G).a[0]:'';if(G.who>=0&&G.ph=='bet')v.top=this.top(G)}
@@ -11176,19 +11636,21 @@ GS.wheel={title:'Lucky Letters',icon:'🎡',min:3,max:6,
       case 'letter':case 'vowel':case 'place':gsEv(G,'none');return this.pass(G,now,'Out of time');case 'solve':gsEv(G,'wrong');return this.pass(G,now,'Out of time');
       case 'pass':G.msg='';if(G.run&&G.x>=3){G.all=1;G.who=-1;G.rm[0]=0;gsEv(G,'none');return gsGo(G,'won',4200,now)}return this.turn(G,now,G.nx);case 'hit':G.msg='';G.new='';return this.turn(G,now);case 'won':return this.next(G,now);
       case 'bpick':{let l;while(G.bp.length<4+(G.mix?1:0)&&(l=this.bmay(G))){G.bp+=l[0];G.got+=l[0]}return this.bgo(G,now)}
-      case 'bshow':if(this.scr(G)&&this.loose(G).length){gsEv(G,'in');return gsGo(G,'bfix',20000,now)}gsEv(G,'go');return gsGo(G,'bsolve',30000,now);
+      case 'bshow':if(this.scr(G)&&this.loose(G).length){gsEv(G,'in');return gsGo(G,'bfix',20000,now)}gsEv(G,'go');return gsGo(G,'bsolve',this.type(G,20,30),now);
       case 'bfix':return this.bput(G,this.loose(G)[0],now);
       case 'bsolve':G.all=1;G.bw=0;gsEv(G,'none');return gsGo(G,'bend',5000,now);case 'bend':gsEv(G,'over');return gsGo(G,'over',0,now)}},
   bput(G,c,now){G.pin+=c;G.new=c;gsEv(G,'letter');gsGo(G,'bsolve',45000,now)}, // a letter goes where it belongs, and the clock starts
   bgo(G,now){gsEv(G,'letter');gsGo(G,'bshow',2600,now)},
+  /* time to type an answer: a moment to think, and most of a second for every letter, so a long puzzle gets longer */
+  type(G,think,least){return Math.round(1000*Math.max(least,think+this.ans(G).length*.9))},
   miss(G,now){G.out.push(G.who);gsEv(G,'wrong');G.who=-1;gsGo(G,'toss',1400,now)},
   guess(G,p,c,now,v){const t=this.ans(G),n=[...t].filter(x=>x==c).length;G.got+=c;G.new=c;if(!n){gsEv(G,'none');return this.pass(G,now,`No ${c}`)}
     if(!v)G.rm[p]+=LL_W[G.w]*n*this.mul(G);G.msg=`${n==1?'One':n==2?'Two':n==3?'Three':n==4?'Four':n} ${c}${n>1?'’s':''}!`;if(this.scr(G)&&!v&&LL_STAR.includes(G.w)){G.pin+=c;G.msg=G.msg.replace('!',', right where '+(n>1?'they belong':'it belongs')+'!')}gsEv(G,'letter');gsGo(G,'hit',900+n*450,now)},
-  act:{buzz(G,p,x,now){if(G.ph!='toss'||G.out.includes(p))return false;G.who=p;gsEv(G,'buzz');gsGo(G,'tsolve',16000,now)},
+  act:{buzz(G,p,x,now){if(G.ph!='toss'||G.out.includes(p))return false;G.who=p;gsEv(G,'buzz');gsGo(G,'tsolve',GS.wheel.type(G,10,16),now)},
     spin(G,p,x,now){if(G.ph!='turn'||p!=G.cur||!GS.wheel.left(G,LL_FREQ).length)return false;G.w=gsRnd(24);G.rot=(G.rot||0)+360*(3+gsRnd(2))+((-G.w*15-(G.rot||0))%360+360)%360+(gsRnd(9)-4);G.sp++;gsEv(G,'spin');gsGo(G,'spin',3900,now)},
     vowel(G,p,x,now){if(G.ph!='turn'||p!=G.cur||G.rm[p]<250||![...LL_VOW].some(c=>!G.got.includes(c)))return false;G.rm[p]-=250;gsGo(G,'vowel',20000,now)},
     place(G,p,x,now){if(G.ph!='turn'||p!=G.cur||!GS.wheel.scr(G)||G.rm[p]<250||!GS.wheel.loose(G).length)return false;gsGo(G,'place',20000,now)},
-    solve(G,p,x,now){if(G.ph!='turn'||p!=G.cur)return false;gsGo(G,'solve',35000,now)},
+    solve(G,p,x,now){if(G.ph!='turn'||p!=G.cur)return false;gsGo(G,'solve',GS.wheel.type(G,26,35),now)},
     letter(G,p,c,now){c=String(c||'').toUpperCase();if(G.ph=='bfix')return p==G.who&&/^[A-Z]$/.test(c)&&GS.wheel.loose(G).includes(c)?GS.wheel.bput(G,c,now):false;if(G.ph=='place'){if(p!=G.cur||!/^[A-Z]$/.test(c)||!GS.wheel.loose(G).includes(c))return false;G.rm[p]-=250;G.pin+=c;G.new=c;const n=[...GS.wheel.ans(G)].filter(x=>x==c).length;G.msg=n>1?`The ${c}’s are where they belong`:`${c} is where it belongs`;gsEv(G,'letter');return gsGo(G,'hit',1700,now)}
       if(!/^[A-Z]$/.test(c)||G.got.includes(c)||p!=(G.ph=='bpick'?G.who:G.cur))return false;const v=LL_VOW.includes(c);
       if(G.ph=='bpick'){if(!GS.wheel.bmay(G).includes(c))return false;G.bp+=c;G.got+=c;gsEv(G,'in');if(G.bp.length>=4+(G.mix?1:0))GS.wheel.bgo(G,now);return}
@@ -11408,7 +11870,8 @@ quiz(v,m){const f=/^f/.test(v.ph)||v.ph=='over',mine=v.who==v.me,phone=m!='tv',t
   if(v.ph=='swap'){const me=v.me>=0;return `<div class="gsx kn ${m} p-swap"><div class="gst off"></div><div class="gss"><div class="gsbig up"><h1>${m=='pad'?me?'You’re up!':'':'Come on up!'}</h1>${m=='pad'?`<p>${gsE(v.P[v.me].up)}, you’re playing for the <b>${gsE(v.P[v.me].n)}</b>.</p>`:`<section>${v.P.map((p,i)=>`<figure style="--i:${i}"><small>${gsE(p.n)}</small><b>${gsE(p.up||'…')}</b></figure>`).join('')}</section>`}</div></div><div class="gsc"></div>${m=='tv'?gsPlay(v,()=>'',sub):''}</div>`}
   if(v.ph=='over'&&v.o.all){const L=v.log||[],bad=L.filter(x=>!x.ok);return `<div class="gsx kn ${m}"><div class="gsover run"><h2>You got</h2><h1>${L.length-bad.length} of ${L.length}</h1>${bad.length?`<div class="kamiss"><b>Study these again</b>${bad.map(x=>`<p>${kaPic(x.pic)}${gsE(x.q)}<br><b>${gsE(x.a)}</b></p>`).join('')}</div>${gsB('missed',null,'Play just the ones I missed','go')}${gsB('again',null,'Back to the start')}`:`<p class="rk">Every single one! 🎉</p>${gsB('again',null,'Play again','go')}`}</div></div>`}
   if(v.ph=='over'&&v.run)return `<div class="gsx kn ${m}">${gsWon(v,v.a?`The final answer was <b>${gsE(v.a)}</b>.`:'')}</div>`;if(v.ph=='over'){const r=gsRank(v),t=Math.max(...v.sc),w=v.sc.filter(s=>s==t).length>1;return `<div class="gsx kn ${m}">${gsOver(v,m,r,w?'It’s a tie!':r[0][0]=='You'&&!v.o.study?'🏆 You know it all!':v.o.study?`🏆 The ${r[0][0]} know it all!`:`🏆 ${r[0][0]} knows it all!`)}${v.a?`<p class="gsn">The final answer was <b>${gsE(v.a)}</b>.</p>`:''}${v.mvp&&v.mvp.length?`<p class="gsn">⭐ Most right from the seats: ${v.mvp.map(([n,c])=>`<b>${gsE(n)}</b> ${c}`).join(' · ')}</p>`:''}</div>`}
-  if(v.ph=='intro'){st=`<div class="gsbig"><h1>${v.rds>1?`Round ${v.rd+1}`:'Know It All'}</h1><p>${v.o.all?'The whole board, at your own pace. Afterward you’ll see the ones to study again.':v.o.study?'One player from each team comes up at a time.':v.run?'Ten picks. Three in a row and the money doubles. Three misses and the board closes.':v.rd?'Everything’s worth double, and two big bets are hiding.':'One big bet is hiding on the board.'}</p><div>${v.cats.map(c=>`<span>${gsE(c)}</span>`).join('')}</div></div>`}
+  if(v.ph=='intro'){st=`<div class="gsbig"><h1>${v.rds>1?`Round ${v.rd+1}`:'Know It All'}</h1><p>${v.o.all?'The whole board, at your own pace. Afterward you’ll see the ones to study again.':v.o.study?'One player from each team comes up at a time.':v.run?'Ten picks. Three in a row and the money doubles. Three misses and the board closes.':v.rd?'Everything’s worth double, and two big bets are hiding.':'One big bet is hiding on the board.'}</p>${v.nr?`<div>${v.cats.map(c=>`<span>${gsE(c)}</span>`).join('')}</div>`:''}</div>`}
+  else if(v.ph=='cats'){st=`<div class="gsbig kacat k${v.ci%2}"><h1>${gsE(v.cats[v.ci])}</h1><p>${gsE(v.cd)}</p><div class="kadot">${v.cats.map((c,i)=>`<i class="${i<=v.ci?'on':''}"></i>`).join('')}</div></div>`;pn=v.sk?gsB('skip',null,'Skip to the board','qt'):''}
   else if(v.ph=='pick'){const my=v.ctl==v.me;st=m=='pad'&&!my?`<div class="gsbig sm"><h1>${gsN(v,v.ctl)}</h1><p>${v.o.study?'are':'is'} picking. Get ready to buzz!</p></div>`:board(my);pn=phone?`<p class="gsn${my?' my':''}">${my?'Your pick! Tap a dollar amount.':m=='pad'?'':gsE(v.P[v.ctl].n)+(v.o.study?' are':' is')+' picking…'}</p>`:`<p class="gsn"><b>${gsN(v,v.ctl)}</b> ${v.o.study?'are':'is'} picking</p>`}
   else if(v.ph=='bet'){st=`<div class="gsbig bet"><h1>Big Bet!</h1><p>${gsE(v.cat)}</p></div>`;pn=mine?`<p class="gsn my">${v.run?'':'Only you get to answer. '}How much will you bet?</p>`+gsBet(v,'bet',v.top,Math.min(v.top,v.val),'Bet it'):`<p class="gsn">${gsN(v,v.who)} found it, and ${v.o.study?'are':'is'} deciding how much to bet…</p>`}
   else if(v.ph=='fbet'){const inn=v.fp.includes(v.me);st=`<div class="gsbig bet"><h1>Final question</h1><p>${gsE(v.cat)}</p></div>`;pn=inn&&v.fb[v.me]==null?`<p class="gsn my">${v.sc[v.me]<500&&v.o.study?'Bet up to $500 before you see it.':'Bet up to what you have before you see it.'}</p>`+gsBet(v,'fbet',GS.quiz.most(v,v.me),Math.round(GS.quiz.most(v,v.me)/2),'Lock it in'):`<p class="gsn">${inn?`You bet ${gsM(v.fb[v.me])}. `:phone&&v.me>=0?'You need money to play the final. ':''}Waiting for ${v.fp.filter(p=>!v.fin1[p]).map(p=>gsN(v,p)).join(', ')||'the question'}…</p>`}
@@ -11578,6 +12041,7 @@ function gsCue(v,vol,x={}){const e=v.ev[1],k=v.k,ph=v.ph,who=v.who>=0?v.who:v.cu
   case 'wrong':{if(k=='survey'||v.how=='bust'){gsBuzzer(Z,t,.17,.75);if(v.x>=3||v.how=='bust'||ph=='stolen')Z.crowd(t+.55,'aww',.13);return}gsBuzzer(Z,t,.12,.45);if(v.bet||ph=='fshow'||v.run)Z.crowd(t+.35,'aww',.1);return}
   case 'none':if(k=='charts'){Z.pluck(t,67);Z.pluck(t+.13,66);if(v.how=='near')Z.crowd(t+.15,'ooh',.09);return}if(k=='survey'){Z.roll(t,1.25,.5);return}if(k=='wheel'&&ph=='pass'){if(/^No /.test(v.msg||'')){gsBuzzer(Z,t,.09,.35);Z.crowd(t+.2,'aww',.07)}else{Z.tone(t,900,.75,'sine',.13,240);Z.crowd(t+.3,'aww',.09)}return}[62,59,55].forEach((m,i)=>Z.brass(t+i*.19,[m],i<2?.15:.5,.07));Z.crowd(t+.2,'aww',.1);return;
   case 'bet':for(let i=0;i<12;i++)Z.held(t+i*.055,520+i*95,.05,'square',.07);Z.whoosh(t,1,.2,.7);Z.crash(t+.66,.2);Z.kick(t+.66,.6);Z.brass(t+.66,k=='survey'?[62,66,69,74]:[63,67,70,75],.9,.09);Z.crowd(t+.75,'ooh',.12);Z.clap(t+1,1.6,.35);return;
+  case 'cat':Z.tone(t,660,.09,'triangle',.13);Z.tone(t+.09,990,.16,'triangle',.13);return;
   case 'in':if(v.how=='bank'){Z.coins(t,16,.06);Z.bell(t+.5,1568,.14);return}Z.tone(t,1050,.07,'sine',.12);Z.tone(t+.05,1400,.07,'sine',.08);return;
   case 'letter':{const n=ph=='hit'?Math.max(1,(v.t||'').split(v.new).length-1):ph=='bshow'?5:1;for(let i=0;i<n;i++)Z.bell(t+i*(ph=='hit'?.3:.2),1175*(ph=='bshow'?1+i*.06:1),.2,.6);if(ph=='hit'){Z.coins(t+n*.3,4+n*2,.05);Z.clap(t+.2,.8+n*.45,.22+n*.07);if(n>2)Z.crowd(t+n*.3,'woo',.07)}return}
   case 'flip':Z.whoosh(t,0,.1,.14);Z.pluck(t+.06,60+(v.b||[]).filter(Boolean).length*2,.12);return;
@@ -11656,7 +12120,7 @@ function gsLights(T,kind){const c=document.createElement('canvas'),W=c.width=960
   requestAnimationFrame(draw);T.bgl=c;return c}
 /* phones: the two soft beams behind the show use the same picture */
 const gsPhoneBeam=()=>{const r=document.documentElement;if(!r.style.getPropertyValue('--gsbeam'))r.style.setProperty('--gsbeam',`url(${gsBeam('255,255,255').toDataURL()})`)};
-const gsMood=v=>v.ph=='over'||['won','bend'].includes(v.ph)&&v.who>=0&&v.bw!==0||v.ph=='show'&&v.ok||v.ph=='end'&&v.k=='survey'?'win':gsBedFor(v)?'tense':v.ph=='intro'?'open':'';
+const gsMood=v=>v.ph=='over'||['won','bend'].includes(v.ph)&&v.who>=0&&v.bw!==0||v.ph=='show'&&v.ok||v.ph=='end'&&v.k=='survey'?'win':gsBedFor(v)?'tense':v.ph=='intro'||v.ph=='cats'?'open':'';
 
 function gsShow(v,id,el,m,o={}){const vol=o.vol||1,chk=o.chk||(()=>el.isConnected&&!document.hidden);el._loud=m!='pad';if(m=='full')gsPhoneBeam();if(o.lights){const c=`gsbg ${GS_LOOK[v.k]} ${gsMood(v)}`;if(o.lights.className!=c)o.lights.className=c}
   if(o.bed)gsBedSet(gsBedFor(v),o.bed,chk);
@@ -11697,7 +12161,7 @@ function gsNew(mode){const k=GS_KIND[mode[0]],n=gsMix(GS_NAMES);return{mode,phas
 const gsSet=()=>S.k=='quiz'&&gsOpt().set?kaSets().find(s=>s.n==gsOpt().set)||null:null;
 function gsBegin(only){const k=S.k,E=GS[k],mine=gsSet(),run=mine||gsOpt().play=='money'?1:0,P=[{n:D.set.netName||'You',b:0},...S.names.slice(0,run?0:E.min-1).map(n=>({n,b:1}))];S.G=E.make(P,Object.assign({},gsOpt(),{run,all:mine?1:0}),gsUsed(k),mine?kaBoards((only||mine.rows).filter(r=>only||!/^final\b/i.test(r.c)),1,D.kaSeen=D.kaSeen||{},mine.rows):null);if(mine)S.G.cx.forEach(c=>c.q.forEach(r=>D.kaSeen[r.q]=(D.kaSeen[r.q]||0)+1));else{gsEgg(S.G);gsUse(k,S.G.used)}S.phase='play';S.over=false;S.won=null;S.fin=0;gsLast.solo=undefined;touched=true;E.start(S.G,S.clk);gsLong(S.G);startTimer();render();save()}
 const gsLong=G=>{G.end+=2600;G.dur+=2600}; // the first card stays up while the title comes and goes
-const gsV=()=>{const v=gsView(S.G,0);v.solo=1;if(S.k=='quiz'&&GS.quiz.can(S.G)&&!S.G.ok)v.jd=1;if(GS[S.k].rows){gsBossV(v,S.G);delete v.uns}if(S.won)Object.assign(v,S.won);return v};
+const gsV=()=>{const v=gsView(S.G,0);v.solo=1;if(v.ph=='cats')v.sk=1;if(S.k=='quiz'&&GS.quiz.can(S.G)&&!S.G.ok)v.jd=1;if(GS[S.k].rows){gsBossV(v,S.G);delete v.uns}if(S.won)Object.assign(v,S.won);return v};
 const gsUp=()=>S&&GS_KIND[S.mode[0]]!==undefined&&!!S.k&&gm().show&&!$('gs').hidden&&!document.hidden&&![...document.querySelectorAll('.ov,.sheet,#pick,#today')].some(x=>!x.hidden);
 function gsTick(){if(!gsUp()||S.phase!='play')return;if(!gsBed)gsBedSet(gsBedFor(S.G),.55,gsUp);S.clk+=100;if(gsStep(S.G,S.clk))gsDid()}
 function gsDid(){const G=S.G;if(G.ph=='over'&&S.phase=='play'){S.phase='over';S.over=true;stopTimer();if(G.o.all){gsLast.solo=undefined;render();return save(false)}if(G.run){const n=Math.max(0,G.sc[0]);D.gsM=D.gsM||{};const was=D.gsM[S.k]||0;D.gsW=(D.gsW||0)+n;D.gsM[S.k]=Math.max(was,n);S.won={pb:was,nb:was&&n>was?1:0,bank:D.gsW};render();return save(false)}
@@ -13157,20 +13621,20 @@ function pkView(T,id,v){const u=v.ui;if(!u||T.phase=='lobby'||v.sp||u.blocks.som
   if(T.phase=='final'&&G&&G.score&&G.players)m.end=pkScores(G.names,G.score,null,i)+(m.end||'');
   const k=bs.findIndex(b=>b.t=='leave'||b.t=='btn'&&['next','again'].includes(b.a)||b.t=='note'&&/^The host can/.test(b.p));const q=m.after?bs.findIndex(b=>b.t==m.after)+1:0;add(m.end,q||(k<0?bs.length:k));add(m.top,0);
   return Object.assign({},v,{ui:Object.assign({},u,{blocks:bs})})}
-/* ===== Moving pictures at Game Night: Mini Golf and Bowling =====
+/* ===== Moving pictures at Game Night: Mini Golf, Bowling and Alien Invasion =====
    Every screen (a phone, the TV, another house's TV) runs the ball by itself with the same rules, so only who hit it, and how, has to be sent.
    A picture is a box with the class arbox. arFeed gives it the latest from the table; it draws itself until it's taken off the page.
    The drawing is the single-player games' own (src/games/arcade). They keep their game in S and a few globals, so arIn puts this picture's in their place while they work. ===== */
 const AR_KIND={},AR_ON=new Set(),AR_STEP=1/80;let arRaf=0,arLast=0;
 function arIn(I,f){const w=[S,gfAim,gfPic,bwDrag,bwCam,bwSay,acFx,acG,acPause];[S,gfAim,gfPic,bwDrag,bwCam,bwSay,acFx,acG]=I.w;acPause=false;try{return f()}finally{I.w=[S,gfAim,gfPic,bwDrag,bwCam,bwSay,acFx,acG];[S,gfAim,gfPic,bwDrag,bwCam,bwSay,acFx,acG,acPause]=w}}
-function arFeed(el,kind,v,now,send){const K=AR_KIND[kind];if(!K)return;let I=el._ar;if(!I){el.innerHTML=`${v.tv?'':'<div class="acbar"></div>'}<div class="acw"><canvas></canvas></div>`;I=el._ar={el,w:[{phase:'play',card:[],hold:0,G:{},P:[]},null,null,null,0,null,[],null],acc:0};if(send)K.ptr(el,f=>arIn(I,f))}
+function arFeed(el,kind,v,now,send){const K=AR_KIND[kind];if(!K)return;let I=el._ar;if(!I){el.innerHTML=`${v.tv?'':'<div class="acbar"></div>'}<div class="acw"><canvas></canvas></div>${K.foot&&!v.tv?'<div class="arfoot"></div>':''}`;I=el._ar={el,w:[{phase:'play',card:[],hold:0,G:{},P:[]},null,null,null,0,null,[],null],acc:0};if(send)K.ptr(el,f=>arIn(I,f))}
   I.now=now;I.send=send;const s=JSON.stringify(v);if(I.vs!=s){I.vs=s;I.v=v;arIn(I,()=>K.feed(I,v))}AR_ON.add(el);if(!arRaf){arLast=0;arRaf=requestAnimationFrame(arLoop)}}
 const arTV=(inn,now)=>{if(!netPocketOn)inn.querySelectorAll('.arbox[data-ar]').forEach(e=>{try{arFeed(e,e.dataset.ar,JSON.parse(e.dataset.v),now)}catch(x){console.error(x)}})};
 const arHtml=(kind,v)=>`<div class="arbox ar-${kind}" data-ar="${kind}" data-v="${dtEsc(JSON.stringify(v))}"></div>`;
 function arLoop(ts){arRaf=0;const dt=Math.min(.1,(ts-(arLast||ts))/1000);arLast=ts;
   for(const el of AR_ON){if(!el.isConnected){AR_ON.delete(el);continue}const I=el._ar,cv=el.querySelector('canvas'),w=cv.parentNode;if(!w.clientWidth)continue;
     try{arIn(I,()=>{const K=AR_KIND[I.v.k];if(!acG||acG.W!=w.clientWidth||acG.H!=w.clientHeight){const dpr=Math.min(2,window.devicePixelRatio||1);acG={W:w.clientWidth,H:w.clientHeight,dpr};cv.width=Math.round(acG.W*dpr);cv.height=Math.round(acG.H*dpr)}
-      K.step(I,dt);acFx=acFx.filter(f=>(f.t+=dt)<f.life);const c=cv.getContext('2d');c.setTransform(acG.dpr,0,0,acG.dpr,0,0);c.lineCap=c.lineJoin='round';K.draw(c,acG,ts/1000);const b=el.querySelector('.acbar'),h=b&&K.bar(I);if(b&&I.bar!=h){I.bar=h;b.innerHTML=h}})}catch(e){if(!I.err){I.err=1;console.error(e)}}}
+      K.step(I,dt);acFx=acFx.filter(f=>(f.t+=dt)<f.life);const c=cv.getContext('2d');c.setTransform(acG.dpr,0,0,acG.dpr,0,0);c.lineCap=c.lineJoin='round';K.draw(c,acG,ts/1000);const b=el.querySelector('.acbar'),h=b&&K.bar(I);if(b&&I.bar!=h){I.bar=h;b.innerHTML=h}const f=el.querySelector('.arfoot'),q=f&&K.foot(I);if(f&&I.foot!=q){I.foot=q;f.innerHTML=q}})}catch(e){if(!I.err){I.err=1;console.error(e)}}}
   if(AR_ON.size)arRaf=requestAnimationFrame(arLoop)}
 /* eighteen people, eighteen colors */
 const AR_COL=['#ff5a4f','#3f8cff','#ffd23f','#b06bff','#ff9a3c','#2fd6d0','#ff7ac0','#a6e34a','#8c5a35','#1f4fa8','#ffffff','#5b6470','#d11f7a','#0d8f6e','#ffc9a3','#7a1f2b','#c9c2ff','#e0b000'];
@@ -13285,6 +13749,63 @@ function NetBowlTV(root,tr,carry){const T=netBase(root,tr,carry,'bowl','Bowling'
   T.push(true);return T}
 addPartyGame({id:'bowl',name:'Bowling',icon:'🎳',min:1,players:'1 to 18 · computers can join',blurb:'Your phone throws the ball. Strikes, spares, gutter balls and all.',
   how:['Slide a finger to line up the ball, then swipe at the pins. A faster swipe is a faster ball, and a curved one hooks.','A strike is worth 10 plus your next two balls. A spare is worth 10 plus your next one.','Take turns and watch each other, or bowl all at once, which goes a lot faster with a crowd.','The host picks 3, 5 or 10 frames, and whether the bumpers are up.'],tv:()=>NetBowlTV,phone:()=>netUIPhone('bowl'),wall:['Party & team',.7],phonesOnly:true});
+/* ===== Alien Invasion at Game Night: everybody fights their own aliens, and sends trouble to somebody else's =====
+   Each phone plays its own game (src/games/arcade/space-rules.js), so moving and shooting never wait for the network. Only two things are sent: how a player is doing, a couple of times a second,
+   and the trouble (SP_ATK). It doesn't matter if trouble gets there a moment late. The computers' games are played by the table. */
+const spPack=G=>({x:Math.round(G.x),ox:Math.round(G.ox*10)/10,oy:Math.round(G.oy*10)/10,b:G.beat%2,al:G.al.map(a=>''+a.c+(a.r+10).toString(36)+a.k).join(''),sh:G.sh.map(s=>s.m.map(r=>parseInt(r.join(''),2).toString(36)).join('.')),bo:G.bombs.slice(0,16).map(b=>[Math.round(b.x),Math.round(b.y),b.k]),st:G.shots.map(s=>[Math.round(s.x),Math.round(s.y)]),fo:(G.foes||[]).filter(f=>!(f.wait>0)).map(f=>[f.k=='dive'?1:0,Math.round(f.x),Math.round(f.y),f.hp]),u:G.ufo?Math.round(G.ufo.x):null,hu:G.hurt>0?1:0});
+const spStat=G=>({sc:G.score,lv:Math.max(0,G.lives),w:G.wave,n:G.al.length,ch:G.ch||0});
+function spUnpack(G,b,s,rt){Object.assign(G,{x:G.x??b.x,want:b.x,ox:b.ox,oy:b.oy,beat:b.b,lives:s.lv,score:s.sc,wave:s.w,hurt:b.hu,intro:0,safe:0,up:{},drops:[],boss:null,hp:0,retro:rt?'r':undefined,dx:rt?12:0,dy:rt?8:0,seen:1,al:(b.al.match(/.{3}/g)||[]).map(q=>({c:+q[0],r:parseInt(q[1],36)-10,k:+q[2]})),
+  sh:b.sh.map((m,i)=>({x:(rt?[22,50,78]:[14,38,62,86])[i]-7,y:rt?105:106,m:m.split('.').map(r=>[...parseInt(r,36).toString(2).padStart(10,'0')].map(Number))})),bombs:b.bo.map(([x,y,k])=>({x,y,k,t:0})),shots:b.st.map(([x,y])=>({x,y})),foes:b.fo.map(([d,x,y,hp])=>({k:d?'dive':'bomber',x,y,hp})),ufo:b.u==null?null:{x:b.u}})}
+AR_KIND.space={
+  ptr(el,go){el.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-atk]'),I=el._ar;if(b){e.preventDefault();if(spPay(spMine(I),b.dataset.atk)){I.send({type:'atk',a:b.dataset.atk,r:I.v.r});go(()=>acTone('z',[[300,1200,.22,'sawtooth',.09]]))}return}
+      if(e.target.tagName!='CANVAS'||I.d||!I.v.me)return;e.preventDefault();I.d={id:e.pointerId,x:e.clientX,w:spMine(I).want};try{e.target.setPointerCapture(e.pointerId)}catch(_){}});
+    el.addEventListener('pointermove',e=>{const I=el._ar,d=I.d;if(!d||e.pointerId!=d.id||!I.w[7])return;const w=d.w+(e.clientX-d.x)/spView(I.w[7]).s*1.25,G=spMine(I);G.want=Math.max(5,Math.min(95,w));if(w!=G.want){d.w=G.want;d.x=e.clientX}});
+    for(const t of ['pointerup','pointercancel'])el.addEventListener(t,e=>{const I=el._ar;if(I.d&&e.pointerId==I.d.id)I.d=null})},
+  // v: r the round, me 1 if it's mine to play, s how I was doing (for a phone that starts over in the middle), atk what's been sent to me; or a board to watch, b
+  feed(I,v){S.mode=v.rt?'z7':'z5';S.phase='play';if(!v.me){if(v.b)spUnpack(S.G,v.b,v.s,v.rt);return}
+    if(I.r!=v.r){I.r=v.r;S.G=spNew(0,v.rt?'':null);S.G.vs=1;S.G.next=1e12;I.got=0;I.t=0;I.d=null;acFx=[];if(v.s&&v.s.w>0){S.G.wave=v.s.w-1;S.G.score=v.s.sc;S.G.lives=v.s.lv;S.G.ch=v.s.ch;I.got=v.atk.length?v.atk[v.atk.length-1][0]:0}spWave(S.G)}
+    S.G.rush=v.rush;if(v.wb&&!I.wb)I.t=0;I.wb=v.wb;for(const [id,k] of v.atk)if(id>I.got){I.got=id;spHit(S.G,k)}},
+  step(I,dt){const G=S.G,v=I.v;if(!v.me){if(!G.al)return;G.x+=(G.want-G.x)*Math.min(1,dt*7);for(const b of G.bombs){b.y+=40*dt;b.t+=dt}for(const s of G.shots)s.y-=118*dt;if(G.ufo)G.ufo.x+=0;return}
+    spStep(G,dt,!!I.d);spFx();I.t-=dt;if(I.t<=0||G.lives<=0&&!I.fin){I.t=v.wb?.45:1;I.fin=G.lives<=0;I.send({type:'st',r:v.r,s:spStat(G),b:v.wb||I.fin?spPack(G):null})}},
+  draw(c,g,t){spDraw(c,g,t)},
+  bar(I){const G=S.G,v=I.v;if(!v.me)return `<b class="arw">${dtEsc(v.nm||'')}</b>`;return `<div><span class="acn">${G.score}</span><span>Wave ${G.wave}</span><span style="flex:1">${'🚀'.repeat(Math.max(0,G.lives))}</span>${v.rush?'<b>Hurry up!</b>':''}<span class="arch4" aria-label="${G.ch||0} charges">${[0,1,2,3].map(i=>`<i class="${i<(G.ch||0)?'on':''}"></i>`).join('')}</span></div><div class="arv">${v.o.map(([n,lv,l])=>`<span class="${lv?'':'out'}">${dtEsc(n)} ${lv?'🚀'.repeat(lv)+' '+l+' left':'is out'}</span>`).join('')}</div>`},
+  foot(I){const G=S.G;return !I.v.me?'':Object.entries(SP_ATK).map(([k,a])=>`<button data-atk="${k}" class="${(G.ch||0)>=a[2]?'on':''}" aria-label="${a[3]}, costs ${a[2]}"><i>${a[0]}</i>${a[1]}<small>${'●'.repeat(a[2])}</small></button>`).join('')}};
+const spMine=I=>I.w[0].G;
+function NetSpaceTV(root,tr,carry){const T=netBase(root,tr,carry,'invade','Alien Invasion','pty sp');Object.assign(T,{G:null,o:{win:'2',look:'new'},morph:true,maxP:8});
+  netPartyKit(T,2,'Everybody fights their own aliens. Shoot enough of them, and you can send trouble to somebody else.');T.noBack=()=>true;const alive=T.alive,B={},M={},RUSH=150000;
+  T.bot=()=>null; // the table plays the computers' games itself, below
+  T.handle=m=>{const host=m.from==T.host,G=T.G;if(T.phase=='lobby'){if(!host)return;if(m.type=='opt'&&['win','look'].includes(m.id)){T.o[m.id]=String(m.val);return}
+      if(m.type=='start'){const ids=T.players().slice(0,8);if(ids.length<2)return;T.G={players:ids,names:ids.map(x=>T.cl[x].name),win:+T.o.win||1,rt:T.o.look=='old'?1:0,wins:ids.map(()=>0),n:0};round()}return}
+    if(!G)return;const j=G.players.indexOf(m.from);if(m.type=='again'&&host&&T.phase=='final'){T.tok++;T.phase='lobby';T.G=null;return}if(m.type=='next'&&host&&T.phase=='show')return round();
+    if(T.phase!='play'||j<0||m.r!=G.r)return;const st=G.st[j];if(!st.s.lv)return;
+    if(m.type=='st'&&m.s&&['sc','lv','w','n','ch'].every(k=>typeof m.s[k]=='number'&&isFinite(m.s[k]))){stat(j,{sc:m.s.sc,lv:Math.max(0,Math.min(3,Math.floor(m.s.lv))),w:m.s.w,n:m.s.n,ch:m.s.ch},m.b&&typeof m.b.al=='string'&&Array.isArray(m.b.sh)?m.b:null);return'quiet'}
+    if(m.type=='atk'&&SP_ATK[m.a])send(j,m.a)};
+  function stat(j,s,b){const st=T.G.st[j];st.s=s;st.at=Date.now();if(b)st.b=b;T.dirty=1;if(!s.lv){st.out=Date.now();T.dirty=2;tvSound('boom')}}
+  function send(j,k){const G=T.G,l=G.players.map((x,i)=>i).filter(i=>i!=j&&G.st[i].s.lv);if(!l.length)return;const to=l[Math.floor(Math.random()*l.length)];G.id=(G.id||0)+1;if(B[to])spHit(B[to],k);else{G.st[to].atk.push([G.id,k]);G.st[to].atk=G.st[to].atk.slice(-12)}G.last={j,to,k,id:G.id};tvSound('boing');T.dirty=2}
+  function round(){const G=T.G;G.n++;G.r=++T.tok+'.'+G.n;G.t0=Date.now();G.rush=0;G.last=null;G.st=G.players.map(()=>({s:{sc:0,lv:3,w:0,n:0,ch:0},b:null,atk:[],at:Date.now()+4000,out:0}));for(const k in B)delete B[k];
+    G.players.forEach((id,j)=>{if(T.isBot(id)){B[j]=spNew(0,G.rt?'':null);B[j].vs=1;B[j].next=1e12;spWave(B[j]);M[j]={}}});T.phase='play';T.clockSet(0);tvSound('play')}
+  function ended(){const G=T.G,l=G.players.map((x,j)=>j).sort((a,b)=>(G.st[b].out||1e15)-(G.st[a].out||1e15)||G.st[b].s.sc-G.st[a].s.sc);G.by=l[0];G.wins[l[0]]++;
+    if(G.wins[l[0]]>=G.win){T.phase='final';tvSound('big');setTimeout(()=>tvConfetti(T.popL,200),250)}else{T.phase='show';G.due=Date.now()+9000;tvSound('score',10)}}
+  let lt=Date.now();T.iv=setInterval(()=>{const G=T.G,now=Date.now(),dt=Math.min(.4,(now-lt)/1000);lt=now;if(T.dead||!G)return;if(T.phase=='show'&&now>G.due){T.wrap(()=>{round();T.push()});return}if(T.phase!='play')return;
+    for(const j in B)if(G.st[j].s.lv){B[j].rush=G.rush;for(let t=dt;t>.001;t-=.05){const k=spBot(B[j],M[j],Math.min(.05,t));if(k)send(+j,k)}B[j].ev=[];if(now-(M[j].st||0)>400||B[j].lives<=0){M[j].st=now;stat(+j,spStat(B[j]),spPack(B[j]))}}
+    G.st.forEach((st,j)=>{if(st.s.lv&&!B[j]&&now-st.at>(alive(G.players[j])?25000:15000))stat(j,Object.assign({},st.s,{lv:0}),null)}); // a phone that went to sleep, or left
+    if(!G.rush&&(now-G.t0>RUSH||G.st.every((s,j)=>B[j]||!s.s.lv))){G.rush=1;T.dirty=2}if(G.st.filter(s=>s.s.lv).length<2&&!G.over)G.over=now+1500;if(G.over&&now>G.over){G.over=0;T.wrap(()=>{ended();T.push()});return}
+    if(T.dirty==2||T.dirty&&now-(T.lp||0)>450){T.dirty=0;T.lp=now;T.wrap(()=>T.push())}},100);T.onPause=()=>clearInterval(T.iv);
+  const best=()=>{const G=T.G;return G.players.map((x,j)=>j).filter(j=>G.st[j].s.lv).sort((a,b)=>G.st[b].s.sc-G.st[a].s.sc)[0]??0},board=(j,tv)=>{const G=T.G,st=G.st[j];return{k:'space',key:(tv?'t':'w')+G.r+j,tv,rt:G.rt,nm:G.names[j],s:st.s,b:st.b}};
+  const wt=()=>{const G=T.G;return !netPocketOn||G.st.some(s=>!s.s.lv)||T.players().some(x=>!G.players.includes(x))},tb=me=>{const G=T.G;return arTable(G.players.map((x,j)=>[G.names[j],T.phase=='show'&&j==G.by?'won that one':'',G.wins[j],-G.wins[j],AR_COL[j%18],j==me]).sort((a,b)=>a[3]-b[3]),G.win>1?`First to ${G.win} wins`:'')};
+  T.view=id=>{const G=T.G,host=T.host==id,i=G?G.players.indexOf(id):-1;if(T.phase=='lobby')return{ui:T.lobbyUI(id,[{t:'opt',id:'win',label:'First to win',val:T.o.win,opts:[['1','1 round'],['2','2 rounds'],['3','3 rounds']]},{t:'opt',id:'look',label:'Look',val:T.o.look,opts:[['new','Cartoon'],['old','Retro']]}])};
+    if(T.phase=='play'){const st=i>=0?G.st[i]:null;if(st&&st.s.lv)return{ui:{key:'s'+G.r,head:'Alien Invasion',blocks:[{t:'ar',k:'space',mine:1,v:{k:'space',key:'s'+G.r,r:G.r,me:1,rt:G.rt,rush:G.rush,wb:wt()?1:0,s:{w:st.s.w,sc:st.s.w?Math.floor(st.s.sc/200)*200:0,lv:st.s.lv,ch:st.s.ch},atk:st.atk,o:G.players.map((x,j)=>j).filter(j=>j!=i).map(j=>[G.names[j],G.st[j].s.lv,G.st[j].s.n])}}]}};
+      if(!netPocketOn)return{ui:i<0?T.watchUI():{key:'out'+G.r,head:'Alien Invasion',blocks:[{t:'msg',h:'You’re out!',p:'Watch the rest on the TV.'}]}};const j=best();return{ui:{key:'w'+G.r+j+(G.st[j].b?'b':''),head:i<0?'Watching':'You’re out',blocks:G.st[j].b?[{t:'ar',k:'space',v:Object.assign(board(j,0),{me:0})}]:[{t:'msg',h:'Just a second…'}]}}}
+    if(T.phase=='show')return{ui:{key:'show'+G.n,head:'Alien Invasion',blocks:[{t:'msg',h:i==G.by?'🏆 You won that one!':`${G.names[G.by]} won that one`,p:i<0?'':`You had ${G.st[i].s.sc} points and made it to wave ${Math.max(1,G.st[i].s.w)}. The next round starts by itself.`},host?{t:'btn',a:'next',label:'Next round',gold:1}:{t:'note',p:'Get ready!'}]}};
+    return{ui:{key:'final',head:'Alien Invasion',blocks:[{t:'msg',h:i==G.by?'🏆 You won!':`🏆 ${G.names[G.by]} wins!`,p:i<0?'':`You won ${G.wins[i]} round${G.wins[i]==1?'':'s'}.`},host?{t:'btn',a:'again',label:'Play again',gold:1}:{t:'note',p:'The host can start another game.'}]}}};
+  T.mid=i=>T.phase=='show'||T.phase=='final'?tb(i):'';
+  T.draw=()=>{const G=T.G;let h=`<div class="ntitle"><b>Alien Invasion</b><span>${G&&T.phase!='final'?`Round ${G.n} · `:''}Room ${T.room}</span></div>`+T.banner();if(T.phase=='lobby'){T.paint(h+T.lobbyHtml());return}
+    if(T.phase=='play'){const L=G.last,n=G.players.length;h+=`<div class="spnews">${L?`${dtEsc(G.names[L.j])} sent ${SP_ATK[L.k][0]} <b>${SP_ATK[L.k][1]}</b> to ${dtEsc(G.names[L.to])}`:G.rush?'Time to finish this. Everything’s faster!':'Last ship flying wins!'}</div><div class="spg sg${n<4?3:n<5?4:8}" style="--n:${n<4?n:4}">${G.players.map((x,j)=>{const s=G.st[j].s;return `<div class="spbx${s.lv?'':' out'}${L&&L.to==j?' hit':''}"><p><b>${dtEsc(G.names[j])}</b><span>${s.lv?'🚀'.repeat(s.lv):'Out'}</span><em>${s.sc}</em></p>${G.st[j].b?arHtml('space',board(j,1)):'<div class="spw">Get ready!</div>'}</div>`}).join('')}</div>`}
+    else h+=`<div class="arres"><h1>${T.phase=='final'?'🏆 ':''}${dtEsc(G.names[G.by])} ${T.phase=='final'?'wins!':'won that one!'}</h1>${tb(-1)}</div>`;T.paint(h);if(T.phase=='play')arTV(T.inn,T.now)};
+  T.snap=()=>({phase:T.phase,G:T.G&&Object.assign({},T.G,{st:(T.G.st||[]).map(s=>Object.assign({},s,{b:null}))}),o:T.o});const s0=carry&&carry.state;if(s0){Object.assign(T.o,s0.o);if(s0.G){T.G=s0.G;T.phase=s0.phase;if(T.phase!='final'){T.G.n=Math.max(0,T.G.n-(T.phase=='play'?1:0));round()}}}
+  T.push(true);return T}
+addPartyGame({id:'invade',name:'Alien Invasion',icon:'👾',min:2,players:'2 to 8 · computers can join',blurb:'Fight off your own aliens, and send trouble to everybody else’s. Last ship flying wins.',
+  how:['Hold a finger down to fire, and slide it to move. You have three ships.','Every 8 aliens, every saucer and every wave you clear earns a charge. You can hold four.','Spend charges with the buttons at the bottom. Hurry, Bombs and Drop cost one. Divers and New row cost two. A Bomber costs three.','With more than two people, it goes to somebody at random who’s still flying.','You’re out when you lose all your ships or the aliens land. After two and a half minutes, everything speeds up.'],tv:()=>NetSpaceTV,phone:()=>netUIPhone('invade'),wall:['Party & team',.8],phonesOnly:true});
 /* ===== The TV: runs the game ===== */
 const NTVN=['Uncle Jed','Granny','Jethro','Elly May','Morticia','Gomez','Lurch','Uncle Fester','Frasier','Niles','Ross','Rachel','Phoebe','Joey','Monica','Chandler','Lucy','Ricky','Ethel','Fred','Aunt Bea','Opie','Barney','Gilligan','The Skipper','Ginger','Mary Ann','Marge','Homer','Kramer','Elaine','George','Sam Malone','Norm','Cliff','Coach','Fonzie','Potsie','Ralph','Alice','Archie','Edith','Lily Munster','Herman','Grandpa Munster','Samantha','Jeannie','Mork','Dwight','Michael Scott','Ron Swanson','Leslie Knope','Sheldon','Penny'];
 function NetTV(root,tr,carry){
@@ -14004,6 +14525,7 @@ function NetShowTV(kind){return (root,tr,carry)=>{const E=GS[kind],T=netBase(roo
     if(!G)return;if(m.type=='again'&&host&&T.phase=='final'){T.tok++;T.phase='lobby';T.G=null;return}
     const p=G.P.findIndex(x=>x.id==m.from);if(m.type=='gs'&&m.a=='right'){if(host&&kind=='quiz'&&T.phase=='play'&&m.pn==G.pn&&E.can(G))E.flip(G,now);return}
     if(m.type=='gs'&&['unsay','fix','fixn','fixto','fixok'].includes(m.a)){if(host&&T.phase=='play'&&E.rows)gsBoss(G,m.a,m.x,now);return}
+    if(m.type=='gs'&&m.a=='skip'){if(host&&kind=='quiz'&&T.phase=='play'&&m.pn==G.pn)E.skip(G,now);return}
     if(m.type=='gs'&&m.a=='next'&&srcLk())return;if(m.type=='gs'&&p>=0&&T.phase=='play'&&(m.pn==null||m.pn==G.pn||m.a=='draft')){gsAct(G,p,m.a,gsCleanX(G,m.x),now);fin()}}; // a tap meant for a screen that's already gone doesn't count
   // a finished list stays up a few seconds before anybody can go on from it
   const srcLk=()=>{const G=T.G;if(netPocketOn||!G||G.ph!='src')return false;if(T.srcR!==G.rd){T.srcR=G.rd;T.srcT=Date.now();setTimeout(()=>T.push(),NET_LOOK.ms+40)}return Date.now()-T.srcT<NET_LOOK.ms};
@@ -14011,7 +14533,7 @@ function NetShowTV(kind){return (root,tr,carry)=>{const E=GS[kind],T=netBase(roo
   T.iv=setInterval(()=>{if(T.dead||T.phase!='play'||!T.G)return;if(gsStep(T.G,Date.now())){fin();T.push()}},120);T.onPause=()=>clearInterval(T.iv);
   T.isBreak=()=>T.phase=='final'||T.G&&['won','end','show','intro'].includes(T.G.ph)&&false;
   T.view=id=>{const G=T.G,host=T.host==id;if(T.phase=='lobby'){const {hum,cpu}=seats();return{ui:T.lobbyUI(id,[{t:'opt',id:'len',label:'Length',val:T.o.len,opts:kind=='quiz'?[['short','One round'],['full','Two rounds']]:kind=='charts'?[['short','4 lists'],['full','7 lists']]:[['short','3 rounds'],['full','5 rounds']]},...(kind=='quiz'?[{t:'opt',id:'ans',label:'Answers',val:T.o.ans,opts:[['type','Type them'],['pick','Four choices']]}]:[]),...(kind=='wheel'?[{t:'opt',id:'mix',label:'Letters',val:T.o.mix,opts:[['0','In place'],['1','Scrambled']]}]:[]),...(kind=='charts'?[{t:'opt',id:'era',label:'Lists',val:T.o.era,opts:OC_PICK}]:[]),{t:'opt',id:'cpu',label:'Computers',val:T.o.cpu,opts:[['0','None'],['1','1'],['2','2'],['3','3']]},...(kind=='survey'&&hum.length>1?[{t:'note',p:'Teams: '+[0,1].map(t=>hum.filter((_,i)=>i%2==t).map(x=>T.cl[x].name).join(', ')||'computers').join('  against  ')},{t:'btn',a:'mix',label:'🔀 Mix up the teams'}]:[]),...(cpu&&T.o.cpu=='0'?[{t:'note',p:`${cpu} computer player${cpu>1?'s':''} will fill in.`}]:[])])}}
-    const p=G.P.findIndex(x=>x.id==id);if(p<0&&!netPocketOn)return{ui:T.watchUI()};const v=gsView(G,p);v.P.forEach(x=>delete x.id);delete v.kid;if(host&&kind=='quiz'&&E.can(G))v.jd=G.ok?2:1;if(host&&E.rows)gsBossV(v,G);if(srcLk())v.lkd=1;const ui={key:'gs'+T.tok,head:E.title,blocks:[{t:'gs',v,m:netPocketOn?'full':'pad',mine:gsMine(v)}]};
+    const p=G.P.findIndex(x=>x.id==id);if(p<0&&!netPocketOn)return{ui:T.watchUI()};const v=gsView(G,p);v.P.forEach(x=>delete x.id);delete v.kid;if(host&&G.ph=='cats')v.sk=1;if(host&&kind=='quiz'&&E.can(G))v.jd=G.ok?2:1;if(host&&E.rows)gsBossV(v,G);if(srcLk())v.lkd=1;const ui={key:'gs'+T.tok,head:E.title,blocks:[{t:'gs',v,m:netPocketOn?'full':'pad',mine:gsMine(v)}]};
     if(T.phase=='final')ui.blocks.push(host?{t:'btn',a:'again',label:'Play again',gold:1}:{t:'note',p:'The host can start another game.'});if(p<0)ui.blocks.push({t:'leave'});return{ui}};
   T.draw=()=>{const G=T.G;if(!netPocketOn&&!T.bgl)gsLights(T,kind);if(T.phase=='lobby'){T.mgs='';if(T.bgl)T.bgl.className='gsbg '+GS_LOOK[kind]+' open';T.last='';const {hum}=seats();T.paint(`<div class="ntitle"><b>${E.icon} ${E.title}</b><span>Room ${T.room}</span></div>`+T.banner()+T.lobbyHtml(kind=='survey'&&hum.length>1?`<p><b style="color:#ffd75e">Gold:</b> ${hum.filter((_,i)=>i%2==0).map(x=>dtEsc(T.cl[x].name)).join(', ')} &nbsp; <b style="color:#8fd0ff">Blue:</b> ${hum.filter((_,i)=>i%2).map(x=>dtEsc(T.cl[x].name)).join(', ')}</p>`:''));return}
     const v=gsView(G,-1);T.mgs=JSON.stringify(v);T.inn.dataset.gsroot='1';T.inn._now=()=>Date.now();T.paint(`<div class="gsroom">Room ${T.room}</div>`+T.banner()+gsHtml(v,'tv'));gsAfter(T.inn);if(!netPocketOn)gsShow(v,'tv',T.inn,'tv',{bed:.75,lights:T.bgl,chk:()=>!T.dead&&!document.hidden&&T.phase!='lobby'})};

@@ -25,10 +25,10 @@ ORDER = {
              games/lawn/rules games/lawn/art games/lawn/view
              games/arcade/kit games/arcade/hamster-rules games/arcade/hamster games/arcade/pipe-rules games/arcade/pipe games/arcade/golf-rules games/arcade/golf games/arcade/bowl-rules games/arcade/bowl games/arcade/space-rules games/arcade/space
              games/pet/rules games/pet/art games/pet/post games/pet/view
-             games/shows/quiz-data games/shows/quiz-wrong games/shows/pics-data games/shows/pics games/shows/wheel-data games/shows/survey-data games/shows/charts-data games/shows/template-data games/shows/rules games/shows/sheet games/shows/screens games/shows/sound games/shows/fx games/shows/solo
+             games/shows/quiz-data games/shows/quiz-wrong games/shows/quiz-intros games/shows/pics-data games/shows/pics games/shows/wheel-data games/shows/survey-data games/shows/charts-data games/shows/template-data games/shows/rules games/shows/sheet games/shows/screens games/shows/sound games/shows/fx games/shows/solo
              core/celebrate core/dailies core/daily-share core/app core/picker core/install core/help core/welcome core/boot
              net/qr net/transport net/kit net/houses net/phone net/phones-only
-             party/arcade party/golf party/bowl party/dominoes party/doodle-telephone party/great-minds party/import party/shows party/study party/most-likely party/live-sketch party/picture-reveal party/kaboom
+             party/arcade party/golf party/bowl party/space party/dominoes party/doodle-telephone party/great-minds party/import party/shows party/study party/most-likely party/live-sketch party/picture-reveal party/kaboom
              party/caveman party/fill-the-blank party/family-data party/family party/whose-lie party/critter-pass party/tripoli party/flush-rush
              party/trick-games party/bullshit party/card-table party/rummy party/canasta party/sergeant-major party/euchre party/pitch party/gin party/tripoli-phones party/poker party/cat-cards party/mao-rules party/mao party/meow-rules party/meow party/pictures
              net/menu net/page'''.split(),

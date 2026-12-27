@@ -129,3 +129,8 @@ ka-pic{display:block;height:min(24vh,190px);max-width:100%;box-sizing:border-box
 .llb.mix i.on{background:#ffd75e}.llb.mix i.on.lo{background:#e9f7f3}
 .llpl{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.llpl button{min-width:52px;min-height:52px;font:800 28px/1 "Barlow Condensed",sans-serif}
 .llt.four{grid-template-columns:1fr 1fr}.gsx.lw.pad .llt.four{grid-template-columns:1fr 1fr}.gsx.lw.pad .llt.four .go{min-height:64px;font-size:26px}
+/* Know It All: each category is introduced before the board opens */
+.kacat{gap:14px;width:100%;box-sizing:border-box}.kacat h1{font-size:52px;text-wrap:balance;overflow-wrap:anywhere}.gsbig.kacat p{font-size:22px;max-width:520px;text-wrap:balance}.gsbig>div.kadot{gap:9px;margin-top:14px}.kadot i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.25)}.kadot .on{background:var(--gold)}
+.tv .gsbig.kacat h1{font-size:118px}.tv .gsbig.kacat p{font-size:44px;max-width:1050px}.tv .kadot i{width:18px;height:18px}
+.kacat.k0 h1,.kacat.k0 p{animation:kacat0 .5s cubic-bezier(.2,.9,.3,1.1) both}.kacat.k1 h1,.kacat.k1 p{animation:kacat1 .5s cubic-bezier(.2,.9,.3,1.1) both}.kacat.k0 p,.kacat.k1 p{animation-delay:.28s}
+@keyframes kacat0{from{opacity:0;transform:translateY(34px) scale(.9)}}@keyframes kacat1{from{opacity:0;transform:translateY(34px) scale(.9)}}

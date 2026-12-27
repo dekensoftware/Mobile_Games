@@ -15,3 +15,7 @@
 .mjt.no{animation:mjno .26s}
 @keyframes mjhi{to{background:#fff}}@keyframes mjno{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
 @media(prefers-reduced-motion:reduce){.mjt{transition:none}.mjt.no,.mjt.hi svg{animation:none}}
+.mjw.z{display:flex;overflow:auto;touch-action:pan-x pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}.mjw.z .mjb{flex:none;margin:auto}.mjw.z .mjt{touch-action:pan-x pan-y}
+.mjp{display:flex;align-items:center;gap:10px;font-weight:600}.mjp svg{width:33px;height:43px;border-radius:4px;background:#fdf8ea}
+.mjt.sel{--mt:#ffd75e}.mjt.hi{--mt:#fff}
+#mjSample{display:flex;gap:6px;justify-content:center;margin:12px 0 4px}#mjSample svg{width:38px;height:50px;border-radius:5px;background:linear-gradient(135deg,#fffdf5,#f3ead0);box-shadow:2px 3px 0 #b98232}

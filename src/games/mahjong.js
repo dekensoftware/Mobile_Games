@@ -41,19 +41,33 @@ const MJ_ART=(()=>{const R='#c22b2b',G='#1c7a45',B='#1d4f9e',K='#16181d',cjk='fo
   const DR=[`<text x="30" y="56" font-size="48" ${cjk} fill="${R}">中</text>`,`<text x="30" y="56" font-size="46" ${cjk} fill="${G}">發</text>`,`<rect x="11" y="13" width="38" height="52" rx="3" fill="none" stroke="${B}" stroke-width="5"/><rect x="18" y="20" width="24" height="38" rx="2" fill="none" stroke="${B}" stroke-width="2"/>`];
   const sp=(l,n,c)=>l.map((e,k)=>`<rect width="60" height="78" fill="${c}" opacity=".18"/><text x="30" y="49" font-size="37" ${emo}>${e}</text><rect y="59" width="60" height="19" fill="${c}"/><text x="30" y="73.500" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="16" text-anchor="middle" fill="#fff">${n}</text>`);
   return[...D9,...B9,...C9,...W,...DR,...sp(['🌸','🌻','🌹','🌷'],'FLOWER','#b3367f'),...sp(['🌱','🌞','🍁','⛄'],'SEASON','#1d5fae')]})();
+/* the simple set: big numbers, and a color and a mark for each family. Tiles that match look exactly the same, flowers and seasons too */
+const MJ_SIMPLE=(()=>{const big=(t,c,s=60,y=53)=>`<text x="30" y="${y}" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="${s}" text-anchor="middle" fill="${c}">${t}</text>`,bg=c=>`<rect width="60" height="78" style="fill:var(--mt,${c})"/>`,word=(t,c)=>`<rect y="60" width="60" height="18" fill="${c}"/><text x="30" y="74" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="16" text-anchor="middle" fill="#fff">${t}</text>`;
+  const fam=(b,c,mark)=>[...'123456789'].map(n=>bg(b)+big(n,c)+mark),B='#1346a8',G='#0d6b33',R='#b3201d',V='#6a2a9c';
+  return[...fam('#cfe2ff',B,`<circle cx="30" cy="67" r="7" fill="${B}"/>`),...fam('#cdf2d3',G,`<rect x="12" y="63" width="36" height="8" rx="4" fill="${G}"/>`),...fam('#ffd6d2',R,`<path d="M30 58l9 9-9 9-9-9z" fill="${R}"/>`),
+    ...[['E','EAST'],['S','SOUTH'],['W','WEST'],['N','NORTH']].map(([l,w])=>bg('#ead9fb')+big(l,V)+word(w,V)),
+    ...[['RED','#d42a22'],['GREEN','#178a45'],['WHITE','#7b8494']].map(([w,c])=>`${bg('#fff')}<path d="M30 6l22 24-22 24L8 30z" fill="${w=='WHITE'?'#fff':c}" stroke="${c}" stroke-width="5" stroke-linejoin="round"/>`+word(w,c)),
+    ...Array(4).fill(bg('#ffe0f2')+`<g fill="#d6338a">${[0,72,144,216,288].map(a=>`<circle cx="30" cy="18" r="9.500" transform="rotate(${a} 30 31)"/>`).join('')}</g><circle cx="30" cy="31" r="7" fill="#ffd23f"/>`+word('FLOWER','#b3186c')),
+    ...Array(4).fill(bg('#ffedb8')+`<g stroke="#d98200" stroke-width="5" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>`<path d="M30 8v5" transform="rotate(${a} 30 31)"/>`).join('')}</g><circle cx="30" cy="31" r="12" fill="#f5a300"/>`+word('SEASON','#a86200'))]})();
+const mjArt=()=>D.set.mjSet?MJ_SIMPLE:MJ_ART,mjZoom=()=>+D.set.mjZoom||1;
 const MJ_NAME=[...'123456789'].map(n=>n+' of dots').concat([...'123456789'].map(n=>n+' of bamboo'),[...'123456789'].map(n=>n+' of characters'),['East wind','South wind','West wind','North wind','Red dragon','Green dragon','White dragon'],['Cherry blossom','Sunflower','Rose','Tulip'].map(x=>x+', a flower'),['Spring','Summer','Fall','Winter'].map(x=>x+', a season'));
 
 /* ---------- the board ---------- */
 const mjB=$('mj');let mjKey='',mjEl=[],mjSel=-1,mjHi=[],mjStuck=false;
-function mjBuild(){const L=mjL(),k=[S.mode,S.num,S.tall,S.daily||''].join();if(k!=mjKey||!mjB.firstChild){mjKey=k;mjSel=-1;mjHi=[];
-    mjB.innerHTML=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${MJ_ART.map((a,i)=>`<g id="mjf${i}">${a}</g>`).join('')}</defs></svg><div class="mjm" role="status"></div><div class="mjw"><div class="mjb">${L.map(([x,y,z],i)=>`<div class="mjt" data-i="${i}" role="button" style="left:calc(var(--w)*${x/2} + var(--d)*${L.z-z});top:calc(var(--h)*${y/2} + var(--d)*${L.z-z})"><svg viewBox="0 0 60 78"><use/></svg></div>`).join('')}</div></div>`;
+function mjBuild(){const L=mjL(),k=[S.mode,S.num,S.tall,S.daily||'',D.set.mjSet?1:0].join();if(k!=mjKey||!mjB.firstChild){mjKey=k;mjSel=-1;mjHi=[];
+    mjB.innerHTML=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${mjArt().map((a,i)=>`<g id="mjf${i}">${a}</g>`).join('')}</defs></svg><div class="mjm" role="status"></div><div class="mjw"><div class="mjb">${L.map(([x,y,z],i)=>`<div class="mjt" data-i="${i}" role="button" style="left:calc(var(--w)*${x/2} + var(--d)*${L.z-z});top:calc(var(--h)*${y/2} + var(--d)*${L.z-z})"><svg viewBox="0 0 60 78"><use/></svg></div>`).join('')}</div></div>`;
     mjEl=[...mjB.querySelectorAll('.mjt')];mjEl.forEach(e=>{e.className='mjt now'});requestAnimationFrame(()=>requestAnimationFrame(()=>mjEl.forEach(e=>e.classList.remove('now'))))}
-  const b=mjB.querySelector('.mjw'),D_=.11,w=Math.max(18,Math.min(76,(b.clientWidth-4)/(L.w+D_*(L.z+1)),(b.clientHeight-4)/(L.h*1.3+D_*(L.z+1)))),s=mjB.querySelector('.mjb').style;
-  s.setProperty('--w',w.toFixed(2)+'px');s.setProperty('--h',(w*1.3).toFixed(2)+'px');s.setProperty('--d',(w*D_).toFixed(2)+'px');s.width=w*(L.w+D_*(L.z+1))+'px';s.height=w*(L.h*1.3+D_*(L.z+1))+'px'}
+  const b=mjB.querySelector('.mjw'),D_=.11,z=mjZoom(),fit=Math.max(18,Math.min(76,(b.clientWidth-4)/(L.w+D_*(L.z+1)),(b.clientHeight-4)/(L.h*1.3+D_*(L.z+1)))),w=Math.min(fit*z,Math.max(fit,120)),s=mjB.querySelector('.mjb').style,was=b._w,at=[(b.scrollLeft+b.clientWidth/2)/(b.scrollWidth||1),(b.scrollTop+b.clientHeight/2)/(b.scrollHeight||1)];b.classList.toggle('z',z>1);
+  s.setProperty('--w',w.toFixed(2)+'px');s.setProperty('--h',(w*1.3).toFixed(2)+'px');s.setProperty('--d',(w*D_).toFixed(2)+'px');s.width=w*(L.w+D_*(L.z+1))+'px';s.height=w*(L.h*1.3+D_*(L.z+1))+'px';
+  if(was!==w){b._w=w;const [x,y]=was?at:[.5,.5];b.scrollLeft=x*b.scrollWidth-b.clientWidth/2;b.scrollTop=y*b.scrollHeight-b.clientHeight/2}}
+/* bring tiles into view: both at once if they fit, or one and then the other */
+let mjPan=0;
+function mjShow(l){const b=mjB.querySelector('.mjw');if(mjZoom()<=1)return;clearTimeout(mjPan);const B=b.getBoundingClientRect(),r=l.map(i=>mjEl[i].getBoundingClientRect()),x0=Math.min(...r.map(q=>q.left)),x1=Math.max(...r.map(q=>q.right)),y0=Math.min(...r.map(q=>q.top)),y1=Math.max(...r.map(q=>q.bottom));
+  if(x0>=B.left&&x1<=B.right&&y0>=B.top&&y1<=B.bottom)return;if(l.length>1&&(x1-x0>B.width||y1-y0>B.height)){mjShow([l[0]]);mjPan=setTimeout(()=>mjShow([l[1]]),1500);return}b.scrollBy({left:(x0+x1)/2-B.left-B.width/2,top:(y0+y1)/2-B.top-B.height/2,behavior:'smooth'})}
 function mjRender(){const L=mjL(),dim=D.set.mjdim!==0,op=mjOpen(),n=mjLeft(),pairs=op.reduce((a,l)=>a+(l.length>>1),0);mjStuck=!won&&!S.gaveUp&&n>0&&!op.length;
   mjEl.forEach((e,i)=>{const gone=S.g[i]=='1',f=!gone&&mjFree(L,S.g,i),id=mjId(S.t[i]),u=e.querySelector('use');if(e._f!=id){e._f=id;u.setAttribute('href','#mjf'+id)}
     ['gone','sel','hi','dim'].forEach((c,k)=>e.classList.toggle(c,[gone,i==mjSel,mjHi.includes(i),dim&&!gone&&!f&&!S.gaveUp][k]));e.setAttribute('aria-label',MJ_NAME[id]+(f?'':', blocked'));e.setAttribute('aria-hidden',gone)});
-  const m=mjB.querySelector('.mjm'),h=won||S.gaveUp?'':mjStuck?`<b>No matches left.</b><button data-mj="sh">Shuffle</button><button data-mj="un"${hist.length?'':' disabled'}>Undo</button>`:`<span>${n} tiles left · ${pairs} ${pairs==1?'match':'matches'} open${S.sh?` · ${S.sh} shuffle${S.sh>1?'s':''}`:''}</span>`;if(m._h!=h){m._h=h;m.innerHTML=h}}
+  const m=mjB.querySelector('.mjm'),h=won||S.gaveUp?'':mjStuck?`<b>No matches left.</b><button data-mj="sh">Shuffle</button><button data-mj="un"${hist.length?'':' disabled'}>Undo</button>`:mjZoom()>1&&mjSel>=0?`<span class="mjp"><svg viewBox="0 0 60 78"><use href="#mjf${mjId(S.t[mjSel])}"/></svg>Find the match</span>`:`<span>${n} tiles left · ${pairs} ${pairs==1?'match':'matches'} open${S.sh?` · ${S.sh} shuffle${S.sh>1?'s':''}`:''}</span>`;if(m._h!=h){m._h=h;m.innerHTML=h}}
 function mjNo(i,t){const e=mjEl[i];e.classList.remove('no');void e.offsetWidth;e.classList.add('no');if(t)toast(t)}
 let mjTold=0;
 function mjTap(i){if(won||S.gaveUp||S.g[i]=='1')return;const L=mjL();touched=true;startTimer();mjHi=[];
@@ -67,14 +81,17 @@ function mjWin(){won=true;stopTimer();if(!S.daily)ngDone[S.mode].add(S.num);D.wi
 function mjShuffle(){if(won||!mjStuck)return;const by={};[...S.t].forEach((c,i)=>{if(S.g[i]=='0')(by[mjKin(c)]=by[mjKin(c)]||[]).push(c)});const pr=[];Object.values(by).forEach(l=>{while(l.length>1)pr.push([l.pop(),l.pop()])});
   const o=mjFill(mjL(),S.g,pr,Math.random);if(!o)return toast('Shuffling can’t help here, because the last tiles are stacked up. Undo a few moves instead.');snap();S.t=[...S.t].map((c,i)=>S.g[i]=='0'?o[i]:c).join('');S.sh++;moves++;mjSel=-1;mjHi=[];
   mjEl.forEach((e,i)=>{if(S.g[i]=='0'){e.style.animation='none';void e.offsetWidth;e.style.animation=`rvl .38s ease-out ${i%12*14}ms both`;setTimeout(()=>{e.style.animation=''},800)}});render();save()}
-mjB.addEventListener('pointerdown',e=>{const t=e.target.closest('.mjt');if(t&&!t.classList.contains('gone')){e.preventDefault();mjTap(+t.dataset.i)}});
-mjB.addEventListener('click',e=>{const b=e.target.closest('[data-mj]');if(b)b.dataset.mj=='sh'?mjShuffle():$('bUndo').click()});
+mjB.addEventListener('pointerdown',e=>{if(mjZoom()>1)return;const t=e.target.closest('.mjt');if(t&&!t.classList.contains('gone')){e.preventDefault();mjTap(+t.dataset.i)}});
+mjB.addEventListener('click',e=>{const t=mjZoom()>1&&e.target.closest('.mjt');if(t&&!t.classList.contains('gone'))return mjTap(+t.dataset.i); // big tiles: a slide moves the board, so only a real tap counts
+  const b=e.target.closest('[data-mj]');if(b)b.dataset.mj=='sh'?mjShuffle():$('bUndo').click()});
 let mjHn=0;
-function mjHint(){if(won||S.gaveUp)return;const op=mjOpen();if(!op.length)return toast('No matches left. Undo, or shuffle the rest.');mjSel=-1;const L=mjL(),l=op[mjHn++%op.length].slice().sort((a,b)=>L[b][2]-L[a][2]);mjHi=l.slice(0,2);touched=true;startTimer();mjRender()}
+function mjHint(){if(won||S.gaveUp)return;const op=mjOpen();if(!op.length)return toast('No matches left. Undo, or shuffle the rest.');mjSel=-1;const L=mjL(),l=op[mjHn++%op.length].slice().sort((a,b)=>L[b][2]-L[a][2]);mjHi=l.slice(0,2);touched=true;startTimer();mjRender();mjShow(mjHi)}
+function mjSync(){for(const [id,v] of [['segMjz',mjZoom()],['segMjs',D.set.mjSet?1:0]])document.querySelectorAll(`#${id} button`).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v==v));$('mjSample').innerHTML=[2,13,23,28,31,34,38].map(i=>`<svg viewBox="0 0 60 78">${mjArt()[i]}</svg>`).join('')}
+$('segMjz').onclick=$('segMjs').onclick=e=>{const b=e.target.closest('button');if(!b)return;D.set[b.parentNode.id=='segMjz'?'mjZoom':'mjSet']=+b.dataset.v;touched=true;syncSettings();save(false);if(gm().id=='mahjong')render()};
 addGame({
   id:'mahjong',name:'Mahjong',cat:'Solitaire',
   modes:{i1:['Mahjong · Turtle','Turtle'],i2:['Mahjong · Cat','Cat'],i3:['Mahjong · Castle','Castle'],i4:['Mahjong · Crab','Crab'],i5:['Mahjong · Spider','Spider'],i6:['Mahjong · Dragon','Dragon']},
-  view:'mj',undo:true,numbered:true,
+  view:'mj',settings:'mahjong',undo:true,numbered:true,
   svg:'<svg viewBox="0 0 44 44"><rect x="9" y="7" width="29" height="35" rx="4" fill="#b98232"/><rect x="6" y="4" width="29" height="35" rx="4" fill="#fdf8ea"/><g fill="none" stroke-width="3"><circle cx="20.500" cy="13" r="5" stroke="#1c7a45"/><circle cx="20.500" cy="30" r="5" stroke="#c22b2b"/></g><circle cx="20.500" cy="13" r="1.600" fill="#1c7a45"/><circle cx="20.500" cy="30" r="1.600" fill="#c22b2b"/></svg>',
   deal(mode,num){return mjNew(mode,num)},
   daily(mode,{dn}){return mjNew(mode,1000000+dn)},
@@ -96,5 +113,5 @@ addGame({
   pic({win,t}){return `🀄 ${NAMES[S.mode].split(' · ')[1]} ${win?`cleared in ⏱ ${t} ✓`:`${144-mjLeft()} of 144 tiles`}`},
   help:()=>({t:'Mahjong',goal:'Clear the board by taking off matching tiles, two at a time.',
  rules:['You can take a tile when nothing is on top of it and its left or right side is open.','The two tiles have to be the same, except that any flower goes with any other flower, and any season with any other season.','There are four of every other tile. When you can see three or four of one, think about which two to take first.','Every deal can be cleared, but not in every order.'],
- ui:['Tap one tile, then the one that matches it.','Tiles you can’t take yet are dimmed. The Dim button turns that off for a harder game.','Hint shows a match. Tap it again to see another.','If you run out of matches, undo or shuffle the rest. Only games without a shuffle count for your best time.','Choose from six shapes. The Turtle stands up on a phone and lies down on a wide screen, so its deals are different there.']})
+ ui:['Tap one tile, then the one that matches it.','Tiles you can’t take yet are dimmed. The Dim button turns that off for a harder game.','Hint shows a match. Tap it again to see another.','Settings has bigger tiles, which you slide around with a finger, and a simple set with large numbers and a color for each family.','If you run out of matches, undo or shuffle the rest. Only games without a shuffle count for your best time.','Choose from six shapes. The Turtle stands up on a phone and lies down on a wide screen, so its deals are different there.']})
 });
