@@ -348,4 +348,19 @@ The Wheels on the Bus,Five Little Monkeys,Old MacDonald|Never Can Say Goodbye,I 
 Elf,The Santa Clause,Uncle Buck|The Poseidon Adventure,Cast Away,The Perfect Storm|E.T.,Jurassic Park,Raiders of the Lost Ark|The Shawshank Redemption,Pulp Fiction,Rain Man|JFK,Bugsy,The Fugitive
 Babe,Jumanji,Pocahontas|Meet Me in St. Louis,Easter Parade,A Star Is Born|Godzilla,King Kong,Westworld|Raging Bull,Cinderella Man,Million Dollar Baby|Goodfellas,Scarface,The Untouchables
 The Jungle Book,Tarzan,Bambi|Gremlins,Beetlejuice,Casper|Ghostbusters,Scrooged,Stripes|Mary Poppins,My Fair Lady,Annie|The Maltese Falcon,Citizen Kane,Key Largo
-Monsters, Inc.,Ice Age,Toy Story 3|The Little Mermaid,Shark Tale,Moana|Bull Durham,The Untouchables,Dances with Wolves|Spartacus,Ben-Hur,Troy|The Grapes of Wrath,On Golden Pond,Mister Roberts`.split('\n').map(l=>l.split('|').map(c=>c.split(c.includes(';')?';':/,(?! |\d{3}(?!\d))/)));
+Monsters, Inc.,Ice Age,Toy Story 3|The Little Mermaid,Shark Tale,Moana|Bull Durham,The Untouchables,Dances with Wolves|Spartacus,Ben-Hur,Troy|The Grapes of Wrath,On Golden Pond,Mister Roberts
+Easter Bunny,Jack Frost,Cupid|Nosferatu,The Wolf Man,Lestat|Nanny McPhee,Mrs. Doubtfire,Maria von Trapp|Dr. Jekyll,Dr. Moreau,Dr. Van Helsing|Captain Nemo,Captain Hook,Long John Silver
+Santa Claus,The Sandman,Cupid|Patrick Star,Squidward,Mr. Krabs|Lara Croft,Allan Quatermain,Robert Langdon|Charlie Bucket,Augustus Gloop,Grandpa Joe|Hercule Poirot,Sam Spade,Philip Marlowe
+Spider-Man,Batman,The Flash|Luke Skywalker,Lando Calrissian,Boba Fett|Peter Griffin,Fred Flintstone,Bob Belcher|Samwise Gamgee,Merry Brandybuck,Pippin Took|Claude Frollo,Jean Valjean,The Phantom of the Opera
+Yellowstone,Yosemite,Zion|The Colosseum,The Trevi Fountain,The Pantheon|The Lincoln Memorial,Stone Mountain,The Statue of Liberty|Hadrian’s Wall,Big Ben,The White Cliffs of Dover|Girl with a Pearl Earring,Whistler’s Mother,The Birth of Venus
+Stuart Little,Flushed Away,An American Tail|King Kong,The Land Before Time,Night at the Museum|Animal Farm,Stuart Little,The Very Busy Spider|Misery,The Grand Budapest Hotel,Vertigo|The Birds,Vertigo,Rear Window
+Lamp,Phone charger,Glass of water|Garlic,Potato,Radish|Slide,Swing,Merry-go-round|Ruler,Level,Thermometer|Hourglass,Stopwatch,Grandfather clock
+Corn dog house,Hot dog bowl,Peanut dog house|Abraham Lincoln Memorial,Thomas Jefferson Memorial,John Adams Monument|Tower Bridge Franklin,Big Ben Affleck,Gentle Ben Franklin|Willie Nelson register,Johnny Cash drawer,Johnny Cash machine|Kevin Hart and eggs,Kevin Bacon bits,Kevin Bacon and cheese
+Minnie Mouse trap,Mickey Mouse pad,Donald Duck trap|Vanilla Ice cube,Vanilla Ice tea,Vanilla Ice bucket|Root beer spray,Dr. Pepper mill,Dr. Pepper shaker|Neil Young ring,Neil Diamond necklace,Neil Diamond mine|Bea Arthur Christmas,Betty White Elephant,Betty White House
+Peanut butter and jelly roll,Peanut butter and jelly fish,Ham and jelly bean|Batman and Robin Williams,Batman and Robin egg,Superman and Robin Hood|Rocky Mountain bike,Rocky Mountain high,Smoky Mountain Dew|Stevie Nicks Woman,Stevie Wonder Bread,Stevie Wonder Years|Wheel of Fortune teller,Wheel of Fortune 500,The Price Is Right cookie
+Club,Owl,Racket|Vault,Shore,Branch|Howl,Leaf,Trunk|Fig,Coconut,Dance|Heron,Hoist,Stork
+Fall,Winter,Foam|Band,Buzz,Glove|Lamb,Tease,Calf|Walrus,Stamp,Lick|Heel,Flounder,Cod
+Lid,Cork,Helmet|Pencil,Sty,Barn|Jelly,Butter,Honey|Ruling,Phrase,Paragraph|Stag,Bill,Doe
+The troll under the bridge,The giant,The hunter|Maleficent,Ursula,Mother Gothel|Miss Hannigan,Yzma,Madame Medusa|Maleficent,Yzma,Morgana|Ursula,Mother Gothel,The Queen of Hearts
+Ebenezer Scrooge,Jack Frost,Krampus|The Evil Queen,The Witch of the Waste,The White Witch|Blackbeard,Long John Silver,Captain Ahab|Boba Fett,Kylo Ren,Emperor Palpatine|Shere Khan,Jafar,Gaston
+The Big Bad Wolf,The Evil Queen,Rumpelstiltskin|Mother Gothel,Cruella de Vil,Miss Hannigan|The Riddler,The Penguin,Two-Face|Draco Malfoy,Bellatrix Lestrange,Sauron|Annie Wilkes,Miss Trunchbull,Dolores Umbridge`.split('\n').map(l=>l.split('|').map(c=>c.split(c.includes(';')?';':/,(?! |\d{3}(?!\d))/)));

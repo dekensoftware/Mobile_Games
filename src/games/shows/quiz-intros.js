@@ -2,6 +2,11 @@
 const KA_INTRO={};`Opposite Titles|We turned a song title around. Name the real song.
 Opposite Songs|This says the reverse of what the song is about. Name the real song.
 Opposite Movies|This is the reverse of what happened. Name the real movie.
+Fictional Job Descriptions|We post the job. You name who’d get it.
+Villain’s Point of View|The bad guy tells the story. Name the bad guy.
+Bad Reviews|Somebody gave it one star. Name what they’re reviewing.
+Before and After|Two answers joined by a word they share. Say the whole thing.
+Two Clues, One Answer|The same word fits both clues. Name it.
 World Capitals|We describe the city. You name it.
 Animal Babies|We name the grown-up. You name the little one.
 The Human Body|You brought all the answers with you.
