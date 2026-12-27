@@ -130,7 +130,7 @@ function NetSketchTV(root,tr,carry){
       if(G.mode=='loud')return{ui:{key:'gl'+G.t,head:hd,timer:T.ck,blocks:[{t:'msg',h:'Guess out loud!',p:`${G.names[G.dr]} is drawing on the TV`}]}};
       if(G.got.includes(i))return{ui:{key:'gg'+G.t,head:hd,timer:T.ck,blocks:[{t:'msg',h:'You got it!',p:'Shh, don’t tell the others'}]}};
       return{ui:{key:'gt'+G.t,k:G.t,again:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:`${G.names[G.dr]} is drawing`,h:'What is it?',p:G.word.replace(/[a-z]/gi,'_ ').trim()},{t:'text',id:'g',ph:'Type a guess',max:30},{t:'submit',label:'Guess'},{t:'feed',items:G.feed.slice(-4)}]}}}
-    if(T.phase=='who')return{ui:dr?{key:'who'+G.t,k:G.t,head:hd,timer:T.ck,blocks:[{t:'prompt',h:'Who got it?',p:'You both get a point'},{t:'pick',id:'who',go:1,opts:G.players.map((p,j)=>[j,G.names[j]]).filter(([j])=>j!=G.dr)},{t:'btn',a:'nobody',label:'Never mind'}]}
+    if(T.phase=='who')return{ui:dr?{key:'who'+G.t,k:G.t,head:hd,timer:T.ck,blocks:[{t:'prompt',h:'Who got it?',p:'You both get a point'},{t:'pick',id:'who',go:1,opts:azNames(G.players.map((p,j)=>[j,G.names[j]]).filter(([j])=>j!=G.dr))},{t:'btn',a:'nobody',label:'Never mind'}]}
       :{key:'whow'+G.t,head:hd,blocks:[{t:'msg',h:'Somebody got it!',p:`${G.names[G.dr]} is picking who`}]}};
     const g=G.gain&&G.gain.find(x=>x[0]==i);
     return{ui:{key:'rev'+G.t+host,head:hd,blocks:[{t:'msg',h:g?`+${g[1]} point${g[1]>1?'s':''}!`:G.got.length?'Round over':'Nobody got it',p:`It was “${G.word}”`},next].filter(Boolean)}}};

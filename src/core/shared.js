@@ -3,6 +3,8 @@
 function prng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 /* text that goes into html */
 const escHtml=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* lists people choose from go in alphabetical order. azWords: plain words; azNames: [value, words] pairs, as the phones' lists take them */
+const azCmp=(a,b)=>String(a).localeCompare(String(b),undefined,{sensitivity:'base',numeric:true}),azWords=l=>[...l].sort(azCmp),azNames=l=>[...l].sort((a,b)=>azCmp(a[1],b[1]));
 /* playing cards: who sits where, how high a card is, and sorting a hand (clubs, diamonds, spades, hearts in every game) */
 const SEAT=['You','West','North','East'],SORD=[2,3,1,0],hv=c=>c.r==1?14:c.r;
 const hsort=h=>h.sort((a,b)=>SORD[a.s]-SORD[b.s]||hv(a)-hv(b));

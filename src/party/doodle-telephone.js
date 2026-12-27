@@ -67,7 +67,7 @@ function NetDrawTV(root,tr,carry){
     for(const ch of G.chains){
       if(k%2==0&&k<6)ch.s[k].target=k==0?ch.prompt:(ch.s[k-1].text||ch.s[k-2].target); // a blank guess passes the last word on
       if(k==6){const seen=new Set(),words=[];const add=w=>{w=String(w||'').trim().slice(0,24);const n_=dtNorm(w);if(w&&n_&&!seen.has(n_)){seen.add(n_);words.push(w)}};
-        add(ch.prompt);dtShuf(G.chains.map(x=>x.prompt)).forEach(add);dtShuf((G.W||DTW).slice()).forEach(w=>{if(words.length<36)add(w)});ch.wall.words=dtShuf(words)}}
+        add(ch.prompt);dtShuf(G.chains.map(x=>x.prompt)).forEach(add);dtShuf((G.W||DTW).slice()).forEach(w=>{if(words.length<36)add(w)});ch.wall.words=azWords(words)}}
     later(()=>finish(k),G.end-now()+2500);push()}
   function done(id){const G=T.G;G.sub[id]=1;tvSound('ding');if(G.players.every(p=>G.sub[p]||!alive(p))){const k=G.k;later(()=>finish(k),700)}}
   function finish(k){const G=T.G;if(!G||T.phase!='play'||G.k!=k)return;
@@ -109,7 +109,7 @@ function NetDrawTV(root,tr,carry){
       if(v.done)v.wait=G.players.map((p,j)=>j).filter(j=>!G.sub[G.players[j]]).map(nm);
       else if(k==6)v.task={kind:'wall',img:ch.s[4].img,words:ch.wall.words};
       else if(k%2==0)v.task={kind:'draw',word:ch.s[k].target};
-      else v.task={kind:'guess',img:ch.s[k-1].img,who:G.players.map((p,j)=>j).filter(j=>j!=i).map(j=>[j,nm(j)])}}
+      else v.task={kind:'guess',img:ch.s[k-1].img,who:azNames(G.players.map((p,j)=>j).filter(j=>j!=i).map(j=>[j,nm(j)]))}}
     if(T.phase=='vote'){v.end=G.end;v.done=!!G.vsub[id];if(!v.done)v.items=G.items.filter(it=>it.by!=i&&it.artist!=i).map(it=>({id:it.id,target:it.target,text:it.text}))}
     if(T.phase=='reveal'){v.c=T.rv.c;v.of=G.n;v.all=T.rv.shown>=8}
     if(T.phase=='final'){const p=tally(G.n,8);v.score=p[i];v.place=1+p.filter(x=>x>p[i]).length;v.of=G.n}
@@ -236,11 +236,12 @@ function NetDrawPhone(root,tr,id,getName,room){
         h+=`<div class="dtword"><span>What is this?</span><b class="sm">It shrinks away fast!</b></div>${clock}
           <div class="dtpic" style="height:${sz}px">${t.img?`<img src="${t.img}" alt="Drawing to guess" style="width:${sz}px;height:${sz}px;animation-delay:${(DTS.look-el).toFixed(2)}s">`:'<div class="dtnone">nothing was drawn — make a wild guess!</div>'}</div>
           <input id="dtG" maxlength="30" placeholder="Type your guess" autocomplete="off" value="${escHtml(P.text)}">
-          <small class="dtlab">Who drew it?</small><div class="dtwho">${t.who.map(([j,n])=>`<button data-who="${j}" class="${P.who===j?'on':''}">${escHtml(n)}</button>`).join('')}</div>
+          <small class="dtlab">Who drew it?</small>${t.who.length>8?`<select class="dtsel" data-whosel aria-label="Who drew it?"><option value="">Tap to choose</option>${t.who.map(([j,n])=>`<option value="${j}"${P.who===j?' selected':''}>${escHtml(n)}</option>`).join('')}</select>` // a big group's names wouldn't all fit
+            :`<div class="dtwho">${t.who.map(([j,n])=>`<button data-who="${j}" class="${P.who===j?'on':''}">${escHtml(n)}</button>`).join('')}</div>`}
           <button class="gold" data-a="gsend">Send my guess</button>`}
       else{h+=`<div class="dtword"><span>Find the secret word</span><b class="sm">It started this chain</b></div>${clock}
           <div class="dtwt">${t.img?`<img src="${t.img}" alt="Last drawing">`:'<div class="dtnone">no drawing</div>'}<p>Tap the word you think started it all. It’s on the wall somewhere!</p></div>
-          <div class="dtwall">${t.words.map((w,j)=>{const r=(Math.sin(j*12.9898+v.k)*43758.5453)%1,a=Math.abs(r);return `<button data-w="${j}" class="${P.pick===w?'on':''}" style="font-size:${15+Math.round(a*12)}px;transform:rotate(${Math.round(r*8)}deg);color:hsl(${Math.round(a*360)},70%,85%)">${escHtml(w)}</button>`}).join('')}</div>
+          <div class="dtwall"><div>${t.words.map((w,j)=>`<button data-w="${j}" class="${P.pick===w?'on':''}" style="color:hsl(${j*47%360},70%,85%)">${escHtml(w)}</button>`).join('')}</div></div>
           <button class="gold" data-a="wsend">${P.pick?'Send: '+escHtml(P.pick):'Tap a word, then send'}</button>`}}
     else if(v.phase=='vote'){
       if(v.done)h+=`<div class="dtmsg"><h2>Thanks!</h2><p>Waiting for the other votes.</p></div>`;
@@ -254,6 +255,7 @@ function NetDrawPhone(root,tr,id,getName,room){
     root.innerHTML=`<div class="nph dtph">${h}</div>`;
     const w=root.querySelector('.dtcvw');if(w)w.appendChild(picture());
     const g=root.querySelector('#dtG');if(g)g.addEventListener('input',()=>{P.text=g.value});}
+  root.addEventListener('change',e=>{if(e.target.dataset.whosel!=null)P.who=e.target.value===''?null:+e.target.value});
   root.addEventListener('click',e=>{if(P.dead)return;const b=e.target.closest('button');if(!b||b.disabled)return;const a=b.dataset.a,v=P.v;if(v&&v.imp){if(a=='src')return send({type:'opt',id:'src',val:b.dataset.val});if(impTap(root,b,send,v.imp.b.ty))return;if(a=='useset'||a=='rmset')return send({type:a,val:b.dataset.val})}
    
     if(a=='kid'){D.set.netKid=!D.set.netKid;save(false);P.send({type:'ping',kid:D.set.netKid?1:0});b.classList.toggle('on',!!D.set.netKid);b.textContent=D.set.netKid?'🧒 Kid mode is on: more time, easier spelling':'🧒 I’m a kid';return toast(D.set.netKid?'Kid mode on: more time, and close spelling counts':'Kid mode off')}

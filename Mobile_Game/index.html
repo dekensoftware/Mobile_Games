@@ -902,7 +902,9 @@ body.words{--felt:light-dark(#2f4466,#1c2a44);--felt2:light-dark(#22324f,#121b2e
 .dtpic{display:grid;place-items:center;flex:0 0 auto}.dtpic img{border-radius:12px;background:#fff;animation:dtgone 10s ease-in forwards}.dtpic .dtnone{width:100%;height:100%}
 @keyframes dtgone{0%{transform:none;opacity:1}100%{transform:scale(0) rotate(25deg);opacity:0}}
 .dtph #dtG{height:50px;border-radius:12px;border:0;padding:0 14px;font:600 20px Barlow,sans-serif;flex:0 0 auto}.dtlab{font-size:14px;opacity:.85}
-.dtwho{display:flex;flex-wrap:wrap;gap:6px}.nph .dtwho button{min-height:40px;padding:0 14px}.nph .dtwho button.on,.nph .dtwall button.on{background:#ffd75e;color:#16181d}
+.dtwho{display:flex;flex-wrap:wrap;gap:6px}.nph .dtwho button{flex:0 1 auto;white-space:nowrap;min-height:40px;padding:0 14px}.nph .dtwho button.on,.nph .dtwall button.on{background:#ffd75e;color:#16181d}
+/* a list that opens, for more names than would fit */
+.pwr select,.dtsel{width:100%;min-width:0;min-height:48px;box-sizing:border-box;border:0;border-radius:11px;padding:4px 30px 4px 12px;font:600 17px Barlow,sans-serif;color:#16181d;-webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23555' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 11px center/12px}
 .dtwt{display:flex;gap:12px;align-items:center;flex:0 0 auto}.dtwt img,.dtwt .dtnone{width:110px;height:110px;border-radius:10px;background:#fff;flex:0 0 auto}.dtwt p{margin:0;font-size:15px;opacity:.9}
 .dtwall{flex:1;min-height:0;overflow:auto;display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:2px 4px;background:rgba(0,0,0,.25);border-radius:14px;padding:8px}.nph .dtwall button{min-height:34px;padding:2px 6px;background:transparent;font-weight:600;border-radius:8px}
 .dtvl{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px}.nph .dtvl button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;text-align:left;gap:2px 10px;padding:10px 12px;min-height:60px}.dtvl b{grid-row:span 2;align-self:center;background:#fff2;border-radius:8px;padding:2px 8px}.dtvl i{opacity:.7}.dtvl em{font-style:normal;font-size:14px;opacity:.85}.nph .dtvl button.on{background:#43a047}
@@ -910,7 +912,7 @@ body.words{--felt:light-dark(#2f4466,#1c2a44);--felt2:light-dark(#22324f,#121b2e
 .dtlist{display:flex;flex-wrap:wrap;gap:6px}.dtlist span{background:#eee6f7;color:#2a1b48;border-radius:10px;padding:6px 12px;font-weight:600}
 
 .dtph>button{flex:0 0 auto;min-height:56px}.dtph>.dtmsg{flex:0 0 auto}.dtph .dtmsg+button{margin-top:0}
-.nph .dtwall{display:block;text-align:center;line-height:1.15}.nph .dtwall button{display:inline-block;min-height:0;padding:5px 7px;margin:2px 1px;vertical-align:middle;white-space:nowrap}
+.nph .dtwall{display:block;line-height:1.1}.dtwall>div{columns:3;column-gap:4px}.nph .dtwall button{display:block;width:100%;min-height:34px;padding:4px 7px;margin:0 0 2px;text-align:left;font-size:17px;break-inside:avoid;overflow-wrap:anywhere}
 .dtv .nlobL h1{font-size:58px;white-space:normal;overflow:visible}
 .dtvh{left:40px;top:96px}.dtvg{top:210px}
 .dtstrip{gap:2px}.dtar{font-size:22px;width:12px;text-align:center}.dtw0{width:118px}.dtg{width:120px}.dtd{width:180px}.dtd img,.dtd .dtnone{width:166px;height:166px}.dtc b{font-size:23px}.dtc small,.dtc span{font-size:14px}
@@ -1079,7 +1081,7 @@ body.nettv>header,body.nettv>main,body.nettv>footer,body.nettv>#today{display:no
 .whs{position:absolute;left:40px;right:40px;top:186px;bottom:138px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,1fr);grid-auto-flow:column;gap:9px 14px}.whs>div{background:rgba(0,0,0,.32);border-radius:14px;padding:3px 16px;display:flex;align-items:center;gap:14px;min-height:0}.whs i{font:normal 800 36px/1 "Barlow Condensed",sans-serif;color:#ffd75e;min-width:36px;text-align:center}.whs p{margin:0;font-size:24px;line-height:1.12;overflow-wrap:anywhere}
 .whpg{display:flex;gap:9px}.whpg i{width:15px;height:15px;border-radius:50%;background:rgba(255,255,255,.3)}.whpg .on{background:#ffd75e}.wsan.whr small{font-size:20px}
 .pwho{display:flex;flex-direction:column;gap:10px}.pwr{background:rgba(255,255,255,.13);border-radius:14px;padding:11px 12px}.pwr.own{opacity:.55}.pwr p{margin:0;display:grid;grid-template-columns:24px 1fr;gap:8px;font-size:17px;line-height:1.25}.pwr i{font:normal 800 21px/1 "Barlow Condensed",sans-serif;color:#ffd75e}.pwr span{overflow-wrap:anywhere}.pwr small{display:block;margin:4px 0 0 32px;opacity:.85}
-.pwr>div{display:grid;grid-template-columns:106px 1fr;gap:8px;margin-top:9px}.pwr select{width:100%;min-width:0;min-height:48px;box-sizing:border-box;border:0;border-radius:11px;padding:4px 30px 4px 12px;font:600 17px Barlow,sans-serif;color:#16181d;-webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23555' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 11px center/12px}.pwr select.none{color:#5d626d}.pwr select.bad{color:#c4161c;font-weight:800;background-color:#ffe3e3;box-shadow:0 0 0 3px #ff5252}
+.pwr>div{display:grid;grid-template-columns:106px 1fr;gap:8px;margin-top:9px}.pwr select.none{color:#5d626d}.pwr select.bad{color:#c4161c;font-weight:800;background-color:#ffe3e3;box-shadow:0 0 0 3px #ff5252}
 
 .nph .pnames.cap button{flex:1 1 45%;font-size:17px;line-height:1.15;min-height:50px;overflow-wrap:anywhere}.pphoto.sm{max-height:26vh}
 /* the game list on the TV */
@@ -1634,6 +1636,8 @@ function shuffle(d,rnd=Math.random){for(let i=d.length-1;i>0;i--){const j=rnd()*
 function prng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 /* text that goes into html */
 const escHtml=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* lists people choose from go in alphabetical order. azWords: plain words; azNames: [value, words] pairs, as the phones' lists take them */
+const azCmp=(a,b)=>String(a).localeCompare(String(b),undefined,{sensitivity:'base',numeric:true}),azWords=l=>[...l].sort(azCmp),azNames=l=>[...l].sort((a,b)=>azCmp(a[1],b[1]));
 /* playing cards: who sits where, how high a card is, and sorting a hand (clubs, diamonds, spades, hearts in every game) */
 const SEAT=['You','West','North','East'],SORD=[2,3,1,0],hv=c=>c.r==1?14:c.r;
 const hsort=h=>h.sort((a,b)=>SORD[a.s]-SORD[b.s]||hv(a)-hv(b));
@@ -4025,6 +4029,7 @@ function hhPick(p){ // the computer players' strategy (also used for your hints)
   }
   const ls=t[0].c.s;
   if(L_[0].s==ls&&L_.every(c=>c.s==ls)){
+    if(hhFree(p,ls)){const big=L_.filter(c=>!isQS(c));if(big.length)return big.reduce((a,b)=>hv(b)>hv(a)?b:a)} // it can't cost anything, so get rid of the biggest
     const win=Math.max(...t.filter(x=>x.c.s==ls).map(x=>hv(x.c))),under=L_.filter(c=>hv(c)<win);
     if(under.length)return under.reduce((a,b)=>hv(b)>hv(a)?b:a);
     const safe=L_.filter(c=>!isQS(c)),pool=safe.length?safe:L_;
@@ -4032,6 +4037,11 @@ function hhPick(p){ // the computer players' strategy (also used for your hints)
   }
   return best(c=>-(isQS(c)?1000:c.s==1?200+hv(c):c.s==0&&hv(c)>12&&qOut?150+hv(c):hv(c)+(6-cnt(c.s))*3));
 }
+// is winning this trick free, or nearly? Nobody can put points on the first trick, and the first time a suit goes around everybody almost surely has one
+function hhFree(p,s){const t=S.trick;if(s==1||t.some(x=>hhPts(x.c)))return false;if(!S.trickNo)return true;
+  const past=S.won.flat(),mine=S.hands[p];if(s==0&&t.length<3&&!mine.concat(past).some(isQS))return false; // the queen could still land on it
+  if(t.length==3)return S.trickNo<7; // going last, with nothing on it: free, but later on it's a bad time to have to lead
+  return !past.some(c=>c.s==s)&&13-mine.filter(c=>c.s==s).length-t.length>=7}
 function hhMoonCheck(p){ // decide (once per hand) whether to go for all 26, and give up as soon as anyone else takes a point
   S.shoot=S.shoot||[];
   if(S.shoot[p]&&S.taken.some((v,q)=>q!=p&&v>0))S.shoot[p]=false;
@@ -15700,7 +15710,7 @@ function NetDrawTV(root,tr,carry){
     for(const ch of G.chains){
       if(k%2==0&&k<6)ch.s[k].target=k==0?ch.prompt:(ch.s[k-1].text||ch.s[k-2].target); // a blank guess passes the last word on
       if(k==6){const seen=new Set(),words=[];const add=w=>{w=String(w||'').trim().slice(0,24);const n_=dtNorm(w);if(w&&n_&&!seen.has(n_)){seen.add(n_);words.push(w)}};
-        add(ch.prompt);dtShuf(G.chains.map(x=>x.prompt)).forEach(add);dtShuf((G.W||DTW).slice()).forEach(w=>{if(words.length<36)add(w)});ch.wall.words=dtShuf(words)}}
+        add(ch.prompt);dtShuf(G.chains.map(x=>x.prompt)).forEach(add);dtShuf((G.W||DTW).slice()).forEach(w=>{if(words.length<36)add(w)});ch.wall.words=azWords(words)}}
     later(()=>finish(k),G.end-now()+2500);push()}
   function done(id){const G=T.G;G.sub[id]=1;tvSound('ding');if(G.players.every(p=>G.sub[p]||!alive(p))){const k=G.k;later(()=>finish(k),700)}}
   function finish(k){const G=T.G;if(!G||T.phase!='play'||G.k!=k)return;
@@ -15742,7 +15752,7 @@ function NetDrawTV(root,tr,carry){
       if(v.done)v.wait=G.players.map((p,j)=>j).filter(j=>!G.sub[G.players[j]]).map(nm);
       else if(k==6)v.task={kind:'wall',img:ch.s[4].img,words:ch.wall.words};
       else if(k%2==0)v.task={kind:'draw',word:ch.s[k].target};
-      else v.task={kind:'guess',img:ch.s[k-1].img,who:G.players.map((p,j)=>j).filter(j=>j!=i).map(j=>[j,nm(j)])}}
+      else v.task={kind:'guess',img:ch.s[k-1].img,who:azNames(G.players.map((p,j)=>j).filter(j=>j!=i).map(j=>[j,nm(j)]))}}
     if(T.phase=='vote'){v.end=G.end;v.done=!!G.vsub[id];if(!v.done)v.items=G.items.filter(it=>it.by!=i&&it.artist!=i).map(it=>({id:it.id,target:it.target,text:it.text}))}
     if(T.phase=='reveal'){v.c=T.rv.c;v.of=G.n;v.all=T.rv.shown>=8}
     if(T.phase=='final'){const p=tally(G.n,8);v.score=p[i];v.place=1+p.filter(x=>x>p[i]).length;v.of=G.n}
@@ -15869,11 +15879,12 @@ function NetDrawPhone(root,tr,id,getName,room){
         h+=`<div class="dtword"><span>What is this?</span><b class="sm">It shrinks away fast!</b></div>${clock}
           <div class="dtpic" style="height:${sz}px">${t.img?`<img src="${t.img}" alt="Drawing to guess" style="width:${sz}px;height:${sz}px;animation-delay:${(DTS.look-el).toFixed(2)}s">`:'<div class="dtnone">nothing was drawn — make a wild guess!</div>'}</div>
           <input id="dtG" maxlength="30" placeholder="Type your guess" autocomplete="off" value="${escHtml(P.text)}">
-          <small class="dtlab">Who drew it?</small><div class="dtwho">${t.who.map(([j,n])=>`<button data-who="${j}" class="${P.who===j?'on':''}">${escHtml(n)}</button>`).join('')}</div>
+          <small class="dtlab">Who drew it?</small>${t.who.length>8?`<select class="dtsel" data-whosel aria-label="Who drew it?"><option value="">Tap to choose</option>${t.who.map(([j,n])=>`<option value="${j}"${P.who===j?' selected':''}>${escHtml(n)}</option>`).join('')}</select>` // a big group's names wouldn't all fit
+            :`<div class="dtwho">${t.who.map(([j,n])=>`<button data-who="${j}" class="${P.who===j?'on':''}">${escHtml(n)}</button>`).join('')}</div>`}
           <button class="gold" data-a="gsend">Send my guess</button>`}
       else{h+=`<div class="dtword"><span>Find the secret word</span><b class="sm">It started this chain</b></div>${clock}
           <div class="dtwt">${t.img?`<img src="${t.img}" alt="Last drawing">`:'<div class="dtnone">no drawing</div>'}<p>Tap the word you think started it all. It’s on the wall somewhere!</p></div>
-          <div class="dtwall">${t.words.map((w,j)=>{const r=(Math.sin(j*12.9898+v.k)*43758.5453)%1,a=Math.abs(r);return `<button data-w="${j}" class="${P.pick===w?'on':''}" style="font-size:${15+Math.round(a*12)}px;transform:rotate(${Math.round(r*8)}deg);color:hsl(${Math.round(a*360)},70%,85%)">${escHtml(w)}</button>`}).join('')}</div>
+          <div class="dtwall"><div>${t.words.map((w,j)=>`<button data-w="${j}" class="${P.pick===w?'on':''}" style="color:hsl(${j*47%360},70%,85%)">${escHtml(w)}</button>`).join('')}</div></div>
           <button class="gold" data-a="wsend">${P.pick?'Send: '+escHtml(P.pick):'Tap a word, then send'}</button>`}}
     else if(v.phase=='vote'){
       if(v.done)h+=`<div class="dtmsg"><h2>Thanks!</h2><p>Waiting for the other votes.</p></div>`;
@@ -15887,6 +15898,7 @@ function NetDrawPhone(root,tr,id,getName,room){
     root.innerHTML=`<div class="nph dtph">${h}</div>`;
     const w=root.querySelector('.dtcvw');if(w)w.appendChild(picture());
     const g=root.querySelector('#dtG');if(g)g.addEventListener('input',()=>{P.text=g.value});}
+  root.addEventListener('change',e=>{if(e.target.dataset.whosel!=null)P.who=e.target.value===''?null:+e.target.value});
   root.addEventListener('click',e=>{if(P.dead)return;const b=e.target.closest('button');if(!b||b.disabled)return;const a=b.dataset.a,v=P.v;if(v&&v.imp){if(a=='src')return send({type:'opt',id:'src',val:b.dataset.val});if(impTap(root,b,send,v.imp.b.ty))return;if(a=='useset'||a=='rmset')return send({type:a,val:b.dataset.val})}
    
     if(a=='kid'){D.set.netKid=!D.set.netKid;save(false);P.send({type:'ping',kid:D.set.netKid?1:0});b.classList.toggle('on',!!D.set.netKid);b.textContent=D.set.netKid?'🧒 Kid mode is on: more time, easier spelling':'🧒 I’m a kid';return toast(D.set.netKid?'Kid mode on: more time, and close spelling counts':'Kid mode off')}
@@ -16177,7 +16189,7 @@ function NetLikelyTV(root,tr,carry){
     if(T.phase=='lobby')return{ui:T.lobbyUI(id)};if(i<0)return{ui:T.watchUI()};
     const hd=`Question ${G.r+1} of ${G.qs.length}`;
     if(T.phase=='ask'){if(G.vote[i]!=null)return{ui:{key:'sent'+G.r,head:hd,blocks:[{t:'msg',h:'Voted!',p:'Watch the TV'}]}};
-      return{ui:{key:'ask'+G.r,k:G.r,buzz:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:`Who is ${LT()?'LEAST':'most'} likely to…`,h:G.qs[G.r]+'?'},{t:'pick',id:'v',go:1,opts:G.players.map((p,j)=>[j,j==i?G.names[j]+' (you)':G.names[j]])}]}}}
+      return{ui:{key:'ask'+G.r,k:G.r,buzz:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:`Who is ${LT()?'LEAST':'most'} likely to…`,h:G.qs[G.r]+'?'},{t:'pick',id:'v',go:1,opts:azNames(G.players.map((p,j)=>[j,j==i?G.names[j]+' (you)':G.names[j]]))}]}}}
     if(T.phase=='show'){const g=G.gain[i];return{ui:{key:'show'+G.r+host,head:hd,blocks:[{t:'msg',h:g?'+1 point!':'Not this time',p:g?'You voted with the room':'Watch the TV'},{t:'btn',a:'next',label:G.r<G.qs.length-1?'Next question':'Final scores',gold:1}]}}}
     return{ui:T.finalUI(i,G.score)}};
   T.mid=i=>{const G=T.G,q=pocketQ(escHtml(G.qs[G.r])+'?',`Who is ${LT()?'<u>least</u>':'most'} likely to…`);if(T.phase=='ask')return(i<0||G.vote[i]!=null?q:'')+pocketReady(T,G,j=>G.vote[j]!=null);
@@ -16330,7 +16342,7 @@ function NetSketchTV(root,tr,carry){
       if(G.mode=='loud')return{ui:{key:'gl'+G.t,head:hd,timer:T.ck,blocks:[{t:'msg',h:'Guess out loud!',p:`${G.names[G.dr]} is drawing on the TV`}]}};
       if(G.got.includes(i))return{ui:{key:'gg'+G.t,head:hd,timer:T.ck,blocks:[{t:'msg',h:'You got it!',p:'Shh, don’t tell the others'}]}};
       return{ui:{key:'gt'+G.t,k:G.t,again:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:`${G.names[G.dr]} is drawing`,h:'What is it?',p:G.word.replace(/[a-z]/gi,'_ ').trim()},{t:'text',id:'g',ph:'Type a guess',max:30},{t:'submit',label:'Guess'},{t:'feed',items:G.feed.slice(-4)}]}}}
-    if(T.phase=='who')return{ui:dr?{key:'who'+G.t,k:G.t,head:hd,timer:T.ck,blocks:[{t:'prompt',h:'Who got it?',p:'You both get a point'},{t:'pick',id:'who',go:1,opts:G.players.map((p,j)=>[j,G.names[j]]).filter(([j])=>j!=G.dr)},{t:'btn',a:'nobody',label:'Never mind'}]}
+    if(T.phase=='who')return{ui:dr?{key:'who'+G.t,k:G.t,head:hd,timer:T.ck,blocks:[{t:'prompt',h:'Who got it?',p:'You both get a point'},{t:'pick',id:'who',go:1,opts:azNames(G.players.map((p,j)=>[j,G.names[j]]).filter(([j])=>j!=G.dr))},{t:'btn',a:'nobody',label:'Never mind'}]}
       :{key:'whow'+G.t,head:hd,blocks:[{t:'msg',h:'Somebody got it!',p:`${G.names[G.dr]} is picking who`}]}};
     const g=G.gain&&G.gain.find(x=>x[0]==i);
     return{ui:{key:'rev'+G.t+host,head:hd,blocks:[{t:'msg',h:g?`+${g[1]} point${g[1]>1?'s':''}!`:G.got.length?'Round over':'Nobody got it',p:`It was “${G.word}”`},next].filter(Boolean)}}};
@@ -16705,7 +16717,7 @@ function NetKaboomTV(root,tr,carry){
     const sig=`${G.hands[i].length}-${G.step}-${!!p}-${p?p.nopes:0}-${G.left}-${G.turn}`;
     if(me&&G.step=='boom')return{ui:{key:'boom'+G.tk,buzz:1,turn:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:'Uh oh…',h:'💣 You drew a KABOOM!'},{t:'btn',a:'defuse',label:'🧯 Defuse it!',gold:1}]}};
     if(me&&G.step=='hide')return{ui:{key:'hide'+G.tk,turn:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:'Phew! Now sneak it back into the pile',h:'Where should the 💣 go?',p:'Only you will know'},{t:'range',id:'where',max:G.deck.length+1,val:Math.ceil((G.deck.length+1)/2)},{t:'submit',label:'Hide it here'},{t:'btn',a:'hiderand',label:'Somewhere random'}]}};
-    if(me&&G.step=='target')return{ui:{key:'tg'+G.tk,turn:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:p.k=='pair'?'Steal a card from…':'Ask for a card from…',h:'Pick a player'},{t:'pick',id:'who',go:1,opts:targets().map(j=>[j,`${nm(j)} (${G.hands[j].length})`])}]}};
+    if(me&&G.step=='target')return{ui:{key:'tg'+G.tk,turn:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:p.k=='pair'?'Steal a card from…':'Ask for a card from…',h:'Pick a player'},{t:'pick',id:'who',go:1,opts:azNames(targets().map(j=>[j,`${nm(j)} (${G.hands[j].length})`]))}]}};
     if(G.step=='give'&&G.giver==i)return{ui:{key:'give'+G.tk,buzz:1,turn:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:`${nm(G.turn)} played Gimme 🤲`,h:'Pick a card to give away'},{t:'hand',id:'sel',one:1,cards:hand},{t:'submit',label:'Give this card'}]}};
     const peek=me&&G.peek?[{t:'peek',cards:G.peek.map(card)}]:[];
     const got=G.got&&G.got.to==i?[{t:'note',p:`You got: ${KB[kind(G.got.c)][0]} ${KB[kind(G.got.c)][1]}`}]:[];
@@ -16831,7 +16843,7 @@ function NetCaveTV(root,tr,carry){
     const hd=`Turn ${G.t+1} of ${G.order.length}`,gn=G.names[G.giver],me=i==G.giver,my=team(G,i),gt=team(G,G.giver);
     if(T.phase=='ready')return{ui:me?{key:'rd'+G.t,buzz:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:G.mode=='teams'?`Clues for the ${TN[gt]}`:'Your turn to give clues',h:'Ready?',p:'Only words of ONE syllable. No acting it out!'},{t:'btn',a:'go',label:'Start my turn',gold:1}]}
       :{key:'rdw'+G.t,head:hd,blocks:[{t:'msg',h:`${gn} gives the clues`,p:G.mode=='teams'?(my==gt?'Your team guesses. Shout it out!':'Listen close. Bonk them if they slip!'):'Guess out loud, and bonk any long words!'}]}};
-    const w=(G.W||CV_W)[G.card],whoUI=()=>({ui:{key:'who'+G.t+'-'+G.ci,head:hd,timer:T.ck,blocks:[{t:'prompt',small:`+${G.who.p} for you and…`,h:'Who got it?'},{t:'pick',id:'who',go:1,opts:G.players.map((p,j)=>[j,G.names[j]]).filter(([j])=>j!=G.giver)}]}});
+    const w=(G.W||CV_W)[G.card],whoUI=()=>({ui:{key:'who'+G.t+'-'+G.ci,head:hd,timer:T.ck,blocks:[{t:'prompt',small:`+${G.who.p} for you and…`,h:'Who got it?'},{t:'pick',id:'who',go:1,opts:azNames(G.players.map((p,j)=>[j,G.names[j]]).filter(([j])=>j!=G.giver))}]}});
     if(T.phase=='play'){
       if(me&&G.who)return whoUI();
       const cs=G.cs,ck=`${G.t}-${G.ci}-${+cs.got1}${+cs.go3}`;
@@ -17046,7 +17058,7 @@ function NetSaidTV(root,tr,carry){
     if(T.phase=='qs'||T.phase=='ask'){const own=T.phase=='qs';if(G.ans[i]!=null)return{ui:{key:'in'+G.k,head:hd,blocks:[{t:'msg',h:G.ans[i]?'Got it!':'Skipped',p:'Keep it a secret. Watch the TV'}]}};
       return{ui:{key:'ask'+G.k,k:G.k,buzz:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:own?'Everyone will answer it':'Only the TV sees this for now',h:own?'Write a question for the whole room':G.qs[G.r]},{t:'text',id:'a',ph:own?'What’s your favorite…':'Your answer',max:90,need:'Type something, or tap Skip'},{t:'submit',label:own?'Send my question':'Send my answer'},{t:'btn',a:'skip',label:'Skip this one'}]}}}
     if(T.phase=='match'){if(G.done[i])return{ui:{key:'md'+G.k,head:hd,blocks:[{t:'msg',h:'Locked in!',p:'Waiting for the others'}]}};
-      return{ui:{key:'ma'+G.k,k:G.k,buzz:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:'Who said it?',h:G.qs[G.r]},{t:'match',id:'m',k:G.k,rows:G.rows.map((a,r)=>[r,G.ans[a],a==i?1:0]),names:G.cand.filter(j=>j!=i).map(j=>[j,G.names[j]])},{t:'submit',label:'Lock in my guesses'}]}}}
+      return{ui:{key:'ma'+G.k,k:G.k,buzz:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:'Who said it?',h:G.qs[G.r]},{t:'match',id:'m',k:G.k,rows:G.rows.map((a,r)=>[r,G.ans[a],a==i?1:0]),names:azNames(G.cand.filter(j=>j!=i).map(j=>[j,G.names[j]]))},{t:'submit',label:'Lock in my guesses'}]}}}
     const last=!(G.more&&G.more.length)&&G.r>=G.qs.length-1,g=G.gain?G.gain[i]:0;
     return{ui:{key:'sh'+G.k,head:hd,blocks:[{t:'msg',h:G.few?'Not enough answers':`${g} of ${G.rows.length} right`,p:G.few?'On to the next one':'Watch the TV to see who said what'},{t:'btn',a:'next',label:last?'Final scores':G.more&&G.more.length?'More answers':'Next question',gold:1}]}}};
   T.mid=i=>{const G=T.G;if(T.phase=='qs'||T.phase=='ask')return(T.phase=='ask'&&(i<0||G.ans[i]!=null)?pocketQ(escHtml(G.qs[G.r])):'')+pocketReady(T,G,j=>G.ans[j]!=null);if(T.phase=='match')return pocketReady(T,G,j=>G.done[j]);
@@ -17127,7 +17139,7 @@ function NetPhotoTV(root,tr,carry){
   const cap=()=>T.opts.q=='cap',txt=x=>String(x||'').replace(/\s+/g,' ').trim().slice(0,40),MAXL=36;
   // write-your-own: every answer and decoy anybody wrote goes on one list. Past 36, each photo gets its own three and a mix of the others
   const words=G=>{const at={};G.pool=[];G.tx.forEach((l,j)=>l.forEach((w,c)=>{const ix=w.map(x=>{const k=x.toLowerCase();if(at[k]==null){at[k]=G.pool.length;G.pool.push(x)}return at[k]});G.tags[j][c]=[ix[0]];G.own[j+'.'+c]=ix}))};
-  const listFor=G=>{if(!G.cap)return G.pool.map((_,j)=>j);const o=[...new Set(G.own[G.by+'.'+G.pc])],l=dtShuf(G.pool.map((_,j)=>j).filter(j=>!o.includes(j))).slice(0,MAXL-o.length);return[...o,...l].sort((a,b)=>G.pool[a].localeCompare(G.pool[b]))};
+  const listFor=G=>{if(!G.cap)return G.pool.map((_,j)=>j);const o=[...new Set(G.own[G.by+'.'+G.pc])],l=dtShuf(G.pool.map((_,j)=>j).filter(j=>!o.includes(j))).slice(0,MAXL-o.length);return[...o,...l]};
   const forget=()=>{T.pic=null;netForget(T)};
   T.handle=m=>{const host=m.from==T.host,G=T.G;
     if(m.type=='opt'&&host&&T.phase=='lobby'&&m.id=='rev'&&['slow','now'].includes(m.val)){T.opts.rev=m.val;return}
@@ -17162,16 +17174,16 @@ function NetPhotoTV(root,tr,carry){
     else{G.no[i].push(n);G.x[i]++;G.u[i]=now+FAM_PH_COOL(G.x[i])*1000;tvSound('pass');T.later(()=>{},FAM_PH_COOL(G.x[i])*1000+50)}}
   function show(){const G=T.G;if(!T.pic)return next();G.gain=G.players.map((p,j)=>j==G.by?(G.pl.some(Boolean)?2:0):G.pl[j]?PTS(G.pl[j]):G.f[j].length?1:0);G.gain.forEach((v,j)=>G.score[j]+=v);T.pic.at=99;T.phase='show';G.k++;T.clockSet(0);tvSound('score',20)}
   T.view=id=>{const G=T.G,i=G?G.players.indexOf(id):-1,host=T.host==id;
-    if(T.phase=='lobby'){const u=T.lobbyUI(id,[{t:'opt',id:'q',label:'The question',opts:[['who','Who’s in it?'],['cap','Write your own answers']],val:T.opts.q},{t:'opt',id:'num',label:'Photos from each person',opts:[['1','1'],['3','3'],['5','5']],val:T.opts.num},{t:'opt',id:'rev',label:'The photo',opts:[['slow','Clears up slowly'],['now','Clear right away']],val:T.opts.rev}]);const b=[{t:'prompt',small:'Who might be in the photos?',h:'Names to choose from',p:'Players are already on the list. Add anyone else, with commas between names.'},{t:'chips',items:T.extra,a:'rmname'},{t:'text',id:'n',ph:'Uncle Bob, Rover…',max:120},{t:'submit',label:'Add names'}];
+    if(T.phase=='lobby'){const u=T.lobbyUI(id,[{t:'opt',id:'q',label:'The question',opts:[['who','Who’s in it?'],['cap','Write your own answers']],val:T.opts.q},{t:'opt',id:'num',label:'Photos from each person',opts:[['1','1'],['3','3'],['5','5']],val:T.opts.num},{t:'opt',id:'rev',label:'The photo',opts:[['slow','Clears up slowly'],['now','Clear right away']],val:T.opts.rev}]);const b=[{t:'prompt',small:'Who might be in the photos?',h:'Names to choose from',p:'Players are already on the list. Add anyone else, with commas between names.'},{t:'chips',items:azWords(T.extra),a:'rmname'},{t:'text',id:'n',ph:'Uncle Bob, Rover…',max:120},{t:'submit',label:'Add names'}];
       if(!cap()){u.blocks.splice(u.blocks.length-1,0,...b);u.k='nm';u.again=1}u.key='lobby'+T.opts.rev+T.opts.num+T.opts.q;return{ui:u}}
     if(i<0)return{ui:T.watchUI()};if(T.phase=='final')return{ui:T.finalUI(i,G.score)};
     if(T.phase=='load'){const c=G.tags[i].length;if(G.dn[i])return{ui:{key:'ld'+G.k,head:'Tag the Photo',blocks:[{t:'msg',h:c?'Ready!':'Skipped',p:c?`Your ${c>1?`${c} photos stay`:'photo stays'} on this phone until ${c>1?'they’re needed':'its turn'}. Keep this page open`:'You can still guess'}]}};
-      return{ui:{key:'lo'+G.k+'.'+c,k:G.k+'.'+c,buzz:c?0:1,head:G.n>1?`Your photo ${c+1} of ${G.n}`:'Tag the Photo',timer:T.ck,blocks:[...(G.cap?[{t:'photo',id:'p',n:c,cap:1},{t:'text',id:'a',ph:'✓ The right answer',max:40,need:'Write the right answer'},{t:'text',id:'b',ph:'✗ A wrong answer',max:40,need:'Write two wrong answers'},{t:'text',id:'c',ph:'✗ Another wrong answer',max:40,need:'Write two wrong answers'},{t:'note',p:'Like “Our trip to Maine” with “Mom’s 40th” and “The day the dog got out”. Everybody’s answers go on one list.'}]:[{t:'photo',id:'p',n:c,names:G.pool.map((n,j)=>[j,n])}]),{t:'submit',label:'Use this photo'},{t:'btn',a:'skip',label:c?`That’s all, just ${c>1?`these ${c}`:'the one'}`:'Skip, I’ll just guess'}]}}}
+      return{ui:{key:'lo'+G.k+'.'+c,k:G.k+'.'+c,buzz:c?0:1,head:G.n>1?`Your photo ${c+1} of ${G.n}`:'Tag the Photo',timer:T.ck,blocks:[...(G.cap?[{t:'photo',id:'p',n:c,cap:1},{t:'text',id:'a',ph:'✓ The right answer',max:40,need:'Write the right answer'},{t:'text',id:'b',ph:'✗ A wrong answer',max:40,need:'Write two wrong answers'},{t:'text',id:'c',ph:'✗ Another wrong answer',max:40,need:'Write two wrong answers'},{t:'note',p:'Like “Our trip to Maine” with “Mom’s 40th” and “The day the dog got out”. Everybody’s answers go on one list.'}]:[{t:'photo',id:'p',n:c,names:azNames(G.pool.map((n,j)=>[j,n]))}]),{t:'submit',label:'Use this photo'},{t:'btn',a:'skip',label:c?`That’s all, just ${c>1?`these ${c}`:'the one'}`:'Skip, I’ll just guess'}]}}}
     const hd=`Photo ${G.r+1} of ${G.q.length}`,me=G.by==i,n=G.tg.length;
     if(me&&(T.phase=='wait'||T.phase=='guess'&&!T.pic))return{ui:{key:'sp'+G.k,head:hd,blocks:[{t:'sendpic',k:G.r,n:G.pc},{t:'msg',h:'Your photo is next!',p:'Sending it to the TV…'}]}};
     if(T.phase=='wait'||T.phase=='guess'&&!T.pic)return{ui:{key:'wa'+G.k,head:hd,blocks:[{t:'msg',h:'Get ready…',p:'The next photo is on its way. Watch the TV'}]}};
     if(T.phase=='guess'){if(me)return{ui:{key:'me'+G.k,head:hd,timer:T.ck,blocks:[{t:'msg',h:'It’s your photo!',p:'Nobody else knows whose it is, so keep a straight face. You get 2 points if somebody works it out'}]}};if(G.pl[i])return{ui:{key:'dn'+G.k,head:hd,blocks:[{t:'msg',h:`You got it! +${PTS(G.pl[i])}`,p:'Don’t say it out loud'}]}};
-      return{ui:{key:'ta'+G.k,buzz:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:'Whose photo is it? You’ll find out after',h:G.cap?'What’s the right answer?':n>1?`Find all ${n} people`:'Who is it?'},{t:'tag',k:G.k,cap:G.cap?1:0,names:G.list.map(j=>[j,G.pool[j]]),ok:G.f[i],no:G.no[i],until:G.u[i],cool:FAM_PH_COOL(G.x[i]||1)}]}}}
+      return{ui:{key:'ta'+G.k,buzz:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:'Whose photo is it? You’ll find out after',h:G.cap?'What’s the right answer?':n>1?`Find all ${n} people`:'Who is it?'},{t:'tag',k:G.k,cap:G.cap?1:0,names:azNames(G.list.map(j=>[j,G.pool[j]])),ok:G.f[i],no:G.no[i],until:G.u[i],cool:FAM_PH_COOL(G.x[i]||1)}]}}}
     const g=G.gain[i];return{ui:{key:'sh'+G.k,head:hd,blocks:[{t:'msg',h:g?`+${g} point${g>1?'s':''}`:'Not this time',p:`${G.cap?'':'It was '}${G.tg.map(x=>G.pool[x]).join(', ')}${me?'':`. ${G.names[G.by]}’s photo`}`},{t:'btn',a:'next',label:G.r<G.q.length-1?'Next photo':'Final scores',gold:1}]}}};
   T.draw=()=>{const G=T.G;let h=`<div class="ntitle"><b>Tag the Photo</b><span>${G&&G.q&&T.phase!='final'?`Photo ${G.r+1} of ${G.q.length} · `:''}Room ${T.room}</span></div>`+T.banner();
     if(T.phase=='lobby')h+=T.lobbyHtml(`<p class="nsmall">Photos aren’t kept. Each one stays on its owner’s phone until its turn, and is gone after the round.${T.extra.length?` Also on the list: ${T.extra.map(escHtml).join(', ')}.`:''}</p>`);
@@ -17235,7 +17247,7 @@ function NetWhoseTV(root,tr,carry){
     if(T.phase=='write'){if(!G.w.includes(i))return{ui:{key:'nw'+G.k,head:HD,timer:T.ck,blocks:[{t:'msg',h:'You’re guessing this time',p:'Five people are writing'}]}};if(G.st[i]!=null)return{ui:{key:'wd'+G.k,head:HD,blocks:[{t:'msg',h:G.st[i]?'Got it!':'Skipped',p:'Keep it a secret. Even which ones are yours!'}]}};
       return{ui:{key:'wr'+G.k,k:G.k,buzz:1,head:HD,timer:T.ck,blocks:[{t:'prompt',small:'About you',h:'Two truths and a lie',p:'Nobody will know they’re yours, so don’t give it away'},{t:'text',id:'a',ph:'Something true',max:90,need:'Fill in all three'},{t:'text',id:'b',ph:'Something else true',max:90,need:'Fill in all three'},{t:'text',id:'c',ph:'🤥 A lie',max:90,need:'Fill in all three'},...(CLS?[{t:'note',p:'Keep it about you, and nothing you’d mind the whole class knowing.'}]:[]),{t:'submit',label:'I’m done'},{t:'btn',a:'skip',label:'Skip me'}]}}}
     if(T.phase=='guess'){if(G.done[i])return{ui:{key:'gd'+G.k,head:HD,blocks:[{t:'msg',h:'Locked in!',p:`Waiting for the others. ${G.done.filter(Boolean).length} of ${G.players.filter(alive).length} are done`}]}};
-      return{ui:{key:'gu'+G.k,k:G.k,buzz:1,head:HD,timer:T.ck,blocks:[{t:'prompt',small:'Everybody wrote two truths and a lie',h:'Is it true, and whose is it?',p:'You can change any of them until you send them'},{t:'whose',id:'m',k:G.k,rows:G.rows.map(([j,x],r)=>[r,G.st[j][x],j==i?1:0]),names:G.q.filter(j=>j!=i).sort((a,b)=>G.names[a].localeCompare(G.names[b])).map(j=>[j,G.names[j]])},{t:'submit',label:'Send my guesses'}]}}}
+      return{ui:{key:'gu'+G.k,k:G.k,buzz:1,head:HD,timer:T.ck,blocks:[{t:'prompt',small:'Everybody wrote two truths and a lie',h:'Is it true, and whose is it?',p:'You can change any of them until you send them'},{t:'whose',id:'m',k:G.k,rows:G.rows.map(([j,x],r)=>[r,G.st[j][x],j==i?1:0]),names:azNames(G.q.filter(j=>j!=i).map(j=>[j,G.names[j]]))},{t:'submit',label:'Send my guesses'}]}}}
     const g=G.gain[i],me=G.by==i,w=G.got.filter(x=>x.who.includes(i)).length,l=G.got.filter(x=>x.tl.includes(i)).length;
     return{ui:{key:'sh'+G.k,head:`${G.r+1} of ${G.q.length}`,blocks:[{t:'msg',h:`${me?'You':G.names[G.by]}: +${g}`,p:me?(g?`Most people didn’t know ${g} of these ${g==1?'was':'were'} yours`:'They know you too well'):`Knew whose: ${w} of 3. True or lie: ${l} of 3`},{t:'btn',a:'next',label:G.r<G.q.length-1?'Next person':'Final scores',gold:1}]}}};
   T.mid=i=>{const G=T.G;if(T.phase=='write')return pocketReady(T,G,j=>G.st[j]!=null,G.players.map((p,j)=>j).filter(j=>!G.w.includes(j)));if(T.phase=='guess')return pocketReady(T,G,j=>G.done[j]);

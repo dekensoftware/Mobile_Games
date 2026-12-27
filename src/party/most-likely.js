@@ -25,7 +25,7 @@ function NetLikelyTV(root,tr,carry){
     if(T.phase=='lobby')return{ui:T.lobbyUI(id)};if(i<0)return{ui:T.watchUI()};
     const hd=`Question ${G.r+1} of ${G.qs.length}`;
     if(T.phase=='ask'){if(G.vote[i]!=null)return{ui:{key:'sent'+G.r,head:hd,blocks:[{t:'msg',h:'Voted!',p:'Watch the TV'}]}};
-      return{ui:{key:'ask'+G.r,k:G.r,buzz:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:`Who is ${LT()?'LEAST':'most'} likely to…`,h:G.qs[G.r]+'?'},{t:'pick',id:'v',go:1,opts:G.players.map((p,j)=>[j,j==i?G.names[j]+' (you)':G.names[j]])}]}}}
+      return{ui:{key:'ask'+G.r,k:G.r,buzz:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:`Who is ${LT()?'LEAST':'most'} likely to…`,h:G.qs[G.r]+'?'},{t:'pick',id:'v',go:1,opts:azNames(G.players.map((p,j)=>[j,j==i?G.names[j]+' (you)':G.names[j]]))}]}}}
     if(T.phase=='show'){const g=G.gain[i];return{ui:{key:'show'+G.r+host,head:hd,blocks:[{t:'msg',h:g?'+1 point!':'Not this time',p:g?'You voted with the room':'Watch the TV'},{t:'btn',a:'next',label:G.r<G.qs.length-1?'Next question':'Final scores',gold:1}]}}}
     return{ui:T.finalUI(i,G.score)}};
   T.mid=i=>{const G=T.G,q=pocketQ(escHtml(G.qs[G.r])+'?',`Who is ${LT()?'<u>least</u>':'most'} likely to…`);if(T.phase=='ask')return(i<0||G.vote[i]!=null?q:'')+pocketReady(T,G,j=>G.vote[j]!=null);

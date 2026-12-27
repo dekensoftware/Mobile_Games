@@ -68,7 +68,7 @@ function NetCaveTV(root,tr,carry){
     const hd=`Turn ${G.t+1} of ${G.order.length}`,gn=G.names[G.giver],me=i==G.giver,my=team(G,i),gt=team(G,G.giver);
     if(T.phase=='ready')return{ui:me?{key:'rd'+G.t,buzz:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:G.mode=='teams'?`Clues for the ${TN[gt]}`:'Your turn to give clues',h:'Ready?',p:'Only words of ONE syllable. No acting it out!'},{t:'btn',a:'go',label:'Start my turn',gold:1}]}
       :{key:'rdw'+G.t,head:hd,blocks:[{t:'msg',h:`${gn} gives the clues`,p:G.mode=='teams'?(my==gt?'Your team guesses. Shout it out!':'Listen close. Bonk them if they slip!'):'Guess out loud, and bonk any long words!'}]}};
-    const w=(G.W||CV_W)[G.card],whoUI=()=>({ui:{key:'who'+G.t+'-'+G.ci,head:hd,timer:T.ck,blocks:[{t:'prompt',small:`+${G.who.p} for you and…`,h:'Who got it?'},{t:'pick',id:'who',go:1,opts:G.players.map((p,j)=>[j,G.names[j]]).filter(([j])=>j!=G.giver)}]}});
+    const w=(G.W||CV_W)[G.card],whoUI=()=>({ui:{key:'who'+G.t+'-'+G.ci,head:hd,timer:T.ck,blocks:[{t:'prompt',small:`+${G.who.p} for you and…`,h:'Who got it?'},{t:'pick',id:'who',go:1,opts:azNames(G.players.map((p,j)=>[j,G.names[j]]).filter(([j])=>j!=G.giver))}]}});
     if(T.phase=='play'){
       if(me&&G.who)return whoUI();
       const cs=G.cs,ck=`${G.t}-${G.ci}-${+cs.got1}${+cs.go3}`;

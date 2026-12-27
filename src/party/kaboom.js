@@ -109,7 +109,7 @@ function NetKaboomTV(root,tr,carry){
     const sig=`${G.hands[i].length}-${G.step}-${!!p}-${p?p.nopes:0}-${G.left}-${G.turn}`;
     if(me&&G.step=='boom')return{ui:{key:'boom'+G.tk,buzz:1,turn:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:'Uh oh…',h:'💣 You drew a KABOOM!'},{t:'btn',a:'defuse',label:'🧯 Defuse it!',gold:1}]}};
     if(me&&G.step=='hide')return{ui:{key:'hide'+G.tk,turn:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:'Phew! Now sneak it back into the pile',h:'Where should the 💣 go?',p:'Only you will know'},{t:'range',id:'where',max:G.deck.length+1,val:Math.ceil((G.deck.length+1)/2)},{t:'submit',label:'Hide it here'},{t:'btn',a:'hiderand',label:'Somewhere random'}]}};
-    if(me&&G.step=='target')return{ui:{key:'tg'+G.tk,turn:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:p.k=='pair'?'Steal a card from…':'Ask for a card from…',h:'Pick a player'},{t:'pick',id:'who',go:1,opts:targets().map(j=>[j,`${nm(j)} (${G.hands[j].length})`])}]}};
+    if(me&&G.step=='target')return{ui:{key:'tg'+G.tk,turn:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:p.k=='pair'?'Steal a card from…':'Ask for a card from…',h:'Pick a player'},{t:'pick',id:'who',go:1,opts:azNames(targets().map(j=>[j,`${nm(j)} (${G.hands[j].length})`]))}]}};
     if(G.step=='give'&&G.giver==i)return{ui:{key:'give'+G.tk,buzz:1,turn:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:`${nm(G.turn)} played Gimme 🤲`,h:'Pick a card to give away'},{t:'hand',id:'sel',one:1,cards:hand},{t:'submit',label:'Give this card'}]}};
     const peek=me&&G.peek?[{t:'peek',cards:G.peek.map(card)}]:[];
     const got=G.got&&G.got.to==i?[{t:'note',p:`You got: ${KB[kind(G.got.c)][0]} ${KB[kind(G.got.c)][1]}`}]:[];

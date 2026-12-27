@@ -62,6 +62,7 @@ function hhPick(p){ // the computer players' strategy (also used for your hints)
   }
   const ls=t[0].c.s;
   if(L_[0].s==ls&&L_.every(c=>c.s==ls)){
+    if(hhFree(p,ls)){const big=L_.filter(c=>!isQS(c));if(big.length)return big.reduce((a,b)=>hv(b)>hv(a)?b:a)} // it can't cost anything, so get rid of the biggest
     const win=Math.max(...t.filter(x=>x.c.s==ls).map(x=>hv(x.c))),under=L_.filter(c=>hv(c)<win);
     if(under.length)return under.reduce((a,b)=>hv(b)>hv(a)?b:a);
     const safe=L_.filter(c=>!isQS(c)),pool=safe.length?safe:L_;
@@ -69,6 +70,11 @@ function hhPick(p){ // the computer players' strategy (also used for your hints)
   }
   return best(c=>-(isQS(c)?1000:c.s==1?200+hv(c):c.s==0&&hv(c)>12&&qOut?150+hv(c):hv(c)+(6-cnt(c.s))*3));
 }
+// is winning this trick free, or nearly? Nobody can put points on the first trick, and the first time a suit goes around everybody almost surely has one
+function hhFree(p,s){const t=S.trick;if(s==1||t.some(x=>hhPts(x.c)))return false;if(!S.trickNo)return true;
+  const past=S.won.flat(),mine=S.hands[p];if(s==0&&t.length<3&&!mine.concat(past).some(isQS))return false; // the queen could still land on it
+  if(t.length==3)return S.trickNo<7; // going last, with nothing on it: free, but later on it's a bad time to have to lead
+  return !past.some(c=>c.s==s)&&13-mine.filter(c=>c.s==s).length-t.length>=7}
 function hhMoonCheck(p){ // decide (once per hand) whether to go for all 26, and give up as soon as anyone else takes a point
   S.shoot=S.shoot||[];
   if(S.shoot[p]&&S.taken.some((v,q)=>q!=p&&v>0))S.shoot[p]=false;
