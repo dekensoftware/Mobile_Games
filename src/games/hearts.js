@@ -1,7 +1,6 @@
 /* ---------- Hearts ---------- */
-const SEAT=['You','West','North','East'],PASSDIR=['to West','to East','across to North',''];
-const hv=c=>c.r==1?14:c.r,isQS=c=>c.s==0&&c.r==12,hpts=c=>c.s==1?1:isQS(c)?13:0,SORD=[2,3,1,0]; // hands run clubs, diamonds, spades, hearts in every game
-const hsort=h=>h.sort((a,b)=>SORD[a.s]-SORD[b.s]||hv(a)-hv(b));
+const HH_PASSDIR=['to West','to East','across to North',''];
+const isQS=c=>c.s==0&&c.r==12,hhPts=c=>c.s==1?1:isQS(c)?13:0;
 let hhTok=0;
 function hhDeal(st){
   const d=[];for(let s=0;s<4;s++)for(let r=1;r<=13;r++)d.push({id:s*13+r-1,s,r,up:false});shuffle(d,st.seed!=null?prng(st.seed+st.handNo*7919):undefined);
@@ -19,9 +18,8 @@ function hhDeal(st){
   }
 }
 function hhLead(st){st.leader=st.turn=st.hands.findIndex(h=>h.some(c=>c.s==3&&c.r==2))}
-const PERS={hh:['bold','steady','careful'],h4:['bold','steady','careful'],hs:['gambler','steady','careful'],ho:['optimist','realist','pessimist']};
-function pickPersonas(st,list){const R_=st.seed!=null?prng(st.seed+91):Math.random,a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R_()*(i+1));[a[i],a[j]]=[a[j],a[i]]}st.persona=[null,...a]}
-function hhNew(seed,mode){if(mode=='hb')return bsNew(seed);if(mode=='hr'||mode=='hq')return ruNew(seed,mode);if(mode=='hk'||mode=='hn')return caNew(seed,mode);if(mode=='hm'||mode=='hj')return smNew(seed,mode);const st={mode:mode||'hh',handNo:0,scores:[0,0,0,0],seed};pickPersonas(st,PERS[st.mode]||PERS.hh);if(mode=='hs'){st.ts=[0,0];st.bags=[0,0]}hhDeal(st);return st}
+const HH_PERS={hh:['bold','steady','careful'],h4:['bold','steady','careful'],hs:['gambler','steady','careful'],ho:['optimist','realist','pessimist']};
+function hhNew(seed,mode){if(mode=='hb')return bsNew(seed);if(mode=='hr'||mode=='hq')return ruNew(seed,mode);if(mode=='hk'||mode=='hn')return caNew(seed,mode);if(mode=='hm'||mode=='hj')return smNew(seed,mode);const st={mode:mode||'hh',handNo:0,scores:[0,0,0,0],seed};pickPersonas(st,HH_PERS[st.mode]||HH_PERS.hh);if(mode=='hs'){st.ts=[0,0];st.bags=[0,0]}hhDeal(st);return st}
 function hhLegal(p){
   const h=S.hands[p],t=S.trick;
   if(isOH()){if(!t.length)return h.slice();const f=h.filter(c=>c.s==t[0].c.s);return f.length?f:h.slice()}
@@ -35,11 +33,11 @@ function hhLegal(p){
     return h.slice();
   }
   const f=h.filter(c=>c.s==t[0].c.s);if(f.length)return f;
-  if(S.trickNo==0){const np=h.filter(c=>!hpts(c));if(np.length)return np}
+  if(S.trickNo==0){const np=h.filter(c=>!hhPts(c));if(np.length)return np}
   return h.slice();
 }
 function hhPick(p){ // the computer players' strategy (also used for your hints)
-  if(isSPD())return spPick(p);
+  if(isSPD())return spadePick(p);
   if(isOH())return ohPick(p);
   const L_=hhLegal(p),h=S.hands[p],t=S.trick,cnt=s=>h.filter(c=>c.s==s).length;
   hhMoonCheck(p);
@@ -116,10 +114,10 @@ function hhStopMoon(p,L_){ // one player has every point so far: make sure someb
   if(fol.length){
     if(w.p!=q)return null;
     const beat=fol.filter(c=>hv(c)>hv(w.c));
-    if(beat.length&&(t.some(x=>hpts(x.c))||t.length==3||fol.some(c=>c.s==1)))return lo(beat);
+    if(beat.length&&(t.some(x=>hhPts(x.c))||t.length==3||fol.some(c=>c.s==1)))return lo(beat);
     return null}
   // you can't follow: points go to anyone but the shooter, and nothing goes to the shooter
-  const pc=L_.filter(c=>hpts(c)),junk=L_.filter(c=>!hpts(c));
+  const pc=L_.filter(c=>hhPts(c)),junk=L_.filter(c=>!hhPts(c));
   if(w.p!=q&&qIn&&pc.length)return pc.some(isQS)?pc.find(isQS):hi(pc);
   if(junk.length)return hi(junk);
   return null;
@@ -129,11 +127,6 @@ function hhPassPick(p){
   const sc=c=>isQS(c)?(sp<=4?100:5):c.s==0&&hv(c)>12?(hasQ?12:sp<=3?90:20):c.s==1?hv(c)*2+10:hv(c)+(5-cnt(c.s))*3;
   return h.sort((a,b)=>sc(b)-sc(a)).slice(0,3);
 }
-/* netHL: set while a Game Night table runs these rules for several people (see NetEngTV): timers go to the table, and any seat can be a person */
-let netHL=null;const netHum=p=>netHL?netHL.hum(p):p==0;
-// a move made on a phone at a Game Night table goes to the table instead of being played here
-function netAct(fn,args){const enc=v=>v&&typeof v=='object'?(Array.isArray(v)?v.map(enc):'id' in v&&'s' in v&&'r' in v?{cid:v.id}:Object.fromEntries(Object.entries(v).map(([k,x])=>[k,enc(x)]))):v;
-  if(S&&S.net){S.sel=[];netCardsSend({type:'act',fn,args:args.map(enc)})}}
 function hhLater(f,ms){if(netHL)return netHL.later(f,ms);const tok=hhTok;setTimeout(()=>{if(tok==hhTok&&S&&(isHH()||isPK()))f()},ms)}
 function hhCanClaim(p){ // the leader wins every trick if, in each suit they hold, nobody else has a higher card
   const h=S.hands[p];if(!h.length)return false;
@@ -141,7 +134,7 @@ function hhCanClaim(p){ // the leader wins every trick if, in each suit they hol
 }
 function hhAutoFinish(claim){ // the rest of the hand can't change the score, so finish it at once
   const p=S.leader;
-  if(claim)S.taken[p]+=S.hands.flat().reduce((a,c)=>a+hpts(c),0);
+  if(claim)S.taken[p]+=S.hands.flat().reduce((a,c)=>a+hhPts(c),0);
   S.hands.forEach(h=>{h.forEach(c=>{c.up=false;S.won[p].push(c)});h.length=0});
   S.trickNo=13;S.phase='auto';render();save();
   const e=document.createElement('div');e.className='spop pass';e.style.animationDuration='2.4s';
@@ -155,10 +148,10 @@ function hhKick(){
   if(S.phase=='auto')return hhLater(hhEndHand,600);
   if(S.phase=='collect')return hhLater(hhCollect,900);
   if(S.phase=='done'||S.phase=='over')return hhLater(hhShowEnd,300);
-  if(S.phase=='bx')return hhLater(spBxStep,600);
+  if(S.phase=='bx')return hhLater(spadeBxStep,600);
   if(S.phase=='bid'&&isSPD()&&!S.peek)return; // waiting on your blind nil choice
-  if(S.phase=='bid'&&S.turn==0&&S.preBlind){S.preBlind=false;return spBid(0,0,true)}
-  if(S.phase=='bid'&&S.turn!=0){const t=S.turn;return hhLater(()=>{if(S.phase=='bid'&&S.turn==t){if(isSPD()&&spBlindAI(t))return spBid(t,0,true);spBid(t,isOH()?ohBidPick(t):spBidPick(t))}},700)}
+  if(S.phase=='bid'&&S.turn==0&&S.preBlind){S.preBlind=false;return spadeBid(0,0,true)}
+  if(S.phase=='bid'&&S.turn!=0){const t=S.turn;return hhLater(()=>{if(S.phase=='bid'&&S.turn==t){if(isSPD()&&spadeBlindAI(t))return spadeBid(t,0,true);spadeBid(t,isOH()?ohBidPick(t):spadeBidPick(t))}},700)}
   if(S.phase=='play'&&S.turn!=0){const t=S.turn,k=S.trickNo*4+S.trick.length;hhLater(()=>{if(S.phase=='play'&&S.turn==t&&S.trickNo*4+S.trick.length==k)hhPlay(t,hhPick(t))},600)}
 }
 function hhPlay(p,c){
@@ -169,17 +162,17 @@ function hhPlay(p,c){
 }
 function hhCollect(){
   if(S.phase!='collect')return;
-  const ls=S.trick[0].c.s;let w=S.trick[0];S.trick.forEach(x=>{if(isSPD()?spBeats(x.c,w.c):isOH()?ohBeats(x.c,w.c):x.c.s==ls&&hv(x.c)>hv(w.c))w=x});
+  const ls=S.trick[0].c.s;let w=S.trick[0];S.trick.forEach(x=>{if(isSPD()?spadeBeats(x.c,w.c):isOH()?ohBeats(x.c,w.c):x.c.s==ls&&hv(x.c)>hv(w.c))w=x});
   if(isSPD()||isOH()){S.tk[w.p]++;S.trick.forEach(x=>{x.c.up=false;S.won[w.p].push(x.c)});S.trick=[];S.trickNo++;S.leader=S.turn=w.p;if(S.trickNo==(isOH()?S.n:13))return hhEndHand();S.phase='play';render();save();hhKick();return}
-  S.taken[w.p]+=S.trick.reduce((a,x)=>a+hpts(x.c),0);S.trick.forEach(x=>{x.c.up=false;S.won[w.p].push(x.c)});
+  S.taken[w.p]+=S.trick.reduce((a,x)=>a+hhPts(x.c),0);S.trick.forEach(x=>{x.c.up=false;S.won[w.p].push(x.c)});
   S.trick=[];S.trickNo++;S.leader=S.turn=w.p;
   if(S.trickNo==13)return hhEndHand();
-  if(S.hands.every(h=>!h.some(c=>hpts(c))))return hhAutoFinish(false);
+  if(S.hands.every(h=>!h.some(c=>hhPts(c))))return hhAutoFinish(false);
   if(hhCanClaim(S.leader))return hhAutoFinish(true);
   S.phase='play';render();save();hhKick();
 }
 function hhEndHand(){
-  if(isSPD())return spEndHand();
+  if(isSPD())return spadeEndHand();
   if(isOH())return ohEndHand();
   const moon=S.taken.indexOf(26),add=moon>=0?S.taken.map((v,i)=>i==moon?0:26):S.taken.slice();
   S.last=add;S.moon=moon;S.scores=S.scores.map((v,i)=>v+add[i]);
@@ -191,7 +184,7 @@ function hhEndHand(){
 }
 function hhShowEnd(){
   if(S.phase!='done'&&S.phase!='over')return;
-  if(isSPD())return spShowEnd();
+  if(isSPD())return spadeShowEnd();
   if(isOH())return ohShowEnd();
   if(S.phase=='over'&&S.daily)return dailyFinish(S.scores[0]==Math.min(...S.scores));
   const over=S.phase=='over',lo=Math.min(...S.scores);
@@ -234,14 +227,14 @@ function hhTap(e){
 }
 function hhHint(){
   clearHints();let ids=[];
-  if(S.phase=='bid'){if(S.turn==0)return toast('Suggested bid: '+(isOH()?ohBidPick(0):spBidPick(0)||'Nil'));return toast('Wait for your turn')}
+  if(S.phase=='bid'){if(S.turn==0)return toast('Suggested bid: '+(isOH()?ohBidPick(0):spadeBidPick(0)||'Nil'));return toast('Wait for your turn')}
   if(S.phase=='pass')ids=hhPassPick(0).map(c=>c.id);
   else if(S.phase=='play'&&S.turn==0)ids=[hhPick(0).id];
   else return toast('Wait for your turn');
   ids.forEach(id=>els[id].classList.add('hint'));
 }
 /* the mark in the middle of the table: a heart, a spade, or for Oh Hell the trump suit with the swearing inside it (the whole speech bubble when there's no trump) */
-const TSUIT=[ // by suit: shape, and the height its lettering sits at
+const HH_TSUIT=[ // by suit: shape, and the height its lettering sits at
   ['<path d="M50 5C54 18 95 40 95 61 95 73 85 81 74 81 66 81 59 78 54 72 55 83 59 91 67 95H33C41 91 45 83 46 72 41 78 34 81 26 81 15 81 5 73 5 61 5 40 46 18 50 5Z"/>',59],
   ['<path d="M50 93C20 68 5 51 5 32 5 17 16 8 29 8 38 8 46 13 50 22 54 13 62 8 71 8 84 8 95 17 95 32 95 51 80 68 50 93Z"/>',38],
   ['<path d="M50 3Q66 29 90 50 66 71 50 97 34 71 10 50 34 29 50 3Z"/>',50],
@@ -250,10 +243,10 @@ function hhLogo(){
   if(isBS()){const e=L.logo;if(e.dataset.k=='bs')return;e.dataset.k='bs';const z=Math.min(L.cw*3.4,L.yb*.5);e.style.cssText=`width:${z}px;height:${z}px;left:${L.cx-z/2}px;top:${L.cy-z*.55}px`;e.innerHTML='<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><g><path d=\"M20 82c-9 0-13-9-6-14-3-7 3-13 10-12 0-8 8-13 16-10 2-9 13-12 19-5 4-6 14-3 13 5 8 0 12 9 6 14 7 4 5 14-4 15H22Z\" fill=\"#7a4a24\"/><path d=\"M26 68c10 4 38 4 48 0M30 54c8 3 30 3 38 0\" stroke=\"#5c3518\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"40\" cy=\"62\" rx=\"6\" ry=\"7\" fill=\"#fff\"/><ellipse cx=\"60\" cy=\"62\" rx=\"6\" ry=\"7\" fill=\"#fff\"/><circle cx=\"41\" cy=\"63\" r=\"3\" fill=\"#16181d\"/><circle cx=\"59\" cy=\"63\" r=\"3\" fill=\"#16181d\"/><path d=\"M40 72q10 8 20 0\" stroke=\"#16181d\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M52 18c4 2 2 6-1 7\" stroke=\"#7a4a24\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/></g></svg>';return}
   const s=isOH()?S.trump:isSPD()?0:1,k=(isOH()?'o':'')+s,e=L.logo;if(e.dataset.k==k)return;e.dataset.k=k;
   const z=Math.min(L.cw*4.2,Math.max(L.cw*3,L.yb*.6)),word=(y,f,w,c)=>`<text x="50" y="${y+f*.35}" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="${f}" text-anchor="middle" textLength="${w}" lengthAdjust="spacingAndGlyphs" fill="${c}">#@$%!</text>`;
-  const my=s>=0&&isOH()?TSUIT[s][1]:50; // what sits at the exact centre, in the gap between the four played cards
+  const my=s>=0&&isOH()?HH_TSUIT[s][1]:50; // what sits at the exact centre, in the gap between the four played cards
   e.style.cssText=`width:${z}px;height:${z}px;left:${L.cx-z/2}px;top:${L.cy-z*my/100}px`;
   e.innerHTML='<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">'+(s<0?'<path d="M8 31H92a7 7 0 0 1 7 7V65a7 7 0 0 1-7 7H40L24 89V72H8a7 7 0 0 1-7-7V38a7 7 0 0 1 7-7Z" fill="#fff"/>'+word(51,36,84,'#c8102e')
-    :`<g fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2">${TSUIT[s][0]}</g><g fill="${s==1||s==2?'#ff1f3d':'#16181d'}">${TSUIT[s][0]}</g>`+(isOH()?word(my,[27,30,25,27][s],[66,70,58,66][s],'#fff'):''))+'</svg>';
+    :`<g fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2">${HH_TSUIT[s][0]}</g><g fill="${s==1||s==2?'#ff1f3d':'#16181d'}">${HH_TSUIT[s][0]}</g>`+(isOH()?word(my,[27,30,25,27][s],[66,70,58,66][s],'#fff'):''))+'</svg>';
 }
 function hhLayout(){
   slots.forEach(e=>e.remove());slots=[];
@@ -268,7 +261,7 @@ function hhLayout(){
     e.style.cssText=css;board.appendChild(e);slots.push(e);return e});
   L.logo=document.createElement('div');L.logo.className='tlogo';board.appendChild(L.logo);slots.push(L.logo);
   L.msg=document.createElement('div');L.msg.className='hmsg';L.msg.style.left=cx+'px';L.msg.style.top=cy+'px';board.appendChild(L.msg);slots.push(L.msg);
-  L.msg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(gm().msgClick)return gm().msgClick(b);if(b.dataset.a=='blind')return spPeek(true);if(b.dataset.a=='peek')return spPeek(false);if(b.dataset.a=='bx')return spBxMine();if(b.dataset.b!=null)return spBid(0,+b.dataset.b);hhDoPass()});
+  L.msg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(gm().msgClick)return gm().msgClick(b);if(b.dataset.a=='blind')return spadePeek(true);if(b.dataset.a=='peek')return spadePeek(false);if(b.dataset.a=='bx')return spadeBxMine();if(b.dataset.b!=null)return spadeBid(0,+b.dataset.b);hhDoPass()});
   paintFaces();
 }
 function hhRender(){
@@ -297,7 +290,7 @@ function hhRender(){
     L.msg.innerHTML=giver==0?`<span>${x.step=='give'?'Pick a card to pass to North (usually your highest)':`North bid blind nil. Pick a card to pass back (usually a low one)`}</span><button data-a="bx" ${S.sel.length==1?'':'disabled'}>${S.sel.length==1?'Pass this card':'Tap a card'}</button>`:`<span>${SEAT[x.b]} bid blind nil · trading a card with ${q==0?'you':SEAT[q]}…</span>`}
   else if(S.phase=='bid'){L.msg.hidden=false;L.msg.classList.add('bid');
     L.msg.innerHTML=isOH()?(S.turn==0?`<span>Your bid · ${S.trump<0?'no trump':SU[S.trump]+' trump'}${S.dealer==0?` · you can’t bid ${ohHook()}`:''}</span><div class="bids">${[...Array(S.n+1).keys()].map(b=>`<button data-b="${b}" ${S.dealer==0&&b==ohHook()?'disabled':''}>${b}</button>`).join('')}</div>`:`<span>${SEAT[S.turn]} is bidding…</span>`):S.turn==0?`<span>Your bid · ${S.bids[2]==null?'North hasn’t bid yet':'North bid '+(S.bids[2]||'Nil')}</span><div class="bids">${[...Array(14).keys()].map(b=>`<button data-b="${b}">${b||'Nil'}</button>`).join('')}</div>`:`<span>${SEAT[S.turn]} is bidding…</span>`}
-  else if(S.phase=='pass'){L.msg.classList.remove('bid');L.msg.hidden=false;L.msg.innerHTML=`<span>Pick 3 cards to pass ${PASSDIR[S.handNo%4]}</span><button ${S.sel.length==3?'':'disabled'}>Pass ${S.sel.length}/3</button>`}
+  else if(S.phase=='pass'){L.msg.classList.remove('bid');L.msg.hidden=false;L.msg.innerHTML=`<span>Pick 3 cards to pass ${HH_PASSDIR[S.handNo%4]}</span><button ${S.sel.length==3?'':'disabled'}>Pass ${S.sel.length}/3</button>`}
   else L.msg.hidden=true;
 }
 

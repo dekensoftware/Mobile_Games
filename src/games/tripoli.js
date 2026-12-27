@@ -1,9 +1,8 @@
 /* ---------- Tripoli: poker for one jar, then Michigan-style runs for the rest; pennies in glass jars ---------- */
-const isTR=()=>!!S&&S.mode=='pr';
 const TRJ=['A','K','Q','J','T','KQ','R','kitty','poker'],TRPAY={1:'A',13:'K',12:'Q',11:'J',10:'T'};
 const TRL={A:'A♥︎',K:'K♥︎',Q:'Q♥︎',J:'J♥︎',T:'10♥︎',KQ:'K♥︎Q♥︎',R:'8 9 10',kitty:'Kitty',poker:'Pot'};
 const TRPER={bold:{take:.3,bid:1.4,lead:.6},steady:{take:-.1,bid:1,lead:.3},careful:{take:-.5,bid:.6,lead:.15}};
-const cardName=c=>RK[c.r]+SU[c.s];
+const trCardName=c=>RK[c.r]+SU[c.s];
 function trBest(cs){ // best five-card poker hand out of any number of cards
   const n=cs.length;if(n<=7)return pkBest(cs);let b=-1;const ix=[0,1,2,3,4];
   for(;;){const k=pk5(ix.map(i=>cs[i]));if(k>b)b=k;let i=4;while(i>=0&&ix[i]==n-5+i)i--;if(i<0)break;ix[i]++;for(let j=i+1;j<5;j++)ix[j]=ix[j-1]+1}
@@ -34,7 +33,6 @@ function trVal(h){ // rough worth of a hand: its poker strength, the heart jars 
   return v;
 }
 let TRAVG=null;
-function trAvg(){if(TRAVG!=null)return TRAVG;const r=prng(777);let t=0;for(let i=0;i<120;i++){const d=[];for(let s=0;s<4;s++)for(let q=1;q<=13;q++)d.push({s,r:q});shuffle(d,r);t+=trVal(d.slice(0,10))}return TRAVG=t/120}
 const trIn=p=>!(S.out&&S.out[p]); // still in the game
 const trNx=p=>{for(let k=1;k<=4;k++){const q=(p+k)%4;if(trIn(q))return q}return p};
 function trNew(seed){
@@ -141,7 +139,7 @@ function trShowdown(){
 function trStartPlay(){if(S.phase!='poker')return;if(S.net)return netAct('trStartPlay',[]);S.hands.forEach((h,p)=>h.forEach(c=>{c.shown=false;if(p)c.up=false}));S.phase='play';S.say=S.say.map(t=>t.startsWith('showed')?t:'');S.need=null;S.cont=false;S.passes=0;S.msg='';S.run=[];S.news=[];
   const miss=[];
   for(let v=2;v<=14;v++)for(const su of [3,2,0,1]){const f=trHolder(su,v);if(!f){miss.push(RK[v==14?1:v]+SU[su]);continue}
-    S.msg=`${miss.length?`Nobody has the ${miss.join(', ')} (${miss.length>1?'they’re':'it’s'} in the dead hand), so the ${cardName(f[1])} starts. `:''}${f[0]?SEAT[f[0]]+' has':'You have'} the ${cardName(f[1])}.`;
+    S.msg=`${miss.length?`Nobody has the ${miss.join(', ')} (${miss.length>1?'they’re':'it’s'} in the dead hand), so the ${trCardName(f[1])} starts. `:''}${f[0]?SEAT[f[0]]+' has':'You have'} the ${trCardName(f[1])}.`;
     S.waitId=f[1].id;S.turn=f[0];S.cont=true;S.starting=true;render();save();
     S.startDelay=miss.length?2600:1400;return trStep()}
 }
@@ -178,7 +176,7 @@ function trStep(){ // what happens next in the runs part
     if(nx&&netHum(nx[0])){S.waitId=nx[1].id;S.turn=nx[0];S.msg='';render();save();return} // your card: you tap it
     if(nx)return hhLater(()=>{if(S.phase=='play'&&S.cont&&top(S.run)==c)trPlay(nx[0],nx[1])},430);
     S.cont=false;S.need=red(c.s)?0:1;S.turn=S.last;S.passes=0;
-    S.msg=hv(c)==14?`${cardName(c)} ends the run.`:`Nobody has the ${RK[hv(c)==13?1:c.r+1]}${SU[c.s]}.`;
+    S.msg=hv(c)==14?`${trCardName(c)} ends the run.`:`Nobody has the ${RK[hv(c)==13?1:c.r+1]}${SU[c.s]}.`;
     render();save();return hhLater(trStep,500)}
   const p=S.turn;if(p<0)return;
   if(!trLegal(p).length)return hhLater(()=>{if(S.phase=='play'&&!S.cont&&S.turn==p)trPass(p)},p?800:1300);
@@ -282,7 +280,7 @@ function trRender(){
   else if(S.phase=='poker')m.innerHTML=`<span>${S.msg}</span><button data-a="tplay">Play the runs</button>`;
   else if(S.phase=='play'){
     const col=S.need==null?'':S.need?'red':'black';
-    if(S.waitId!=null&&S.turn==0){const w=S.hands[0].find(x=>x.id==S.waitId);m.innerHTML=`<span>${S.msg&&!S.run.length?S.msg+' ':''}Your ${w?cardName(w):'card'} is next: tap it.</span>${news}`}
+    if(S.waitId!=null&&S.turn==0){const w=S.hands[0].find(x=>x.id==S.waitId);m.innerHTML=`<span>${S.msg&&!S.run.length?S.msg+' ':''}Your ${w?trCardName(w):'card'} is next: tap it.</span>${news}`}
     else if(S.waitId!=null&&!S.run.length)m.innerHTML=`<span>${S.msg}</span>`
     else if(S.cont){if(news)m.innerHTML=news;else m.hidden=true}
     else if(S.turn==0)m.innerHTML=trLegal(0).length?`<span>${S.msg?S.msg+' ':''}${col?`Switch to ${col}: tap a ${col} card.`:'Your lead: tap a card.'} The lowest card of that suit is played.</span>${news}`:`<span>${S.msg} You have no ${col} card.</span>`;
@@ -292,7 +290,7 @@ function trRender(){
 }
 function trTap(e){
   const ce=e.target.closest('.card');if(!ce)return;const id=+ce.dataset.id,c=S.hands[0].find(x=>x.id==id);if(!c)return;
-  if(S.phase=='play'&&S.waitId!=null){if(S.turn!=0)return;const w=S.hands[0].find(x=>x.id==S.waitId);if(c.id==S.waitId)return trPlay(0,c);return toast(`Play your ${cardName(w)}`)}
+  if(S.phase=='play'&&S.waitId!=null){if(S.turn!=0)return;const w=S.hands[0].find(x=>x.id==S.waitId);if(c.id==S.waitId)return trPlay(0,c);return toast(`Play your ${trCardName(w)}`)}
   if(S.phase=='play'&&!S.cont&&S.turn==0){if(S.need!=null&&+red(c.s)!=S.need)return toast(`You need a ${S.need?'red':'black'} card`);trLead(0,c.s)}
 }
 function trMsgClick(b){
@@ -310,7 +308,7 @@ function trHint(){
   if(S.phase=='sell'&&S.turn==0){const w=Math.floor((trDeadEV(0)-ev)*.6);return toast(w>S.bid.hi?`Worth up to about ${money(w)} to you.`:'Pass: your hand should earn more than an unseen one.')}
   if(S.phase=='pbet'&&S.turn==0){const pc=trPct(trBest(S.hands[0]));return toast(pc>.8?'Strong hand: raise.':pc>.45?'Middling hand: call or check.':'Weak hand: check, or fold to a bet.')}
   if(S.phase=='play'&&S.waitId!=null&&S.turn==0){els[S.waitId].classList.add('hint');return toast('Play the highlighted card')}
-  if(S.phase=='play'&&!S.cont&&S.turn==0){const s=trPickSuit(0);if(s==null)return toast('No card of that color');const c=trLow(0,s);els[c.id].classList.add('hint');return toast(`Lead ${SU[s]}: your ${cardName(c)}`)}
+  if(S.phase=='play'&&!S.cont&&S.turn==0){const s=trPickSuit(0);if(s==null)return toast('No card of that color');const c=trLow(0,s);els[c.id].classList.add('hint');return toast(`Lead ${SU[s]}: your ${trCardName(c)}`)}
   toast('Wait for your turn');
 }
 addGame({

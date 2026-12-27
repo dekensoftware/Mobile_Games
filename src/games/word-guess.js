@@ -3,10 +3,10 @@ const WGN={g1:{n:1,max:6,P:0},g4:{n:4,max:9,P:14},g16:{n:16,max:21,P:120}};
 let WGP=null,WG5=null,wgAnim=-1,wgShake=false;
 function wgLists(){
   if(WGP)return;
-  WG5=new Set([...WALL].filter(w=>/^[a-z]{5}$/.test(w)));
-  WGP=WCOM.filter(w=>/^[a-z]{5}$/.test(w)&&WTIER.get(w)<=2&&!/[^s]s$/.test(w)&&!w.endsWith('ed')&&/[aeiouy]/.test(w));
+  WG5=new Set([...WW_ALL].filter(w=>/^[a-z]{5}$/.test(w)));
+  WGP=WW_COM.filter(w=>/^[a-z]{5}$/.test(w)&&WW_TIER.get(w)<=2&&!/[^s]s$/.test(w)&&!w.endsWith('ed')&&/[aeiouy]/.test(w));
 }
-function wgNext(mode){let n=(D.wgLast&&D.wgLast[mode])||0;do n++;while(wDone[mode].has(n));return n}
+function wgNext(mode){let n=(D.wgLast&&D.wgLast[mode])||0;do n++;while(wwDone[mode].has(n));return n}
 function wgNew(mode,num){
   num=num||wgNext(mode);
   if(num<1000000){D.wgLast=D.wgLast||{};D.wgLast[mode]=num}
@@ -14,7 +14,7 @@ function wgNew(mode,num){
 }
 function wgFill(){
   const st=S;
-  wLoad().then(()=>{
+  wwLoad().then(()=>{
     if(S!==st||!st.pending)return;wgLists();
     const N=WGN[st.mode].n,R_=prng(st.num*48271+N*131+7),a=[];
     while(a.length<N){const w=WGP[Math.floor(R_()*WGP.length)];if(!a.includes(w))a.push(w)}
@@ -121,7 +121,7 @@ function wgSay(t){$('wgmsg').textContent=t;clearTimeout(wgSay.t);wgSay.t=setTime
 function wgSubmit(auto){
   const g=auto||S.cur;
   if(g.length<5){wgShake=true;wgRender();return wgSay('Not enough letters')}
-  if(!auto&&!WG5){wgSay('Checking…');return wLoad().then(()=>{wgLists();wgSubmit()})}
+  if(!auto&&!WG5){wgSay('Checking…');return wwLoad().then(()=>{wgLists();wgSubmit()})}
   if(!auto&&!WG5.has(g)&&!S.ans.includes(g)){wgShake=true;wgRender();wgSay('Not a valid word');setTimeout(()=>{if(S.cur==g){S.cur='';wgRender();$('wgmsg').textContent='Not a valid word'}},450);return}
   if(S.guesses.includes(g)){wgShake=true;wgRender();return wgSay('Already guessed')}
   S.guesses.push(g);if(!auto)S.cur='';wgAnim=S.guesses.length-1;moves=S.guesses.length;
@@ -152,7 +152,7 @@ function wgDistHTML(m,hl,daily){ // bars: how many games finished in each number
 function wgEnd(win){
   won=true;stopTimer();S.over=1;
   D.played=D.played||{};D.played[S.mode]=(D.played[S.mode]||0)+1;
-  if(win){if(!S.daily)wDone[S.mode].add(S.num);D.wins[S.mode]=(D.wins[S.mode]||0)+1}
+  if(win){if(!S.daily)wwDone[S.mode].add(S.num);D.wins[S.mode]=(D.wins[S.mode]||0)+1}
   const dk=win?S.guesses.length:'X';S.dk=dk;
   for(const key of S.daily?['wgDist','wgDistD']:['wgDist']){D[key]=D[key]||{};const dd=D[key][S.mode]=D[key][S.mode]||{};dd[dk]=(dd[dk]||0)+1}
   render();save();

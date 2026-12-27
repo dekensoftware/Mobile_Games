@@ -3,7 +3,7 @@
 //   node tests/compare.js old.html new.html
 const {chromium}=require('./browser');const path=require('path'),fs=require('fs'),os=require('os');
 const [,,oldF,newF]=process.argv;
-const hook=f=>{const s=fs.readFileSync(f,'utf8').replace('let netHL=null;','let netHL=null;window.__t={S:()=>S,setS:x=>{S=x},won:x=>{won=x},secs:x=>{secs=x},moves:()=>moves,D:()=>D,modes:()=>MODES,L:()=>L,names:()=>NAMES};');
+const hook=f=>{const s=fs.readFileSync(f,'utf8').replace('let netHL=null;','let netHL=null;window.__t={S:()=>S,setS:x=>{S=x},won:x=>{won=x},secs:x=>{secs=x},moves:()=>moves,D:()=>D,modes:()=>MODES,L:()=>L,names:()=>NAMES,daily:m=>!!gameOf(m).daily};');
   const o=path.join(os.tmpdir(),'cmp_'+path.basename(path.dirname(path.resolve(f)))+'_'+path.basename(f));fs.writeFileSync(o,s);return 'file://'+o};
 (async()=>{const b=await chromium.launch();const runs=[];
  for(const f of [oldF,newF]){const p=await b.newPage({viewport:{width:390,height:844}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
@@ -19,7 +19,7 @@ const hook=f=>{const s=fs.readFileSync(f,'utf8').replace('let netHL=null;','let 
       o.title=$('ttl').textContent;o.stat=$('stat').textContent;['bUndo','bHint','bAlt','bFin'].forEach(i=>o[i]=vis($(i))?$(i).textContent+($(i).disabled?' off':''):'-');
       ['ms','ng','wd','wg','fr'].forEach(i=>o['v'+i]=!!$(i).hidden);document.querySelectorAll('#board .coin').forEach(e=>e.remove()); /* pennies in flight land on their own clock */o.board=$('board').hidden+$('board').innerHTML;['ms','ng','wd','wg','fr'].forEach(i=>o['h'+i]=$(i).innerHTML);
       o.state=JSON.stringify(S);out[k]=o};
-    for(const m of [...T.modes()].sort()){for(const kind of ['new','daily']){window.__seed(4242);const k=m+' '+kind;
+    for(const m of [...T.modes()].sort()){for(const kind of ['new','daily']){if(kind=='daily'&&!T.daily(m))continue;window.__seed(4242);const k=m+' '+kind;
       try{if(kind=='new')newGame(m);else{start(makeDaily(m),true)}for(let i=0;i<30;i++)await tick();
         const S=T.S();const pre=!!(S.sol||S.targets||S.ans||!'nwg'.includes(m[0]));out[k+' loaded']=pre;snap(k);
         openHelp();out[k+' help']=$('hpT').textContent+$('hpB').innerHTML;$('help').hidden=true;

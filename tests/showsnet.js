@@ -1,7 +1,7 @@
 // The game shows with real pages over a stand-in for Firebase, five times normal speed: two phones on their own, then a TV with two phones as buzzers. Plays whole games.   node tests/showsnet.js page.html [quiz wheel survey charts] [folder for pictures]
-const {chromium}=require('./browser');const path=require('path'),fs=require('fs'),os=require('os');
+const {hook}=require('./page');const {chromium}=require('./browser');const path=require('path'),fs=require('fs'),os=require('os');
 const [,,file,...g]=process.argv,pics=g.find(x=>x.includes('/')),want=g.filter(x=>!x.includes('/')),games=want.length?want:['quiz','wheel','survey','charts'],FAST=5;
-(async()=>{const f=path.join(os.tmpdir(),'showsnet_page.html');fs.writeFileSync(f,fs.readFileSync(file,'utf8').replace('let netHL=null;','let netHL=null;window.__e=c=>eval(c);window.__netLook=0;'));const b=await chromium.launch();let bad=0;const W=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{const f=hook(file,{look:0});const b=await chromium.launch();let bad=0;const W=ms=>new Promise(r=>setTimeout(r,ms));
  for(const game of games)for(const tv of [false,true]){const errs=[],pages=[];const mk=async(nm,isTv)=>{const ctx=await b.newContext(isTv?{viewport:{width:1280,height:720}}:{viewport:{width:390,height:844},hasTouch:true,isMobile:true});await require('./fake-firebase')(ctx);
    await ctx.addInitScript(F=>{const d=Date.now.bind(Date),t0=d(),st=setTimeout.bind(window),si=setInterval.bind(window);Date.now=()=>t0+(d()-t0)*F;window.setTimeout=(f,ms,...a)=>st(f,(ms||0)/F,...a);window.setInterval=(f,ms,...a)=>si(f,Math.max(20,(ms||0)/F),...a)},FAST);
    const p=await ctx.newPage();pages.push(p);p.on('pageerror',e=>errs.push(nm+': '+e.message));p.on('dialog',d=>d.accept());

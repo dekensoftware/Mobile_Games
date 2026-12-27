@@ -33,7 +33,7 @@ function netDoor(){const on=()=>D.set.sfx===false||!!actx&&actx.state=='running'
       const c=e.key.length==1?e.key.toUpperCase():'';if(view=='code'&&NET_LET.includes(c)&&c)return e.preventDefault(),press(c);if(view=='code'&&e.key=='Backspace')return e.preventDefault(),press('del');if(view=='code'&&e.key=='Escape')return press('back');
       e.preventDefault();if(e.repeat)return;const b=document.activeElement;press(o.contains(b)&&b.dataset.k&&(e.key=='Enter'||e.key==' ')?b.dataset.k:view=='start'?'start':'')};
     o.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(b)return press(b.dataset.k);if(view=='start'&&(!both||e.target==o))press('start')});addEventListener('keydown',key,true);
-    const iv=setInterval(()=>{const t=T();if(!t)return;if(t.kind=='mirror'&&want){shut();tvSound('win');return}if(view=='wait'&&!t.linking&&t.linkMsg){const m=t.linkMsg;t.linkMsg='';code='';return show('code',dtEsc(m))}
+    const iv=setInterval(()=>{const t=T();if(!t)return;if(t.kind=='mirror'&&want){shut();tvSound('win');return}if(view=='wait'&&!t.linking&&t.linkMsg){const m=t.linkMsg;t.linkMsg='';code='';return show('code',escHtml(m))}
       if(view=='start'&&on()&&(!can()||here())||t.busy&&t.busy()&&Date.now()-t0>15000)shut()},400)},400)}
 async function netOpenTV(){ // this screen is the TV
   window.netBlock=true;netKeepAwake();
@@ -66,7 +66,7 @@ function netJoin(){netKeepAwake();if(netSeenRoom&&!netPocketOn)netKeepSeat(1);
   const o=document.createElement('div');o.id='netPh';document.body.appendChild(o);netPill(null);
   const g=NET_GAMES.find(x=>x.id==netSeenGame)||NET_GAMES.find(x=>x.id=='menu'),room=netSeenRoom;
   // nobody has answered yet: say so, with a way out (the first thing the table sends takes this off again)
-  setTimeout(()=>{if(o.isConnected&&!o.querySelector('button,input'))o.innerHTML=`<div class="nph mnph"><div class="ncard"><b>Looking for table ${dtEsc(room||'')}…</b><p class="nnote">If the TV or phone running it is closed, there’s nothing to join yet.</p></div><button class="nleave" data-a="leave">Leave the table</button></div>`},2500);
+  setTimeout(()=>{if(o.isConnected&&!o.querySelector('button,input'))o.innerHTML=`<div class="nph mnph"><div class="ncard"><b>Looking for table ${escHtml(room||'')}…</b><p class="nnote">If the TV or phone running it is closed, there’s nothing to join yet.</p></div><button class="nleave" data-a="leave">Leave the table</button></div>`},2500);
   netPh=g.phone()(o,netTransport({room,id:netId,role:'phone'}),netId,netName,room);netPh.setName=n=>{D.set.netName=n;save(false)};netPh.onLeave=function(){netKeepSeat(0);this.stop();o.remove();netPh=null;netSaySet(null,null);netGearSet(null,null);if(netPocketOn){netPocketOn=false;try{netTV&&netTV.stop()}catch(e){}netTV=null;const q=document.getElementById('netPocket');if(q)q.remove()}};
 }
 const NTDEV=[['iPhone 15',393,852],['Pixel 8',412,915],['iPhone 15 Pro Max',430,932]];

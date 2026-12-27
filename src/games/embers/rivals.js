@@ -88,4 +88,3 @@ function emAdvice(G,skip=[]){
   return emCands(G,0,{job:0,build:0,gather:0}).find(x=>x.sc>1&&!skip.includes(JSON.stringify(x.o)))||null;
 }
 /* whole games without a person: what the Balance lab and tests/embers.js use */
-function emAuto(mode,rules,seed){const G=emNew(mode,{rules,seed,allAI:true});while(!G.over)emYear(G);return G}

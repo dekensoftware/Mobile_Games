@@ -28,3 +28,4 @@
 .ppeek{display:flex;gap:6px;align-items:center;background:rgba(0,0,0,.3);border-radius:12px;padding:8px}.ppeek small{font-size:12px;opacity:.85}.ppeek span{flex:1;display:flex;flex-direction:column;align-items:center;font-size:12px;background:#fffaf0;color:#16181d;border-radius:8px;padding:4px}.ppeek i{font:26px/1 "Apple Color Emoji","Noto Color Emoji",sans-serif;font-style:normal}
 .pph.pk-kaboom .pb-hand{flex:1 1 auto;overflow:auto;min-height:0}
 .kbpend{left:0;right:0;top:150px;margin:0 auto;width:max-content;max-width:900px;transform:none}
+.kbic{position:relative;display:grid;place-items:center;width:1.15em;height:1.15em}.kbic svg{position:absolute;inset:-6%;width:112%!important;height:112%!important}.kbic i{position:relative;font-style:normal;font-size:.72em;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}

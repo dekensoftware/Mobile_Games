@@ -14,7 +14,7 @@ function NetTriTV(root,tr,carry){
   T.handle=m=>{const host=m.from==T.host,G=T.G;
     if(m.type=='opt'&&host&&T.phase=='lobby'&&m.id=='len'&&LENS.some(x=>x[0]==m.val)){T.opts.len=m.val;return}
     if(m.type=='start'&&host&&T.phase=='lobby')return start();
-    if(m.type=='again'&&host&&T.phase=='final'){T.tok++;T.phase='lobby';T.G=null;return}
+    
     if(!G)return;const i=G.players.indexOf(m.from);if(i<0)return;const v=m.val;
     if(T.phase=='dead'&&i==G.dealer&&(m.type=='take'||m.type=='sell'))return deadChoice(m.type=='take');
     if(T.phase=='sell'&&i==G.turn&&m.type=='answer')return bid(i,parseInt(m.vals&&m.vals.x)||0);
@@ -103,7 +103,7 @@ function NetTriTV(root,tr,carry){
   T.view=id=>{const G=T.G,i=G?G.players.indexOf(id):-1,host=T.host==id;
     if(T.phase=='lobby'){const u=T.lobbyUI(id,[{t:'opt',id:'len',label:'Game length',opts:LENS,val:T.opts.len}]);u.key='lobby'+T.opts.len;return{ui:u}}
     if(i<0)return{ui:T.watchUI()};
-    if(T.phase=='final')return{ui:T.finalUI(i,G.stacks,host)};
+    if(T.phase=='final')return{ui:T.finalUI(i,G.stacks)};
     const me=G.turn==i,hd=`Hand ${G.hand}${G.max?' of '+G.max:''} · You have ${mc(G.stacks[i])}`,hand={t:'hand',id:'h',view:1,cards:G.hands[i].map(pcard)};
     if(G.out[i])return{ui:{key:'out',head:hd,blocks:[{t:'msg',h:'You’re out of pennies',p:'Watch the rest on the TV'}]}};
     const best=G.hands[i].length>=5?pkCat(trBest(G.hands[i])):'';
@@ -130,14 +130,14 @@ function NetTriTV(root,tr,carry){
     if(T.phase=='lobby'){T.paint(h+T.lobbyHtml(`<p class="skm">Everyone starts with ${mc(START)}. Game length: <b>${LENS.find(x=>x[0]==T.opts.len)[1]}</b></p>`));return}
     if(T.phase=='final'){T.paint(h+T.finalHtml(G.names,G.stacks));return}
     h+=`<div class="trjars">${TRN_J.map(k=>`<div class="trj ${k}"><small>${TRN_L[k]}</small><b>${mc(G.pots[k])}</b></div>`).join('')}</div>`;
-    const seat=i=>`<div class="trs${G.turn==i?' on':''}${G.out[i]?' out':''}"><b>${dtEsc(G.names[i])}${i==G.dealer?' <em>D</em>':''}</b><span>${mc(G.stacks[i])} · ${G.hands[i].length} cards</span>${G.say[i]?`<small>${dtEsc(G.say[i])}</small>`:''}${T.phase=='pshow'&&G.pokerWin.ws.includes(i)&&G.pokerWin.show.length?`<div class="trshow">${G.pokerWin.show[G.pokerWin.ws.indexOf(i)].map(id=>tvc({id,s:Math.floor(id/13),r:id%13+1})).join('')}</div>`:''}</div>`;
+    const seat=i=>`<div class="trs${G.turn==i?' on':''}${G.out[i]?' out':''}"><b>${escHtml(G.names[i])}${i==G.dealer?' <em>D</em>':''}</b><span>${mc(G.stacks[i])} · ${G.hands[i].length} cards</span>${G.say[i]?`<small>${escHtml(G.say[i])}</small>`:''}${T.phase=='pshow'&&G.pokerWin.ws.includes(i)&&G.pokerWin.show.length?`<div class="trshow">${G.pokerWin.show[G.pokerWin.ws.indexOf(i)].map(id=>tvc({id,s:Math.floor(id/13),r:id%13+1})).join('')}</div>`:''}</div>`;
     const half=Math.ceil(G.n/2);h+=`<div class="trseats l">${G.players.slice(0,half).map((p,i)=>seat(i)).join('')}</div><div class="trseats r">${G.players.slice(half).map((p,i)=>seat(i+half)).join('')}</div>`;
     let mid='';
-    if(T.phase=='dead')mid=`<h2>${dtEsc(G.names[G.dealer])} is the dealer</h2><p>Take the dead hand, or keep yours and sell the dead hand?</p>`;
-    else if(T.phase=='sell')mid=`<h2>The dead hand is for sale</h2><p>${G.bidS.who!=null?`High bid: <b>${mc(G.bidS.hi)}</b> by ${dtEsc(G.names[G.bidS.who])}`:'No bids yet'} · ${dtEsc(G.names[G.turn])} is up</p>`;
-    else if(T.phase=='pbet')mid=`<h2>Poker for the Pot: ${mc(G.pots.poker)}</h2><p>${dtEsc(G.names[G.turn])} to ${G.pb.hi>G.pb.bet[G.turn]?'call, raise or fold':'check or bet'}</p>`;
-    else if(T.phase=='pshow')mid=`<h2>🏆 ${dtEsc(G.msg)}</h2>`;
-    else{const run=G.run.slice(-12);mid=`<div class="trrun">${run.map((c,k)=>tvc(c,k==run.length-1?'last':'')).join('')||'<i>Waiting for the first card…</i>'}</div><p>${dtEsc(G.msg)}</p>${G.news.length?`<p class="trnews">${G.news.map(dtEsc).join('<br>')}</p>`:''}${T.phase=='done'?`<p class="trnx">${G.over?'That’s the game!':'Anyone can tap Next hand'}</p>`:''}`}
+    if(T.phase=='dead')mid=`<h2>${escHtml(G.names[G.dealer])} is the dealer</h2><p>Take the dead hand, or keep yours and sell the dead hand?</p>`;
+    else if(T.phase=='sell')mid=`<h2>The dead hand is for sale</h2><p>${G.bidS.who!=null?`High bid: <b>${mc(G.bidS.hi)}</b> by ${escHtml(G.names[G.bidS.who])}`:'No bids yet'} · ${escHtml(G.names[G.turn])} is up</p>`;
+    else if(T.phase=='pbet')mid=`<h2>Poker for the Pot: ${mc(G.pots.poker)}</h2><p>${escHtml(G.names[G.turn])} to ${G.pb.hi>G.pb.bet[G.turn]?'call, raise or fold':'check or bet'}</p>`;
+    else if(T.phase=='pshow')mid=`<h2>🏆 ${escHtml(G.msg)}</h2>`;
+    else{const run=G.run.slice(-12);mid=`<div class="trrun">${run.map((c,k)=>tvc(c,k==run.length-1?'last':'')).join('')||'<i>Waiting for the first card…</i>'}</div><p>${escHtml(G.msg)}</p>${G.news.length?`<p class="trnews">${G.news.map(escHtml).join('<br>')}</p>`:''}${T.phase=='done'?`<p class="trnx">${G.over?'That’s the game!':'Anyone can tap Next hand'}</p>`:''}`}
     h+=`<div class="trmid">${mid}${['dead','sell','pbet','play','pshow'].includes(T.phase)?T.clockHtml():''}</div>`;
     T.paint(h)};
   T.bot=id=>{const G=T.G;if(!G)return null;const i=G.players.indexOf(id);if(i<0||G.out[i])return null;const W=(m,ms)=>Object.assign(m,{wait:ms||900+Math.random()*1300});

@@ -59,7 +59,7 @@ function tossFx(ids){if(netHL)return;
 function msBoom(done){
   done=ending(done);
   let rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
-  const ctx=fxC.getContext&&fxC.getContext('2d'),cell=mcs[S.boom];
+  const ctx=fxC.getContext&&fxC.getContext('2d'),cell=msCs[S.boom];
   sfx('boom');if(navigator.vibrate)try{navigator.vibrate([60,40,200])}catch(e){}
   if(rm||!ctx||!cell)return setTimeout(done,700);
   const dpr=Math.min(2,window.devicePixelRatio||1),W=innerWidth,H=innerHeight;
@@ -67,7 +67,7 @@ function msBoom(done){
   const ctr=el=>{const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2,r.width]};
   const [x0,y0,cs]=ctr(cell),big=Math.max(70,Math.min(W,H)*.35);
   // the other mines go off in a chain, nearest first
-  const others=[];S.g.forEach((v,i)=>{if(i!=S.boom&&(v&1)&&!(v&4)){const r=mcs[i].getBoundingClientRect();if(r.bottom>0&&r.top<H&&r.right>0&&r.left<W){const [x,y]=ctr(mcs[i]);others.push([x,y,Math.hypot(x-x0,y-y0)])}}});
+  const others=[];S.g.forEach((v,i)=>{if(i!=S.boom&&(v&1)&&!(v&4)){const r=msCs[i].getBoundingClientRect();if(r.bottom>0&&r.top<H&&r.right>0&&r.left<W){const [x,y]=ctr(msCs[i]);others.push([x,y,Math.hypot(x-x0,y-y0)])}}});
   others.sort((a,b)=>a[2]-b[2]);
   const blasts=[{x:x0,y:y0,t:0,R:big}],step=Math.min(140,1300/Math.max(1,others.length));
   others.slice(0,30).forEach((o,k)=>blasts.push({x:o[0],y:o[1],t:350+k*step,R:Math.max(28,cs*1.8)}));

@@ -21,7 +21,7 @@ function tbRender(o){
   const st=S,{cw,ch,sp,BW,BH,ya,yb,cx,cy}=L,W=Math.min(BW,560);
   const seat=[[cx-cw/2,BH+ch],[-cw*.72,cy-ch*.5],[cx-cw/2,-ch*.72],[BW-cw*.28,cy-ch*.5]],spot=[[cx-cw/2,cy+ch*.2],[cx-cw*1.5,cy-ch*.5],[cx-cw/2,cy-ch*1.2],[cx+cw*.5,cy-ch*.5]];
   const e=L.logo,k='tb'+o.trump;if(e.dataset.k!=k){e.dataset.k=k;const z=Math.min(cw*4.2,Math.max(cw*3,L.yb*.55));e.style.cssText=`width:${z}px;height:${z}px;left:${cx-z/2}px;top:${cy-z/2}px`;
-    e.innerHTML=o.trump<0?'':`<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2">${TSUIT[o.trump][0]}</g><g fill="${red(o.trump)?'#ff1f3d':'#16181d'}">${TSUIT[o.trump][0]}</g></svg>`}
+    e.innerHTML=o.trump<0?'':`<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2">${HH_TSUIT[o.trump][0]}</g><g fill="${red(o.trump)?'#ff1f3d':'#16181d'}">${HH_TSUIT[o.trump][0]}</g></svg>`}
   els.forEach(x=>x.classList.remove('dim','tr'));
   for(let p=1;p<4;p++)st.hands[p].forEach((c,i)=>put(c,seat[p][0],seat[p][1],1+i,''));
   st.won.forEach((w,p)=>w.forEach((c,i)=>put(c,seat[p][0],seat[p][1],1+i,'')));

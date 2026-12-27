@@ -4,6 +4,7 @@
    wall:[row, place]                          where it sits on the TV's wall of games
    phonesOnly:true                            it works without a TV
     A game that shows more on the TV than its phones do also sets T.mid (see phones-only.js) */
+function netRoom(){const c='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<4;i++)s+=c[Math.floor(Math.random()*c.length)];return s=='PETS'?netRoom():s} // PETS is the monsters' trading post
 const NET_GAMES=[],NET_ENG={},NET_ROWS=['Card games','Tiles & more','Draw & guess','Party & team'];
 function addPartyGame(g){NET_GAMES.push(g)}
 const netGame=id=>NET_GAMES.find(g=>g.id==id),netPhonesOnly=id=>{const g=netGame(id);return !!g&&!!g.phonesOnly};
@@ -14,13 +15,12 @@ function cardSeats(T){
   T.sitDown=(seats=[0,1,2,3])=>{const hum=T.order.filter(T.alive).concat(T.players().filter(id=>!T.order.includes(id))).slice(0,seats.length),used=[],ids=[null,null,null,null],names=['','','',''];
     seats.forEach((q,i)=>{ids[q]=hum[i]||null});
     seats.forEach(q=>{if(ids[q]){names[q]=T.cl[ids[q]].name;return}
-      const pool=NTVN.filter(n=>!used.includes(n)),n=pool[Math.floor(Math.random()*pool.length)]||'Computer';used.push(n);names[q]='🤖 '+n});
+      const pool=DOM_NTVN.filter(n=>!used.includes(n)),n=pool[Math.floor(Math.random()*pool.length)]||'Computer';used.push(n);names[q]='🤖 '+n});
     T.order=[];return{ids,names}};
   // the host's buttons before and after a game; true when it was one of them
   T.tableButtons=(m,start)=>{if(m.from!=T.host)return false;
     if(m.type=='shuffle'&&T.phase=='lobby'){T.order=dtShuf(T.players());return true}
     if(m.type=='start'&&T.phase=='lobby'){start();return true}
-    if(m.type=='again'&&T.phase=='over'){T.tok++;T.phase='lobby';T.G=null;return true}
     return false};
 }
 /* The table kit: what every TV game shares, so a game only brings its rules and its two screens.
@@ -30,21 +30,24 @@ const netKicked={}; // phones the host took off the table (they can come back by
 /* Results: for a few seconds after they come up, every phone only says to look at the TV, so nobody taps past them by accident. After somebody does go on, the host can go back:
    the game is put back the way it was a moment before, the same way a TV that reloads picks up where it left off. NET_LOOK.ms is how long, NET_LOOK.back how long the way back is offered */
 const NET_LOOK={ms:window.__netLook??4500,back:30000},netNext=u=>u&&!u.blocks.some(b=>b.t=='gs')&&u.blocks.some(b=>b.t=='btn'&&(b.a=='next'||b.a=='again'));
-function netLookAt(T,vs){const now=Date.now();let sig=T.lookSig?T.lookSig():null;if(!T.lookSig&&T.phase!='play'&&T.phase!='lobby'&&T.kind!='menu'){const x=vs.find(([id,v])=>netNext(v.ui));sig=x?T.phase+x[1].ui.key:null}
+function netLookAt(T,vs){const now=Date.now();let sig=T.lookSig?T.lookSig():null;if(!T.lookSig&&T.phase!='play'&&T.phase!='lobby'&&T.kind!='menu'){const x=vs.find(([id,v])=>id==T.host&&netNext(v.ui))||vs.find(([id,v])=>netNext(v.ui));sig=x?T.phase+x[1].ui.key:null}
   if(sig!==T.lk.sig){T.lk={sig,until:sig==null?0:now+NET_LOOK.ms};if(sig!=null)setTimeout(()=>{if(!T.dead)T.push()},NET_LOOK.ms+40)}if(T.lk.until<=now)return;
   for(const [,v] of vs){v.look=1;const u=v.ui;if(!u||u.blocks.some(b=>['gs','leave','text','submit','review'].includes(b.t)))continue;
     v.ui=netPocketOn?Object.assign({},u,{blocks:u.blocks.filter(b=>b.t!='btn'||!['next','again'].includes(b.a))}):{key:u.key+'#',head:u.head,blocks:[{t:'look'}]}}}
 const netLocked=(T,m)=>(m.type=='next'||m.type=='again')&&T.lk.sig!=null&&Date.now()<T.lk.until;
-function netStep(T,m){const go=T.snap&&T.restore&&(m.type=='next'&&T.phase!='play'||m.type=='gs'&&m.a=='next'&&T.G&&T.G.ph=='src')&&!(T.noBack&&T.noBack()),was=go&&JSON.stringify(T.snap()),q=T.handle&&T.handle(m);if(go&&JSON.stringify(T.snap())!=was)T.back={st:was,at:Date.now(),ph:T.phase};return q}
+/* Play again goes back to the lobby in every game. A game with something else to put away does it in T.onAgain */
+function netStep(T,m){if(m.type=='again'){if(m.from==T.host&&(T.phase=='final'||T.phase=='over')){T.tok++;T.phase='lobby';T.G=null;if(T.onAgain)T.onAgain()}return}
+  const go=T.snap&&T.restore&&(m.type=='next'&&T.phase!='play'||m.type=='gs'&&m.a=='next'&&T.G&&T.G.ph=='src')&&!(T.noBack&&T.noBack()),was=go&&JSON.stringify(T.snap()),q=T.handle&&T.handle(m);if(go&&JSON.stringify(T.snap())!=was)T.back={st:was,at:Date.now(),ph:T.phase};return q}
 const netCanBack=T=>!!T.back&&T.phase==T.back.ph&&Date.now()-T.back.at<NET_LOOK.back;
 /* The game's over: everybody's phone (just the teacher's in class) can start another one or go back to the game list. Whoever does is the host from then on, so nobody is stuck because the host put their phone down */
 const netOver=T=>T.kind!='menu'&&(T.over?T.over():T.phase=='final'||T.phase=='over'),netAgain=()=>netClass()?'The host taps Play again on their phone.':'Anyone can tap Play again on their phone.';
-const NET_HOSTCAN=/^The host can start another/;
 const NET_IDLE=window.__netIdle||20000; // with nobody touching anything, the end of a game goes back to the game list by itself (never in class)
 function netIdle(T){if(!netOver(T)||netClass()||!T.host){T.idle=0;return}const now=Date.now();if(!T.idle)T.idle=now+NET_IDLE+(T.lk.sig!=null?NET_LOOK.ms:0);else if(now>=T.idle&&T.switchTo){T.idle=0;T.switchTo('menu')}}
+/* the buttons at the end are the same in every game, so a game's last screen doesn't bring any */
+function netFin(T,id,v){if(!v.ui||!netOver(T))return v;const u=v.ui,can=!netClass()||id==T.host;v.ui=Object.assign({},u,{blocks:[...u.blocks.filter(b=>!(b.t=='btn'&&b.a=='again')),can?{t:'btn',a:'again',label:'Play again',gold:1}:{t:'note',p:'The host can start another game.'}]});return v}
 function netEnd(T,id,v){const u=v.ui,can=!netClass()||id==T.host;if(can&&!v.look&&T.idle)v.till=T.idle;if(!u){if(can&&!v.look)v.fin=1;return}
-  if(v.look){if(can&&netPocketOn)v.ui=Object.assign({},u,{blocks:u.blocks.filter(b=>!(b.t=='note'&&NET_HOSTCAN.test(b.p)))});return}if(!can)return;
-  const bs=u.blocks.filter(b=>!(b.t=='note'&&NET_HOSTCAN.test(b.p))&&!(b.t=='btn'&&b.a=='again'));v.ui=Object.assign({},u,{fin:1,blocks:[...bs,{t:'btn',a:'again',label:'Play again',gold:1},{t:'btn',a:'endgame',label:'All games'}]})}
+  if(v.look){v.ui=Object.assign({},u,{blocks:u.blocks.filter(b=>!(b.t=='btn'&&b.a=='again'))});return}if(!can)return;
+  const pa=b=>b.t=='btn'&&b.a=='again';v.ui=Object.assign({},u,{fin:1,blocks:[...u.blocks.filter(b=>!pa(b)),...u.blocks.filter(pa),{t:'btn',a:'endgame',label:'All games'}]})}
 function netBase(root,tr,carry,kind,title,cls){if(carry&&carry.solo)return ctBase(carry,kind,title); // one person against the computer (src/games/cat-tables.js)
   const T={root,tr,kind,title,impWas:carry&&carry.imp,room:carry&&carry.room||netRoom(),cl:carry&&carry.cl||{},host:carry&&carry.host||null,phase:'lobby',tok:0,n:0,sent:{},lk:{sig:null,until:0},back:null,wrap:f=>f()};
   // the host keeps their place for a few seconds after the TV reloads, and in class for five minutes, so the teacher's screen never lands on a student's phone because the teacher's went to sleep
@@ -66,10 +69,10 @@ function netBase(root,tr,carry,kind,title,cls){if(carry&&carry.solo)return ctBas
     if(m.type=='game'&&m.from==T.host&&T.phase=='lobby'&&m.game!=T.kind&&T.switchTo&&(!netPocketOn||netPhonesOnly(m.game))&&!(netClass()&&CLASS_NO.includes(m.game)))return T.switchTo(m.game);
     if((m.type=='again'||m.type=='endgame')&&m.from!=T.host&&netOver(T)&&!netClass()&&!netLocked(T,m)){if(c.via||c.bot)m=Object.assign({},m,{from:T.host});else T.host=m.from}
     if(m.type=='endgame'&&m.from==T.host&&T.kind!='menu'&&T.switchTo)return T.switchTo('menu');
-    if(m.type=='sethost'&&m.from==T.host&&T.alive(m.id)&&!T.cl[m.id].bot&&!T.cl[m.id].via){T.host=m.id;T.flash&&T.flash(`<b>${dtEsc(T.cl[m.id].name)}</b> is the host now`);T.push(true);return}
+    if(m.type=='sethost'&&m.from==T.host&&T.alive(m.id)&&!T.cl[m.id].bot&&!T.cl[m.id].via){T.host=m.id;T.flash&&T.flash(`<b>${escHtml(T.cl[m.id].name)}</b> is the host now`);T.push(true);return}
     if(m.type=='kick'&&m.from==T.host&&m.id&&m.id!=T.host&&T.cl[m.id]){const ids=[m.id,...Object.keys(T.cl).filter(x=>T.cl[x].via==m.id)];
       ids.forEach(id=>{const k=T.cl[id];if(!k)return;if(k.bot){delete T.cl[id];return}netKicked[id]=1;k.last=0;T.send({type:'kicked',to:id});T.onLeft&&T.onLeft(id)});
-      T.flash&&T.flash(`<b>${dtEsc(T.cl[m.id]?T.cl[m.id].name:'A player')}</b> left the table`);T.push(true);return}
+      T.flash&&T.flash(`<b>${escHtml(T.cl[m.id]?T.cl[m.id].name:'A player')}</b> left the table`);T.push(true);return}
     if(T.bot&&m.from==T.host&&T.phase=='lobby'&&(m.type=='addbot'||m.type=='rmbot')){const bs=Object.keys(T.cl).filter(T.isBot);
       if(m.type=='rmbot'&&bs.length)delete T.cl[bs[bs.length-1]];
       if(m.type=='addbot'&&T.players().length<(T.maxP||8)){const used=bs.map(b=>T.cl[b].name),nm=NET_BOTS.find(n=>!used.includes(n))||'🤖 Bot';let k=1;while(T.cl['bot'+k])k++;T.cl['bot'+k]={name:nm,bot:1,last:0}}
@@ -85,7 +88,7 @@ function netBase(root,tr,carry,kind,title,cls){if(carry&&carry.solo)return ctBas
       T.tr.stat({g:T.kind,n:hu.length,k:hu.filter(x=>T.cl[x].kid).length,b:(T.G&&T.G.ids?T.G.ids.filter(x=>!x).length:0)+Object.keys(T.cl).filter(x=>T.alive(x)&&T.cl[x].bot).length,m:netPocketOn?'phones':'tv'})}T.lastPh=T.phase}
     const tbl={pl:Object.keys(T.cl).filter(T.alive).map(x=>[x,T.cl[x].name,T.cl[x].bot?1:0,T.cl[x].kid?1:0,T.cl[x].via?1:0]),game:T.kind=='menu'?'':T.title};
     const lk=netPocketOn?netClass()?0:2:netLinked(T)?1:0; // 1: more than one TV, so phones can send them a message. 2: no TV, and messages go to everybody's phone (not in class)
-    const vs=[];for(const id in T.cl)if(T.alive(id)&&!T.cl[id].bot)vs.push([id,Object.assign((netPocketOn?pkView:(T,id,v)=>v)(T,id,T.imp?T.imp.view(id,T.view(id)):T.view(id)),{type:'view',to:id,kind:T.kind,room:T.room},id==T.host?{tbl}:{},lk?{lk}:{})]);netLookAt(T,vs);
+    const vs=[];for(const id in T.cl)if(T.alive(id)&&!T.cl[id].bot)vs.push([id,Object.assign(netFin(T,id,(netPocketOn?pocketView:(T,id,v)=>v)(T,id,T.imp?T.imp.view(id,T.view(id)):T.view(id))),{type:'view',to:id,kind:T.kind,room:T.room},id==T.host?{tbl}:{},lk?{lk}:{})]);netLookAt(T,vs);
     netIdle(T);if(T.dead)return;for(const [id,v] of vs){
       if(id==T.host&&!v.look&&netCanBack(T)){v.back=1;if(v.ui)v.ui=Object.assign({},v.ui,{blocks:[...v.ui.blocks,{t:'btn',a:'goback',label:'↩ Back to the last results'}]})}
       if(netOver(T))netEnd(T,id,v);else if(v.ui&&!v.look&&id==T.host&&T.kind!='menu'&&T.phase!='lobby'&&(T.isBreak?T.isBreak():/^(show|reveal|final)$/.test(T.phase)))v.ui=Object.assign({},v.ui,{blocks:[...v.ui.blocks,{t:'btn',a:'endgame',label:'End game · back to the game list',end:1}]});
@@ -152,10 +155,10 @@ function netCardsShow(P,sp){const first=!netCards.on;netCards.P=P;
   render();if(!gm().netHead)$('ttl').textContent=sp.mode=='ho'?'Oh Hell · '+(sp.trump<0?'no trump':SU[sp.trump]+' trump'):sp.title;if(!gm().netHead)$('stat').textContent=sp.mode=='hb'?`Room ${sp.room} · ${BSR[sp.rank]} · pile ${sp.pile.length}`:sp.mode=='ho'?`Room ${sp.room} · Round ${sp.handNo+1}/25 · ${sp.n} card${sp.n>1?'s':''}`:`Room ${sp.room} · Hand ${sp.handNo+1}`;
   if(sp.mode[0]=='d'){$('ttl').textContent='Dominoes';$('stat').textContent=`Room ${sp.room} · Game ${sp.game} · ${sp.scores[0]}–${sp.scores[1]}`;
     if(prev&&sp.round==prev.round){ // what just happened, the same way the single-player game shows it
-      for(let t=0;t<2;t++){const d=sp.scores[t]-prev.scores[t];if(d>0&&sp.phase=='play')dPop(t,d,`${dName(sp.lastP)} · ${dEndVals(sp).join(' + ')} = ${d}`)}
-      for(let q=0;q<4;q++)if(sp.pass[q]&&!(prev.pass||[])[q])dPassPop(q);
-      if(sp.phase=='done'&&prev.phase!='done'&&sp.last&&sp.last.pts)dPop(sp.last.tw,sp.last.pts,`${dTeamName(sp.last.tw)} · pips left over`)}
-    if(sp.phase=='done')setTimeout(()=>{if(S===sp)dShowEnd()},prev&&prev.phase=='done'?0:1300)}
+      for(let t=0;t<2;t++){const d=sp.scores[t]-prev.scores[t];if(d>0&&sp.phase=='play')domPop(t,d,`${domName(sp.lastP)} · ${domEndVals(sp).join(' + ')} = ${d}`)}
+      for(let q=0;q<4;q++)if(sp.pass[q]&&!(prev.pass||[])[q])domPassPop(q);
+      if(sp.phase=='done'&&prev.phase!='done'&&sp.last&&sp.last.pts)domPop(sp.last.tw,sp.last.pts,`${domTeamName(sp.last.tw)} · pips left over`)}
+    if(sp.phase=='done')setTimeout(()=>{if(S===sp)domShowEnd()},prev&&prev.phase=='done'?0:1300)}
   const EN={hr:ruShowEnd,hq:ruShowEnd,hk:caShowEnd,hn:caShowEnd,hm:smShowEnd,hj:smShowEnd}[sp.mode]||gm().handEnd;
   if(EN&&sp.phase=='done')setTimeout(()=>{if(S===sp)EN()},prev&&prev.phase=='done'?0:gm().endWait||1300);
   const mine=sp.mine!=null?sp.mine:(sp.phase=='play'&&sp.turn==0)||(sp.phase=='bid'&&sp.turn==0)||sp.phase=='pass';
@@ -180,8 +183,8 @@ function netGearOpen(){if(!netG.t)return;let sh=document.getElementById('ngsheet
   netGearFill(sh)}
 function netGearFill(sh){const t=netG.t,me=netG.P.id;if(!t)return sh.remove();
   sh.innerHTML=`<div class="ngbox"><div class="nghd"><b>⚙️ Host options</b><button data-g="close">Done</button></div><h4>At the table</h4>
-    ${t.pl.map(([id,n,bot,kid,via])=>`<div class="ngrow"><span>${bot?'🤖 ':kid?'🧒 ':''}${dtEsc(n)}${id==me?' <em>you · host</em>':''}</span>${id==me?'':`${bot||via?'':`<button data-g="host" data-id="${dtEsc(id)}" data-n="${dtEsc(n)}">Make host</button>`}<button class="ngx" data-g="kick" data-id="${dtEsc(id)}" data-n="${dtEsc(n)}">Remove</button>`}</div>`).join('')}
-    ${t.game?`<button class="ngend" data-g="end">End ${dtEsc(t.game)} · back to the game list</button>`:'<p class="ngn">Pick a game from the list to play.</p>'}</div>`}
+    ${t.pl.map(([id,n,bot,kid,via])=>`<div class="ngrow"><span>${bot?'🤖 ':kid?'🧒 ':''}${escHtml(n)}${id==me?' <em>you · host</em>':''}</span>${id==me?'':`${bot||via?'':`<button data-g="host" data-id="${escHtml(id)}" data-n="${escHtml(n)}">Make host</button>`}<button class="ngx" data-g="kick" data-id="${escHtml(id)}" data-n="${escHtml(n)}">Remove</button>`}</div>`).join('')}
+    ${t.game?`<button class="ngend" data-g="end">End ${escHtml(t.game)} · back to the game list</button>`:'<p class="ngn">Pick a game from the list to play.</p>'}</div>`}
 function netPhoneBase(P,kind,onView){ // what every phone shares: talking to the TV, keeping time with it, changing games with it
   P.off=0;P.send=m=>P.tr.send(Object.assign({from:P.as||P.id,to:'tv',name:P.asName||P.getName()},P.room?{room:P.room}:{},m));
   // the end of a game: count down on the button, and tell the table somebody's still reading
@@ -206,7 +209,7 @@ const NSEAT=['South','West','North','East'],NTEAM=['North & South','East & West'
 const nTeam=p=>p%2; // South(0) and North(2) are partners
 function nDom(a,b,o,sz,x,y,cls='',extra=''){ // a domino as html, positioned
   const w=o=='h'?2*sz:sz,h=o=='h'?sz:2*sz;
-  return `<div class="dom ${o} ${cls}" style="--s:${sz}px;width:${w}px;height:${h}px;transform:translate(${x}px,${y}px)${extra}"><div class="hf">${dHalf(a,o)}</div><div class="hf">${dHalf(b,o)}</div></div>`;
+  return `<div class="dom ${o} ${cls}" style="--s:${sz}px;width:${w}px;height:${h}px;transform:translate(${x}px,${y}px)${extra}"><div class="hf">${domHalf(a,o)}</div><div class="hf">${domHalf(b,o)}</div></div>`;
 }
 function nXs(score,color){ // all fives X scoring: each line is 5; big X first, then little x's above, left, right, below
   const L_=[[10,10,90,90],[90,10,10,90],[42,2,58,18],[58,2,42,18],[2,42,18,58],[18,42,2,58],[82,42,98,58],[98,42,82,58],[42,82,58,98],[58,82,42,98]];

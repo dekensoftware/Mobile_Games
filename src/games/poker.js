@@ -20,10 +20,7 @@ function pkPart(cs){ // fewer than five cards (stud up-cards): pairs and high ca
 const pkCat=k=>PKN[Math.floor(k/759375)],pkCatA=k=>pkCat(k).toLowerCase().replace(/^(?!two|three|four)/,'a '); // “a straight”, but “two pair”
 const PKV={pt:{rounds:4,hole:2,mid:2},pd:{rounds:2,hole:5,mid:1},ps:{rounds:6,hole:2,mid:3}};
 const PKP={rock:{raise:2.1,call:1.25,bluff:.03},shark:{raise:1.6,call:1,bluff:.12},loose:{raise:1.9,call:.7,bluff:.08},maniac:{raise:1.3,call:.8,bluff:.3}};
-const lastAmt=(k,d)=>{const v=D.lastAmt&&D.lastAmt[k];return v>0?v:d};const keepAmt=(k,v)=>{D.lastAmt=D.lastAmt||{};D.lastAmt[k]=v};
-const capTxt=c=>c===Infinity?'no limit':money(c);
 const pkSet=()=>Object.assign({ante:5,max:10,prog:true,snd:true},D.set.pk||{});
-const money=c=>c>=100?`$${(c/100).toFixed(2)}`:`${c}¢`;
 function pkNew(mode,seed){
   if(mode=='pr')return trNew(seed);
   const R_=seed!=null?prng(seed+3):Math.random,ps=['rock','shark','loose','maniac'];for(let i=3;i>0;i--){const j=Math.floor(R_()*(i+1));[ps[i],ps[j]]=[ps[j],ps[i]]}
@@ -160,13 +157,6 @@ function pkShowEnd(){if(netHL)return;
 }
 function pkNextHand(){if(S.phase!='done')return;if(S.net)return netCardsSend({type:'next'});pkDeal(S);paintFaces();render();save();pkKick()}
 /* pennies: little coins that fly to the pot and back, with a clink */
-let actx=null;
-function clink(n=1){if(netHL)return;
-  if(D.set.sfx===false)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state=='suspended')actx.resume()}catch(e){return}
-  for(let i=0;i<Math.min(n,8);i++){const t=actx.currentTime+i*.07+Math.random()*.03;
-    [1550+Math.random()*600,3400+Math.random()*650].forEach((f,k)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;
-      g.gain.setValueAtTime(k?.05:.12,t);g.gain.exponentialRampToValueAtTime(.0005,t+(k?.08:.18));o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.2)})}
-}
 function pkSeatXY(p){const {cx,cy,BW,ya}=L;return [[cx,ya-10],[46,S.mode=='pt'?L.ch*.28+70:cy-L.ch*.3],[cx,L.ch*.28+20],[BW-46,S.mode=='pt'?L.ch*.28+70:cy-L.ch*.3]][p]}
 function pkFly(from,to,n,delay=0){if(netHL)return;
   for(let i=0;i<n;i++){const c=document.createElement('div');c.className='coin';c.style.left=from[0]+'px';c.style.top=from[1]+'px';board.appendChild(c);

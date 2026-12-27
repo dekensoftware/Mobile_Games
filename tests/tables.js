@@ -1,13 +1,13 @@
 // Every Game Night game, played fast by random people: nothing should crash, get stuck, lose a penny,
 // or show anyone a card they shouldn't see.   node tests/tables.js page.html [game ...]
-const {chromium}=require('./browser');const path=require('path'),fs=require('fs'),os=require('os');
+const {tmp}=require('./page');const {chromium}=require('./browser');const path=require('path'),fs=require('fs'),os=require('os');
 const [,,file,...only]=process.argv;
 (async()=>{const s=fs.readFileSync(file,'utf8');const h=s.replace('let netHL=null;','let netHL=null;window.__netLook=0;window.__t={S:()=>S,setS:x=>{S=x},games:()=>NET_GAMES,eng:()=>NET_ENG};');
- if(h==s)throw new Error('could not hook the page');const f=path.join(os.tmpdir(),'tables_page.html');fs.writeFileSync(f,h);
+ if(h==s)throw new Error('could not hook the page');const f=tmp('tables_page.html');fs.writeFileSync(f,h);
  const b=await chromium.launch();let bad=0;
  const p0=await b.newPage();await p0.goto('file://'+f);await p0.waitForTimeout(500);
  const list=await p0.evaluate(()=>{const e=__t.eng();return __t.games().filter(g=>!g.hidden).flatMap(g=>e[g.id]&&g.id!='tri'?e[g.id].vars.map(v=>[g.id,v[0]]):[[g.id,'']]).concat([['tri','pr']])});await p0.close();
- for(const [game,v] of list){if(only.length&&!only.includes(game)||['quiz','wheel','survey','charts','study','mao','meow'].includes(game))continue; // Mao and Meow have cards.js, the game shows have showsnet.js, and Class Quiz has study.js
+ for(const [game,v] of list){if(only.length&&!only.includes(game)||['quiz','wheel','survey','charts','study','mao','meow','golf','bowl','invade'].includes(game))continue; // golf, bowling and the aliens have partyarcade.js and spaceparty.js, Mao and Meow have cards.js, the game shows have showsnet.js, and Class Quiz has study.js
   const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()=='error'&&!/ERR_|Failed to load/.test(m.text()))errs.push(m.text().slice(0,160))});
   await p.goto('file://'+f);await p.waitForTimeout(500);
   const r=await p.evaluate(async([game,v])=>{
@@ -42,7 +42,7 @@ const [,,file,...only]=process.argv;
    // a random person: does whatever their phone's screen offers
    const own={ // games whose phones have their own screens
      dom(id,i){const g=T.g;if(!T.seats[i])send({from:id,type:'sit',seat:i});if(!g)return;
-       if(g.phase=='draw'){acts++;send({from:id,type:'pick',id:R(28)})}else if(g.phase=='play'&&g.turn==i){const o=X.S();X.setS(g);const l=dLegal(i);X.setS(o);acts++;if(!l.length)send({from:id,type:'pass'});else{const x=l[R(l.length)],t=typeof x=='object'?(x.id??x[0]):x,o2=X.S();X.setS(g);const f=dFits(t);X.setS(o2);send({from:id,type:'play',id:t,dir:f[R(f.length)]})}}
+       if(g.phase=='draw'){acts++;send({from:id,type:'pick',id:R(28)})}else if(g.phase=='play'&&g.turn==i){const o=X.S();X.setS(g);const l=domLegal(i);X.setS(o);acts++;if(!l.length)send({from:id,type:'pass'});else{const x=l[R(l.length)],t=typeof x=='object'?(x.id??x[0]):x,o2=X.S();X.setS(g);const f=domFits(t);X.setS(o2);send({from:id,type:'play',id:t,dir:f[R(f.length)]})}}
        else if(g.phase!='play'){acts++;send({from:id,type:'next'})}},
      draw(id,i){const v=views[id];if(!v)return;acts++;if(v.task&&!v.done){const k=v.task.kind;send(k=='draw'?{from:id,type:'dsub',k:v.k,img:'data:image/png;base64,iVBORw0KGgo='}:k=='guess'?{from:id,type:'gsub',k:v.k,text:words[R(5)],who:R(4)}:{from:id,type:'wsub',k:v.k,pick:v.task.words[0]})}
        else if(T.phase!='play')send({from:id,type:'next'});if(T.phase=='vote')send({from:id,type:'vsub',yes:[]})},

@@ -99,7 +99,7 @@ function smRender(){const st=S,{cw,ch,sp,BW,BH,ya,yb,cx,cy}=L;
   const seat=[[cx-cw/2,BH+ch],[-cw*.72,cy-ch*.5],[cx-cw/2,-ch*1.5],[BW-cw*.28,cy-ch*.5]],spot=[[cx-cw/2,cy+ch*.2],[cx-cw*1.5,cy-ch*.5],null,[cx+cw*.5,cy-ch*.5]];
   // the trump suit, faintly, in the middle of the table
   const e=L.logo,k='sm'+st.trump;e.style.display='';if(e.dataset.k!=k){e.dataset.k=k;const z=Math.min(cw*3.6,L.yb*.5);e.style.cssText=`width:${z}px;height:${z}px;left:${cx-z/2}px;top:${cy-z/2}px`;
-    e.innerHTML=st.trump<0?'':`<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><g fill="${st.trump==1||st.trump==2?'#ff1f3d':'#16181d'}">${TSUIT[st.trump][0]}</g></svg>`}
+    e.innerHTML=st.trump<0?'':`<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><g fill="${st.trump==1||st.trump==2?'#ff1f3d':'#16181d'}">${HH_TSUIT[st.trump][0]}</g></svg>`}
   els.forEach(x=>x.classList.remove('dim','tr'));
   for(const p of [1,3])st.hands[p].forEach((c,i)=>put(c,seat[p][0],seat[p][1],1+i,''));
   SM_P.forEach(p=>st.won[p].forEach((c,i)=>put(c,seat[p][0],seat[p][1],1+i,'')));st.disc.forEach(c=>put(c,seat[st.dealer][0],seat[st.dealer][1],0,''));

@@ -1,5 +1,5 @@
 /* ===== The TV: runs the game ===== */
-const NTVN=['Uncle Jed','Granny','Jethro','Elly May','Morticia','Gomez','Lurch','Uncle Fester','Frasier','Niles','Ross','Rachel','Phoebe','Joey','Monica','Chandler','Lucy','Ricky','Ethel','Fred','Aunt Bea','Opie','Barney','Gilligan','The Skipper','Ginger','Mary Ann','Marge','Homer','Kramer','Elaine','George','Sam Malone','Norm','Cliff','Coach','Fonzie','Potsie','Ralph','Alice','Archie','Edith','Lily Munster','Herman','Grandpa Munster','Samantha','Jeannie','Mork','Dwight','Michael Scott','Ron Swanson','Leslie Knope','Sheldon','Penny'];
+const DOM_NTVN=['Uncle Jed','Granny','Jethro','Elly May','Morticia','Gomez','Lurch','Uncle Fester','Frasier','Niles','Ross','Rachel','Phoebe','Joey','Monica','Chandler','Lucy','Ricky','Ethel','Fred','Aunt Bea','Opie','Barney','Gilligan','The Skipper','Ginger','Mary Ann','Marge','Homer','Kramer','Elaine','George','Sam Malone','Norm','Cliff','Coach','Fonzie','Potsie','Ralph','Alice','Archie','Edith','Lily Munster','Herman','Grandpa Munster','Samantha','Jeannie','Mork','Dwight','Michael Scott','Ron Swanson','Leslie Knope','Sheldon','Penny'];
 function NetTV(root,tr,carry){
   const T=netBase(root,tr,carry,'dom','Dominoes','');Object.assign(T,{seats:[null,null,null,null],g:null});
   const now=T.now,alive=T.alive;
@@ -17,22 +17,22 @@ function NetTV(root,tr,carry){
     if(m.type=='stand'&&T.phase=='lobby'&&p>=0)T.seats[p]=null;
     if(m.type=='start'&&m.from==T.host&&T.phase=='lobby')return startMatch();
     if(m.type=='cpu'&&m.from==T.host&&T.seats[m.seat]&&!T.seats[m.seat].cpu&&!alive(T.seats[m.seat].id)){T.seats[m.seat]=null;T.seats[m.seat]={cpu:true,name:cpuName()};kick()}
-    if(m.type=='play'&&g&&g.phase=='play'&&g.turn==p){const l=dLegal(p);if(l.includes(m.id)&&(!g.c||dFits(m.id).includes(m.dir)||(!g.c&&m.dir=='C')))place(p,m.id,g.c?m.dir:'C')}
-    if(m.type=='pass'&&g&&g.phase=='play'&&g.turn==p){if(!dLegal(p).length)pass(p)}
+    if(m.type=='play'&&g&&g.phase=='play'&&g.turn==p){const l=domLegal(p);if(l.includes(m.id)&&(!g.c||domFits(m.id).includes(m.dir)||(!g.c&&m.dir=='C')))place(p,m.id,g.c?m.dir:'C')}
+    if(m.type=='pass'&&g&&g.phase=='play'&&g.turn==p){if(!domLegal(p).length)pass(p)}
     if(m.type=='next'&&g)next();
     if(m.type=='pick'&&g&&g.phase=='draw'&&p>=0)pick(p,m.id);
     if(m.type=='leave'){if(T.phase=='lobby'&&p>=0)T.seats[p]=null;delete T.cl[m.from];if(T.host==m.from)T.host=null}
     push();
   }
   function cpuName(){ // a random TV name not already at the table
-    const used=T.seats.filter(Boolean).map(s=>s.name),pool=NTVN.filter(n=>!used.includes(n));
+    const used=T.seats.filter(Boolean).map(s=>s.name),pool=DOM_NTVN.filter(n=>!used.includes(n));
     return pool[Math.floor(Math.random()*pool.length)]||'Computer'}
   function startMatch(){
     for(let p=0;p<4;p++)if(!T.seats[p])T.seats[p]={cpu:true,name:cpuName()};
     T.phase='play';T.match={wins:[0,0],game:1};newGame();
   }
   function newGame(){ // every game to 150 starts with a fresh draw for the lead
-    const g=dNew('dp5');g.target=150;g.seq=[];g.log='';g.ev=0;
+    const g=domNew('dp5');g.target=150;g.seq=[];g.log='';g.ev=0;
     T.g=g;
     if(g.phase=='draw')startDraw(g);
     push();kick();
@@ -45,23 +45,23 @@ function NetTV(root,tr,carry){
   }
   function pick(p,id){const g=T.g;if(!g||g.phase!='draw'||g.picks[p]!=null||g.picks.includes(id)||!g.spread.some(t=>t.id==id))return;
     g.picks[p]=id;g.flipAt=g.flipAt||{};g.flipAt[id]=now();
-    if(g.picks.every(x=>x!=null)){const val=t=>{const [a,b]=DPAIR[t];return (a+b)*10+b};g.drawFor=g.picks.slice();g.lead=g.picks.reduce((w,t,q)=>val(t)>val(g.picks[w])?q:w,0);
+    if(g.picks.every(x=>x!=null)){const val=t=>{const [a,b]=DOM_DPAIR[t];return (a+b)*10+b};g.drawFor=g.picks.slice();g.lead=g.picks.reduce((w,t,q)=>val(t)>val(g.picks[w])?q:w,0);
       g.log=`${nm(g.lead)} drew highest and plays first`;
       later(()=>{if(T.g==g&&g.phase=='draw'){g.phase='play';g.turn=g.lead;g.must=null;g.spread=null;g.log='';push();kick()}},4500)}
     push()}
   function pop(text,team){const e=document.createElement('div');e.className='npop';e.style.top=(150+56*popL.children.length)+'px';e.innerHTML=`<b style="color:${team<0?'#fff':NCOL[team]}">${text}</b>`;popL.appendChild(e);netTap(['pop',e.outerHTML,2300]);setTimeout(()=>e.remove(),2300)}
   function place(p,id,dir){
-    const g=T.g;const h=g.hands[p];h.splice(h.indexOf(id),1);dAddS(g,id,dir);g.seq.push(id);
+    const g=T.g;const h=g.hands[p];h.splice(h.indexOf(id),1);domAddS(g,id,dir);g.seq.push(id);
     g.must=null;g.passes=0;g.lastId=id;g.lastP=p;if(g.pass)g.pass[p]=false;
-    const [a,b]=DPAIR[id];g.log=`${nm(p)} played ${a} | ${b}`;tvSound('play');
-    const sm=dSumS(g);if(sm&&sm%5==0){const t=nTeam(p);g.scores[t]+=sm;pop(`+${sm} ${nm(p)}`,t);setTimeout(()=>tvSound('score',sm),180);if(g.scores[t]>=g.target)return endRound(p,'target')}
+    const [a,b]=DOM_DPAIR[id];g.log=`${nm(p)} played ${a} | ${b}`;tvSound('play');
+    const sm=domSumS(g);if(sm&&sm%5==0){const t=nTeam(p);g.scores[t]+=sm;pop(`+${sm} ${nm(p)}`,t);setTimeout(()=>tvSound('score',sm),180);if(g.scores[t]>=g.target)return endRound(p,'target')}
     if(!h.length)return endRound(p,'domino');
     g.turn=(p+1)%4;push();kick();
   }
   function pass(p){const g=T.g;tvSound('pass');g.passes++;g.pass=g.pass||[];g.pass[p]=true;g.log=`${nm(p)} passed`;pop(`${nm(p)} passes`,-1);
     if(g.passes>=4)return endRound(-1,'blocked');g.turn=(p+1)%4;push();kick()}
   function endRound(w,why){
-    const g=T.g;const tp=[0,0];g.hands.forEach((h,p)=>tp[nTeam(p)]+=h.reduce((s,id)=>s+DPAIR[id][0]+DPAIR[id][1],0));
+    const g=T.g;const tp=[0,0];g.hands.forEach((h,p)=>tp[nTeam(p)]+=h.reduce((s,id)=>s+DOM_DPAIR[id][0]+DOM_DPAIR[id][1],0));
     if(why=='blocked')w=g.lastP;const tw=nTeam(w);let pts=why!='target'?Math.round(tp[1-tw]/5)*5:0;g.scores[tw]+=pts;
     g.last={tw,why,tp,pts,w};g.lead=w;
     if(g.scores.some(v=>v>=g.target)){const t=g.scores[0]>=g.target&&g.scores[0]>=g.scores[1]?0:1;T.match.wins[t]++;g.phase=T.match.wins[t]>=2?'match':'game';g.gw=t}
@@ -69,25 +69,25 @@ function NetTV(root,tr,carry){
     const big=g.phase!='done';setTimeout(()=>{tvSound(big?'big':'win');tvConfetti(popL,big?200:110)},350);push();
   }
   function next(){const g=T.g;
-    if(g.phase=='done'){g.round++;dDeal(g);g.seq=[];g.log=`${nm(g.lead)} leads`;push();kick()}
+    if(g.phase=='done'){g.round++;domDeal(g);g.seq=[];g.log=`${nm(g.lead)} leads`;push();kick()}
     else if(g.phase=='game'){T.match.game++;newGame()}
     else if(g.phase=='match'){T.phase='lobby';T.g=null;T.seats=T.seats.map(s=>s&&s.cpu?null:s);push()}}
   function kick(){
     const g=T.g;if(!g||g.phase!='play')return;const p=g.turn,s=T.seats[p];if(!s||!s.cpu)return;
     const k=g.seq.length+'/'+g.passes+'/'+p;
     later(()=>{if(T.g!=g||g.phase!='play'||g.turn!=p||g.seq.length+'/'+g.passes+'/'+p!=k)return;
-      const l=dLegal(p);if(l.length){const b=dBest(p,l);place(p,b.id,g.c?b.dir:'C')}else pass(p)},1500);
+      const l=domLegal(p);if(l.length){const b=domBest(p,l);place(p,b.id,g.c?b.dir:'C')}else pass(p)},1500);
   }
   // what each phone gets: only its own hand
   function view(id){
     const p=seatOf(id),g=T.g,v={host:T.host==id,phase:T.phase,seat:p,
       seats:T.seats.map((s,q)=>s?{name:nm(q),cpu:!!s.cpu,drop:!s.cpu&&!alive(s.id),me:s.id==id}:null)};
     if(g){v.g={phase:g.phase,turn:g.turn,scores:g.scores,wins:T.match.wins,game:T.match.game,target:g.target,log:g.log,last:g.last,gw:g.gw,
-      played:[...(g.c?[g.c.id]:[]),...['L','R','U','D'].flatMap(d=>g.br[d].map(x=>x.id))],counts:g.hands.map(h=>h.length),sum:dSumS(g)};
+      played:[...(g.c?[g.c.id]:[]),...['L','R','U','D'].flatMap(d=>g.br[d].map(x=>x.id))],counts:g.hands.map(h=>h.length),sum:domSumS(g)};
       if(p>=0){v.g.hand=g.hands[p].slice();
-        if(g.phase=='play'&&g.turn==p){const l=dLegal(p);v.g.legal=l;v.g.fits={};
+        if(g.phase=='play'&&g.turn==p){const l=domLegal(p);v.g.legal=l;v.g.fits={};
           for(const t of l){if(!g.c){v.g.fits[t]=[{dir:'C'}];continue}
-            v.g.fits[t]=dFits(t).map(d=>{const arm=g.br[d],e=arm.length?arm[arm.length-1]:g.c,o=dOpenS(g).find(x=>x.dir==d);return{dir:d,v:o.v,end:[e.a,e.b]}})}}}
+            v.g.fits[t]=domFits(t).map(d=>{const arm=g.br[d],e=arm.length?arm[arm.length-1]:g.c,o=domOpenS(g).find(x=>x.dir==d);return{dir:d,v:o.v,end:[e.a,e.b]}})}}}
       // the host decides about a player who dropped out while the game waits on them
       const ts=T.seats[g.turn];if(v.host&&g.phase=='play'&&ts&&!ts.cpu&&!alive(ts.id))v.drop={seat:g.turn,name:nm(g.turn)};
       if(g.phase=='draw'&&g.spread){v.g.spread=g.spread;v.g.picks=g.picks;v.g.lead=g.drawFor?g.lead:null}
@@ -152,16 +152,16 @@ function NetTV(root,tr,carry){
     h+=`<div class="nsc t1"><div class="nsh"><i style="background:${NCOL[1]}"></i>${NTEAM[1]} <b style="color:${NCOL[1]}">${g.scores[1]}</b><em>${'★'.repeat(T.match.wins[1])}</em></div><div class="nxs">${nXs(Math.min(g.scores[1],g.target),NCOL[1])}</div></div>`;
     h+=`<div class="nsc t0"><div class="nsh"><i style="background:${NCOL[0]}"></i>${NTEAM[0]} <b style="color:${NCOL[0]}">${g.scores[0]}</b><em>${'★'.repeat(T.match.wins[0])}</em></div><div class="nxs">${nXs(Math.min(g.scores[0],g.target),NCOL[0])}</div></div>`;
     for(let p=0;p<4;p++){const [x,y]=seatXY(p),s=T.seats[p],on=g.phase=='play'&&g.turn==p,drop=s&&!s.cpu&&!alive(s.id),n=g.hands[p].length;
-      const reveal=g.phase=='done'||g.phase=='game'||g.phase=='match',left=reveal?g.hands[p].reduce((t,id)=>t+DPAIR[id][0]+DPAIR[id][1],0):0;
+      const reveal=g.phase=='done'||g.phase=='game'||g.phase=='match',left=reveal?g.hands[p].reduce((t,id)=>t+DOM_DPAIR[id][0]+DOM_DPAIR[id][1],0):0;
       const pos=['right:28px;bottom:20px','left:28px;bottom:156px','left:32px;top:112px','right:28px;top:156px'][p]; // corners, turned around the table: North upper left, East upper right, South lower right, West lower left
       h+=`<div class="nseat ${p==0||p==3?'r':'l'}${on?' on':''}${reveal?' open':''}" style="${pos};--tc:${NCOL[nTeam(p)]}"><div><b>${nm(p)}</b> <span>· ${n}${s&&s.cpu?' · computer':''}${drop?' · waiting…':''}${g.pass&&g.pass[p]&&!on?' · passed':''}${reveal&&n?' · '+left+' pips':''}</span></div>`+
-        (g.phase=='draw'?'':reveal?`<div class="nrev">${g.hands[p].map(id=>nDom(DPAIR[id][0],DPAIR[id][1],'v',34,0,0,'',';position:relative')).join('')||'<em>out!</em>'}</div>`:`<div class="nbk">${'<i></i>'.repeat(n)}</div>`)+`</div>`}
+        (g.phase=='draw'?'':reveal?`<div class="nrev">${g.hands[p].map(id=>nDom(DOM_DPAIR[id][0],DOM_DPAIR[id][1],'v',34,0,0,'',';position:relative')).join('')||'<em>out!</em>'}</div>`:`<div class="nbk">${'<i></i>'.repeat(n)}</div>`)+`</div>`}
     if(g.phase!='draw')h+=chain();
-    h+=`<div class="ninfo">${g.c?`<span>Ends total <b>${dSumS(g)}</b></span>`:''}${g.log?`<span class="nlog">${g.log}</span>`:''}</div>`;
+    h+=`<div class="ninfo">${g.c?`<span>Ends total <b>${domSumS(g)}</b></span>`:''}${g.log?`<span class="nlog">${g.log}</span>`:''}</div>`;
     if(g.phase=='draw'&&g.spread){h+=`<div class="ndrawT">${g.drawFor?`<b>${nm(g.lead)}</b> drew highest and plays first`:'Draw for the lead: everyone flips a tile on their phone'}</div>`;
       for(const t of g.spread){const q=g.picks.indexOf(t.id);
         if(q<0)h+=`<div class="dom v bk" style="--s:40px;width:40px;height:80px;left:${t.x}px;top:${t.y}px;transform:rotate(${t.a}deg)"><div class="hf"></div><div class="hf"></div></div>`;
-        else{const [a,b]=DPAIR[t.id],fresh=now()-(g.flipAt[t.id]||0)<900,win=g.drawFor&&g.lead==q;
+        else{const [a,b]=DOM_DPAIR[t.id],fresh=now()-(g.flipAt[t.id]||0)<900,win=g.drawFor&&g.lead==q;
           h+=`<div class="nflip${fresh?' new':''}${win?' win':''}" style="left:${t.x}px;top:${t.y}px;--tc:${NCOL[nTeam(q)]}">${nDom(a,b,'v',44,0,0,'',';position:relative')}<span>${nm(q)}</span></div>`}}}
     if(g.phase=='done'||g.phase=='game'||g.phase=='match'){const l=g.last;
       h+=`<div class="nover"><h2>${g.phase=='match'?NTEAM[g.gw]+' win the set!':g.phase=='game'?NTEAM[g.gw]+' win game '+T.match.game:NTEAM[l.tw]+' win the round'}</h2>
@@ -215,13 +215,13 @@ function NetPhone(root,tr,id,getName,room){
     const my=g.phase=='play'&&g.turn==me,legal=legalSet(),tn=v.seats[g.turn]?v.seats[g.turn].name:'';
     let st='';
     if(g.phase=='draw'){const mine=g.picks&&g.picks[me];
-      st=mine!=null?`<h2>You drew ${DPAIR[mine][0]} | ${DPAIR[mine][1]}</h2><span>${g.lead!=null?(g.lead==me?'You play first!':v.seats[g.lead].name+' plays first'):'Watch the TV'}</span>`:`<h2 class="gold">Flip a tile</h2><span>Tap any face-down<br>tile to draw for the lead</span>`;
+      st=mine!=null?`<h2>You drew ${DOM_DPAIR[mine][0]} | ${DOM_DPAIR[mine][1]}</h2><span>${g.lead!=null?(g.lead==me?'You play first!':v.seats[g.lead].name+' plays first'):'Watch the TV'}</span>`:`<h2 class="gold">Flip a tile</h2><span>Tap any face-down<br>tile to draw for the lead</span>`;
       h+=top+`<div class="nstat${mine==null?' on':''}">${st}</div>`;
       // the same scatter as the TV, stretched to fill the phone so every tile is easy to tap
       const mh=Math.max(300,Math.min(H-300,520)),kx=(W-40-60)/630,ky=(mh-70)/350,sz=18;
       h+=`<div class="nmap" style="height:${mh}px">${(g.spread||[]).map(t=>{const q=g.picks.indexOf(t.id),x=10+(t.x-323)*kx,y=12+(t.y-220)*ky;
         if(q<0)return `<button class="ntile" data-pick="${t.id}" aria-label="Face-down tile" style="left:${x}px;top:${y}px"${mine!=null?' disabled':''}><i class="dom v bk" style="--s:${sz}px;width:${sz}px;height:${2*sz}px;transform:rotate(${t.a}deg)"></i></button>`;
-        const [a,b]=DPAIR[t.id];return `<div class="nmini" style="left:${x+12}px;top:${y}px;--tc:${NCOL[nTeam(q)]}">${nDom(a,b,'v',sz,0,0,'',';position:relative')}<span>${v.seats[q].name}</span></div>`}).join('')}</div>`;
+        const [a,b]=DOM_DPAIR[t.id];return `<div class="nmini" style="left:${x+12}px;top:${y}px;--tc:${NCOL[nTeam(q)]}">${nDom(a,b,'v',sz,0,0,'',';position:relative')}<span>${v.seats[q].name}</span></div>`}).join('')}</div>`;
       if(mine==null)h+=`<button class="ghost" data-a="lucky">Pick one for me</button>`;
       root.innerHTML=`<div class="nph">${h}</div>`;return}
     else if(g.phase=='play'&&my)st=legal.size?`<h2 class="gold">Your turn</h2><span>Tap a bright tile<br><em>dim ones don’t fit</em></span>`:`<h2 class="gold">Nothing fits</h2><button class="gold" data-a="pass">Pass</button>`;
@@ -232,11 +232,11 @@ function NetPhone(root,tr,id,getName,room){
     const availH=H-24*2-20-16-70-16-60-16-12,colW=(W-40-2*14)/3,sz=Math.max(24,Math.floor(Math.min(colW*.86,(availH/3-14)/2)));
     h+=`<div class="nhand" style="grid-template-columns:repeat(3,${colW}px)">`+slots.slice(0,9).map((t,k)=>{
       if(t==null)return `<div class="nslot" data-slot="${k}" style="height:${2*sz}px;width:${sz}px"></div>`;
-      const [a,b]=DPAIR[t],dim=g.phase=='play'&&my&&!legal.has(t);
+      const [a,b]=DOM_DPAIR[t],dim=g.phase=='play'&&my&&!legal.has(t);
       return `<div class="nslot full" data-slot="${k}" style="height:${2*sz}px;width:${sz}px">${nDom(a,b,'v',sz,0,P.sel==t?-10:0,(dim?'dim':'')+(P.sel==t?' glow':''),';position:absolute').replace('class="dom','data-t="'+t+'" class="dom')}</div>`}).join('')+`</div>`;
     h+=`<div class="nrow nbtm"><button class="hold" data-hold="1">Hold to see played dominoes</button><button data-a="hint">Hint</button><button data-a="menu">Menu</button></div>`;
     // confirm where to play the tile you picked
-    if(P.sel!=null&&g.fits&&g.fits[P.sel]){const [a,b]=DPAIR[P.sel],f=g.fits[P.sel];
+    if(P.sel!=null&&g.fits&&g.fits[P.sel]){const [a,b]=DOM_DPAIR[P.sel],f=g.fits[P.sel];
       h+=`<div class="nshade"></div><div class="nsheet"><h2>Play your ${a} | ${b}</h2><div class="nbig">${nDom(a,b,'h',Math.min(80,Math.floor(W/5)),0,0,'glow',';position:relative')}</div>
         ${(()=>{const btn=x=>x.dir=='C'?`<button class="gold" data-play="C">Lead with it</button>`:`<button class="gold" data-play="${x.dir}"><span>${x.dir=='L'?'← ':x.dir=='U'?'↑ ':x.dir=='D'?'↓ ':''}On the ${x.v}${x.dir=='R'?' →':''}</span>${nDom(x.end[0],x.end[1],'h',20,0,0,'',';position:relative')}</button>`,by=d=>f.find(x=>x.dir==d);
           if(by('C'))return `<div class="nrow">${btn(by('C'))}</div>`;
@@ -252,7 +252,7 @@ function NetPhone(root,tr,id,getName,room){
     const aw=W-24,ah=H-120,u=Math.floor(land?Math.min((aw/7-6)/2,ah/7-6):Math.min(aw/7-6,(ah/7-6)/2)); // u: half a domino
     const tw=land?2*u:u,th=land?u:2*u,gx=land?2*u+6:u+6,gy=land?u+6:2*u+6;
     let tiles='',lines='';const LC=['','#ff5a4e','#3d8bff','#6fd16a','#c86bff','#ffd23f'];
-    for(let r=0;r<7;r++)for(let c=r;c<7;c++){const id=DPAIR.findIndex(p=>p[0]==r&&p[1]==c);
+    for(let r=0;r<7;r++)for(let c=r;c<7;c++){const id=DOM_DPAIR.findIndex(p=>p[0]==r&&p[1]==c);
       tiles+=nDom(r,c,land?'h':'v',u,c*gx,r*gy,played.has(id)?'pl':mine.has(id)?'mi':'',';position:absolute')}
     for(let k=1;k<=5;k++){const x=k*gx-3,yb=k*gy+th+2,xe=6*gx+tw;lines+=`<polyline points="${x},0 ${x},${yb} ${xe},${yb}" fill="none" stroke="${LC[k]}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>`}
     const bw=6*gx+tw+4,bh=6*gy+th+6;

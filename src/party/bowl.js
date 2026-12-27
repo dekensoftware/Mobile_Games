@@ -10,13 +10,13 @@ AR_KIND.bowl={ptr:(el,go)=>bwPtr(el,go,netZ),
   step(I,dt){const l=I.lane;I.acc=Math.min(.3,I.acc+dt);while(I.acc>=.016){I.acc-=.016;bwStep(S.G,.016,I.rnd)}bwFx(dt);if(S.hold)S.hold=Math.max(0,S.hold-dt);
     if(S.G.st!='roll'&&!S.hold&&[l.w,l.g,l.r.length].join()!=I.key&&!(l.last&&l.last.id==I.id&&l.r.length<=l.last.k&&S.G.st=='down'))this.set(I)},
   draw(c,g,t){bwDraw(c,g,t);if(S.look&&S.G.st=='aim'&&!bwSay){c.font=`800 ${Math.min(44,g.W/12)}px "Barlow Condensed",sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillStyle='#ffd75e';c.fillText(S.wait0||'',g.W/2,g.H*.1)}},
-  bar(I){const l=I.lane,done=bwNow(l.r,I.v.N).over;return `${I.v.can||done?'':`<b class="arw">${dtEsc(l.n)} is bowling</b>`}${bwSheet({n:l.n,r:l.r},0)}`}};
+  bar(I){const l=I.lane,done=bwNow(l.r,I.v.N).over;return `${I.v.can||done?'':`<b class="arw">${escHtml(l.n)} is bowling</b>`}${bwSheet({n:l.n,r:l.r},0)}`}};
 function NetBowlTV(root,tr,carry){const T=netBase(root,tr,carry,'bowl','Bowling','pty bo');Object.assign(T,{G:null,o:{len:'5',way:'turn',bump:'0'},morph:true,maxP:12});
   netPartyKit(T,1,'Your phone throws the ball. Swipe at the pins, and curve your swipe to hook it.');T.noBack=()=>true;
   const alive=T.alive,TURN=40,over=(G,j)=>!!bwNow(G.r[j],G.N).over,tot=(G,j)=>bwTotal(G.r[j],G.N),can=(G,j)=>j>=0&&T.phase=='play'&&!G.pend[j]&&!over(G,j)&&(G.way!='turn'||G.turn==j);
   T.handle=m=>{const host=m.from==T.host,G=T.G;if(T.phase=='lobby'){if(!host)return;if(m.type=='opt'&&['len','way','bump'].includes(m.id)){T.o[m.id]=String(m.val);return}
       if(m.type=='start'){const ids=T.players().slice(0,18);if(!ids.length)return;T.tok++;T.G={g:T.tok,players:ids,names:ids.map(x=>T.cl[x].name),N:+T.o.len||5,way:T.o.way,bump:T.o.bump=='1',r:ids.map(()=>[]),up:ids.map(()=>Array(10).fill(1)),pend:ids.map(()=>null),at:ids.map(()=>Date.now()),last:ids.map(()=>null),turn:0,q:[]};T.phase='play';tvSound('play');turn()}return}
-    if(!G)return;const j=G.players.indexOf(m.from);if(m.type=='again'&&host&&T.phase=='final'){T.tok++;T.phase='lobby';T.G=null;return}
+    if(!G)return;const j=G.players.indexOf(m.from);
     if(m.type=='throw'&&can(G,j)&&m.k==G.r[j].length&&[m.x,m.tx,m.v,m.spin,m.seed].every(x=>typeof x=='number'&&isFinite(x)))roll(j,m)};
   function turn(){const G=T.G;T.clockSet(G.way=='turn'?TURN:0);G.at[G.turn]=Date.now()}
   function auto(j){const G=T.G,[x,tx,v,spin]=bwGus({up:G.up[j]});roll(j,{x,tx,v,spin,seed:Math.floor(Math.random()*1e9)})}
@@ -35,14 +35,14 @@ function NetBowlTV(root,tr,carry){const T=netBase(root,tr,carry,'bowl','Bowling'
   const pic=(me,tv)=>{const G=T.G,on=G.way=='turn'?tv||netPocketOn?G.turn:me:tv?G.sh?G.sh.j:0:me<0?0:me;return{k:'bowl',key:'b'+G.g,N:G.N,bump:G.bump,can:!tv&&on==me&&me>=0&&!over(G,me)&&(G.way!='turn'||G.turn==me)?1:0,tv:tv?1:0,l:tv&&G.way!='turn'&&G.sh?lane(G.sh.j,G.sh.p):lane(on)}};
   const rows=(me=-1)=>{const G=T.G;return G.players.map((x,j)=>{const n=bwNow(G.r[j],G.N),F=bwCard(G.r[j],G.N)[Math.min(n.f,G.N-1)];return[G.names[j],n.over?'done':`frame ${n.f+1}${F.s.length?' · '+F.s.filter(Boolean).join(' '):''}`,tot(G,j),-tot(G,j),AR_COL[j%18],j==me,j]})};
   T.view=id=>{const G=T.G,host=T.host==id,i=G?G.players.indexOf(id):-1;if(T.phase=='lobby')return{ui:T.lobbyUI(id,[{t:'opt',id:'len',label:'Frames',val:T.o.len,opts:[['3','3'],['5','5'],['10','10']]},{t:'opt',id:'way',label:'Play',val:T.o.way,opts:[['turn','Take turns'],['all','All at once']]},{t:'opt',id:'bump',label:'Bumpers',val:T.o.bump,opts:[['0','Down'],['1','Up']]}])};
-    if(i<0&&!(netPocketOn&&T.phase=='play'))return{ui:T.watchUI()};if(T.phase=='final')return{ui:T.finalUI(i,G.score,host)};
+    if(i<0&&!(netPocketOn&&T.phase=='play'))return{ui:T.watchUI()};if(T.phase=='final')return{ui:T.finalUI(i,G.score)};
     const mine=can(G,i),turnMe=G.way=='turn'&&G.turn==i,ar={t:'ar',k:'bowl',v:pic(i),mine:mine?1:0};
-    if(netPocketOn)return{ui:{key:'b'+G.g+(turnMe?'me':''),head:'Bowling',turn:turnMe&&mine,timer:mine?T.ck:null,blocks:[ar,{t:'html',h:`<div class="arch">${rows(i).map(r=>`<span class="${G.way=='turn'&&r[6]==G.turn?'on':''}">${dtEsc(r[0])} <b>${r[2]}</b></span>`).join('')}</div>`}]}};
+    if(netPocketOn)return{ui:{key:'b'+G.g+(turnMe?'me':''),head:'Bowling',turn:turnMe&&mine,timer:mine?T.ck:null,blocks:[ar,{t:'html',h:`<div class="arch">${rows(i).map(r=>`<span class="${G.way=='turn'&&r[6]==G.turn?'on':''}">${escHtml(r[0])} <b>${r[2]}</b></span>`).join('')}</div>`}]}};
     if(G.way=='turn'&&!turnMe){const k=(i-G.turn+G.players.length)%G.players.length;return{ui:{key:'w'+G.g+'.'+G.turn,head:'Bowling',blocks:[{t:'msg',h:over(G,i)?'You’re done!':k==1?'You’re up next':`${G.names[G.turn]} is bowling`,p:'Watch the TV'},{t:'html',h:`<div class="pkm">${arTable(rows(i))}</div>`}]}}}
     return{ui:{key:'b'+G.g+(turnMe?'me':''),head:'Bowling',turn:turnMe&&mine,timer:mine?T.ck:null,blocks:[ar]}}};
   T.isBreak=()=>T.phase=='final';
   T.draw=()=>{const G=T.G;let h=`<div class="ntitle"><b>Bowling</b><span>${G&&T.phase!='final'?`${G.N} frames · `:''}Room ${T.room}</span></div>`+T.banner();if(T.phase=='lobby'){T.paint(h+T.lobbyHtml());return}if(T.phase=='final'){T.paint(h+T.finalHtml(G.names,G.score));return}
-    const v=pic(-1,1),j=v.l.w,over_=over(G,j);h+=`<div class="arhd"><b style="color:${AR_COL[j%18]=='#1f4fa8'?'#8fb6ff':AR_COL[j%18]}">${dtEsc(G.names[j])}</b><span>${G.way=='turn'?G.pend[j]?'':'is up':''}</span></div>${T.clockHtml()}${arHtml('bowl',v)}<div class="arsh">${bwCard(v.l.r,G.N).map(f=>`<span><i>${f.s.join(' ')}</i><em>${f.t==null?'':f.t}</em></span>`).join('')}</div>`+arTable(rows().map(r=>{r[5]=r[6]==j;return r}),'','side'+(G.players.length>10?' many':''));T.paint(h);arTV(T.inn,T.now)};
+    const v=pic(-1,1),j=v.l.w,over_=over(G,j);h+=`<div class="arhd"><b style="color:${AR_COL[j%18]=='#1f4fa8'?'#8fb6ff':AR_COL[j%18]}">${escHtml(G.names[j])}</b><span>${G.way=='turn'?G.pend[j]?'':'is up':''}</span></div>${T.clockHtml()}${arHtml('bowl',v)}<div class="arsh">${bwCard(v.l.r,G.N).map(f=>`<span><i>${f.s.join(' ')}</i><em>${f.t==null?'':f.t}</em></span>`).join('')}</div>`+arTable(rows().map(r=>{r[5]=r[6]==j;return r}),'','side'+(G.players.length>10?' many':''));T.paint(h);arTV(T.inn,T.now)};
   T.snap=()=>({phase:T.phase,G:T.G,o:T.o});const st=carry&&carry.state;if(st){Object.assign(T.o,st.o);if(st.G){T.G=st.G;T.phase=st.phase;if(T.phase=='play'){const G=T.G;G.pend=G.players.map(()=>null);G.q=[];G.sh=null;G.last=G.players.map(()=>null);G.at=G.players.map(()=>Date.now()+8000);G.g=++T.tok+1000;turn()}}}
   T.push(true);return T}
 addPartyGame({id:'bowl',name:'Bowling',icon:'🎳',min:1,players:'1 to 18 · computers can join',blurb:'Your phone throws the ball. Strikes, spares, gutter balls and all.',

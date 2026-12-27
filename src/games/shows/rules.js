@@ -11,7 +11,7 @@ const GS_LIT=new Set('a an the some my your their his her our its of to in on at
 const gsWords=s=>{const w=dtNorm(s).split(' ').filter(Boolean),k=w.filter(x=>!GS_LIT.has(x));return k.length?k:w};
 /* a slip of the finger is fine, but a guess that is some other real answer isn't a slip: Ireland isn't a typo for Iceland. (Unless they sound alike: dessert, desert.) */
 const GS_NAMED='Iceland Ireland Austria Australia Niger Nigeria Iran Iraq Slovakia Slovenia Mali Malawi Malta Malaysia Mauritius Mauritania Paraguay Uruguay Guinea Guyana Gambia Zambia Zimbabwe Namibia Latvia Lithuania Libya Liberia Lebanon India Indiana Indonesia Dominica Dominican Romania Armenia Albania Algeria Angola Andorra Bolivia Bosnia Botswana Bulgaria Burma Belarus Belgium Belize Benin Brunei Bahrain Bahamas Barbados Bermuda Bangladesh Cambodia Cameroon Canada Colombia Columbia Croatia Denmark Ecuador Egypt England Estonia Ethiopia Finland France Greece Greenland Grenada Granada Guatemala Haiti Honduras Hungary Israel Italy Jamaica Japan Jordan Kenya Korea Kuwait Kosovo Macedonia Moldova Monaco Mongolia Montana Montenegro Morocco Mozambique Myanmar Nepal Netherlands Nicaragua Norway Pakistan Panama Peru Poland Portugal Qatar Russia Rwanda Samoa Senegal Serbia Siberia Syria Singapore Somalia Spain Sudan Suriname Sweden Switzerland Swaziland Taiwan Tanzania Thailand Tonga Tunisia Turkey Uganda Ukraine Vatican Venezuela Vietnam Yemen Scotland Wales Arizona Arkansas Kansas Texas Virginia Georgia Carolina Dakota Alabama Alaska Florida Louisiana Nebraska Nevada Oregon Tennessee Michigan Minnesota Missouri Mississippi'.split(' ');
-let gsKn=null;const gsKnown=()=>{if(gsKn)return gsKn;gsKn=new Set();const add=t=>{const w=gsWords(t);gsKn.add(w.join(''));w.forEach(x=>x.length>3&&gsKn.add(x))};GS_NAMED.forEach(add);KA_CATS.forEach(c=>c.q.forEach(q=>q.a.forEach(add)));KA_WRONG.forEach(c=>c.forEach(l=>l.forEach(add)));KA_FINAL.forEach(q=>[...q.a,...q.x].forEach(add));ES_DATA.forEach(q=>q.a.forEach(a=>a.t.forEach(add)));OC_DATA.forEach(q=>{q.a.forEach(a=>a.t.forEach(add));q.x.forEach(t=>t.forEach(add))});return gsKn};
+let gsKn=null;const gsKnown=()=>{if(gsKn)return gsKn;gsKn=new Set();const add=t=>{const w=gsWords(t);gsKn.add(w.join(''));w.forEach(x=>x.length>3&&gsKn.add(x))};GS_NAMED.forEach(add);KA_CATS.forEach(c=>c.q.forEach(q=>[...q.a,...q.w].forEach(add)));KA_FINAL.forEach(q=>[...q.a,...q.x].forEach(add));ES_DATA.forEach(q=>q.a.forEach(a=>a.t.forEach(add)));OC_DATA.forEach(q=>{q.a.forEach(a=>a.t.forEach(add));q.x.forEach(t=>t.forEach(add))});return gsKn};
 const gsForm=(x,y)=>{const [a,b]=x.length<y.length?[x,y]:[y,x];return b.startsWith(a)&&/^(n|an|d|ed|r|er|ing)$/.test(b.slice(a.length))&&!(GS_NAMED.includes(x[0].toUpperCase()+x.slice(1))&&GS_NAMED.includes(y[0].toUpperCase()+y.slice(1)))}; // Africa and African are the same idea
 const gsNear=(x,y)=>x==y||y.length>4&&dtLev(x,y)<=(y.length>8?2:1)&&!(gsKnown().has(x)&&dtKidNorm(x)!=dtKidNorm(y)&&!gsForm(x,y)),gsExact=(x,alts)=>alts.some(a=>gsWords(a).join('')==gsWords(x).join(''));
 function gsSame(guess,alts){const g=gsWords(guess);if(!g.length)return false;const gs=g.join(' ');
@@ -70,7 +70,7 @@ GS.quiz={title:'Know It All',icon:'💡',min:3,max:6,
   start(G,now){gsEv(G,'intro');gsGo(G,'intro',3200,now)},
   val:G=>KA_ROW[G.cell/6|0]*(G.run?2:G.rd+1),clue:G=>gsCat(G,G.R[G.rd].cats[G.cell%6]).q[G.cell/6|0],
   read:q=>1300+q.length*42,rdc(G){const q=this.clue(G);return this.read(q.q)+(q.pic?1500:0)},
-  wr(G){if(G.cx)return this.clue(G).w;return KA_WRONG[G.R[G.rd].cats[G.cell%6]][G.cell/6|0]},opts(G){return gsMix([this.clue(G).a[0],...this.wr(G)])},
+  wr(G){return this.clue(G).w},opts(G){return gsMix([this.clue(G).a[0],...this.wr(G)])},
   pick(G,k,now){const R_=G.R[G.rd];if(!(k>=0&&k<30)||R_.done[k])return false;R_.done[k]=1;G.cell=k;G.cn=(G.cn||0)+1;G.who=-1;G.out=[];G.said='';G.ok=null;G.opt=G.o.ans=='pick'?this.opts(G):null;G.lock=G.P.map(()=>0);G.ps=[];
     G.left--;if(R_.bet.includes(k)){G.bet=0;G.who=G.ctl;gsEv(G,'bet');gsGo(G,'bet',G.run?0:25000,now)}else if(G.run){G.who=0;gsEv(G,'open');gsGo(G,'ans',G.o.all?0:this.rdc(G)+(G.opt?9000:18000),now)}else{gsEv(G,'open');gsGo(G,'read',this.rdc(G),now)}},
   top(G){return Math.max(G.sc[G.who],1000*(G.run?2:G.rd+1))},
@@ -97,7 +97,7 @@ GS.quiz={title:'Know It All',icon:'💡',min:3,max:6,
       case 'miss':G.who=-1;gsEv(G,'go');return gsGo(G,'buzz',G.o.study?10000:6000,now);
       case 'fbet':G.fp.forEach(p=>{if(G.fb[p]==null)G.fb[p]=0});gsEv(G,'open');return gsGo(G,'fans',this.read(gsFinQ(G).q)+(G.o.study?60000:32000),now);
       case 'fans':G.ord=G.fp.slice().sort((a,b)=>G.sc[a]-G.sc[b]);G.fi=-1;return this.fnext(G,now);case 'fshow':return this.fnext(G,now)}},
-  /* before a board opens, its categories come up one at a time, with a line about each (quiz-intros.js). Somebody's own questions go straight to the board */
+  /* before a board opens, its categories come up one at a time, with a line about each (it’s in quiz-data.js). Somebody's own questions go straight to the board */
   cat(G,i,now){const c=G.R[G.rd].cats;if(i>=c.length)return this.board(G,now);G.ci=i;gsEv(G,'cat');gsGo(G,'cats',1900+kaIntro(gsCat(G,c[i]).n).length*26,now)},
   skip(G,now){if(G.ph!='cats'&&G.ph!='intro')return false;this.board(G,now)},
   board(G,now){G.ph='intro';G.ci=-1;this.next2(G,now)},

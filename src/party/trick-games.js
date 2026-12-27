@@ -13,7 +13,7 @@ function NetTricksTV(kind){return function(root,tr,carry){
     if(m.type=='next'&&T.phase=='done')return nextHand();
     if(p<0)return;
     if(m.type=='look'&&SPD&&!G.look[p]){G.look[p]=1;return kick()}
-    if(m.type=='blind'&&SPD&&T.phase=='bid'&&!G.look[p]&&W(()=>spBlindOK(p))){G.look[p]=1;G.pre[p]=1;return kick()}
+    if(m.type=='blind'&&SPD&&T.phase=='bid'&&!G.look[p]&&W(()=>spadeBlindOK(p))){G.look[p]=1;G.pre[p]=1;return kick()}
     if(m.type!='answer')return;const sel=[...new Set((m.vals&&m.vals.sel||[]).map(Number))],card=id=>st.hands[p].find(c=>c.id==id);
     if(T.phase=='pass'&&!G.pass[p]&&sel.length==3&&sel.every(card)){G.pass[p]=sel.map(card);tvSound('ding');return maybePass()}
     if(T.phase=='bid'&&st.turn==p&&G.look[p]&&m.vals&&m.vals.bid!=null){const b=+m.vals.bid;if(b>=0&&b<=(OH?st.n:13)&&!(OH&&p==st.dealer&&b==W(()=>ohHook())))return bid(p,b,false)}
@@ -24,7 +24,7 @@ function NetTricksTV(kind){return function(root,tr,carry){
     T.G={ids,names,st:hhNew(null,SPD?'hs':OH?'ho':'hh'),log:'',hist:[]};T.order=[];deal(true)}
   function deal(first){const G=T.G,st=G.st;if(!first){st.handNo++;W(()=>hhDeal(st))}
     G.pass=[0,0,0,0].map((x,p)=>isCpu(p)?null:0);G.recv=[[],[],[],[]];G.look=[1,1,1,1];G.pre=[0,0,0,0];G.last=null;G.res=null;
-    if(SPD){st.peek=true;T.phase='bid';W(()=>{for(let p=0;p<4;p++)if(!isCpu(p)&&spBlindOK(p))G.look[p]=0});G.log=`${seatName(st.dealer)} dealt. ${seatName(st.turn)} bids first.`}
+    if(SPD){st.peek=true;T.phase='bid';W(()=>{for(let p=0;p<4;p++)if(!isCpu(p)&&spadeBlindOK(p))G.look[p]=0});G.log=`${seatName(st.dealer)} dealt. ${seatName(st.turn)} bids first.`}
     else if(OH){T.phase='bid';G.log=`${seatName(st.dealer)} dealt ${st.n} card${st.n>1?'s':''}. ${st.trump<0?'No trump.':'Trump is '+SU[st.trump]+'.'} ${seatName(st.turn)} bids first.`}
     else if(st.phase=='pass'){T.phase='pass';for(let p=0;p<4;p++)if(isCpu(p))G.pass[p]=W(()=>hhPassPick(p));G.log=`Pass 3 cards ${passDir()}`}
     else{T.phase='play';G.log=`No passing this hand. ${seatName(st.turn)} leads the 2♣.`}
@@ -44,8 +44,8 @@ function NetTricksTV(kind){return function(root,tr,carry){
   function play(p,c){const G=T.G,st=G.st,h=st.hands[p];h.splice(h.indexOf(c),1);st.trick.push({p,c});G.recv[p]=[];if(c.s==(SPD?0:1))st.broken=true;tvSound('play');
     if(st.trick.length==4){T.phase='collect';G.log='';T.later(collect,1700)}else{st.turn=(p+1)%4;kick()}}
   function collect(){const G=T.G,st=G.st;if(T.phase!='collect')return;const ls=st.trick[0].c.s;let w=st.trick[0];
-    st.trick.forEach(x=>{if(SPD?spBeats(x.c,w.c):OH?W(()=>ohBeats(x.c,w.c)):x.c.s==ls&&hv(x.c)>hv(w.c))w=x});
-    const pts=BID?0:st.trick.reduce((a,x)=>a+hpts(x.c),0);if(BID)st.tk[w.p]++;else st.taken[w.p]+=pts;
+    st.trick.forEach(x=>{if(SPD?spadeBeats(x.c,w.c):OH?W(()=>ohBeats(x.c,w.c)):x.c.s==ls&&hv(x.c)>hv(w.c))w=x});
+    const pts=BID?0:st.trick.reduce((a,x)=>a+hhPts(x.c),0);if(BID)st.tk[w.p]++;else st.taken[w.p]+=pts;
     G.last={p:w.p,cards:st.trick.map(x=>({p:x.p,c:x.c})),pts};st.trick.forEach(x=>st.won[w.p].push(x.c));st.trick=[];st.trickNo++;st.leader=st.turn=w.p;
     G.log=`${seatName(w.p)} takes the trick${pts?` (+${pts})`:''}`;if(pts)tvSound('pass');
     if(st.trickNo==(OH?st.n:13))return endHand();T.phase='play';kick()}
@@ -66,7 +66,7 @@ function NetTricksTV(kind){return function(root,tr,carry){
     if(T.phase=='pass')for(let p=0;p<4;p++){if(!G.pass[p]&&away(p))go(p,()=>{if(T.phase=='pass'&&!G.pass[p]){G.pass[p]=W(()=>hhPassPick(p));maybePass()}})}
     if(T.phase=='bid'){const p=st.turn;
       if(!isCpu(p)&&!away(p)&&G.pre[p]&&G.look[p]){G.pre[p]=0;return bid(p,0,true)}
-      go(p,()=>{if(T.phase=='bid'&&st.turn==p){if(OH)return bid(p,W(()=>ohBidPick(p)),false);if(isCpu(p)&&W(()=>spBlindAI(p)))return bid(p,0,true);bid(p,W(()=>spBidPick(p)),false)}})}
+      go(p,()=>{if(T.phase=='bid'&&st.turn==p){if(OH)return bid(p,W(()=>ohBidPick(p)),false);if(isCpu(p)&&W(()=>spadeBlindAI(p)))return bid(p,0,true);bid(p,W(()=>spadeBidPick(p)),false)}})}
     if(T.phase=='bx'){const x=st.bx[0],giver=x.step=='give'?x.b:(x.b+2)%4,s0=x.step;
       go(giver,()=>{if(T.phase!='bx'||st.bx[0]!==x||x.step!=s0)return;const h=st.hands[giver],c=s0=='give'?h.reduce((a,b)=>(b.s==0)-(a.s==0)||hv(b)-hv(a)>0?b:a):h.reduce((a,b)=>(b.s==0)-(a.s==0)||hv(b)-hv(a)<0?b:a);bxGive(giver,c)})}
     if(T.phase=='play'){const p=st.turn,n=st.trickNo*4+st.trick.length;go(p,()=>{if(T.phase=='play'&&st.turn==p&&st.trickNo*4+st.trick.length==n)play(p,W(()=>hhPick(p)))})}}
@@ -76,9 +76,9 @@ function NetTricksTV(kind){return function(root,tr,carry){
   const mini=p=>{const G=T.G,st=G.st,rel=[(p+2)%4,(p+1)%4,(p+3)%4,p],pos=['n','w','e','s'];
     const info=q=>BID?(st.bids[q]==null?(T.phase=='bid'&&st.turn==q?'bidding…':''):(OH?`bid ${st.bids[q]} · won ${st.tk[q]}`:`bid ${st.bids[q]===0?(st.blind[q]?'blind nil':'nil'):st.bids[q]} · won ${st.tk[q]}`)):`${st.taken[q]} pts`;
     const on=q=>(T.phase=='play'||T.phase=='bid')&&st.turn==q;
-    let h=`<div class="tkm">`+rel.map((q,k)=>`<div class="tkm-${pos[k]}${on(q)?' on':''}${SPD?' t'+team(q):''}"><b>${q==p?'You':dtEsc(seatName(q))}</b><small>${q==p?'':st.hands[q].length+' · '}${info(q)}</small></div>`).join('');
+    let h=`<div class="tkm">`+rel.map((q,k)=>`<div class="tkm-${pos[k]}${on(q)?' on':''}${SPD?' t'+team(q):''}"><b>${q==p?'You':escHtml(seatName(q))}</b><small>${q==p?'':st.hands[q].length+' · '}${info(q)}</small></div>`).join('');
     const cards=st.trick.length?st.trick:T.phase!='done'&&G.last?G.last.cards:[],old=!st.trick.length;
-    h+=`<div class="tkm-c${old?' old':''}">`+cards.map(x=>`<span class="tkm-${pos[rel.indexOf(x.p)]}${red(x.c)?' r':''}">${cn(x.c)}</span>`).join('')+(old&&G.last?`<em>${G.last.p==p?'You':dtEsc(seatName(G.last.p))} took it${G.last.pts?' (+'+G.last.pts+')':''}</em>`:'')+`</div></div>`;
+    h+=`<div class="tkm-c${old?' old':''}">`+cards.map(x=>`<span class="tkm-${pos[rel.indexOf(x.p)]}${red(x.c)?' r':''}">${cn(x.c)}</span>`).join('')+(old&&G.last?`<em>${G.last.p==p?'You':escHtml(seatName(G.last.p))} took it${G.last.pts?' (+'+G.last.pts+')':''}</em>`:'')+`</div></div>`;
     return{t:'html',h}};
   // phones only: the single-player card table, turned so this phone is South. Other hands are face down, so their cards get stand-in ids
   const spFor=p=>{const G=T.G,st=G.st,r=q=>(q-p+4)%4,R=a=>[0,1,2,3].map(k=>a[(k+p)%4]),tm=p%2;
@@ -100,7 +100,7 @@ function NetTricksTV(kind){return function(root,tr,carry){
     const hd=SPD?`${teamName(team(p))}: ${st.ts[team(p)]} · bags ${st.bags[team(p)]}`:OH?`Round ${st.handNo+1} of 25 · ${st.trump<0?'no trump':'trump '+SU[st.trump]} · You have ${st.scores[p]}`:`Hand ${st.handNo+1} · You have ${st.scores[p]}`;
     const mine=st.hands[p],nw=G.recv[p]||[],view={t:'hand',id:'v',view:1,hl:nw,cards:mine.map(c=>hc(c,G,p))};
     if(T.phase=='over'){const win=SPD?team(p)==(st.ts[0]>st.ts[1]?0:1):OH?st.scores[p]==Math.max(...st.scores):st.scores[p]==Math.min(...st.scores);
-      return{ui:{key:'over',head:T.title,blocks:[{t:'msg',h:win?'🏆 You won!':'Game over',p:SPD?`${teamName(0)} ${st.ts[0]} · ${teamName(1)} ${st.ts[1]}`:G.names.map((n,q)=>`${n} ${st.scores[q]}`).join(' · ')},host?{t:'btn',a:'again',label:'Play again',gold:1}:{t:'note',p:'The host can start another game.'}]}}}
+      return{ui:{key:'over',head:T.title,blocks:[{t:'msg',h:win?'🏆 You won!':'Game over',p:SPD?`${teamName(0)} ${st.ts[0]} · ${teamName(1)} ${st.ts[1]}`:G.names.map((n,q)=>`${n} ${st.scores[q]}`).join(' · ')}]}}}
     if(T.phase=='done'){const r=G.res;return{ui:{key:'done'+st.handNo,head:hd,blocks:[{t:'msg',h:`${OH?'Round':'Hand'} ${st.handNo+1} is over`,p:OH?(r.add[p]?`You made your bid: +${r.add[p]}`:`You bid ${r.bids[p]} and took ${r.tk[p]}. No points this round.`):SPD?`Your team ${r.add[team(p)]>0?'+':''}${r.add[team(p)]}. ${r.note.join('. ')}`:r.moon>=0?`${seatName(r.moon)} shot the moon! Everyone else takes 26.`:`You took ${r.add[p]} point${r.add[p]==1?'':'s'}.`},{t:'btn',a:'next',label:'Next hand',gold:1}]}}}
     if(T.phase=='pass'){if(G.pass[p])return{ui:{key:'pw'+st.handNo,head:hd,blocks:[{t:'msg',h:'Passed!',p:'Waiting for the others…'},view]}};
       return{ui:{key:'pass'+st.handNo,buzz:1,turn:1,head:hd,blocks:[{t:'prompt',small:`To ${seatName((p+passD())%4)}`,h:`Pass 3 cards ${passDir()}`},{t:'hand',id:'sel',cards:mine.map(c=>hc(c,G,p))},{t:'submit',label:'Pass these 3'}]}}}
@@ -122,24 +122,24 @@ function NetTricksTV(kind){return function(root,tr,carry){
   const big=(c,x,y,cls='')=>`<div class="tkc${red(c)?' r':''} ${cls}" style="left:${x}px;top:${y}px"><b>${RK[c.r]}</b><i>${SU[c.s]}</i></div>`;
   T.draw=()=>{const G=T.G;let h=`<div class="ntitle"><b>${T.title}</b><span>${G?(OH?`Round ${G.st.handNo+1} of 25 · ${G.st.n} card${G.st.n>1?'s':''} · `:`Hand ${G.st.handNo+1} · `):''}Room ${T.room}</span></div>`+T.banner();
     if(T.phase=='lobby'||!G){const pl=(T.order.length?T.order:[]).concat(T.players().filter(id=>!T.order.includes(id))).filter(id=>alive(id)).slice(0,4);
-      T.paint(h+T.lobbyHtml(`<p class="skm">${(()=>{const n=[0,1,2,3].map(p=>pl[p]?dtEsc(T.cl[pl[p]].name):'🤖 computer');return SPD?`Partners: <b>${n[0]} & ${n[2]}</b> vs <b>${n[1]} & ${n[3]}</b>`:'Up to 4 players. Computers fill any empty seats.'})()}</p>`));return}
+      T.paint(h+T.lobbyHtml(`<p class="skm">${(()=>{const n=[0,1,2,3].map(p=>pl[p]?escHtml(T.cl[pl[p]].name):'🤖 computer');return SPD?`Partners: <b>${n[0]} & ${n[2]}</b> vs <b>${n[1]} & ${n[3]}</b>`:'Up to 4 players. Computers fill any empty seats.'})()}</p>`));return}
     const st=G.st;
     for(let p=0;p<4;p++){const [x,y]=SXY[p],on=(T.phase=='play'&&st.turn==p)||(T.phase=='bid'&&st.turn==p),n=st.hands[p].length;
       const info=BID?(st.bids[p]==null?(T.phase=='bid'?'bidding…':''):(OH?`bid ${st.bids[p]} · won ${st.tk[p]}`:`bid ${st.bids[p]===0?(st.blind[p]?'blind nil':'nil'):st.bids[p]} · won ${st.tk[p]}`)):`${st.taken[p]} pts this hand`;
       const ps=T.phase=='pass'?(G.pass[p]?' · passed ✓':' · choosing…'):'';
-      h+=`<div class="tks${on?' on':''}${SPD?' t'+team(p):''}" style="left:${x}px;top:${y}px"><b>${dtEsc(seatName(p))}</b><span>${n} card${n==1?'':'s'}${away(p)?' · away (computer plays)':''}</span><em>${info}${ps}</em></div>`}
+      h+=`<div class="tks${on?' on':''}${SPD?' t'+team(p):''}" style="left:${x}px;top:${y}px"><b>${escHtml(seatName(p))}</b><span>${n} card${n==1?'':'s'}${away(p)?' · away (computer plays)':''}</span><em>${info}${ps}</em></div>`}
     if(st.trick.length)st.trick.forEach(t=>{const [x,y]=TXY[t.p];h+=big(t.c,x,y,'in')});
     else if(G.last&&T.phase!='done'&&T.phase!='over'){const [x,y]=TXY[G.last.p];h+=`<div class="tklast" style="left:${x}px;top:${y}px">${G.last.cards.map(t=>`<span class="${red(t.c)?'r':''}">${cn(t.c)}</span>`).join('')}</div>`}
-    if(G.log)h+=`<div class="tklog">${dtEsc(G.log)}</div>`;
-    if(OH)h+=`<div class="tktr">${st.trump<0?'No trump':`Trump <b class="${st.trump==1||st.trump==2?'r':''}">${SU[st.trump]}</b>`}${T.phase=='bid'||T.phase=='play'||T.phase=='collect'?`<small>Dealer: ${dtEsc(seatName(st.dealer))}</small>`:''}</div>`;
-    if(SPD)h+=`<div class="tksb">${[0,1].map(tm=>`<div class="t${tm}"><b>${dtEsc(teamName(tm))}</b><em>${st.ts[tm]}</em><small>bags ${st.bags[tm]}</small></div>`).join('')}<p>First to 500</p></div>`;
-    else h+=`<div class="tksb">${G.names.map((n,q)=>`<div><b>${dtEsc(n)}</b><em>${st.scores[q]}</em></div>`).join('')}<p>${OH?'Highest score after 25 rounds wins':'Lowest score wins at 100'}</p></div>`;
+    if(G.log)h+=`<div class="tklog">${escHtml(G.log)}</div>`;
+    if(OH)h+=`<div class="tktr">${st.trump<0?'No trump':`Trump <b class="${st.trump==1||st.trump==2?'r':''}">${SU[st.trump]}</b>`}${T.phase=='bid'||T.phase=='play'||T.phase=='collect'?`<small>Dealer: ${escHtml(seatName(st.dealer))}</small>`:''}</div>`;
+    if(SPD)h+=`<div class="tksb">${[0,1].map(tm=>`<div class="t${tm}"><b>${escHtml(teamName(tm))}</b><em>${st.ts[tm]}</em><small>bags ${st.bags[tm]}</small></div>`).join('')}<p>First to 500</p></div>`;
+    else h+=`<div class="tksb">${G.names.map((n,q)=>`<div><b>${escHtml(n)}</b><em>${st.scores[q]}</em></div>`).join('')}<p>${OH?'Highest score after 25 rounds wins':'Lowest score wins at 100'}</p></div>`;
     if(T.phase=='done'||T.phase=='over'){const r=G.res;let t='';
-      if(OH)t=`<table><tr><th></th><th>Bid</th><th>Won</th><th>Round</th><th>Total</th></tr>${G.names.map((n,q)=>`<tr><td>${dtEsc(n)}</td><td>${r.bids[q]}</td><td>${r.tk[q]}</td><td>${r.add[q]?'+'+r.add[q]:'0'}</td><td>${st.scores[q]}</td></tr>`).join('')}</table>`;
-      else if(SPD)t=`<table><tr><th></th><th>Bid</th><th>Won</th><th>Hand</th><th>Total</th></tr>${[0,1].map(tm=>`<tr><td>${dtEsc(teamName(tm))}</td><td>${[tm,tm+2].map(q=>r.bids[q]===0?(r.blind[q]?'blind nil':'nil'):r.bids[q]).join(' + ')}</td><td>${[tm,tm+2].map(q=>r.tk[q]).join(' + ')}</td><td>${r.add[tm]>0?'+':''}${r.add[tm]}</td><td>${st.ts[tm]}</td></tr>`).join('')}</table>${r.note.length?`<p>${dtEsc(r.note.join('. '))}</p>`:''}`;
-      else t=`${r.moon>=0?`<p class="tkmoon">🌙 ${dtEsc(seatName(r.moon))} shot the moon!</p>`:''}<table><tr><th></th><th>This hand</th><th>Total</th></tr>${G.names.map((n,q)=>`<tr><td>${dtEsc(n)}</td><td>${r.add[q]}</td><td>${st.scores[q]}</td></tr>`).join('')}</table>`;
+      if(OH)t=`<table><tr><th></th><th>Bid</th><th>Won</th><th>Round</th><th>Total</th></tr>${G.names.map((n,q)=>`<tr><td>${escHtml(n)}</td><td>${r.bids[q]}</td><td>${r.tk[q]}</td><td>${r.add[q]?'+'+r.add[q]:'0'}</td><td>${st.scores[q]}</td></tr>`).join('')}</table>`;
+      else if(SPD)t=`<table><tr><th></th><th>Bid</th><th>Won</th><th>Hand</th><th>Total</th></tr>${[0,1].map(tm=>`<tr><td>${escHtml(teamName(tm))}</td><td>${[tm,tm+2].map(q=>r.bids[q]===0?(r.blind[q]?'blind nil':'nil'):r.bids[q]).join(' + ')}</td><td>${[tm,tm+2].map(q=>r.tk[q]).join(' + ')}</td><td>${r.add[tm]>0?'+':''}${r.add[tm]}</td><td>${st.ts[tm]}</td></tr>`).join('')}</table>${r.note.length?`<p>${escHtml(r.note.join('. '))}</p>`:''}`;
+      else t=`${r.moon>=0?`<p class="tkmoon">🌙 ${escHtml(seatName(r.moon))} shot the moon!</p>`:''}<table><tr><th></th><th>This hand</th><th>Total</th></tr>${G.names.map((n,q)=>`<tr><td>${escHtml(n)}</td><td>${r.add[q]}</td><td>${st.scores[q]}</td></tr>`).join('')}</table>`;
       const win=T.phase=='over'?(SPD?teamName(st.ts[0]>st.ts[1]?0:1):seatName(st.scores.indexOf(OH?Math.max(...st.scores):Math.min(...st.scores)))):'';
-      h+=`<div class="tkres"><h1>${win?'🏆 '+dtEsc(win)+(SPD?' win!':' wins!'):`${OH?'Round':'Hand'} ${st.handNo+1} done`}</h1>${t}<p class="nsmall">${win?netAgain():'Anyone can tap Next hand on their phone.'}</p></div>`}
+      h+=`<div class="tkres"><h1>${win?'🏆 '+escHtml(win)+(SPD?' win!':' wins!'):`${OH?'Round':'Hand'} ${st.handNo+1} done`}</h1>${t}<p class="nsmall">${win?netAgain():'Anyone can tap Next hand on their phone.'}</p></div>`}
     T.paint(h)};
   T.snap=()=>T.G&&T.phase!='lobby'?{phase:T.phase=='collect'?'play':T.phase,G:T.G}:null;
   const sv=carry&&carry.state;if(sv&&sv.G){T.G=sv.G;T.phase=sv.phase;if(T.phase=='play'&&T.G.st.trick.length==4){T.phase='collect';T.later(collect,800)}kick()}

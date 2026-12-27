@@ -1,7 +1,7 @@
 // Two phones and no TV, over a stand-in for Firebase: join by code, play a few turns through the real buttons and screens.   node tests/online.js page.html [game ...]
-const {chromium}=require('./browser');const path=require('path'),fs=require('fs'),os=require('os');
+const {tmp}=require('./page');const {chromium}=require('./browser');const path=require('path'),fs=require('fs'),os=require('os');
 const [,,file,...g]=process.argv,games=g.length?g.filter(x=>x!='leave'):['hearts','dom','sarge','tri','bs','mind'];
-(async()=>{const h=fs.readFileSync(file,'utf8').replace('let netHL=null;','let netHL=null;window.__S=()=>S;');const f=path.join(os.tmpdir(),'online_page.html');fs.writeFileSync(f,h);const b=await chromium.launch();let bad=0;const W=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{const h=fs.readFileSync(file,'utf8').replace('let netHL=null;','let netHL=null;window.__S=()=>S;');const f=tmp('online_page.html');fs.writeFileSync(f,h);const b=await chromium.launch();let bad=0;const W=ms=>new Promise(r=>setTimeout(r,ms));
  for(const game of games){const errs=[];const mk=async nm=>{const ctx=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});await require('./fake-firebase')(ctx);const p=await ctx.newPage();p.on('pageerror',e=>errs.push(nm+': '+e.message));p.on('dialog',d=>d.accept());
    await p.addInitScript(n=>{if(sessionStorage.x)return;sessionStorage.x=1;localStorage.setItem('solitaire2',JSON.stringify({set:{mode:'k1',sfx:false,netName:n},saves:{},wins:{},done:'',at:0,once:{pl:1,pl2:1,wb:1,wr:1,wel:1,gcp:1},daily:{date:'2099-01-01',res:{},shown:{}}}))},nm);
    await p.goto('file://'+f);await p.waitForTimeout(1000);await p.evaluate(()=>{for(const i of ['today','welcome'])document.getElementById(i).hidden=true});return p};

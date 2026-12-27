@@ -37,7 +37,6 @@ function endDrag(e,cancel){
 board.addEventListener('pointerup',e=>endDrag(e,false));
 board.addEventListener('pointercancel',e=>endDrag(e,true));
 
-const inProgress=()=>gm().busy?gm().busy():moves>0&&!won;
 function restart(){touched=true;stopFin();if(gm().freshStart&&gm().freshStart())return newGame();start(decS(S0),true)}
 $('bNew').onclick=()=>openPicker();
 $('bAgain').onclick=()=>{touched=true;if(gm().again&&gm().again())return;newGame()};
@@ -90,7 +89,7 @@ $('sList').onclick=()=>{
   $('myStats').innerHTML=`<div class="stat"><span>Games you’ve won</span><b>${n(MODES.reduce((t,m)=>t+(D.wins[m]||0),0))}</b></div><div class="stat"><span>Games you’ve finished since Dec. 6</span><b>${n(MODES.reduce((t,m)=>t+(fin[m]||0),0))}</b></div>`+
     `<h3>By game · won${ms.some(m=>fin[m])?' of finished':''}</h3>`+(ms.length?ms.map(m=>`<div class="stat"><span>${NAMES[m]}${/^[mnwq]/.test(m)&&D.best&&D.best[m]?' · best '+fmt(D.best[m]):''}</span><b>${n(D.wins[m])}${fin[m]?' of '+n(Math.max(fin[m],D.wins[m]||0)):''}</b></div>`).join(''):'<p class="note">Nothing yet.</p>')+
     ['g1','g4','g16'].filter(m=>D.wgDist&&D.wgDist[m]).map(m=>`<h3>${NAMES[m]} · all games by guesses</h3>${wgDistHTML(m)}`+(D.wgDistD&&D.wgDistD[m]?`<h3>${NAMES[m]} · dailies only</h3>${wgDistHTML(m,null,true)}`:'')).join('');
-  $('ngList').innerHTML=[...Object.keys(ngDone),...Object.keys(wDone)].map(m=>{const st=ngDone[m]||wDone[m];return `<h3>${NAMES[m]} puzzles solved</h3><div class="nums${st.size?'':' empty'}">${st.size?ranges(st):'None yet.'}</div>`}).join('');
+  $('ngList').innerHTML=[...Object.keys(ngDone),...Object.keys(wwDone)].map(m=>{const st=ngDone[m]||wwDone[m];return `<h3>${NAMES[m]} puzzles solved</h3><div class="nums${st.size?'':' empty'}">${st.size?ranges(st):'None yet.'}</div>`}).join('');
   $('list').hidden=false;
 };
 function showList(){$('sList').onclick();setTimeout(()=>$('fcSec').scrollIntoView({block:'start'}),30)}

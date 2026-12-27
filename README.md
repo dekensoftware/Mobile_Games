@@ -16,6 +16,7 @@ Card games, puzzles, word games and party games, in one web page. Play it at
 | `Mobile_Game/` | The built web copy that GitHub Pages serves. Don't edit it; `build.py` writes it |
 | `pi/` | The small server for running Game Night at home on a Raspberry Pi |
 | `tests/` | Automatic tests |
+| `tools/` | The check for clashing names, which `build.py` runs |
 
 ## Building
 
@@ -24,12 +25,19 @@ Needs only Python 3.
     python3 build.py                  # the web copy, in Mobile_Game/
     python3 build.py --pi build/pi    # one self-contained index.html for the Pi
 
+It stops, and says where, if two games clash:
+
+* **Names.** All the JavaScript is joined into one script, so every game has a prefix for its own top-level names (`mjFree` is Mahjong's). A new game needs a line in `OWN` in `tools/names.py`. What several games share is in `src/core/shared.js`.
+* **Styles.** A selector that's one class and nothing else, like `.big`, reaches into every game, so another game can't be using that class. If it's on purpose, say so in `LEND` in the same file.
+
 ## Testing
 
 Needs Node and [Playwright](https://playwright.dev).
 
-    python3 tests/run.py              # build, then everything (about seven minutes)
-    python3 tests/run.py tables       # just one: solo, tables, online or web
+    python3 tests/run.py              # build, then everything, two at a time (about half an hour)
+    python3 tests/run.py tables solo  # just these; a test's name is its file in tests/
+
+`tests/page.js` is what they share: a copy of the page a test can look inside, a place to serve it from, and a phone that's past the welcome screens.
 
 * **solo** opens and plays all the single-player games at high speed.
 * **lawn** has a computer player try every level of Get Off My Lawn many times.
@@ -52,6 +60,10 @@ Needs Node and [Playwright](https://playwright.dev).
 `node tests/deep.js page.html 20` plays every single-player game for 20 seconds each at high speed, looking for lost cards, bad scores, freezes, and saves that come back different. When a game ends with an animation, use `celebrate(...)` or `endLater(...)` (in `src/core/flow.js`) for the result, never a bare `setTimeout`, or it can land on whatever game is opened next.
 
 **Get Off My Lawn** keeps its rules in `src/games/lawn/rules.js`: `LW_DEF` is what you can put out, `LW_FOE` is who comes, and `LW_LV` is the 20 levels. `art.js` has the drawings and `view.js` the screens and the jokes. After changing a number, `node tests/lawn.js x 40` shows how often a decent player wins each level.
+
+**Questions, words and cards** are in files that end in `-data.js`, apart from the code. A Know It All category is all in one place in `src/games/shows/quiz-data.js`: its name, what's said about it, five clues, their answers and the wrong choices.
+
+**The end of a game** at Game Night is the same everywhere (`src/net/kit.js`): when `T.phase` is `final` or `over`, every phone gets Play again and All games. A game's last screen only says how it came out. `T.onAgain` is for anything else it has to put away.
 
 **Import** (`src/party/import.js`): the host can swap a game's questions, words or cards for their own, from Excel, CSV, pasted cells or a Google Sheets link. `IMP` has one entry for each kind of content: how to read it, how to check it, and its template. A game calls `netImport(T,'words')` after `netPartyKit` and reads `T.got()` when it starts. Sets are kept on the TV (or the Pi), never in the online database. The spreadsheet reader is `src/games/shows/sheet.js`; the Class Quiz template comes from `tests/template.py`.
 

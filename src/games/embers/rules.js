@@ -218,15 +218,15 @@ function emWithdraw(G){ // nobody keeps ships over a world they have a treaty wi
 function emDeal(G,p,q,d){
   const r=emRel(G,p,q),P=G.P[p];if(!G.P[q].alive)return'There’s nobody left to talk to.';
   if(d=='war'){if(r.s=='war')return'You’re already at war.';emBreak(G,p,q);return''}
-  if(d=='gift'){if(P.cred<60)return'A gift costs 60 credits.';P.cred-=60;G.P[q].cred+=60;r.att[q]=Math.min(100,r.att[q]+22);G.reply={q,ok:1,t:pickLine(G,q,'gift')};return''}
+  if(d=='gift'){if(P.cred<60)return'A gift costs 60 credits.';P.cred-=60;G.P[q].cred+=60;r.att[q]=Math.min(100,r.att[q]+22);G.reply={q,ok:1,t:emPickLine(G,q,'gift')};return''}
   if(d=='peace'&&r.s=='peace'&&r.till>G.year+2)return'You already have a treaty.';if(d=='pact'&&r.pact)return'You already trade with them.';if(d=='maps'&&r.map>G.year)return'You already share maps.';
   const ok=emWilling(G,q,p,d)>0;if(ok)emSeal(G,p,q,d);else r.att[q]-=2;
-  G.reply={q,ok,t:pickLine(G,q,ok?'yes':'no')};return'';
+  G.reply={q,ok,t:emPickLine(G,q,ok?'yes':'no')};return'';
 }
 const EM_SAY={1:{yes:['Fine. My guns have other places to point.','Agreed. Don’t make me regret it.'],no:['I don’t sign things. I take them.','Ask me again when you have a fleet.'],gift:['Tribute? I’ll allow it.','Useful. I’ll remember this.']},
   2:{yes:['Delighted. My clerks will send the papers.','A pleasure doing business.'],no:['The numbers don’t work, darling.','What exactly would I be getting?'],gift:['How thoughtful. I do keep records, you know.','You’ve gone up in my ledger.']},
   3:{yes:['Good. There is so much to do, and war is such a distraction.','I had hoped you would ask.'],no:['Not now. I’ve read how this chapter ends.','I must decline. History advises it.'],gift:['The library thanks you.','Kindness is so rarely recorded. I’ll write it down.']}};
-function pickLine(G,q,k){const a=(EM_SAY[q]||EM_SAY[3])[k];return a[Math.floor(emRnd(G)*a.length)]}
+function emPickLine(G,q,k){const a=(EM_SAY[q]||EM_SAY[3])[k];return a[Math.floor(emRnd(G)*a.length)]}
 const emNearest=(G,p,w)=>{let b=-1,bd=1e9;emMine(G,p).forEach(i=>{const d=emDist(G.W[i],w);if(d<bd&&G.W[i]!=w){bd=d;b=i}});return b};
 
 /* ---- battle: the bigger force wins and is hurt less the bigger it is. Returns true if the attackers win ---- */
@@ -369,7 +369,7 @@ function emEvents(G){
 function emAnswer(G,i,yes){ // an event's choice, or a rival's offer
   const m=G.inbox[i];if(!m||m.done)return;m.done=1;
   if(m.ev){m.res=EM_EV[m.ev][yes?'a':'b'][1](G,G.W[m.w],G.P[0])}
-  else if(yes){emSeal(G,0,m.q,m.d);m.res=pickLine(G,m.q,'yes')}else{emRel(G,0,m.q).att[m.q]-=6;m.res='You let the offer pass.'}
+  else if(yes){emSeal(G,0,m.q,m.d);m.res=emPickLine(G,m.q,'yes')}else{emRel(G,0,m.q).att[m.q]-=6;m.res='You let the offer pass.'}
 }
 /* the person playing ends the year */
 function emEndYear(G){G.inbox.forEach((m,i)=>{if(!m.done)emAnswer(G,i,false)});return emYear(G)}

@@ -1,18 +1,18 @@
 /* ---------- Spades (runs on the Hearts table): you and North against West and East ---------- */
-const spBeats=(a,b)=>a.s==b.s?hv(a)>hv(b):a.s==0; // does card a beat the card b that is winning the trick
-function spBlindOK(p){const tm=p%2;return S.ts[1-tm]-S.ts[tm]>=100&&!S.blind[(p+2)%4]&&S.bids[(p+2)%4]!==0}
-function spBlindAI(p){ // decided from the scores alone: the computer never looks at its cards first
-  if(!spBlindOK(p))return false;const tm=p%2,gap=S.ts[1-tm]-S.ts[tm],danger=S.ts[1-tm]>=400;
+const spadeBeats=(a,b)=>a.s==b.s?hv(a)>hv(b):a.s==0; // does card a beat the card b that is winning the trick
+function spadeBlindOK(p){const tm=p%2;return S.ts[1-tm]-S.ts[tm]>=100&&!S.blind[(p+2)%4]&&S.bids[(p+2)%4]!==0}
+function spadeBlindAI(p){ // decided from the scores alone: the computer never looks at its cards first
+  if(!spadeBlindOK(p))return false;const tm=p%2,gap=S.ts[1-tm]-S.ts[tm],danger=S.ts[1-tm]>=400;
   const pe=S.persona[p],base=pe=='gambler'?.55:pe=='steady'?.25:.1;
   const R_=prng((S.seed||7)+S.handNo*131+p*17);return R_()<base+(gap>=200?.2:0)+(danger?.2:0);
 }
-function spPeek(blind){ // you decide on blind nil, then see your cards
+function spadePeek(blind){ // you decide on blind nil, then see your cards
   if(S.net)return netCardsSend({type:blind?'blind':'look'});
   if(S.peek)return;S.peek=true;S.hands[0].forEach(c=>c.up=true);touched=true;
   if(blind){S.blind[0]=true;S.preBlind=true}
   render();save();hhKick();
 }
-function spBid(p,b,blind){
+function spadeBid(p,b,blind){
   if(S.net){if(p==0&&S.phase=='bid'&&S.turn==0)netCardsSend({type:'answer',vals:{bid:b}});return}
   if(S.phase!='bid'||S.turn!=p)return;
   if(blind)S.blind[p]=true;
@@ -27,24 +27,24 @@ function spBid(p,b,blind){
   render();save();hhKick();
 }
 /* blind nil: the bidder passes one card to their partner, who passes one back */
-function spGiveCard(from,to,c){const h=S.hands[from];h.splice(h.findIndex(x=>x.id==c.id),1);c.up=to==0;S.hands[to].push(c);hsort(S.hands[to],true);S.got=S.got||{};S.got[to]=c.id}
-function spBxStep(){
+function spadeGiveCard(from,to,c){const h=S.hands[from];h.splice(h.findIndex(x=>x.id==c.id),1);c.up=to==0;S.hands[to].push(c);hsort(S.hands[to],true);S.got=S.got||{};S.got[to]=c.id}
+function spadeBxStep(){
   const x=S.bx&&S.bx[0];if(!x){S.bx=null;S.phase='play';S.turn=S.leader=(S.dealer+1)%4;startTimer();render();save();return hhKick()}
   const q=(x.b+2)%4,giver=x.step=='give'?x.b:q,taker=x.step=='give'?q:x.b;
   if(giver==0)return render(); // waiting for you to pick a card
   const h=S.hands[giver],c=x.step=='give'?h.reduce((a,b)=>(b.s==0)-(a.s==0)||hv(b)-hv(a)>0?b:a):h.reduce((a,b)=>(b.s==0)-(a.s==0)||hv(b)-hv(a)<0?b:a); // blind nil gives its biggest card, partner returns its smallest
-  spGiveCard(giver,taker,c);
+  spadeGiveCard(giver,taker,c);
   if(taker==0)toast(`${SEAT[giver]} passed you the ${RK[c.r]}${SU[c.s]}`);
   if(x.step=='give')x.step='ret';else S.bx.shift();
-  if(!S.bx.length)return spBxStep();
-  render();save();hhLater(spBxStep,900);
+  if(!S.bx.length)return spadeBxStep();
+  render();save();hhLater(spadeBxStep,900);
 }
-function spBxMine(){
+function spadeBxMine(){
   if(S.net){if(S.sel.length==1)netCardsSend({type:'answer',vals:{sel:[String(S.sel[0])]}});return}
   const x=S.bx&&S.bx[0];if(!x||S.sel.length!=1)return;const q=(x.b+2)%4,c=S.hands[0].find(y=>y.id==S.sel[0]);
-  spGiveCard(0,x.step=='give'?q:x.b,c);S.sel=[];if(x.step=='give')x.step='ret';else S.bx.shift();if(!S.bx.length)return spBxStep();render();save();hhLater(spBxStep,700);
+  spadeGiveCard(0,x.step=='give'?q:x.b,c);S.sel=[];if(x.step=='give')x.step='ret';else S.bx.shift();if(!S.bx.length)return spadeBxStep();render();save();hhLater(spadeBxStep,700);
 }
-function spBidPick(p){ // estimate the tricks this hand should take
+function spadeBidPick(p){ // estimate the tricks this hand should take
   const h=S.hands[p],cnt=s=>h.filter(c=>c.s==s).length,has=(s,v)=>h.some(c=>c.s==s&&hv(c)==v),ns=cnt(0);
   let e=0;
   for(const s of [1,2,3]){const n=cnt(s);
@@ -62,7 +62,7 @@ function spBidPick(p){ // estimate the tricks this hand should take
   // the team as a whole: don't let the two bids promise more than the deck allows
   const b=Math.max(1,Math.min(13,Math.round(e+.45+adj)));return part>0?Math.min(b,13-part):b;
 }
-function spPick(p){
+function spadePick(p){
   const L_=hhLegal(p),t=S.trick,part=(p+2)%4,low=a=>a.reduce((x,y)=>((y.s==0)-(x.s==0)||hv(y)-hv(x))<0?y:x),high=a=>a.reduce((x,y)=>((y.s==0)-(x.s==0)||hv(y)-hv(x))>0?y:x);
   const nonNil=[p,part].filter(q=>S.bids[q]!==0),need=nonNil.reduce((a,q)=>a+S.bids[q]-S.tk[q],0);
   const myNil=S.bids[p]===0&&!S.tk[p],partNil=S.bids[part]===0&&!S.tk[part],opNil=[(p+1)%4,(p+3)%4].find(q=>S.bids[q]===0&&!S.tk[q]);
@@ -76,8 +76,8 @@ function spPick(p){
     const cnt=s=>S.hands[p].filter(c=>c.s==s).length;
     return side.reduce((a,b)=>cnt(b.s)>cnt(a.s)||cnt(b.s)==cnt(a.s)&&hv(b)<hv(a)?b:a);
   }
-  let w=t[0];t.forEach(x=>{if(spBeats(x.c,w.c))w=x});
-  const wins=L_.filter(c=>spBeats(c,w.c)),loses=L_.filter(c=>!spBeats(c,w.c));
+  let w=t[0];t.forEach(x=>{if(spadeBeats(x.c,w.c))w=x});
+  const wins=L_.filter(c=>spadeBeats(c,w.c)),loses=L_.filter(c=>!spadeBeats(c,w.c));
   if(myNil)return loses.length?high(loses):low(L_);
   if(partNil&&w.p==part&&wins.length)return t.length==3?low(wins):high(wins);
   if(opNil!=null&&w.p==opNil&&loses.length)return high(loses); // leave the trick with the nil bidder to break their nil
@@ -87,7 +87,7 @@ function spPick(p){
   if(need<=0&&loses.length)return high(loses);
   return low(L_);
 }
-function spEndHand(){
+function spadeEndHand(){
   const add=[0,0],bags=[0,0],note=[];
   for(const tm of [0,1]){let bid=0,tr=0;
     for(const p of [tm,tm+2]){if(S.bids[p]===0){const v=S.blind[p]?200:100;add[tm]+=S.tk[p]?-v:v;bags[tm]+=S.tk[p];note.push(`${SEAT[p]} ${S.tk[p]?'missed':'made'} ${S.blind[p]?'blind nil':'nil'}`)}else{bid+=S.bids[p];tr+=S.tk[p]}}
@@ -103,7 +103,7 @@ function spEndHand(){
   render();save();
   if(over&&win)celebrate('confetti',hhShowEnd);else hhLater(hhShowEnd,700);
 }
-function spShowEnd(){
+function spadeShowEnd(){
   const over=S.phase=='over',win=S.ts[0]>S.ts[1];
   if(over&&S.daily)return dailyFinish(win);
   const tb=tm=>{const ps=[tm,tm+2];return{bid:ps.map(p=>S.bids[p]===0?(S.blind[p]?'Blind nil':'Nil'):S.bids[p]).join(' + '),won:ps.map(p=>S.tk[p]).join(' + ')}};

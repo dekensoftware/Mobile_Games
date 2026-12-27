@@ -1,8 +1,7 @@
 /* ---------- Nonograms ---------- */
 const NGN={n5:5,n10:10,n15:15},ngDone={n5:new Set(),n10:new Set(),n15:new Set()};
-function prng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function clues(a){const o=[];let c=0;for(const v of a){if(v==1)c++;else if(c){o.push(c);c=0}}if(c)o.push(c);return o}
-function solveLine(cl,kn){
+function ngClues(a){const o=[];let c=0;for(const v of a){if(v==1)c++;else if(c){o.push(c);c=0}}if(c)o.push(c);return o}
+function ngSolveLine(cl,kn){
   const n=kn.length,k=cl.length,canF=new Array(n).fill(false),canE=new Array(n).fill(false),memo=new Map(),seen=new Set();
   const fits=(s,len)=>{for(let i=s;i<s+len;i++)if(kn[i]==0)return false;return s+len==n||kn[s+len]!=1};
   const feas=(b,p)=>{const key=b*64+p;if(memo.has(key))return memo.get(key);let ok=false;
@@ -18,31 +17,31 @@ function solveLine(cl,kn){
   walk(0,0);
   return kn.map((v,i)=>v!=-1?v:canF[i]&&!canE[i]?1:canE[i]&&!canF[i]?0:-1);
 }
-function lineSolvable(sol,n){
+function ngLineSolvable(sol,n){
   const rc=[],cc=[];
-  for(let r=0;r<n;r++)rc.push(clues(sol.slice(r*n,r*n+n)));
-  for(let c=0;c<n;c++){const a=[];for(let r=0;r<n;r++)a.push(sol[r*n+c]);cc.push(clues(a))}
+  for(let r=0;r<n;r++)rc.push(ngClues(sol.slice(r*n,r*n+n)));
+  for(let c=0;c<n;c++){const a=[];for(let r=0;r<n;r++)a.push(sol[r*n+c]);cc.push(ngClues(a))}
   const g=new Array(n*n).fill(-1);
   for(let ch=true;ch;){
     ch=false;
-    for(let r=0;r<n;r++){const ln=g.slice(r*n,r*n+n);if(!ln.includes(-1))continue;const o=solveLine(rc[r],ln);if(!o)return false;o.forEach((v,i)=>{if(v!=ln[i]){g[r*n+i]=v;ch=true}})}
-    for(let c=0;c<n;c++){const ln=[];for(let r=0;r<n;r++)ln.push(g[r*n+c]);if(!ln.includes(-1))continue;const o=solveLine(cc[c],ln);if(!o)return false;o.forEach((v,i)=>{if(v!=ln[i]){g[i*n+c]=v;ch=true}})}
+    for(let r=0;r<n;r++){const ln=g.slice(r*n,r*n+n);if(!ln.includes(-1))continue;const o=ngSolveLine(rc[r],ln);if(!o)return false;o.forEach((v,i)=>{if(v!=ln[i]){g[r*n+i]=v;ch=true}})}
+    for(let c=0;c<n;c++){const ln=[];for(let r=0;r<n;r++)ln.push(g[r*n+c]);if(!ln.includes(-1))continue;const o=ngSolveLine(cc[c],ln);if(!o)return false;o.forEach((v,i)=>{if(v!=ln[i]){g[i*n+c]=v;ch=true}})}
   }
   return !g.includes(-1);
 }
 function ngGen(n,num){ // puzzle #num is always the same, and always solvable by logic alone
   const R_=prng(num*7919+n*1000003);
-  for(let t=0;t<500;t++){const s=[];for(let i=0;i<n*n;i++)s.push(R_()<0.6?1:0);if(lineSolvable(s,n))return s}
+  for(let t=0;t<500;t++){const s=[];for(let i=0;i<n*n;i++)s.push(R_()<0.6?1:0);if(ngLineSolvable(s,n))return s}
   return new Array(n*n).fill(1);
 }
 function ngNext(mode){for(let i=1;;i++)if(!ngDone[mode].has(i))return i}
 function ngNew(mode,num){const n=NGN[mode];num=num||ngNext(mode);return{mode,num,n,sol:ngGen(n,num).join(''),cur:'0'.repeat(n*n)}}
 const ngB=$('ngb');let ngKey='',ngCells=[],ngRowC=[],ngColC=[],ngR=[],ngC=[];
-const same=(a,b)=>a.length==b.length&&a.every((v,i)=>v==b[i]);
+const ngSame=(a,b)=>a.length==b.length&&a.every((v,i)=>v==b[i]);
 function ngBuild(){
   const n=S.n,box=$('ng'),s=S.sol;
-  ngR=[];ngC=[];for(let r=0;r<n;r++)ngR.push(clues([...s.slice(r*n,r*n+n)].map(Number)));
-  for(let c=0;c<n;c++){const a=[];for(let r=0;r<n;r++)a.push(+s[r*n+c]);ngC.push(clues(a))}
+  ngR=[];ngC=[];for(let r=0;r<n;r++)ngR.push(ngClues([...s.slice(r*n,r*n+n)].map(Number)));
+  for(let c=0;c<n;c++){const a=[];for(let r=0;r<n;r++)a.push(+s[r*n+c]);ngC.push(ngClues(a))}
   const mr=Math.max(1,...ngR.map(x=>x.length)),mc=Math.max(1,...ngC.map(x=>x.length));
   const aw=box.clientWidth-24,ah=box.clientHeight-NGBAR-20;
   let cs=Math.floor(Math.min((aw-mr*14-10)/n,(ah-mc*17-10)/n,52));cs=Math.max(13,cs);
@@ -64,8 +63,8 @@ function ngBuild(){
 let ngDR=[],ngDC=[];
 function ngLines(){
   const n=S.n,cur=S.cur;ngDR=[];ngDC=[];
-  for(let r=0;r<n;r++){const a=[];for(let c=0;c<n;c++)a.push(cur[r*n+c]=='1'?1:0);ngDR.push(same(clues(a),ngR[r]))}
-  for(let c=0;c<n;c++){const a=[];for(let r=0;r<n;r++)a.push(cur[r*n+c]=='1'?1:0);ngDC.push(same(clues(a),ngC[c]))}
+  for(let r=0;r<n;r++){const a=[];for(let c=0;c<n;c++)a.push(cur[r*n+c]=='1'?1:0);ngDR.push(ngSame(ngClues(a),ngR[r]))}
+  for(let c=0;c<n;c++){const a=[];for(let r=0;r<n;r++)a.push(cur[r*n+c]=='1'?1:0);ngDC.push(ngSame(ngClues(a),ngC[c]))}
 }
 function ngLocked(i){const n=S.n,r=(i/n)|0,c=i%n,u=S.unl||[];return(ngDR[r]&&!u.includes('r'+r))||(ngDC[c]&&!u.includes('c'+c))}
 function ngToggleLine(k){
@@ -92,16 +91,16 @@ $('ngpop').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||ngSel<0)return;
   const i=ngSel,before=S.cur;snap();
   const a=[...S.cur];a[i]=b.dataset.v;S.cur=a.join('');ngHidePop();
-  np={arr:[...before],pid:-1};ngEnd({pointerId:-1});
+  ngNp={arr:[...before],pid:-1};ngEnd({pointerId:-1});
   if(!won)ngRender();
 });
-const NGBAR=50,ngW=$('ng');let V={s:1,x:0,y:0},ngAct=-1;
-function ngFit(){V.s=1;ngApply()}
+const NGBAR=50,ngW=$('ng');let ngV={s:1,x:0,y:0},ngAct=-1;
+function ngFit(){ngV.s=1;ngApply()}
 function ngApply(){
-  const bw=ngB.offsetWidth*V.s,bh=ngB.offsetHeight*V.s,W=ngW.clientWidth,H=ngW.clientHeight;
-  V.x=bw<=W-16?(W-bw)/2:Math.min(12,Math.max(W-bw-12,V.x));
-  V.y=bh<=H-NGBAR-10?NGBAR+(H-NGBAR-bh)/2:Math.min(NGBAR+6,Math.max(H-bh-12,V.y));
-  ngB.style.transform=`translate(${V.x}px,${V.y}px) scale(${V.s})`;
+  const bw=ngB.offsetWidth*ngV.s,bh=ngB.offsetHeight*ngV.s,W=ngW.clientWidth,H=ngW.clientHeight;
+  ngV.x=bw<=W-16?(W-bw)/2:Math.min(12,Math.max(W-bw-12,ngV.x));
+  ngV.y=bh<=H-NGBAR-10?NGBAR+(H-NGBAR-bh)/2:Math.min(NGBAR+6,Math.max(H-bh-12,ngV.y));
+  ngB.style.transform=`translate(${ngV.x}px,${ngV.y}px) scale(${ngV.s})`;
 }
 function ngRender(){
   const n=S.n,cur=S.cur,ar=ngAct<0?-1:(ngAct/n)|0,ac=ngAct<0?-1:ngAct%n;
@@ -123,7 +122,7 @@ function ngRender(){
 function ngStat(a,cl){
   const n=a.length,st=cl.map(()=>0);if(!cl.length)return st;
   const runs=[];for(let i=0;i<n;){if(a[i]=='1'){let j=i;while(j<n&&a[j]=='1')j++;runs.push(j-i);i=j}else i++}
-  if(same(runs,cl)&&!runs.includes(0))return st.fill(1);
+  if(ngSame(runs,cl)&&!runs.includes(0))return st.fill(1);
   const sum=cl.reduce((x,y)=>x+y,0),fill=runs.reduce((x,y)=>x+y,0);
   let groups=0;for(let i=0,on=false;i<n;i++){if(a[i]=='2'){on=false;continue}if(a[i]=='1'&&!on){groups++;on=true}}
   if(fill>sum||Math.max(0,...runs)>Math.max(...cl)||groups>cl.length)return st.fill(2);
@@ -142,67 +141,67 @@ function ngStat(a,cl){
   pass(0,1);pass(0,-1);
   return st;
 }
-let np=null;
+let ngNp=null;
 function ngPaint(t){
-  const n=S.n,r0=(np.i/n)|0,c0=np.i%n;let r=(t/n)|0,c=t%n;
-  if(!np.axis&&t!=np.i)np.axis=r==r0?'r':c==c0?'c':Math.abs(c-c0)>=Math.abs(r-r0)?'r':'c';
-  if(np.axis=='r')r=r0;if(np.axis=='c')c=c0;
-  const a=[...np.arr];
-  if(r==r0)for(let k=Math.min(c,c0);k<=Math.max(c,c0);k++){const j=r0*n+k;if(a[j]==np.from&&!np.lock.has(j))a[j]=np.v}
-  else for(let k=Math.min(r,r0);k<=Math.max(r,r0);k++){const j=k*n+c0;if(a[j]==np.from&&!np.lock.has(j))a[j]=np.v}
+  const n=S.n,r0=(ngNp.i/n)|0,c0=ngNp.i%n;let r=(t/n)|0,c=t%n;
+  if(!ngNp.axis&&t!=ngNp.i)ngNp.axis=r==r0?'r':c==c0?'c':Math.abs(c-c0)>=Math.abs(r-r0)?'r':'c';
+  if(ngNp.axis=='r')r=r0;if(ngNp.axis=='c')c=c0;
+  const a=[...ngNp.arr];
+  if(r==r0)for(let k=Math.min(c,c0);k<=Math.max(c,c0);k++){const j=r0*n+k;if(a[j]==ngNp.from&&!ngNp.lock.has(j))a[j]=ngNp.v}
+  else for(let k=Math.min(r,r0);k<=Math.max(r,r0);k++){const j=k*n+c0;if(a[j]==ngNp.from&&!ngNp.lock.has(j))a[j]=ngNp.v}
   ngAct=t;S.cur=a.join('');ngRender();
 }
 /* one finger paints; two fingers pinch and move; one finger outside the squares moves */
-const ptrs=new Map();let gest=null,pan=null,gLock=false;
+const ngPtrs=new Map();let ngGest=null,ngPan=null,ngGLock=false;
 ngW.addEventListener('pointerdown',e=>{
   if(e.target.closest('#ngpop'))return;
   ngCells.forEach(d=>d.classList.remove('hintc','wrong'));
   if(ngSel>=0)ngHidePop();
-  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  ngPtrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
   try{ngW.setPointerCapture(e.pointerId)}catch(_){}
-  if(ptrs.size==2){
-    if(np){S.cur=np.arr.join('');hist.pop();np=null;ngRender()}
-    pan=null;const [a,b]=[...ptrs.values()];
-    gest={d0:Math.hypot(a.x-b.x,a.y-b.y)||1,m0:{x:(a.x+b.x)/2,y:(a.y+b.y)/2},v0:{...V}};gLock=true;return;
+  if(ngPtrs.size==2){
+    if(ngNp){S.cur=ngNp.arr.join('');hist.pop();ngNp=null;ngRender()}
+    ngPan=null;const [a,b]=[...ngPtrs.values()];
+    ngGest={d0:Math.hypot(a.x-b.x,a.y-b.y)||1,m0:{x:(a.x+b.x)/2,y:(a.y+b.y)/2},v0:{...ngV}};ngGLock=true;return;
   }
-  if(ptrs.size>2||gLock)return;
+  if(ngPtrs.size>2||ngGLock)return;
   const d=e.target.closest('.ngx');
-  if(!d||won||ngMode()==2){const l=e.target.closest('[data-l]');pan={x:e.clientX,y:e.clientY,v0:{...V},pid:e.pointerId,line:l&&!won?l.dataset.l:null,pick:d&&!won?+d.dataset.i:-1};return}
+  if(!d||won||ngMode()==2){const l=e.target.closest('[data-l]');ngPan={x:e.clientX,y:e.clientY,v0:{...ngV},pid:e.pointerId,line:l&&!won?l.dataset.l:null,pick:d&&!won?+d.dataset.i:-1};return}
   e.preventDefault();
   if(ngLocked(+d.dataset.i)){ngAct=+d.dataset.i;ngRender();toast('That line is done. Tap its clue to unlock it.');return}
   const i=+d.dataset.i,cur=S.cur[i],v=ngMode()==1?(cur=='2'?'0':'2'):(cur=='1'?'0':'1');
-  snap();const lock=new Set();ngCells.forEach((_,j)=>{if(ngLocked(j))lock.add(j)});np={i,v,from:cur,axis:null,arr:[...S.cur],pid:e.pointerId,lock};
+  snap();const lock=new Set();ngCells.forEach((_,j)=>{if(ngLocked(j))lock.add(j)});ngNp={i,v,from:cur,axis:null,arr:[...S.cur],pid:e.pointerId,lock};
   ngPaint(i);
 });
 ngW.addEventListener('pointermove',e=>{
-  if(!ptrs.has(e.pointerId))return;
-  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(gest&&ptrs.size>=2){
+  if(!ngPtrs.has(e.pointerId))return;
+  ngPtrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ngGest&&ngPtrs.size>=2){
     if(ngSel>=0)ngHidePop();
-    const [a,b]=[...ptrs.values()],r=ngW.getBoundingClientRect(),m={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
-    const s=Math.max(1,Math.min(4,gest.v0.s*Math.hypot(a.x-b.x,a.y-b.y)/gest.d0));
-    const bx=(gest.m0.x-r.left-gest.v0.x)/gest.v0.s,by=(gest.m0.y-r.top-gest.v0.y)/gest.v0.s;
-    V.s=s;V.x=m.x-r.left-bx*s;V.y=m.y-r.top-by*s;ngApply();return;
+    const [a,b]=[...ngPtrs.values()],r=ngW.getBoundingClientRect(),m={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
+    const s=Math.max(1,Math.min(4,ngGest.v0.s*Math.hypot(a.x-b.x,a.y-b.y)/ngGest.d0));
+    const bx=(ngGest.m0.x-r.left-ngGest.v0.x)/ngGest.v0.s,by=(ngGest.m0.y-r.top-ngGest.v0.y)/ngGest.v0.s;
+    ngV.s=s;ngV.x=m.x-r.left-bx*s;ngV.y=m.y-r.top-by*s;ngApply();return;
   }
-  if(pan&&e.pointerId==pan.pid){V.x=pan.v0.x+e.clientX-pan.x;V.y=pan.v0.y+e.clientY-pan.y;ngApply();return}
-  if(np&&e.pointerId==np.pid){const el=document.elementFromPoint(e.clientX,e.clientY),d=el&&el.closest&&el.closest('.ngx');if(d)ngPaint(+d.dataset.i)}
+  if(ngPan&&e.pointerId==ngPan.pid){ngV.x=ngPan.v0.x+e.clientX-ngPan.x;ngV.y=ngPan.v0.y+e.clientY-ngPan.y;ngApply();return}
+  if(ngNp&&e.pointerId==ngNp.pid){const el=document.elementFromPoint(e.clientX,e.clientY),d=el&&el.closest&&el.closest('.ngx');if(d)ngPaint(+d.dataset.i)}
 });
 function ngUp(e){
-  ptrs.delete(e.pointerId);
-  if(gest&&ptrs.size<2)gest=null;
-  if(pan&&pan.pid==e.pointerId){const tap=Math.hypot(e.clientX-pan.x,e.clientY-pan.y)<8&&e.type=='pointerup';if(tap&&pan.line)ngToggleLine(pan.line);else if(tap&&pan.pick>=0)ngShowPop(pan.pick);pan=null}
-  if(!ptrs.size)gLock=false;
-  if(np&&np.pid==e.pointerId)ngEnd(e);
+  ngPtrs.delete(e.pointerId);
+  if(ngGest&&ngPtrs.size<2)ngGest=null;
+  if(ngPan&&ngPan.pid==e.pointerId){const tap=Math.hypot(e.clientX-ngPan.x,e.clientY-ngPan.y)<8&&e.type=='pointerup';if(tap&&ngPan.line)ngToggleLine(ngPan.line);else if(tap&&ngPan.pick>=0)ngShowPop(ngPan.pick);ngPan=null}
+  if(!ngPtrs.size)ngGLock=false;
+  if(ngNp&&ngNp.pid==e.pointerId)ngEnd(e);
 }
 ngW.addEventListener('pointerup',ngUp);ngW.addEventListener('pointercancel',ngUp);
 ngW.addEventListener('contextmenu',e=>e.preventDefault());
 function ngEnd(e){
-  if(!np||e.pointerId!=np.pid)return;
-  const changed=S.cur!=np.arr.join('');
-  if(changed&&S.unl&&S.unl.length){ngLines();const n=S.n,t=new Set();np.arr.forEach((v,j)=>{if(v!=S.cur[j]){t.add('r'+((j/n)|0));t.add('c'+j%n)}});
+  if(!ngNp||e.pointerId!=ngNp.pid)return;
+  const changed=S.cur!=ngNp.arr.join('');
+  if(changed&&S.unl&&S.unl.length){ngLines();const n=S.n,t=new Set();ngNp.arr.forEach((v,j)=>{if(v!=S.cur[j]){t.add('r'+((j/n)|0));t.add('c'+j%n)}});
     S.unl=S.unl.filter(k=>!(t.has(k)&&(k[0]=='r'?ngDR:ngDC)[+k.slice(1)]));ngRender()}
   if(changed){ngLines();S.cur=[...S.cur].map((v,i)=>v=='0'&&ngLocked(i)?'2':v).join('');ngRender()} // finished lines get ✕ in their blank squares
-  np=null;
+  ngNp=null;
   if(!changed){hist.pop();return}
   moves++;ui();
   if([...S.sol].every((v,i)=>(v=='1')==(S.cur[i]=='1'))){
@@ -227,7 +226,7 @@ function ngHint(){
   const kn=[...cur].map(v=>v=='1'?1:v=='2'?0:-1);
   const tryLine=(cells,cl,label)=>{
     const ln=cells.map(i=>kn[i]);if(!ln.includes(-1))return false;
-    const o=solveLine(cl,ln);if(!o)return false;
+    const o=ngSolveLine(cl,ln);if(!o)return false;
     const k=o.findIndex((v,j)=>ln[j]==-1&&v!=-1);if(k<0)return false;
     const i=cells[k];ngAct=i;ngRender();ngCells[i].classList.add('hintc');
     toast(`${label} tells you whether this square is filled or empty`);return true;

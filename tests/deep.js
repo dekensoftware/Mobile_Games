@@ -24,7 +24,7 @@ const secs=+process.argv[3]||12,only=process.argv[4]&&process.argv[4].split(',')
      if(m[0]=='n'&&S.sol){const i=[...S.sol].findIndex((v,j)=>v=='1'&&S.cur[j]!='1');const c=i>=0&&document.querySelectorAll('.ngx')[i];if(c)tap(c)}
      else if(m[0]=='m'&&S.g){const L=S.g.map((v,j)=>[v,j]).filter(([v])=>!(v&7)),x=rnd(L);if(x)msAct(x[1],false);if(Math.random()<.004){const q=S.g.findIndex(v=>v&1&&!(v&4));if(q>=0&&S.placed)msAct(q,Math.random()<.5)}}
      else if(m[0]=='g'&&S.ans){const w=Math.random()<.35?rnd(S.ans):rnd(['crane','moist','pudgy','flbkv','zebra','their']);for(const k of w)wgKey(k);wgKey('enter');if(Math.random()<.2)wgKey('clear')}
-     else if(m[0]=='w'&&S.targets){const w=Math.random()<.7?S.targets.find(x=>!S.found.includes(x)):rnd(['zzz','rate','tone','alone','stone']);if(w)wCheck(w)}
+     else if(m[0]=='w'&&S.targets){const w=Math.random()<.7?S.targets.find(x=>!S.found.includes(x)):rnd(['zzz','rate','tone','alone','stone']);if(w)wwCheck(w)}
      else{if(Math.random()<.5&&!$('bHint').hidden)tap($('bHint'));
        const hint=vis('#board .hint,#board .dom.end,#board .dslot.end,.dslot.end'),btn=vis('.hmsg button,.dmsg button,#fr button,#fr [data-k],#em [data-e]:not([data-e^=l-]):not([data-e=t-learn]):not([data-e=t-real]):not([data-e=undo]),#ag [data-a]:not([data-a^=l-]):not([data-a=undo]),.slot[data-p=stock]'),any=vis('#board .card.up,#board .dom,#board .dslot,#board .slot,#board .card');
        if(hint.length&&Math.random()<.75)tap(rnd(hint));if(btn.length&&Math.random()<(hint.length?.3:.8)){const go=btn.filter(e=>/go/.test(e.className));tap(rnd(go.length&&Math.random()<.6?go:btn))}if(any.length&&Math.random()<.4)tap(rnd(any))}

@@ -55,7 +55,7 @@ function NetBSTV(root,tr,carry){
     const p=G.ids.indexOf(id),st=G.st;
     if(p<0)return{ui:Object.assign(T.watchUI(),{key:'watch'})};
     const mine=st.hands[p],hd=`${mine.length} card${mine.length==1?'':'s'} left · pile ${st.pile.length}`,nw=G.recv[p]||[],vw={t:'hand',id:'v',view:1,hl:nw,cards:mine.map(hc)};
-    if(T.phase=='over')return{ui:{key:'over',head:T.title,blocks:[{t:'msg',h:G.winner==p?'🏆 You won!':`${seatName(G.winner)} wins`,p:G.winner==p?'You got rid of every card.':`You had ${mine.length} card${mine.length==1?'':'s'} left.`},host?{t:'btn',a:'again',label:'Play again',gold:1}:{t:'note',p:'The host can start another game.'}]}};
+    if(T.phase=='over')return{ui:{key:'over',head:T.title,blocks:[{t:'msg',h:G.winner==p?'🏆 You won!':`${seatName(G.winner)} wins`,p:G.winner==p?'You got rid of every card.':`You had ${mine.length} card${mine.length==1?'':'s'} left.`}]}};
     const L_=st.last;
     if(T.phase=='call'){
       if(L_.p==p)return{ui:{key:'cw'+st.trickNo,head:hd,blocks:[{t:'prompt',small:`You said ${claim(L_.n,L_.rank)}`,h:'Will anyone call it?'},vw]}};
@@ -75,16 +75,16 @@ function NetBSTV(root,tr,carry){
     const st=G.st,L_=st.last;
     for(let p=0;p<4;p++){const [x,y]=SXY[p],on=T.phase=='play'&&st.turn==p,n=st.hands[p].length;
       const tag=T.phase!='play'&&L_&&L_.p==p?'said '+claim(L_.n,L_.rank):T.phase=='reveal'&&st.caller==p?'called it!':'';
-      h+=`<div class="tks${on?' on':''}${n<=2&&T.phase!='over'?' bslow':''}" style="left:${x}px;top:${y}px"><b>${dtEsc(seatName(p))}</b><span>${n} card${n==1?'':'s'}${away(p)?' · away (computer plays)':''}</span><em>${tag}</em></div>`}
+      h+=`<div class="tks${on?' on':''}${n<=2&&T.phase!='over'?' bslow':''}" style="left:${x}px;top:${y}px"><b>${escHtml(seatName(p))}</b><span>${n} card${n==1?'':'s'}${away(p)?' · away (computer plays)':''}</span><em>${tag}</em></div>`}
     // the pile in the middle
     const k=Math.min(st.pile.length,14);let pile='';for(let i=0;i<k;i++)pile+=`<i style="transform:translate(${((i*37)%11-5)*1.4}px,${-i*2}px) rotate(${(i*53)%17-8}deg)"></i>`;
     if(T.phase=='reveal'){const cs=L_.ids.map(id=>st.pile.find(c=>c.id==id));h+=`<div class="bsrev">${cs.map((c,i)=>big(c,0,0,c.r==L_.rank?'ok':'no')).join('')}</div><div class="bsstamp ${st.lie?'no':'ok'}">${st.lie?'LIE!':'TRUE'}</div>`}
     else h+=st.pile.length?`<div class="bspile">${pile}<b>pile: ${st.pile.length}</b></div>`:`<div class="bspile empty"><b>Empty pile</b></div>`;
-    if(T.phase=='play')h+=`<div class="bsneed"><small>${dtEsc(seatName(st.turn))} plays</small><b>${BSR[st.rank]}</b></div>`;
-    if(T.phase=='call')h+=`<div class="bsclaim"><small>${dtEsc(seatName(L_.p))} says</small><b>${claim(L_.n,L_.rank)}</b><div class="bsbarw"><i style="animation-duration:${G.callMs}ms;animation-delay:-${Math.max(0,G.callMs-(G.callEnd-Date.now()))}ms"></i></div><p>Anyone can tap 🐂 Bullshit! on their phone</p></div>`;
-    if(G.log&&T.phase!='call')h+=`<div class="tklog">${dtEsc(G.log)}</div>`;
-    h+=`<div class="tksb">${G.names.map((n,q)=>`<div><b>${dtEsc(n)}</b><em>${st.hands[q].length}</em></div>`).join('')}<p>Cards left · first to 0 wins</p></div>`;
-    if(T.phase=='over')h+=`<div class="tkres"><h1>🏆 ${dtEsc(seatName(G.winner))} wins!</h1><p>${dtEsc(G.log)}</p><p class="nsmall">${netAgain()}</p></div>`;
+    if(T.phase=='play')h+=`<div class="bsneed"><small>${escHtml(seatName(st.turn))} plays</small><b>${BSR[st.rank]}</b></div>`;
+    if(T.phase=='call')h+=`<div class="bsclaim"><small>${escHtml(seatName(L_.p))} says</small><b>${claim(L_.n,L_.rank)}</b><div class="bsbarw"><i style="animation-duration:${G.callMs}ms;animation-delay:-${Math.max(0,G.callMs-(G.callEnd-Date.now()))}ms"></i></div><p>Anyone can tap 🐂 Bullshit! on their phone</p></div>`;
+    if(G.log&&T.phase!='call')h+=`<div class="tklog">${escHtml(G.log)}</div>`;
+    h+=`<div class="tksb">${G.names.map((n,q)=>`<div><b>${escHtml(n)}</b><em>${st.hands[q].length}</em></div>`).join('')}<p>Cards left · first to 0 wins</p></div>`;
+    if(T.phase=='over')h+=`<div class="tkres"><h1>🏆 ${escHtml(seatName(G.winner))} wins!</h1><p>${escHtml(G.log)}</p><p class="nsmall">${netAgain()}</p></div>`;
     T.paint(h)};
   T.snap=()=>T.G&&T.phase!='lobby'?{phase:T.phase=='over'?'over':'play',G:T.G}:null;
   const sv=carry&&carry.state;if(sv&&sv.G){T.G=sv.G;T.phase=sv.phase;const st=T.G.st;

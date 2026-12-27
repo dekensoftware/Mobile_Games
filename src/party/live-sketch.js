@@ -31,10 +31,11 @@ function NetSketchTV(root,tr,carry){
   const shown=()=>{T.mst=JSON.parse(JSON.stringify(T.G.st[T.G.cids[0]]||[]))}; // teams: what the board on the TV shows, which is only the finished turns
   T.mx=()=>{const G=T.G,c=cvs.M;if(!G||!c)return{};if(cvBox.style.display=='none')return{sk:JSON.stringify({b:'display:none',c:'',k:'',s:[]})};const L=G.mode=='teams'?T.mst||[]:G.st[G.cid]||[];
     return{sk:JSON.stringify({b:cvBox.style.cssText,c:c.style.cssText,k:c.className,s:L.map(k=>[k.by+'/'+k.sid,k.col,k.sz,k.fill,k.pts])})}};
+  T.onAgain=()=>layout();
   T.handle=m=>{const host=m.from==T.host,G=T.G;
     if(m.type=='opt'&&host&&T.phase=='lobby'&&m.id=='mode'&&MODES.some(x=>x[0]==m.val)){T.opts.mode=m.val;return}
     if(m.type=='start'&&host&&T.phase=='lobby')return start();
-    if(m.type=='again'&&host&&T.phase=='final'){T.tok++;T.phase='lobby';T.G=null;layout();return}
+    
     if(!G)return;const i=G.players.indexOf(m.from);if(i<0)return;
     if(m.type=='ink'||m.type=='undo'||m.type=='clear'){if(m.cid!=G.cid&&!(G.mode=='teams'&&G.cids&&G.cids.includes(m.cid)))return'quiet';
       if(!(G.mode=='teams'?G.drawers[G.tt]==i:i==G.dr))return'quiet';
@@ -103,8 +104,8 @@ function NetSketchTV(root,tr,carry){
       u.key='lobby'+T.opts.mode;u.blocks=u.blocks.map(b=>b.a=='start'?{...b,off:n<mn,label:n<mn?`Need ${mn} players to start`:'Start the game'}:b);return{ui:u}}
     if(i<0)return{ui:T.watchUI()};
     if(T.phase=='final'){if(G.mode=='teams'&&!G.trio){const my=G.teams[0].includes(i)?0:1,w=G.tscore[0]==G.tscore[1]?-1:G.tscore[0]>G.tscore[1]?0:1;
-      return{ui:{key:'final',head:'Live Sketch',blocks:[{t:'msg',h:w<0?'It’s a tie!':w==my?'🏆 Your team won!':'The '+TN[w]+' won',p:`${TN[0]} ${G.tscore[0]} · ${TN[1]} ${G.tscore[1]}`},host?{t:'btn',a:'again',label:'Play again',gold:1}:{t:'note',p:'The host can start another game.'}]}}}
-      return{ui:T.finalUI(i,G.score,host)}}
+      return{ui:{key:'final',head:'Live Sketch',blocks:[{t:'msg',h:w<0?'It’s a tie!':w==my?'🏆 Your team won!':'The '+TN[w]+' won',p:`${TN[0]} ${G.tscore[0]} · ${TN[1]} ${G.tscore[1]}`}]}}}
+      return{ui:T.finalUI(i,G.score)}}
     const hd=G.mode=='teams'?`Round ${G.r+1} of ${LSK.rounds}`:`Turn ${G.t+1} of ${G.order.length}`,next={t:'btn',a:'next',label:'Next',gold:0};
     if(G.mode=='teams'){const my=G.trio?(G.gs==i?-1:G.drawers.indexOf(i)):(G.teams[0].includes(i)?0:1),dr=G.trio?my>=0:G.drawers[my]==i,
         an=t=>G.names[G.drawers[t]],act=dr&&G.tt==my&&G.step=='piece',other=dr?an(1-(G.trio?my:my)):'',gn=G.trio?G.names[G.gs]:'';
@@ -134,24 +135,24 @@ function NetSketchTV(root,tr,carry){
     const g=G.gain&&G.gain.find(x=>x[0]==i);
     return{ui:{key:'rev'+G.t+host,head:hd,blocks:[{t:'msg',h:g?`+${g[1]} point${g[1]>1?'s':''}!`:G.got.length?'Round over':'Nobody got it',p:`It was “${G.word}”`},next].filter(Boolean)}}};
   // ---- the TV picture ----
-  T.draw=()=>{const G=T.G;layout();T.layer('skw',G&&G.mode=='teams'&&T.phase=='teams'&&!G.shown?`<div class="skwait"><b>${dtEsc(G.names[G.drawers[G.tt]])}</b> is drawing the first part…<small>It shows here when they finish</small></div>`:'');let h=`<div class="ntitle"><b>Live Sketch</b><span>${G&&T.phase!='final'?(G.mode=='teams'?`Round ${G.r+1} of ${LSK.rounds} · ${G.trio&&G.gs!=null?`🗣 ${dtEsc(G.names[G.gs])} guesses (${G.score[G.gs]} pts) · `:''}`:`Turn ${G.t+1} of ${G.order.length} · `):''}Room ${T.room}</span></div>`+T.banner();
+  T.draw=()=>{const G=T.G;layout();T.layer('skw',G&&G.mode=='teams'&&T.phase=='teams'&&!G.shown?`<div class="skwait"><b>${escHtml(G.names[G.drawers[G.tt]])}</b> is drawing the first part…<small>It shows here when they finish</small></div>`:'');let h=`<div class="ntitle"><b>Live Sketch</b><span>${G&&T.phase!='final'?(G.mode=='teams'?`Round ${G.r+1} of ${LSK.rounds} · ${G.trio&&G.gs!=null?`🗣 ${escHtml(G.names[G.gs])} guesses (${G.score[G.gs]} pts) · `:''}`:`Turn ${G.t+1} of ${G.order.length} · `):''}Room ${T.room}</span></div>`+T.banner();
     if(T.phase=='lobby')h+=T.lobbyHtml(`<p class="skm">Playing: <b>${MODES.find(x=>x[0]==T.opts.mode)[1]}</b>${T.opts.mode=='teams'?' (3 players: two artists and a guesser · 4 or more: two teams)':''}</p>`);
     else if(T.phase=='final'){if(G.mode=='teams'&&!G.trio){const w=G.tscore[0]==G.tscore[1]?-1:G.tscore[0]>G.tscore[1]?0:1;
-        h+=`<div class="dtfin"><h1>${w<0?'It’s a tie!':'🏆 The '+TN[w]+' wins!'}</h1>${[0,1].map(t=>`<div class="${t==w?'w':''}"><span style="color:${TC[t]}">●</span><b>${TN[t]}: ${G.teams[t].map(j=>dtEsc(G.names[j])).join(', ')}</b><em>${G.tscore[t]}</em></div>`).join('')}<p class="nsmall">${netAgain()}</p></div>`}
+        h+=`<div class="dtfin"><h1>${w<0?'It’s a tie!':'🏆 The '+TN[w]+' wins!'}</h1>${[0,1].map(t=>`<div class="${t==w?'w':''}"><span style="color:${TC[t]}">●</span><b>${TN[t]}: ${G.teams[t].map(j=>escHtml(G.names[j])).join(', ')}</b><em>${G.tscore[t]}</em></div>`).join('')}<p class="nsmall">${netAgain()}</p></div>`}
       else h+=T.finalHtml(G.names,G.score)}
     else if(G.mode=='teams'){
-      if(T.phase=='pick')h+=`<div class="pq"><h1>Round ${G.r+1}</h1><p class="skp">${[0,1].map(t=>`<span style="color:${TC[t]}">${dtEsc(G.names[G.drawers[t]])}</span>`).join(' and ')} ${G.trio?`draw · <b>${dtEsc(G.names[G.gs])}</b> guesses`:'draw for their teams'}</p>${T.clockHtml()}</div>`;
+      if(T.phase=='pick')h+=`<div class="pq"><h1>Round ${G.r+1}</h1><p class="skp">${[0,1].map(t=>`<span style="color:${TC[t]}">${escHtml(G.names[G.drawers[t]])}</span>`).join(' and ')} ${G.trio?`draw · <b>${escHtml(G.names[G.gs])}</b> guesses`:'draw for their teams'}</p>${T.clockHtml()}</div>`;
       else{for(const t of [0,1]){const act=T.phase=='teams'&&G.tt==t;
-          h+=`<div class="skt t${t}${act?' act':''}" style="--tc:${TC[t]}"><b>${G.trio?dtEsc(G.names[G.drawers[t]]):TN[t]}</b><span>${G.trio?`${G.score[G.drawers[t]]} pt${G.score[G.drawers[t]]==1?'':'s'}`:`${dtEsc(G.names[G.drawers[t]])} · ${G.tscore[t]} pt${G.tscore[t]==1?'':'s'}`}</span>${act&&G.step=='piece'?'<em>Drawing…</em>':''}${T.phase=='teams'&&G.lastBy==t?`<em class="skg">${G.trio?'🗣 '+dtEsc(G.names[G.gs])+' guesses this':'Your turn to guess!'}</em>`:''}</div>`}
+          h+=`<div class="skt t${t}${act?' act':''}" style="--tc:${TC[t]}"><b>${G.trio?escHtml(G.names[G.drawers[t]]):TN[t]}</b><span>${G.trio?`${G.score[G.drawers[t]]} pt${G.score[G.drawers[t]]==1?'':'s'}`:`${escHtml(G.names[G.drawers[t]])} · ${G.tscore[t]} pt${G.tscore[t]==1?'':'s'}`}</span>${act&&G.step=='piece'?'<em>Drawing…</em>':''}${T.phase=='teams'&&G.lastBy==t?`<em class="skg">${G.trio?'🗣 '+escHtml(G.names[G.gs])+' guesses this':'Your turn to guess!'}</em>`:''}</div>`}
         if(T.phase=='teams')h+=`<div class="skclk">${T.clockHtml()}<span>${G.step=='last'?'Last chance to guess!':`Turn ${G.piece} of ${2*LSK.pieces}`}</span></div>`;
-        else h+=`<div class="skrev"><small>${G.won>=0?(G.trio?`${dtEsc(G.names[G.gs])} got it on ${dtEsc(G.names[G.drawers[G.won]])}’s turn!`:'The '+TN[G.won]+' got it!'):'Nobody got it'}</small><b>${dtEsc(G.word)}</b></div>`}}
+        else h+=`<div class="skrev"><small>${G.won>=0?(G.trio?`${escHtml(G.names[G.gs])} got it on ${escHtml(G.names[G.drawers[G.won]])}’s turn!`:'The '+TN[G.won]+' got it!'):'Nobody got it'}</small><b>${escHtml(G.word)}</b></div>`}}
     else{
-      if(T.phase=='choose')h+=`<div class="pq"><h1>${dtEsc(G.names[G.dr])}’s turn to draw</h1><p class="skp">Picking a word…</p>${T.clockHtml()}</div>`+T.board(G.names,G.score);
-      else{h+=`<div class="skside">${T.phase=='reveal'?`<div class="skrev2"><small>It was</small><b>${dtEsc(G.word)}</b></div>`:`<div class="skwho"><b>${dtEsc(G.names[G.dr])}</b> is drawing</div>${G.mode=='typed'?`<div class="skblank">${G.word.replace(/[a-z]/gi,'_').split('').join(' ')}</div>`:'<div class="skwho">Shout out your guesses!</div>'}${T.clockHtml()}`}
+      if(T.phase=='choose')h+=`<div class="pq"><h1>${escHtml(G.names[G.dr])}’s turn to draw</h1><p class="skp">Picking a word…</p>${T.clockHtml()}</div>`+T.board(G.names,G.score);
+      else{h+=`<div class="skside">${T.phase=='reveal'?`<div class="skrev2"><small>It was</small><b>${escHtml(G.word)}</b></div>`:`<div class="skwho"><b>${escHtml(G.names[G.dr])}</b> is drawing</div>${G.mode=='typed'?`<div class="skblank">${G.word.replace(/[a-z]/gi,'_').split('').join(' ')}</div>`:'<div class="skwho">Shout out your guesses!</div>'}${T.clockHtml()}`}
           ${T.phase=='who'?'<div class="skwho"><b>Somebody got it!</b></div>':''}
-          ${G.mode=='typed'?`<div class="skfeed">${G.feed.map(f=>`<span class="${f.ok?'ok':''}">${dtEsc(f.t)}</span>`).join('')}</div>`:''}</div>`;
+          ${G.mode=='typed'?`<div class="skfeed">${G.feed.map(f=>`<span class="${f.ok?'ok':''}">${escHtml(f.t)}</span>`).join('')}</div>`:''}</div>`;
         const gain=G.names.map((n,j)=>{const x=T.phase=='reveal'&&G.gain&&G.gain.find(y=>y[0]==j);return x?x[1]:0});
-        h+=`<div class="sksc">${G.names.map((n,j)=>`<span class="${j==G.dr?'dr':''}">${dtEsc(n)} <b>${G.score[j]}</b>${gain[j]?`<em>+${gain[j]}</em>`:''}</span>`).join('')}</div>`}}
+        h+=`<div class="sksc">${G.names.map((n,j)=>`<span class="${j==G.dr?'dr':''}">${escHtml(n)} <b>${G.score[j]}</b>${gain[j]?`<em>+${gain[j]}</em>`:''}</span>`).join('')}</div>`}}
     T.paint(h)};
   T.snap=()=>({phase:T.phase,G:T.G,opts:T.opts});
   const st=carry&&carry.state;

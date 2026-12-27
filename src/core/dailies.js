@@ -7,7 +7,7 @@ function hstr(t){let h=2166136261;for(const ch of t){h^=ch.charCodeAt(0);h=Math.
 const SK=st=>st.daily?st.mode+'@d':st.mode;
 function ensureDay(){if(!D.daily||D.daily.date!=today()){if(D.daily&&D.daily.res){const pl=D.set.playlist||[],r=D.daily.res;D.yday={date:D.daily.date,tot:pl.reduce((a,x)=>a+((r[x]&&r[x].score)||0),0)}}D.daily={date:today(),res:{},shown:{}}}}
 function msDaily(mode,rnd){ // fixed mines, and everyone starts from the same opened patch in the middle
-  const st=blankMS(mode),{w,h,n}=st;
+  const st=msBlankMS(mode),{w,h,n}=st;
   const nbs=i=>{const x=i%w,y=(i/w)|0,o=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const X=x+dx,Y=y+dy;if(X>=0&&X<w&&Y>=0&&Y<h)o.push(Y*w+X)}return o};
   const i0=((h/2)|0)*w+((w/2)|0),keep=new Set([i0,...nbs(i0)]),c=[];for(let j=0;j<w*h;j++)if(!keep.has(j))c.push(j);
   shuffle(c,rnd).slice(0,n).forEach(j=>st.g[j]|=1);st.placed=true;
@@ -67,7 +67,7 @@ function netStatsShow(){const el=$('stNet');el.innerHTML='';if(!netWeb())return;
     if(!rows.length){el.innerHTML='<h3>Game Night online</h3><p class="note">No online games counted yet.</p>';return}
     const G=rows.reduce((a,[,v])=>a+v.games,0),P=rows.reduce((a,[,v])=>a+(v.people||0),0);
     el.innerHTML=`<h3>Game Night online</h3><div class="stat"><span>Games started</span><b>${n(G)}</b></div><div class="stat"><span>Players in those games</span><b>${n(P)}</b></div>`+
-      `<h3>By game · games · average players</h3>`+rows.map(([g,v])=>{const x=NET_GAMES.find(y=>y.id==g);return `<div class="stat"><span>${x?x.icon+' '+dtEsc(x.name):dtEsc(g)}</span><b>${n(v.games)} · ${(v.people/v.games).toFixed(1)}</b></div>`}).join('')+
+      `<h3>By game · games · average players</h3>`+rows.map(([g,v])=>{const x=NET_GAMES.find(y=>y.id==g);return `<div class="stat"><span>${x?x.icon+' '+escHtml(x.name):escHtml(g)}</span><b>${n(v.games)} · ${(v.people/v.games).toFixed(1)}</b></div>`}).join('')+
       '<p class="note">Counts games started over the internet since Dec. 20, 2026. Games on the Pi and single-player games aren’t included.</p>'})
   .catch(()=>{el.innerHTML='<h3>Game Night online</h3><p class="note">Can’t reach Game Night right now.</p>'})}
 /* look back at a daily you've finished today: the final board, with play turned off */

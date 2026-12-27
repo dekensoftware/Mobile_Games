@@ -15,7 +15,7 @@ WEB = os.path.join(HERE, 'Mobile_Game')
 ORDER = {
     'css': '''app games/flush-rush-solo games/embers games/farm games/sudoku games/cryptogram games/mahjong games/trumps games/lawn games/arcade games/pet games/shows games/cat-tables table party/dominoes party/party party/kaboom party/overlays party/family party/menu party/caveman
               party/fill-the-blank party/critter-pass party/tripoli party/flush-rush party/phones-only party/arcade party/mao party/meow party/cat-cards'''.split(),
-    'js': '''core/state core/screen core/flow core/save core/input
+    'js': '''core/state core/shared core/screen core/flow core/save core/input
              games/solitaire/deals games/solitaire/rules games/solitaire/hints
              games/klondike games/freecell games/spider games/tripeaks
              games/minesweeper games/nonogram games/sudoku games/sayings-data games/cryptogram games/word-guess games/flush-rush games/word-wheel games/mahjong
@@ -25,11 +25,11 @@ ORDER = {
              games/lawn/rules games/lawn/art games/lawn/view
              games/arcade/kit games/arcade/hamster-rules games/arcade/hamster games/arcade/pipe-rules games/arcade/pipe games/arcade/golf-rules games/arcade/golf games/arcade/bowl-rules games/arcade/bowl games/arcade/space-rules games/arcade/space
              games/pet/rules games/pet/art games/pet/post games/pet/view
-             games/shows/quiz-data games/shows/quiz-wrong games/shows/quiz-intros games/shows/pics-data games/shows/pics games/shows/wheel-data games/shows/survey-data games/shows/charts-data games/shows/template-data games/shows/rules games/shows/sheet games/shows/screens games/shows/sound games/shows/fx games/shows/solo
+             games/shows/quiz-data games/shows/pics-data games/shows/pics games/shows/wheel-data games/shows/survey-data games/shows/charts-data games/shows/template-data games/shows/rules games/shows/sheet games/shows/screens games/shows/sound games/shows/fx games/shows/solo
              core/celebrate core/dailies core/daily-share core/app core/picker core/install core/help core/welcome core/boot
              net/qr net/transport net/kit net/houses net/phone net/phones-only
-             party/arcade party/golf party/bowl party/space party/dominoes party/doodle-telephone party/great-minds party/import party/shows party/study party/most-likely party/live-sketch party/picture-reveal party/kaboom
-             party/caveman party/fill-the-blank party/family-data party/family party/whose-lie party/critter-pass party/tripoli party/flush-rush
+             party/arcade party/golf party/bowl party/space party/dominoes party/doodle-telephone-data party/doodle-telephone party/great-minds-data party/great-minds party/import party/shows party/study party/most-likely-data party/most-likely party/live-sketch party/picture-reveal-data party/picture-reveal party/kaboom
+             party/caveman-data party/caveman party/fill-the-blank-data party/fill-the-blank party/family-data party/family party/whose-lie party/critter-pass party/tripoli party/flush-rush
              party/trick-games party/bullshit party/card-table party/rummy party/canasta party/sergeant-major party/euchre party/pitch party/gin party/tripoli-phones party/poker party/cat-cards party/mao-rules party/mao party/meow-rules party/meow party/pictures
              net/menu net/page'''.split(),
 }
@@ -71,11 +71,24 @@ def pictures():
     return {f[:-4]: read(os.path.join(d, f), 'rb') for f in sorted(os.listdir(d)) if f.endswith('.jpg')}
 
 
+def check():
+    """Stop before two games can trip over each other's names (tools/names.py says how they're given out)."""
+    sys.path.insert(0, os.path.join(HERE, 'tools'))
+    import names
+    js = lambda n: read(os.path.join(SRC, n + '.js'))
+    # the whole script sits in one { }, which opens in the first file and closes in the last
+    bad, _ = names.check(ORDER, lambda n: js(n).replace('{\n', '', 1) if n == ORDER['js'][0] else js(n))
+    bad += names.check_css(ORDER, lambda n: read(os.path.join(SRC, 'css', n + '.css')), js)
+    if bad:
+        sys.exit('Names that clash, so nothing was built:\n  ' + '\n  '.join(bad))
+
+
 def page(shots, earlier=''):
     used = {os.path.normpath(os.path.join(SRC, ('css/' if k == 'css' else '') + n + '.' + k)) for k in ORDER for n in ORDER[k]}
     have = {os.path.join(d, f) for d, _, fs in os.walk(SRC) for f in fs if f.endswith(('.js', '.css'))}
     if have - used:
         sys.exit('Not in ORDER, so they would be left out: ' + ', '.join(sorted(os.path.relpath(x, SRC) for x in have - used)))
+    check()
     css = ''.join(read(os.path.join(SRC, 'css', n + '.css')) for n in ORDER['css'])
     js = ''.join(read(os.path.join(SRC, n + '.js')) for n in ORDER['js'])
     js = js.replace('@@SHOTS@@', json.dumps(shots, separators=(',', ':'))).replace('@@EARLIER@@', earlier)

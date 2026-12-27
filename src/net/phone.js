@@ -4,18 +4,18 @@ function netPartyKit(T,min,blurb){ // lobby, scores and clock helpers shared by 
   T.players=()=>Object.keys(T.cl).filter(T.alive);
   T.lobbyHtml=(extra='')=>{const pl=T.players();
     return `<div class="nlob"><div class="nlobL"><h1>${T.title}</h1>${T.qrBlock()}</div>
-      <div class="dtlobR"><h2>Players · ${pl.length}</h2><div class="dtpl${pl.length>10?' many':''}">${pl.map(id=>`<span>${dtEsc(T.cl[id].name)}${id==T.host?' <em>host</em>':''}</span>`).join('')||'<i>Nobody yet</i>'}</div>
+      <div class="dtlobR"><h2>Players · ${pl.length}</h2><div class="dtpl${pl.length>10?' many':''}">${pl.map(id=>`<span>${escHtml(T.cl[id].name)}${id==T.host?' <em>host</em>':''}</span>`).join('')||'<i>Nobody yet</i>'}</div>
       <p>${blurb}</p>${extra}${T.imp?T.imp.html():''}<p class="nsmall">${pl.length<min?`You need at least ${min} players.`:'Everyone who joins plays.'}</p></div></div>
       <p class="nlobF">The host presses <b>Start</b> on their phone.</p>`};
   T.lobbyUI=(id,hostBlocks=[])=>{const pl=T.players().map(x=>T.cl[x].name),host=T.host==id;
     return{key:'lobby',head:T.title,blocks:[{t:'name',host},{t:'players',label:`Playing ${T.title} (${pl.length})`,items:pl,ids:host?T.players():null},
       ...(host?[{t:'games',cur:T.kind},...hostBlocks,...(T.bot?[{t:'btn',a:'addbot',label:'🤖 Add a computer player',off:pl.length>=(T.maxP||8)},...(Object.keys(T.cl).some(T.isBot)?[{t:'btn',a:'rmbot',label:'Remove a computer player'}]:[])]:[]),{t:'btn',a:'start',label:pl.length<min?`Need ${min} players to start`:'Start the game',gold:1,off:pl.length<min}]:[{t:'note',p:'The host starts the game.'}]),{t:'leave'}]}};
   T.watchUI=()=>({key:'watch',head:T.title,blocks:[{t:'msg',h:'A game is going',p:'You’ll play in the next one. Watch the TV!'},{t:'leave'}]});
-  T.board=(names,scores,gain)=>`<div class="dtsb">${names.map((n,j)=>`<span><b>${dtEsc(n)}</b> ${scores[j]}${gain&&gain[j]?`<em>+${gain[j]}</em>`:''}</span>`).join('')}</div>`;
+  T.board=(names,scores,gain)=>`<div class="dtsb">${names.map((n,j)=>`<span><b>${escHtml(n)}</b> ${scores[j]}${gain&&gain[j]?`<em>+${gain[j]}</em>`:''}</span>`).join('')}</div>`;
   T.finalHtml=(names,scores)=>{const ord=names.map((n,j)=>j).sort((a,b)=>scores[b]-scores[a]),top=scores[ord[0]],win=ord.filter(j=>scores[j]==top);
-    return `<div class="dtfin${names.length>7?' many':''}" style="--fr:${Math.ceil(Math.min(18,names.length)/2)}"><h1>${win.length>1?'It’s a tie!':'🏆 '+dtEsc(names[win[0]])+' wins!'}</h1>${ord.slice(0,18).map(j=>`<div class="${scores[j]==top?'w':''}"><span>${1+scores.filter(x=>x>scores[j]).length}</span><b>${dtEsc(names[j])}</b><em>${scores[j]}</em></div>`).join('')}<p class="nsmall">${netAgain()}</p></div>`};
-  T.finalUI=(i,scores,host)=>{const pl=1+scores.filter(x=>x>scores[i]).length;
-    return{key:'final',head:T.title,blocks:[{t:'msg',h:pl==1?'🏆 You won!':'You came in '+(['','1st','2nd','3rd'][pl]||pl+'th'),p:`${scores[i]} point${scores[i]==1?'':'s'}`},host?{t:'btn',a:'again',label:'Play again',gold:1}:{t:'note',p:'The host can start another game.'}]}};
+    return `<div class="dtfin${names.length>7?' many':''}" style="--fr:${Math.ceil(Math.min(18,names.length)/2)}"><h1>${win.length>1?'It’s a tie!':'🏆 '+escHtml(names[win[0]])+' wins!'}</h1>${ord.slice(0,18).map(j=>`<div class="${scores[j]==top?'w':''}"><span>${1+scores.filter(x=>x>scores[j]).length}</span><b>${escHtml(names[j])}</b><em>${scores[j]}</em></div>`).join('')}<p class="nsmall">${netAgain()}</p></div>`};
+  T.finalUI=(i,scores)=>{const pl=1+scores.filter(x=>x>scores[i]).length;
+    return{key:'final',head:T.title,blocks:[{t:'msg',h:pl==1?'🏆 You won!':'You came in '+(['','1st','2nd','3rd'][pl]||pl+'th'),p:`${scores[i]} point${scores[i]==1?'':'s'}`}]}};
   T.clockHtml=()=>T.ck&&T.ck.end?`<div class="pclkw"><span class="dtclk">${Math.max(0,Math.ceil((T.ck.end-Date.now())/1000))}</span><div class="dttv"><i class="dttvf" style="width:${Math.max(0,100*(T.ck.end-Date.now())/T.ck.dur)}%"></i></div></div>`:'';
 }
 
@@ -50,14 +50,14 @@ function NetUIPhone(root,tr,id,getName,room,kind){
   // card details: tap a card when you can’t play it, or hold any card
   function showInfo(btn){const blk=ui().blocks.find(x=>x.t=='hand'&&x.id==btn.dataset.hb);if(!blk)return;const c=blk.cards.find(x=>String(x[0])==btn.dataset.hc);if(!c)return;
     const [,e,n,d,k]=c,more=NET_INFO[k];const o=document.createElement('div');o.className='pinfo';
-    o.innerHTML=`<div class="pinfoc k-${k}"><span>${e}</span><h2>${dtEsc(n)}</h2>${d?`<p class="s">${dtEsc(d)}</p>`:''}${more?`<p>${dtEsc(more)}</p>`:''}<small>Tap anywhere to close</small></div>`;
+    o.innerHTML=`<div class="pinfoc k-${k}"><span>${e}</span><h2>${escHtml(n)}</h2>${d?`<p class="s">${escHtml(d)}</p>`:''}${more?`<p>${escHtml(more)}</p>`:''}<small>Tap anywhere to close</small></div>`;
     o.addEventListener('click',ev=>{ev.stopPropagation();o.remove()});root.querySelectorAll('.pinfo').forEach(x=>x.remove());root.appendChild(o);try{navigator.vibrate&&navigator.vibrate(20)}catch(z){}}
   root.addEventListener('pointerdown',e=>{const b=e.target.closest('.phc');if(!b)return;clearTimeout(P.lpT);P.lp=false;P.lpT=setTimeout(()=>{P.lp=true;showInfo(b)},450)});
   // buttons where a moment matters (class "now") go off when touched, not when let go, so a screen that changes under your finger can't eat the tap
   root.addEventListener('pointerdown',e=>{const b=e.target.closest('button.now');if(!b||P.dead)return;b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');try{navigator.vibrate&&navigator.vibrate(25)}catch(z){}send({type:b.dataset.a,val:b.dataset.val})});
   ['pointerup','pointercancel','pointerleave'].forEach(t=>root.addEventListener(t,()=>clearTimeout(P.lpT)));
   root.addEventListener('contextmenu',e=>{if(e.target.closest('.phc'))e.preventDefault()});
-  function showCover(){root.innerHTML=`<div class="nph ncover"><p>📱 Pass the phone to</p><h1>${dtEsc(P.cover)}</h1><button class="gold" data-a="uncover">I’m ${dtEsc(P.cover)}. Show me!</button></div>`}
+  function showCover(){root.innerHTML=`<div class="nph ncover"><p>📱 Pass the phone to</p><h1>${escHtml(P.cover)}</h1><button class="gold" data-a="uncover">I’m ${escHtml(P.cover)}. Show me!</button></div>`}
   const myName=()=>P.asName||getName();
   const ui=()=>P.v&&P.v.ui;
   function update(){const u=ui();if(!u||P.cover)return;
@@ -70,7 +70,7 @@ function NetUIPhone(root,tr,id,getName,room,kind){
   const soft=u=>u.blocks.map(b=>b.t).join()+!!u.timer;
   function patch(u){u.blocks.forEach((b,i)=>{const el=root.querySelector(`[data-b="${i}"]`);if(b.t=='gs')return gsMount(el,b);if(b.t=='ar')return arMount(el,b);if(!el||b.t=='canvas'||b.t=='text'||b.t=='range'||b.t=='name'||b.t=='whose'||(b.t=='sling'&&P.slDrag))return;const h=block(b,i);if(el.dataset.h!==h){el.dataset.h=h;if(u.calm){const t=document.createElement('div');t.innerHTML=h;netMorph(el,t)}else el.innerHTML=h}})}
   function full(){const u=ui(),old=root.firstElementChild,at=(u.calm&&P.soft||P.drawn==u.key)&&old?old.scrollTop:0;P.drawn=u.key;P.soft=u.calm?soft(u):null;const inp=root.querySelector('#nmIn'),typing=inp&&document.activeElement===inp?{v:inp.value,s:inp.selectionStart}:null;
-    let h=`<div class="nphT"><span>● ${dtEsc(myName())}${P.v.host?' · host':''}</span><span>${dtEsc(u.head||'')}</span></div>`;
+    let h=`<div class="nphT"><span>● ${escHtml(myName())}${P.v.host?' · host':''}</span><span>${escHtml(u.head||'')}</span></div>`;
     if(u.timer)h+=`<div class="dttime"><i class="dtfill"></i><b class="dtsec"></b></div>`;
     const one=(b,i)=>`<div class="pb pb-${b.t}" data-b="${i}">${block(b,i)}</div>`,k=u.fin?u.blocks.length-2:u.blocks.length;
     h+=u.blocks.slice(0,k).map(one).join('')+(u.fin?`<div class="pfin">${u.blocks.slice(k).map((b,i)=>one(b,i+k)).join('')}</div>`:'');
@@ -86,19 +86,19 @@ function NetUIPhone(root,tr,id,getName,room,kind){
   function arMount(el,b){if(!el)return;const k=(P.as||P.id)+b.k+b.v.key;if(!P.ar||P.ar.key!=k)P.ar={key:k,el:Object.assign(document.createElement('div'),{className:'arbox ar-'+b.k})};if(P.ar.el.parentNode!=el){el.innerHTML='';el.appendChild(P.ar.el)}arFeed(P.ar.el,b.k,b.v,tvNow,m=>send(m))}
   function block(b,i){const v=P.v;
     switch(b.t){
-      case 'name':return `<div class="ncard"><label for="nmIn"><b>Your name${b.host?' · you’re the host':''}</b></label><div class="nname"><input id="nmIn" maxlength="16" value="${dtEsc(getName())}" autocomplete="off"><button data-a="rename">Save</button></div><button class="nkid${D.set.netKid?' on':''}" data-a="kid">${D.set.netKid?'🧒 Kid mode is on: more time, easier spelling':'🧒 I’m a kid'}</button></div>`;
-      case 'players':return `<div class="ncard"><small>${dtEsc(b.label)}</small><div class="dtlist">${b.items.map((n,i)=>`<span>${dtEsc(n)}${b.ids&&b.ids[i]&&!String(b.ids[i]).startsWith(P.id)?`<button class="nkick" data-a="kick" data-id="${dtEsc(b.ids[i])}" data-n="${dtEsc(n)}" aria-label="Take ${dtEsc(n)} off the table">✕</button>`:''}</span>`).join('')}</div></div>`;
+      case 'name':return `<div class="ncard"><label for="nmIn"><b>Your name${b.host?' · you’re the host':''}</b></label><div class="nname"><input id="nmIn" maxlength="16" value="${escHtml(getName())}" autocomplete="off"><button data-a="rename">Save</button></div><button class="nkid${D.set.netKid?' on':''}" data-a="kid">${D.set.netKid?'🧒 Kid mode is on: more time, easier spelling':'🧒 I’m a kid'}</button></div>`;
+      case 'players':return `<div class="ncard"><small>${escHtml(b.label)}</small><div class="dtlist">${b.items.map((n,i)=>`<span>${escHtml(n)}${b.ids&&b.ids[i]&&!String(b.ids[i]).startsWith(P.id)?`<button class="nkick" data-a="kick" data-id="${escHtml(b.ids[i])}" data-n="${escHtml(n)}" aria-label="Take ${escHtml(n)} off the table">✕</button>`:''}</span>`).join('')}</div></div>`;
       case 'games':return netChooser(b.cur);
-      case 'opt':return `<div class="ngame"><span>${dtEsc(b.label)}</span>${b.opts.map(([val,l])=>`<button data-opt="${b.id}" data-val="${val}" class="${val==b.val?'on':''}">${dtEsc(l)}</button>`).join('')}</div>`;
-      case 'msg':return `<div class="dtmsg"><h2>${dtEsc(b.h)}</h2>${b.p?`<p>${dtEsc(b.p)}</p>`:''}</div>`;
-      case 'prompt':return `<div class="pprompt">${b.small?`<small>${dtEsc(b.small)}</small>`:''}<b>${dtEsc(b.h)}</b>${b.p?`<span>${dtEsc(b.p)}</span>`:''}</div>`;
+      case 'opt':return `<div class="ngame"><span>${escHtml(b.label)}</span>${b.opts.map(([val,l])=>`<button data-opt="${b.id}" data-val="${val}" class="${val==b.val?'on':''}">${escHtml(l)}</button>`).join('')}</div>`;
+      case 'msg':return `<div class="dtmsg"><h2>${escHtml(b.h)}</h2>${b.p?`<p>${escHtml(b.p)}</p>`:''}</div>`;
+      case 'prompt':return `<div class="pprompt">${b.small?`<small>${escHtml(b.small)}</small>`:''}<b>${escHtml(b.h)}</b>${b.p?`<span>${escHtml(b.p)}</span>`:''}</div>`;
       case 'look':return `<div class="plook"><i>📺</i><b>Look at the TV!</b><span></span></div>`;
-      case 'note':return `<p class="nnote">${dtEsc(b.p)}</p>`;
-      case 'text':return `<input class="ptext" data-in="${b.id}" maxlength="${b.max||24}" placeholder="${dtEsc(b.ph||'')}" autocomplete="off" autocapitalize="off" value="${dtEsc(P.vals[b.id]||'')}">`;
-      case 'pick':return `<div class="ppick">${b.opts.map(([val,l])=>`<button data-pick="${b.id}" data-val="${val}" class="${String(P.vals[b.id])==String(val)?'on':''}">${dtEsc(l)}</button>`).join('')}</div>`;
-      case 'btn':return `<button class="${b.gold?'gold':''}${b.end?' nend':''}" data-a="${b.a}"${b.val!=null?` data-val="${dtEsc(String(b.val))}"`:''}${b.off?' disabled':''}>${dtEsc(b.label)}</button>`;
-      case 'submit':return `<button class="gold" data-a="submit">${dtEsc(b.label||'Send')}</button>`;
-      case 'feed':return `<div class="pfeed">${b.items.map(x=>`<span class="${x.ok?'ok':''}">${dtEsc(x.t)}</span>`).join('')}</div>`;
+      case 'note':return `<p class="nnote">${escHtml(b.p)}</p>`;
+      case 'text':return `<input class="ptext" data-in="${b.id}" maxlength="${b.max||24}" placeholder="${escHtml(b.ph||'')}" autocomplete="off" autocapitalize="off" value="${escHtml(P.vals[b.id]||'')}">`;
+      case 'pick':return `<div class="ppick">${b.opts.map(([val,l])=>`<button data-pick="${b.id}" data-val="${val}" class="${String(P.vals[b.id])==String(val)?'on':''}">${escHtml(l)}</button>`).join('')}</div>`;
+      case 'btn':return `<button class="${b.gold?'gold':''}${b.end?' nend':''}" data-a="${b.a}"${b.val!=null?` data-val="${escHtml(String(b.val))}"`:''}${b.off?' disabled':''}>${escHtml(b.label)}</button>`;
+      case 'submit':return `<button class="gold" data-a="submit">${escHtml(b.label||'Send')}</button>`;
+      case 'feed':return `<div class="pfeed">${b.items.map(x=>`<span class="${x.ok?'ok':''}">${escHtml(x.t)}</span>`).join('')}</div>`;
       case 'canvas':{const z=netZ(),tab=document.documentElement.classList.contains('ntab'),side=tab&&innerWidth>innerHeight*1.15, // a sideways tablet: the drawing on the left, the colors beside it
           W=Math.min((root.clientWidth||390)/z,tab?(side?940:660):9e9),H=(root.clientHeight||844)/z,sz=Math.max(200,side?Math.min(W*.64,H-(b.extra||330)+160):Math.min(W-40,H-(b.extra||330)));
         return `<div class="${side?'pcside':''}"><div class="pcvw" style="width:${sz}px;height:${sz}px"></div><div class="pctool">${b.ink?`<div class="pink"><i style="width:100%"></i></div>`:''}
@@ -110,23 +110,23 @@ function NetUIPhone(root,tr,id,getName,room,kind){
       case 'grid':{const ok=new Set(b.ok||[]);return `<div class="pgrid"><i></i>${[...'ABCDEF'].map(L=>`<b>${L}</b>`).join('')}${b.cells.map((h,k)=>(k%6==0?`<b>${k/6+1}</b>`:'')+`<button data-a="${b.a}" data-val="${k}" class="${ok.has(k)?'ok':''}${k==b.hl?' bad':''}"${ok.has(k)?'':' disabled'}>${h}</button>`).join('')}</div>`}
       // match each answer to a name: tap an answer, then a name. A name goes to one answer; tapping it again moves it
       case 'match':{const v=P.vals[b.id]=P.vals[b.id]||{},free=b.rows.filter(r=>!r[2]&&v[r[0]]==null),nm=j=>(b.names.find(x=>x[0]==j)||[])[1]||'';if(P.mrow==null||P.mkey!=b.k||!b.rows.some(r=>r[0]==P.mrow&&!r[2])){P.mkey=b.k;P.mrow=free.length?free[0][0]:null}const used=Object.values(v).map(String);
-        return `<div class="pmat">${b.rows.map(([r,t,own])=>`<button data-mr="${r}" class="${own?'own':P.mrow==r?'cur':''}"${own?' disabled':''}><i>${'ABCDEF'[r]}</i><span>${dtEsc(t)}</span><b>${own?'You!':v[r]!=null?dtEsc(nm(v[r])):'?'}</b></button>`).join('')}</div><div class="pnames">${b.names.map(([j,n])=>`<button data-mn="${j}" class="${used.includes(String(j))?'used':''}">${dtEsc(n)}</button>`).join('')}</div>`}
+        return `<div class="pmat">${b.rows.map(([r,t,own])=>`<button data-mr="${r}" class="${own?'own':P.mrow==r?'cur':''}"${own?' disabled':''}><i>${'ABCDEF'[r]}</i><span>${escHtml(t)}</span><b>${own?'You!':v[r]!=null?escHtml(nm(v[r])):'?'}</b></button>`).join('')}</div><div class="pnames">${b.names.map(([j,n])=>`<button data-mn="${j}" class="${used.includes(String(j))?'used':''}">${escHtml(n)}</button>`).join('')}</div>`}
       // everybody's truths and lies at once: under each one, is it true and whose is it. Anything can be changed until it's sent. A name used more than three times turns red, and so does a blank after trying to send
       case 'whose':{const v=P.vals[b.id]=P.vals[b.id]||{};b.rows.forEach(r=>{if(!r[2]&&!v[r[0]])v[r[0]]={n:null,l:0}});
-        return `<div class="pwho">${b.rows.map(([r,t,own])=>{if(own)return `<div class="pwr own"><p><i>${r+1}</i><span>${dtEsc(t)}</span></p><small>This one’s yours</small></div>`;const x=v[r];
-          return `<div class="pwr" data-r="${r}"><p><i>${r+1}</i><span>${dtEsc(t)}</span></p><div><select data-wl="${r}" aria-label="True or a lie, number ${r+1}"><option value="0"${x.l?'':' selected'}>Truth</option><option value="1"${x.l?' selected':''}>Lie</option></select><select data-wn="${r}" aria-label="Whose is number ${r+1}"><option value=""${x.n==null?' selected':''}>Tap to choose</option>${b.names.map(([j,n])=>`<option value="${j}"${x.n===j?' selected':''}>${dtEsc(n)}</option>`).join('')}</select></div></div>`}).join('')}</div>`}
-      case 'tag':return `<div class="pcool" data-until="${b.until||0}" data-cool="${b.cool}"><i></i><b></b></div><div class="pnames big${b.cap?' cap':''}">${b.names.map(([j,n])=>`<button data-tag="${j}" class="${b.ok.includes(j)?'ok':b.no.includes(j)?'no':''}"${b.ok.includes(j)||b.no.includes(j)?' disabled':''}>${b.ok.includes(j)?'✓ ':''}${dtEsc(n)}</button>`).join('')}</div>`;
+        return `<div class="pwho">${b.rows.map(([r,t,own])=>{if(own)return `<div class="pwr own"><p><i>${r+1}</i><span>${escHtml(t)}</span></p><small>This one’s yours</small></div>`;const x=v[r];
+          return `<div class="pwr" data-r="${r}"><p><i>${r+1}</i><span>${escHtml(t)}</span></p><div><select data-wl="${r}" aria-label="True or a lie, number ${r+1}"><option value="0"${x.l?'':' selected'}>Truth</option><option value="1"${x.l?' selected':''}>Lie</option></select><select data-wn="${r}" aria-label="Whose is number ${r+1}"><option value=""${x.n==null?' selected':''}>Tap to choose</option>${b.names.map(([j,n])=>`<option value="${j}"${x.n===j?' selected':''}>${escHtml(n)}</option>`).join('')}</select></div></div>`}).join('')}</div>`}
+      case 'tag':return `<div class="pcool" data-until="${b.until||0}" data-cool="${b.cool}"><i></i><b></b></div><div class="pnames big${b.cap?' cap':''}">${b.names.map(([j,n])=>`<button data-tag="${j}" class="${b.ok.includes(j)?'ok':b.no.includes(j)?'no':''}"${b.ok.includes(j)||b.no.includes(j)?' disabled':''}>${b.ok.includes(j)?'✓ ':''}${escHtml(n)}</button>`).join('')}</div>`;
       case 'sets':return impCard(b); // the host's own questions, words or cards
-      case 'review':return `<div class="prev">${b.rows.map(([j,n,t,off,who])=>`<button data-a="rv" data-n="${j}" class="${off?'off':''}"><small>${dtEsc(n)}${who?` · mentions ${dtEsc(who)}`:''}</small><span>${dtEsc(t).replace(/\n/g,'<br>')}</span><b>${off?'🚫 Hidden':'Showing'}</b></button>`).join('')}</div>`;
-      case 'chips':return b.items.length?`<div class="dtlist">${b.items.map(n=>`<span>${dtEsc(n)}<button class="nkick" data-a="${b.a}" data-val="${dtEsc(n)}" aria-label="Remove ${dtEsc(n)}">✕</button></span>`).join('')}</div>`:'';
+      case 'review':return `<div class="prev">${b.rows.map(([j,n,t,off,who])=>`<button data-a="rv" data-n="${j}" class="${off?'off':''}"><small>${escHtml(n)}${who?` · mentions ${escHtml(who)}`:''}</small><span>${escHtml(t).replace(/\n/g,'<br>')}</span><b>${off?'🚫 Hidden':'Showing'}</b></button>`).join('')}</div>`;
+      case 'chips':return b.items.length?`<div class="dtlist">${b.items.map(n=>`<span>${escHtml(n)}<button class="nkick" data-a="${b.a}" data-val="${escHtml(n)}" aria-label="Remove ${escHtml(n)}">✕</button></span>`).join('')}</div>`:'';
       case 'photo':{const p=((P.pho||{})[P.as||P.id]||[])[b.n],v=P.vals[b.id]=P.vals[b.id]||{tags:[]};v.has=p?1:0;
-        return `${p?`<img class="pphoto${b.cap?' sm':''}" src="${p}" alt="Your photo">`:`<div class="pprompt"><b>${b.cap?'Pick a photo. Anything goes!':'Pick a photo of people everyone here knows'}</b><span>It stays on your phone until its turn, and nobody keeps it.</span></div>`}<button class="${p?'':'gold'}" data-a="pickpic">${p?'Pick a different one':'📷 Choose a photo'}</button>${p&&!b.cap?`<div class="pprompt"><b>Who’s in it?</b></div><div class="pnames">${b.names.map(([j,n])=>`<button data-tg="${j}" class="${v.tags.includes(j)?'ok':''}">${v.tags.includes(j)?'✓ ':''}${dtEsc(n)}</button>`).join('')}</div>`:''}`}
+        return `${p?`<img class="pphoto${b.cap?' sm':''}" src="${p}" alt="Your photo">`:`<div class="pprompt"><b>${b.cap?'Pick a photo. Anything goes!':'Pick a photo of people everyone here knows'}</b><span>It stays on your phone until its turn, and nobody keeps it.</span></div>`}<button class="${p?'':'gold'}" data-a="pickpic">${p?'Pick a different one':'📷 Choose a photo'}</button>${p&&!b.cap?`<div class="pprompt"><b>Who’s in it?</b></div><div class="pnames">${b.names.map(([j,n])=>`<button data-tg="${j}" class="${v.tags.includes(j)?'ok':''}">${v.tags.includes(j)?'✓ ':''}${escHtml(n)}</button>`).join('')}</div>`:''}`}
       case 'sendpic':{const id=P.as||P.id,p=((P.pho||{})[id]||[])[b.n];if(P.psent!=b.k+id||Date.now()-P.psentAt>6000){P.psent=b.k+id;P.psentAt=Date.now();send({type:'pic',k:b.k,img:p||'',tmp:1})}return ''}
       case 'range':{const v=+(P.vals[b.id]??b.val);P.vals[b.id]=v;return `<div class="prange"><b class="prv" data-rv="${b.id}">${rangeTxt(v,b.max)}</b><input type="range" data-in="${b.id}" data-max="${b.max}" min="1" max="${b.max}" step="1" value="${v}"><div class="prends"><span>⬆ Top</span><span>Bottom ⬇</span></div></div>`}
       case 'hand':{const sel=P.vals[b.id]||[];if(!b.cards.length)return `<p class="nnote">No cards</p>`;
-        return `<div class="phand${b.view?' view':''}">${b.cards.map(([id,e,n,d,k])=>`<button data-hc="${id}" data-hb="${b.id}" class="phc k-${k}${sel.includes(String(id))?' on':''}${b.play&&['defuse','noway'].includes(k)||b.dim&&b.dim.includes(id)?' dim':''}${b.hl&&b.hl.includes(id)?' hl':''}"><span>${e}</span><b>${dtEsc(n)}</b><small>${dtEsc(d)}</small></button>`).join('')}</div>${b.cards.some(c=>NET_INFO[c[4]])?`<p class="phint">${b.view?'Tap':'Press and hold'} a card to read what it does</p>`:''}`}
-      case 'peek':return `<div class="ppeek"><small>Top of the pile →</small>${b.cards.map(([id,e,n])=>`<span><i>${e}</i>${dtEsc(n)}</span>`).join('')}</div>`;
-      case 'sling':return `<div class="psl${b.turn?' on':''}"><canvas width="360" height="430" data-s="${dtEsc(JSON.stringify(b.splats))}" data-turn="${b.turn?1:0}" data-k="${b.k}"></canvas><small>${b.turn?'Pull the paint back (down), aim, and let go!':b.step=='aim'?dtEsc(b.who)+' is aiming… you can practice':'Splat! Guess now'}</small></div>`;
+        return `<div class="phand${b.view?' view':''}">${b.cards.map(([id,e,n,d,k])=>`<button data-hc="${id}" data-hb="${b.id}" class="phc k-${k}${sel.includes(String(id))?' on':''}${b.play&&['defuse','noway'].includes(k)||b.dim&&b.dim.includes(id)?' dim':''}${b.hl&&b.hl.includes(id)?' hl':''}"><span>${e}</span><b>${escHtml(n)}</b><small>${escHtml(d)}</small></button>`).join('')}</div>${b.cards.some(c=>NET_INFO[c[4]])?`<p class="phint">${b.view?'Tap':'Press and hold'} a card to read what it does</p>`:''}`}
+      case 'peek':return `<div class="ppeek"><small>Top of the pile →</small>${b.cards.map(([id,e,n])=>`<span><i>${e}</i>${escHtml(n)}</span>`).join('')}</div>`;
+      case 'sling':return `<div class="psl${b.turn?' on':''}"><canvas width="360" height="430" data-s="${escHtml(JSON.stringify(b.splats))}" data-turn="${b.turn?1:0}" data-k="${b.k}"></canvas><small>${b.turn?'Pull the paint back (down), aim, and let go!':b.step=='aim'?escHtml(b.who)+' is aiming… you can practice':'Splat! Guess now'}</small></div>`;
     }return ''}
   function guideHL(){const g=root.querySelector('.cpg');if(!g)return;const ks=new Set([...root.querySelectorAll('.phc.on')].map(e=>[...e.classList].find(x=>x.startsWith('k-'))));
     g.querySelectorAll('[data-gk]').forEach(r=>r.classList.toggle('on',r.dataset.gk.split(' ').some(k=>ks.has('k-'+k))));g.classList.toggle('pick',ks.size>0)} // the picture guide follows the card you picked
@@ -136,13 +136,13 @@ function NetUIPhone(root,tr,id,getName,room,kind){
     let drag=null;
     const tgt=(fx,fy)=>[Math.max(M[0],Math.min(M[0]+M[2],AX+(AX-fx)*2.2)),Math.max(M[1],Math.min(M[1]+M[2],AY+(AY-fy)*2.2))];
     const paint=()=>{x.clearRect(0,0,360,430);x.fillStyle='#2b2f3a';x.beginPath();x.roundRect?x.roundRect(M[0],M[1],M[2],M[2],14):x.rect(M[0],M[1],M[2],M[2]);x.fill();
-      x.save();x.beginPath();x.rect(M[0],M[1],M[2],M[2]);x.clip();splats.forEach(([sx,sy,col])=>{x.fillStyle=col;x.globalAlpha=.85;x.beginPath();x.arc(M[0]+sx*M[2],M[1]+sy*M[2],PK.r*M[2],0,7);x.fill();x.globalAlpha=1});x.restore();
+      x.save();x.beginPath();x.rect(M[0],M[1],M[2],M[2]);x.clip();splats.forEach(([sx,sy,col])=>{x.fillStyle=col;x.globalAlpha=.85;x.beginPath();x.arc(M[0]+sx*M[2],M[1]+sy*M[2],PEEK_SIZE.r*M[2],0,7);x.fill();x.globalAlpha=1});x.restore();
       x.strokeStyle='#8d5524';x.lineWidth=10;x.lineCap='round';x.beginPath();x.moveTo(AX,AY+40);x.lineTo(AX,AY+12);x.moveTo(AX,AY+12);x.lineTo(AX-34,AY-14);x.moveTo(AX,AY+12);x.lineTo(AX+34,AY-14);x.stroke();
       const bx=drag?drag[0]:AX,by=drag?drag[1]:AY-10;
       x.strokeStyle='#ffd75e';x.lineWidth=4;x.beginPath();x.moveTo(AX-34,AY-14);x.lineTo(bx,by);x.lineTo(AX+34,AY-14);x.stroke();
-      x.fillStyle=turn?PK_COL[splats.length%PK_COL.length]:'#777';x.beginPath();x.arc(bx,by,12,0,7);x.fill();
+      x.fillStyle=turn?PEEK_COL[splats.length%PEEK_COL.length]:'#777';x.beginPath();x.arc(bx,by,12,0,7);x.fill();
       if(drag){const [tx,ty]=tgt(drag[0],drag[1]);x.setLineDash([6,8]);x.strokeStyle='rgba(255,255,255,.8)';x.lineWidth=2;x.beginPath();x.moveTo(bx,by);x.lineTo(tx,ty);x.stroke();x.setLineDash([]);
-        x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.arc(tx,ty,PK.r*M[2],0,7);x.moveTo(tx-10,ty);x.lineTo(tx+10,ty);x.moveTo(tx,ty-10);x.lineTo(tx,ty+10);x.stroke()}
+        x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.arc(tx,ty,PEEK_SIZE.r*M[2],0,7);x.moveTo(tx-10,ty);x.lineTo(tx+10,ty);x.moveTo(tx,ty-10);x.lineTo(tx,ty+10);x.stroke()}
       if(!drag&&turn&&!c._sent)hint();
       if(!turn&&!drag){x.fillStyle='rgba(0,0,0,.2)';x.fillRect(0,0,360,430)}};
     const hint=()=>{const t=(performance.now()%1800)/1800,pull=t<.55?Math.sin(t/.55*Math.PI/2):t<.7?1:1-(t-.7)/.3,gy=AY-10+pull*40,gx=AX-pull*6; // a ghost finger pulls the pouch back
@@ -167,7 +167,7 @@ function NetUIPhone(root,tr,id,getName,room,kind){
     root.querySelectorAll('select[data-wn]').forEach(e=>{const n=(v[e.dataset.wn]||{}).n;e.classList.toggle('bad',n==null?!!P.wtry:use[n]>3);e.classList.toggle('none',n==null)});return{blank,over}}
   root.addEventListener('change',e=>{const d=e.target.dataset;if(P.dead||!d||d.wn==null&&d.wl==null)return;const bk=ui().blocks.find(x=>x.t=='whose'),v=P.vals[bk.id],r=d.wn??d.wl,x=v[r]=v[r]||{n:null,l:0};if(d.wn!=null)x.n=e.target.value===''?null:+e.target.value;else x.l=+e.target.value;send({type:'mpart',k:bk.k,v});whoseChk(bk)});
   // a question over the screen, with two answers. yes is the quieter one
-  function askBox(h,ps,no,yes,f){const o=document.createElement('div');o.className='pask';o.innerHTML=`<div role="dialog"><h2>${dtEsc(h)}</h2>${ps.map(p=>`<p>${dtEsc(p)}</p>`).join('')}<button class="gold" data-k="no">${dtEsc(no)}</button><button class="ghost" data-k="yes">${dtEsc(yes)}</button></div>`;o.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;o.remove();if(b.dataset.k=='yes')f()});root.querySelectorAll('.pask').forEach(x=>x.remove());root.appendChild(o)}
+  function askBox(h,ps,no,yes,f){const o=document.createElement('div');o.className='pask';o.innerHTML=`<div role="dialog"><h2>${escHtml(h)}</h2>${ps.map(p=>`<p>${escHtml(p)}</p>`).join('')}<button class="gold" data-k="no">${escHtml(no)}</button><button class="ghost" data-k="yes">${escHtml(yes)}</button></div>`;o.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;o.remove();if(b.dataset.k=='yes')f()});root.querySelectorAll('.pask').forEach(x=>x.remove());root.appendChild(o)}
   const redo=t=>{const u=ui(),i=u.blocks.findIndex(b=>b.t==t),el=root.querySelector(`[data-b="${i}"]`);if(el)el.innerHTML=el.dataset.h=block(u.blocks[i],i)};
   // ---- a photo: made small here, on the phone, which also leaves behind where and when it was taken. It isn't sent until the TV asks for it ----
   function pickPic(){const f=P.file=document.createElement('input'),who=P.as||P.id,at=ui().blocks.find(b=>b.t=='photo').n;f.type='file';f.accept='image/*';f.style.display='none';document.body.appendChild(f);

@@ -14,7 +14,7 @@ Object.assign(NET_INFO,{
   noway:'Play it any time, even when it’s not your turn, to cancel the card someone just played. Another No Way! cancels the cancel. It can’t stop a Kaboom.',
   potato:'Does nothing by itself. Play two matching cards as a pair to steal a random card from the player you pick.'});
 ['duck','sock','taco','dino'].forEach(k=>NET_INFO[k]=NET_INFO.potato);
-const KB_SILLY=['potato','duck','sock','taco','dino'],KB_T={play:60,noway:3.5,boom:10,hide:15,give:15,target:15};
+const KB_T={play:60,noway:3.5,boom:10,hide:15,give:15,target:15};
 function NetKaboomTV(root,tr,carry){
   const T=netBase(root,tr,carry,'kaboom','Kaboom!','pty kb');Object.assign(T,{G:null,stars:{}});
   netPartyKit(T,2,'Take turns drawing cards. Draw the 💣 Kaboom without a 🧯 Defuse and you’re out! Play cards from your phone to skip, peek, shuffle, steal, and shout ✋ No Way! The last one standing wins.');
@@ -22,7 +22,7 @@ function NetKaboomTV(root,tr,carry){
   const kind=id=>T.G.kinds[id],nm=j=>T.G.names[j],live=()=>T.G.players.map((p,j)=>j).filter(j=>!T.G.out[j]);
   T.handle=m=>{const host=m.from==T.host,G=T.G;
     if(m.type=='start'&&host&&T.phase=='lobby')return start();
-    if(m.type=='again'&&host&&T.phase=='final'){T.tok++;T.phase='lobby';T.G=null;return}
+    
     if(!G||T.phase!='play')return;const i=G.players.indexOf(m.from);if(i<0||G.out[i])return;
     if(m.type=='noway'&&G.pend&&G.hands[i].some(c=>kind(c)=='noway'))return noway(i);
     const me=i==G.turn;
@@ -102,7 +102,7 @@ function NetKaboomTV(root,tr,carry){
   const card=c=>{const k=kind(c);return[c,...KB[k],k]};
   T.view=id=>{const G=T.G,i=G?G.players.indexOf(id):-1,host=T.host==id;
     if(T.phase=='lobby')return{ui:T.lobbyUI(id)};if(i<0)return{ui:T.watchUI()};
-    if(T.phase=='final')return{ui:{key:'final',head:'Kaboom!',blocks:[{t:'msg',h:G.winner==i?'🏆 You survived!':`${nm(G.winner)} wins!`,p:G.winner==i?'Last one standing':'Better luck next time'},host?{t:'btn',a:'again',label:'Play again',gold:1}:{t:'note',p:'The host can start another game.'}]}};
+    if(T.phase=='final')return{ui:{key:'final',head:'Kaboom!',blocks:[{t:'msg',h:G.winner==i?'🏆 You survived!':`${nm(G.winner)} wins!`,p:G.winner==i?'Last one standing':'Better luck next time'}]}};
     const hand=G.hands[i].map(card).sort((a,b)=>a[4]<b[4]?-1:a[4]>b[4]?1:a[0]-b[0]),me=G.turn==i,p=G.pend,hd=me?(G.left>1?`Your turn · ${G.left} turns`:'Your turn'):`${nm(G.turn)}’s turn`;
     if(G.out[i])return{ui:{key:'out',head:'Kaboom!',blocks:[{t:'msg',h:'💥 You’re out!',p:'Watch the TV to see who survives'}]}};
     const nope=p&&p.until&&G.hands[i].some(c=>kind(c)=='noway')?[{t:'btn',a:'noway',label:`✋ No Way! (${nm(p.by)}’s ${p.k=='pair'?'pair':KB[p.k][1]})`,gold:1}]:[];
@@ -115,23 +115,23 @@ function NetKaboomTV(root,tr,carry){
     const got=G.got&&G.got.to==i?[{t:'note',p:`You got: ${KB[kind(G.got.c)][0]} ${KB[kind(G.got.c)][1]}`}]:[];
     if(me&&G.step=='play'&&!p)return{ui:{key:'turn'+G.tk+'-'+G.left+'-'+(G.nak||0),k:G.tk,buzz:1,head:hd,timer:T.ck,blocks:[...(G.nak&&G.nakMsg?[{t:'note',p:'✋ '+G.nakMsg}]:[]),{t:'prompt',small:'Play one card, or any matching pair to steal. Then draw',h:G.left>1?`Your turn (${G.left} to go)`:'Your turn!'},...peek,...got,{t:'hand',id:'sel',cards:hand,play:1},{t:'submit',label:'Play selected'},{t:'btn',a:'draw',label:'Draw a card (ends turn)',gold:1}]}};
     return{ui:{key:'wait'+(me?'m':'o')+(p?'p'+p.nopes:''),head:hd,timer:p&&p.until?T.ck:null,blocks:[{t:'prompt',small:p?`${nm(p.by)} played ${p.k=='pair'?'a pair':KB[p.k][1]}`:me?'Wait…':`${nm(G.turn)} is playing`,h:p?(p.nopes?`No Way! ×${p.nopes}`:'Anyone say No Way?'):G.step=='boom'?`💣 ${nm(G.turn)} drew a Kaboom!`:G.step=='give'?`${nm(G.giver)} is picking a card`:'Watch the TV'},...nope,...peek,...got,{t:'hand',id:'v',cards:hand,view:1}]}}};
-  T.mid=i=>{const G=T.G;if(T.phase=='final')return `<div class="pks"><small>Wins</small>${G.players.map((p,j)=>`<div class="${j==i?'me':''}"><b>${dtEsc(nm(j))}</b><em>${'★'.repeat(T.stars[p]||0)||'–'}</em></div>`).join('')}</div>`;if(T.phase!='play')return '';const c=G.disc[G.disc.length-1];
-    return{top:`<div class="pkk"><p><span>🂠 <b>${G.deck.length}</b> left to draw</span><span>${c!=null?`Last played: ${KB[kind(c)][0]} ${KB[kind(c)][1]}`:'Nothing played yet'}</span></p><div>${G.players.map((p,j)=>`<span class="${G.out[j]?'gone':j==G.turn?'on':''}">${G.out[j]?'💥 ':''}${dtEsc(nm(j))}${G.out[j]?'':` ${G.hands[j].length}`}</span>`).join('')}</div></div>`,end:i<0||G.out[i]?`<div class="pklog">${G.log.map(l=>`<p>${dtEsc(l)}</p>`).join('')}</div>`:''}};
+  T.mid=i=>{const G=T.G;if(T.phase=='final')return `<div class="pks"><small>Wins</small>${G.players.map((p,j)=>`<div class="${j==i?'me':''}"><b>${escHtml(nm(j))}</b><em>${'★'.repeat(T.stars[p]||0)||'–'}</em></div>`).join('')}</div>`;if(T.phase!='play')return '';const c=G.disc[G.disc.length-1];
+    return{top:`<div class="pkk"><p><span>🂠 <b>${G.deck.length}</b> left to draw</span><span>${c!=null?`Last played: ${KB[kind(c)][0]} ${KB[kind(c)][1]}`:'Nothing played yet'}</span></p><div>${G.players.map((p,j)=>`<span class="${G.out[j]?'gone':j==G.turn?'on':''}">${G.out[j]?'💥 ':''}${escHtml(nm(j))}${G.out[j]?'':` ${G.hands[j].length}`}</span>`).join('')}</div></div>`,end:i<0||G.out[i]?`<div class="pklog">${G.log.map(l=>`<p>${escHtml(l)}</p>`).join('')}</div>`:''}};
   // ---- the TV picture ----
   const big=(c,cls='')=>{const k=kind(c),K=KB[k];return `<div class="kbc k-${k} ${cls}"><span>${K[0]}</span><b>${K[1]}</b></div>`};
   T.draw=()=>{const G=T.G;let h=`<div class="ntitle"><b>Kaboom!</b><span>Room ${T.room}</span></div>`+T.banner();
     if(T.phase!='play')['pend','boom','ex','drew'].forEach(n=>T.layer(n,''));
     if(T.phase=='lobby'){T.paint(h+T.lobbyHtml());return}
-    if(T.phase=='final'){h+=`<div class="kbfin"><span>🏆</span><h1>${dtEsc(nm(G.winner))} survived!</h1><p>${G.players.map((p,j)=>`${dtEsc(nm(j))} ${'★'.repeat(T.stars[p]||0)}`).join(' · ')}</p><p class="nsmall">${netAgain()}</p></div>`;T.paint(h);return}
+    if(T.phase=='final'){h+=`<div class="kbfin"><span>🏆</span><h1>${escHtml(nm(G.winner))} survived!</h1><p>${G.players.map((p,j)=>`${escHtml(nm(j))} ${'★'.repeat(T.stars[p]||0)}`).join(' · ')}</p><p class="nsmall">${netAgain()}</p></div>`;T.paint(h);return}
     const p=G.pend,top=G.disc[G.disc.length-1],fresh=G.drew&&Date.now()-G.drew.t<1500&&kind(G.drew.c)!='boom';
-    h+=`<div class="kbturn">${G.step=='boom'?`💣 <b>${dtEsc(nm(G.turn))}</b> drew a Kaboom!`:G.step=='hide'?`🤫 <b>${dtEsc(nm(G.turn))}</b> is hiding the Kaboom…`:G.step=='give'?`🤲 <b>${dtEsc(nm(G.giver))}</b> is choosing a card to give`:`<b>${dtEsc(nm(G.turn))}</b>’s turn${G.left>1?` · ${G.left} turns`:''}`}</div>`;
+    h+=`<div class="kbturn">${G.step=='boom'?`💣 <b>${escHtml(nm(G.turn))}</b> drew a Kaboom!`:G.step=='hide'?`🤫 <b>${escHtml(nm(G.turn))}</b> is hiding the Kaboom…`:G.step=='give'?`🤲 <b>${escHtml(nm(G.giver))}</b> is choosing a card to give`:`<b>${escHtml(nm(G.turn))}</b>’s turn${G.left>1?` · ${G.left} turns`:''}`}</div>`;
     h+=`<div class="kbpile${G.shuf&&Date.now()-G.shuf<1200?' shuf':''}"><div class="kbback"><i></i><i></i><i></i><b>${G.deck.length}</b></div><small>Draw pile</small></div>`;
     h+=`<div class="kbdisc">${top!=null?big(top):'<div class="kbc empty"></div>'}<small>Played</small></div>`;
-    T.layer('drew',fresh?`<div class="kbdrew">${dtEsc(nm(G.drew.by))} drew a card… <b>safe!</b></div>`:'');
-    h+=`<div class="kbside">${T.clockHtml()}<div class="kblog">${G.log.map((l,k)=>`<span class="${k?'':'new'}">${dtEsc(l)}</span>`).join('')}</div></div>`;
-    h+=`<div class="kbpl">${G.players.map((x,j)=>`<span class="${G.out[j]?'out':''}${j==G.turn&&!G.out[j]?' on':''}"><b>${G.out[j]?'💥 ':''}${dtEsc(nm(j))}</b><em>${G.out[j]?'out':'🂠 '+G.hands[j].length}</em>${T.stars[x]?`<i>${'★'.repeat(T.stars[x])}</i>`:''}</span>`).join('')}</div>`;
-    T.layer('pend',!p?'':`<div class="kbpend"><div class="kbcards">${p.cards.map(c=>big(c,'pl')).join('')}</div><h2>${dtEsc(nm(p.by))} played ${p.k=='pair'?'a pair':KB[p.k][1]}${p.target!=null?` on ${dtEsc(nm(p.target))}`:''}</h2>${p.nopes?`<div class="kbno">${p.who.map(j=>`<span>✋ ${dtEsc(nm(j))}</span>`).join('')}</div>`:''}<p>${p.until?(p.nopes%2?'Cancelled… unless someone says No Way again!':'Anyone say ✋ No Way?'):''}</p></div>`);
-    T.layer('boom',G.step!='boom'?'':`<div class="kbboom"><span>💣</span><h1>KABOOM?!</h1><p>${G.hands[G.turn].some(c=>kind(c)=='defuse')?`Will ${dtEsc(nm(G.turn))} use a Defuse?`:`${dtEsc(nm(G.turn))} has no Defuse…`}</p></div>`);
+    T.layer('drew',fresh?`<div class="kbdrew">${escHtml(nm(G.drew.by))} drew a card… <b>safe!</b></div>`:'');
+    h+=`<div class="kbside">${T.clockHtml()}<div class="kblog">${G.log.map((l,k)=>`<span class="${k?'':'new'}">${escHtml(l)}</span>`).join('')}</div></div>`;
+    h+=`<div class="kbpl">${G.players.map((x,j)=>`<span class="${G.out[j]?'out':''}${j==G.turn&&!G.out[j]?' on':''}"><b>${G.out[j]?'💥 ':''}${escHtml(nm(j))}</b><em>${G.out[j]?'out':'🂠 '+G.hands[j].length}</em>${T.stars[x]?`<i>${'★'.repeat(T.stars[x])}</i>`:''}</span>`).join('')}</div>`;
+    T.layer('pend',!p?'':`<div class="kbpend"><div class="kbcards">${p.cards.map(c=>big(c,'pl')).join('')}</div><h2>${escHtml(nm(p.by))} played ${p.k=='pair'?'a pair':KB[p.k][1]}${p.target!=null?` on ${escHtml(nm(p.target))}`:''}</h2>${p.nopes?`<div class="kbno">${p.who.map(j=>`<span>✋ ${escHtml(nm(j))}</span>`).join('')}</div>`:''}<p>${p.until?(p.nopes%2?'Cancelled… unless someone says No Way again!':'Anyone say ✋ No Way?'):''}</p></div>`);
+    T.layer('boom',G.step!='boom'?'':`<div class="kbboom"><span>💣</span><h1>KABOOM?!</h1><p>${G.hands[G.turn].some(c=>kind(c)=='defuse')?`Will ${escHtml(nm(G.turn))} use a Defuse?`:`${escHtml(nm(G.turn))} has no Defuse…`}</p></div>`);
     T.layer('ex',G.boomAt&&Date.now()-G.boomAt<2500?`<div class="kbboom ex" data-t="${G.boomAt}"><span>💥</span></div>`:'');
     T.paint(h)};
   T.know={};

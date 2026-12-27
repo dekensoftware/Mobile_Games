@@ -24,10 +24,11 @@ function NetFlushTV(root,tr,carry){
     const out=[],c0=conn(G),keep=G.cells.map((cl,k)=>(cl.it||k==END)&&c0.has(k)?k:-1).filter(k=>k>=0);G.cells.forEach((cl,k)=>{if(!cl.m||k==START||k==END)return;const old=cl.m;cl.m=m;const c=conn(G);if(c.has(k)&&m!=old&&keep.every(j=>c.has(j)))out.push(k);cl.m=old});return out}
   const spots=(G,m,rep)=>rep?swaps(G,m):valid(G,m);
   function valid(G,m){const c=conn(G),ok=[];G.cells.forEach((cl,k)=>{if(cl.m||k==START||k==END)return;for(const b of [1,2,4,8])if(m&b){const j=nb(k,b);if(j>=0&&c.has(j)&&(G.cells[j].m&FR_OPP[b])){ok.push(k);break}}});return ok}
+  T.onAgain=()=>T.layer('fx','');
   T.handle=m=>{const host=m.from==T.host,G=T.G;
     if(m.type=='opt'&&host&&T.phase=='lobby'&&m.id=='len'&&LENS.some(x=>x[0]==m.val)){T.opts.len=m.val;return}
     if(m.type=='start'&&host&&T.phase=='lobby')return start();
-    if(m.type=='again'&&host&&T.phase=='final'){T.tok++;T.phase='lobby';T.G=null;T.layer('fx','');return}
+    
     if(!G)return;const i=G.players.indexOf(m.from);if(i<0)return;const me=i==G.turn||!T.alive(G.players[G.turn]); // if the player whose turn it is left, anyone can take it
     if(T.phase=='setup'&&me){if(m.type=='roll'&&!G.roll)return roll();if(m.type=='tap'&&G.roll&&!G.roll.taken)return setupTap(+m.val)}
     if(T.phase=='play'&&me){if(m.type=='draw'&&!G.card)return draw();
@@ -68,14 +69,14 @@ function NetFlushTV(root,tr,carry){
   T.view=id=>{const G=T.G,i=G?G.players.indexOf(id):-1,host=T.host==id;
     if(T.phase=='lobby'){const u=T.lobbyUI(id,[{t:'opt',id:'len',label:'How hard',opts:LENS,val:T.opts.len}]);u.key='lobby'+T.opts.len;return{ui:u}}
     if(i<0)return{ui:T.watchUI()};
-    if(T.phase=='final')return{ui:{key:'fin'+G.result,head:'Flush Rush',blocks:[{t:'msg',h:G.result=='win'?'✨ Squeaky clean! You did it!':'🤢 The pipes overflowed!',p:G.result=='win'?'Every drain is hooked up to the sewer.':'Try again? Maybe on Easy.'},host?{t:'btn',a:'again',label:'Play again',gold:1}:{t:'note',p:'The host can start another game.'}]}};
+    if(T.phase=='final')return{ui:{key:'fin'+G.result,head:'Flush Rush',blocks:[{t:'msg',h:G.result=='win'?'✨ Squeaky clean! You did it!':'🤢 The pipes overflowed!',p:G.result=='win'?'Every drain is hooked up to the sewer.':'Try again? Maybe on Easy.'}]}};
     const me=i==G.turn||!T.alive(G.players[G.turn]),who=G.names[G.turn],hd=T.phase=='setup'?`Setting up · ${5-G.todo.length} of 5 placed`:`💩 ${G.poops} of ${G.len} · ${G.deck.length} cards left`;
     if(T.phase=='setup'){const it=G.todo[0]=='toilet'?'the toilet 🚽':'a drain';
       if(!me)return{ui:{key:'sw'+G.rid+'-'+G.todo.length,head:hd,blocks:[{t:'msg',h:`${who} is placing ${it}`,p:G.msg||'Watch the TV!'}]}};
       if(!G.roll||G.roll.taken)return{ui:{key:'sr'+G.rid+'-'+G.todo.length+(G.roll?'t':''),buzz:1,head:hd,blocks:[{t:'prompt',small:`Your turn to place ${it}`,h:G.roll?G.msg:'Roll the dice!'},...(G.roll?[]:[{t:'btn',a:'roll',label:'🎲 Roll the dice',gold:1}])]}};
       return{ui:{key:'st'+G.rid+'-'+(G.wrong??''),head:hd,blocks:[{t:'prompt',small:'You rolled',h:`Column ${FR_COL[G.roll.c]} · Row ${G.roll.r+1}`,p:G.wrong!=null?G.msg:'Tap that square!'},grid(G,G.cells.map((c,k)=>k),G.wrong)]}}}
     if(!me)return{ui:{key:'pw'+G.turn+'-'+(G.card?G.card.k+G.card.m+(G.card.rep?'r':''):'')+'-'+G.placed+'-'+G.poops,head:hd,blocks:[{t:'msg',h:`${who}’s turn`,p:G.msg||'Help them find a good spot!'},
-      ...(G.card&&G.card.k!='P'?[{t:'html',h:`<div class="frcard sm"><div class="frbig">${frSvg(G.card.m,'')}</div><span>${dtEsc(who)} has this pipe${G.card.rep?' · 🔧 replacing':''}</span></div>`}]:[]),grid(G,[]),{t:'note',p:G.rep?'🔧 The team’s Replace is still ready':'🔧 The Replace is used. You get a new one only if you’re stuck'}]}};
+      ...(G.card&&G.card.k!='P'?[{t:'html',h:`<div class="frcard sm"><div class="frbig">${frSvg(G.card.m,'')}</div><span>${escHtml(who)} has this pipe${G.card.rep?' · 🔧 replacing':''}</span></div>`}]:[]),grid(G,[]),{t:'note',p:G.rep?'🔧 The team’s Replace is still ready':'🔧 The Replace is used. You get a new one only if you’re stuck'}]}};
     if(!G.card)return{ui:{key:'pd'+G.turn+'-'+G.placed+'-'+G.poops+'-'+G.deck.length,buzz:1,head:hd,blocks:[{t:'prompt',small:G.msg||'Your turn!',h:'Draw a card'},{t:'btn',a:'draw',label:'Draw a card',gold:1}]}};
     if(G.card.k=='P')return{ui:{key:'pp'+G.deck.length,head:hd,blocks:[{t:'msg',h:'💩 Poop!',p:G.msg},{t:'btn',a:'next',label:'OK'}]}};
     const rp=!!G.card.rep,ok=spots(G,G.card.m,rp);
@@ -94,9 +95,9 @@ function NetFlushTV(root,tr,carry){
       h+=`<div class="frc${c.has(k)&&cl.m?' wet':''}${cl.it=='drain'?' dr':''}${isNew(G,k)?' drnew':''}${hl&&(hl.c==x||hl.r==y)?' line':''}${hl&&hl.k==k?' tgt':''}">${cellHtml(G,k,0,c)}</div>`}}
     h+=`</div>`;
     const drains=G.cells.map((cl,j)=>cl.it=='drain'?j:-1).filter(j=>j>=0);
-    if(T.phase!='final')h+=`<div class="frside"><div class="frturn"><small>${T.phase=='final'?'':'Turn'}</small><b>${T.phase=='final'?'':dtEsc(G.names[G.turn])}</b></div>`;
-    if(T.phase=='final'){}else if(T.phase=='setup')h+=`<div class="frdice">${G.roll?`<span class="d1" data-r="${G.roll.id}">${FR_COL[G.roll.c]}</span><span class="d2" data-r="${G.roll.id}">${G.roll.r+1}</span>`:'<span>?</span><span>?</span>'}</div><p class="frmsg">${dtEsc(G.msg||`${G.names[G.turn]}, roll the dice on your phone!`)}</p><p class="frtodo">To place: ${G.todo.map(t=>'<i class="frgi">'+(t=='toilet'?FR_LOO:FR_GRATE)+'</i>').join(' ')}</p>`;
-    else{h+=`<div class="frnow">${G.card?(G.card.k=='P'?'<span class="frpoo">💩</span>':frSvg(G.card.m,'')):'<span class="frback">?</span>'}</div><p class="frmsg">${dtEsc(G.msg||'')}</p>
+    if(T.phase!='final')h+=`<div class="frside"><div class="frturn"><small>${T.phase=='final'?'':'Turn'}</small><b>${T.phase=='final'?'':escHtml(G.names[G.turn])}</b></div>`;
+    if(T.phase=='final'){}else if(T.phase=='setup')h+=`<div class="frdice">${G.roll?`<span class="d1" data-r="${G.roll.id}">${FR_COL[G.roll.c]}</span><span class="d2" data-r="${G.roll.id}">${G.roll.r+1}</span>`:'<span>?</span><span>?</span>'}</div><p class="frmsg">${escHtml(G.msg||`${G.names[G.turn]}, roll the dice on your phone!`)}</p><p class="frtodo">To place: ${G.todo.map(t=>'<i class="frgi">'+(t=='toilet'?FR_LOO:FR_GRATE)+'</i>').join(' ')}</p>`;
+    else{h+=`<div class="frnow">${G.card?(G.card.k=='P'?'<span class="frpoo">💩</span>':frSvg(G.card.m,'')):'<span class="frback">?</span>'}</div><p class="frmsg">${escHtml(G.msg||'')}</p>
       <p class="frstat">Drains hooked up: <b>${drains.filter(j=>c.has(j)).length} of ${drains.length}</b> · ${c.has(END)?'Sewer reached ✓':'Sewer not reached yet'}${G.flushed?' · 🚽 flushed':''}</p><p class="frstat">🔧 Replace: <b>${G.rep?'ready':'used'}</b></p>`}
     h+=`${T.phase=='final'?'':'</div>'}<div class="frtrack"><small>Poop pipe</small>${[...Array(G.len)].map((x,k)=>`<span class="${k<G.poops?'full':''}">${k<G.poops?'💩':''}</span>`).join('')}<em>${G.len-G.poops} left</em></div>`;
     const fx=G.fx&&Date.now()-G.fx.at<3400?G.fx:null;

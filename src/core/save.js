@@ -6,7 +6,7 @@ function save(changed=true){if(netHL)return;
   if(S.mode&&(!D.recent||D.recent[0]!=S.mode)){D.recent=[S.mode,...(D.recent||[]).filter(m=>m!=S.mode)].slice(0,10)}
   if(!S.fin&&(gm().ended?gm().ended():won))gameFinished();
   const key=SK(S);D.set.mode=S.mode;D.set.daily=!!S.daily;
-  D.saves[key]={S,S0,moves,secs,won,t:Date.now()};D.done=ranges(done);D.ngDone={};for(const m in ngDone)D.ngDone[m]=ranges(ngDone[m]);D.wDone={};for(const m in wDone)D.wDone[m]=ranges(wDone[m]);
+  D.saves[key]={S,S0,moves,secs,won,t:Date.now()};D.done=ranges(done);D.ngDone={};for(const m in ngDone)D.ngDone[m]=ranges(ngDone[m]);D.wDone={};for(const m in wwDone)D.wDone[m]=ranges(wwDone[m]);
   if(changed&&gm().undo){HM[key]={key:S0,moves,h:hist};try{localStorage.setItem(histKey(key),JSON.stringify(HM[key]))}catch(e){}}
   if(changed&&!booting){D.at=Date.now();cloudDirty=true;if(gm().undo)histDirty.add(key);clearTimeout(cloudT);cloudT=setTimeout(pushCloud,2000)}
   try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}
@@ -45,7 +45,7 @@ function adopt(d){
   if(!NAMES[D.set.mode])D.set.mode='k1';
   done=parseRanges(D.done);mergeDone(EARLIER);
   for(const m in ngDone)ngDone[m]=parseRanges(D.ngDone&&D.ngDone[m]);
-  for(const m in wDone)wDone[m]=parseRanges(D.wDone&&D.wDone[m]);
+  for(const m in wwDone)wwDone[m]=parseRanges(D.wDone&&D.wDone[m]);
 }
 function mergeDone(str){const add=parseRanges(str);let n=0;add.forEach(x=>{if(!done.has(x)){done.add(x);n++}});D.done=ranges(done);return n}
 async function connectCloud(){

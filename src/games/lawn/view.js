@@ -13,7 +13,6 @@ let lwSn={};function lwSnd(k){if(D.set.sfx===false)return;const now=performance.
     truck(){[659,587,523,587,659,659,659].forEach((f,i)=>T(f,f,.16,'triangle',.09,i*.17))}}[k]||(()=>{}))()}
 /* ---- moving between screens ---- */
 function lwNewS(mode){return{mode,phase:mode=='l2'?'pick':'map',lv:0,G:null}}
-const lwOwn=()=>lwEnd()?lwGot(Math.max(lwP().top,8)):lwGot(S.lv?S.lv-1:0);
 const lwOwned=()=>lwGot(Math.max(lwP().top,S.lv?S.lv-1:0,lwEnd()?8:0)); // replaying an early level, you can bring anything you've won since
 function lwToPick(lv){S.lv=lv;const own=lwOwned(),n=lwSlots(own.length>9?9:0),old=(lwP().deck||[]).filter(k=>own.includes(k)),P=lwP(),nw=lv&&lv==P.top+1&&P.seen!=lv&&lv>1?LW_LV[lv-2].get:'';if(nw)P.seen=lv; // the thing you just won gets a spot the first time; otherwise it's what you brought last
   S.deck=[...new Set([...(old.length?old.slice(0,nw?n-1:n):['lemon','sprink']),...(nw?[nw]:[]),...own.slice().reverse()])].slice(0,n);S.n=n;S.phase='pick';S.G=null;touched=true;render();save()}

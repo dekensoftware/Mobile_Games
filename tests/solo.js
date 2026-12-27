@@ -1,6 +1,6 @@
 // Every single-player game: open it, take hints and tap things at high speed, and make sure nothing breaks.   node tests/solo.js page.html
-const {chromium}=require('./browser');const path=require('path'),fs=require('fs'),os=require('os');
-(async()=>{const s=fs.readFileSync(process.argv[2],'utf8'),h=s.replace('let netHL=null;','let netHL=null;window.__t={S:()=>S,modes:()=>MODES,won:()=>won};');const f=path.join(os.tmpdir(),'solo_page.html');fs.writeFileSync(f,h);
+const {tmp}=require('./page');const {chromium}=require('./browser');const path=require('path'),fs=require('fs'),os=require('os');
+(async()=>{const s=fs.readFileSync(process.argv[2],'utf8'),h=s.replace('let netHL=null;','let netHL=null;window.__t={S:()=>S,modes:()=>MODES,won:()=>won};');const f=tmp('solo_page.html');fs.writeFileSync(f,h);
  const words=fs.readFileSync(path.join(__dirname,'../src/words.txt'),'utf8');const b=await chromium.launch();let bad=0;const ok=(n,x)=>{if(!x)bad++;console.log((x?'ok   ':'FAIL ')+n)};
  const p=await b.newPage({viewport:{width:390,height:844}});const errs=[];p.on('pageerror',e=>errs.push(e.message+' @'+((e.stack||'').match(/at (\w+)/)||[])[1]));p.on('dialog',d=>d.accept());
  await p.addInitScript(w=>{const rf=window.fetch;window.fetch=u=>String(u).includes('words.txt')?Promise.resolve({ok:true,text:()=>Promise.resolve(w)}):Promise.reject(new Error('off'));

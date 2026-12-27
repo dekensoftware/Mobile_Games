@@ -11,7 +11,7 @@ function paintFaces(){if(netHL)return;
   els.forEach((e,i)=>{e.classList.toggle('gone',!seen.has(i));e.classList.remove('dim','hint','tr')});
 }
 function layout(){
-  const own=gm(),v=own.view||'board';VIEWS.forEach(id=>$(id).hidden=v!=id);board.hidden=v!='board';dz.hidden=!own.dropZones;
+  const own=gm(),v=own.view||'board';VIEWS.forEach(id=>$(id).hidden=v!=id);board.hidden=v!='board';domZ.hidden=!own.dropZones;
   if(own.layout)return own.layout();
   const n=S.tab.length,BW=board.clientWidth,BH=board.clientHeight,W=Math.min(BW,n*(BW>=700&&BH>=500?170:104)),g=Math.max(2,Math.round(W*.008));
   let cw=Math.floor((W-g*(n+1))/n);cw=Math.max(22,Math.min(cw,Math.floor(BH/(1.42*4.2))));
