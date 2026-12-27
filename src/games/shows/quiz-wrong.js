@@ -363,4 +363,6 @@ Fall,Winter,Foam|Band,Buzz,Glove|Lamb,Tease,Calf|Walrus,Stamp,Lick|Heel,Flounder
 Lid,Cork,Helmet|Pencil,Sty,Barn|Jelly,Butter,Honey|Ruling,Phrase,Paragraph|Stag,Bill,Doe
 The troll under the bridge,The giant,The hunter|Maleficent,Ursula,Mother Gothel|Miss Hannigan,Yzma,Madame Medusa|Maleficent,Yzma,Morgana|Ursula,Mother Gothel,The Queen of Hearts
 Ebenezer Scrooge,Jack Frost,Krampus|The Evil Queen,The Witch of the Waste,The White Witch|Blackbeard,Long John Silver,Captain Ahab|Boba Fett,Kylo Ren,Emperor Palpatine|Shere Khan,Jafar,Gaston
-The Big Bad Wolf,The Evil Queen,Rumpelstiltskin|Mother Gothel,Cruella de Vil,Miss Hannigan|The Riddler,The Penguin,Two-Face|Draco Malfoy,Bellatrix Lestrange,Sauron|Annie Wilkes,Miss Trunchbull,Dolores Umbridge`.split('\n').map(l=>l.split('|').map(c=>c.split(c.includes(';')?';':/,(?! |\d{3}(?!\d))/)));
+The Big Bad Wolf,The Evil Queen,Rumpelstiltskin|Mother Gothel,Cruella de Vil,Miss Hannigan|The Riddler,The Penguin,Two-Face|Draco Malfoy,Bellatrix Lestrange,Sauron|Annie Wilkes,Miss Trunchbull,Dolores Umbridge
+Chad,Keith,Matt|Katharine,Grace,Holly|Alexander,Abraham,Nathan|Reese,Kate,Meg|Dom,Laken,Kussen
+Mike,Bill,Mark|Samantha,Wendy,Hermione|Ivana,Anita,Selma|Diana,Maria,Jenny|Stable,Quit,Booth`.split('\n').map(l=>l.split('|').map(c=>c.split(c.includes(';')?';':/,(?! |\d{3}(?!\d))/)));

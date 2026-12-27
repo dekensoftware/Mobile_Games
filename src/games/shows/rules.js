@@ -55,7 +55,7 @@ const KA_ROW=[200,400,600,800,1000];
 const gsSeason=(d=new Date())=>{const n=(d.getMonth()+1)*100+d.getDate();return Object.entries({xmas:[1201,1231],newyear:[1227,1231],halloween:[1001,1031],thanks:[1101,1130],valentine:[201,214],patrick:[301,317],easter:[318,425],july:[620,707]}).filter(([k,[a,b]])=>n>=a&&n<=b||k=='newyear'&&n<108).map(e=>e[0])};
 const gsCat=(G,c)=>c>=1000?G.cx[c-1000]:KA_CATS[c],gsFinQ=G=>G.cx?G.fx:KA_FINAL[G.fin];
 /* the silly categories come in families, like “Bad Reviews” and “Bad Reviews: Movies and Books”. One is on the first board most of the time, and never two of a family in a game */
-const kaFamN=n=>(n.match(/^(Opposite Titles|Opposite Songs|Opposite Movies|Fictional Job Descriptions|Bad Reviews|Before and After|Two Clues, One Answer|Villain’s Point of View)/)||[])[1],kaFam=i=>kaFamN(KA_CATS[i].n),kaFlip=i=>!!kaFam(i);
+const kaFamN=n=>(n.match(/^(Opposite Titles|Opposite Songs|Opposite Movies|Fictional Job Descriptions|Bad Reviews|Before and After|Two Clues, One Answer|Villain’s Point of View|First Name Basis)/)||[])[1],kaFam=i=>kaFamN(KA_CATS[i].n),kaFlip=i=>!!kaFam(i);
 GS.quiz={title:'Know It All',icon:'💡',min:3,max:6,
   make(P,o,used=[],set=null){if(set)return this.own(P,o,set);const N=o.len=='full'&&!o.run?2:1,c=this.cats(N,used);
     const R_=[...Array(N)].map((_,r)=>{const cats=c.slice(r*6,r*6+6),bet=[];while(bet.length<r+1){const k=gsRnd(6)+6*(1+gsRnd(4));if(!bet.some(b=>b%6==k%6))bet.push(k)}return{cats,done:Array(30).fill(0),bet}});
