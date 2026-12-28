@@ -111,4 +111,4 @@ function NetCritterTV(root,tr,carry){
 addPartyGame({id:'critter',name:'Critter Pass',icon:'🐰',min:2,players:'2 to 8 · computers can join',
     blurb:'Keep one card, pass the rest. Collect cute critter sets for points.',
     how:['Everyone gets a hand. Keep one card, and your hand passes to the next player. Repeat until the cards run out.','🐰 Bunnies: a pair is 5. 🐷 Piglets: three are 10. 🐥 Chicks: 1, 3, 6, 10, 15 the more you get.','🎈 Most balloons scores 6, second most 3. Pets score 1–3, and a 👑 Crown triples your next pet.','🐾 Grabby Paws let you keep 2 cards in one turn later. 🧸 Teddies count at the very end: most +6, fewest −6. Three rounds.'],tv:()=>NetCritterTV,phone:()=>netUIPhone('critter'),
-    wall:['Tiles & more',2],phonesOnly:true});
+    wall:'Cards & tiles',phonesOnly:true});

@@ -106,6 +106,7 @@ function NetUIPhone(root,tr,id,getName,room,kind){
           <div class="dttools pt5">${DTSZ.map((s,j)=>`<button data-sz="${j}" aria-label="Brush size" class="${!P.fill&&P.sz==j?'on':''}"><i style="width:${4+j*6}px;height:${4+j*6}px;background:${P.col}"></i></button>`).join('')}<button data-a="fill" class="${P.fill?'on':''}" aria-label="Fill">🪣</button><button data-a="undo" aria-label="Undo">↶</button><button data-a="clear" aria-label="Clear">🗑</button></div></div></div>`}
       case 'ar':return '';
       case 'leave':return `<button class="nleave" data-a="leave">Leave the table</button>`;
+      case 'lineup':return nmGrid(b); // Not Me! (src/party/not-me.js)
       case 'html':return `<div class="phtml">${b.h}</div>`; // drawn by the TV page itself
       case 'grid':{const ok=new Set(b.ok||[]);return `<div class="pgrid"><i></i>${[...'ABCDEF'].map(L=>`<b>${L}</b>`).join('')}${b.cells.map((h,k)=>(k%6==0?`<b>${k/6+1}</b>`:'')+`<button data-a="${b.a}" data-val="${k}" class="${ok.has(k)?'ok':''}${k==b.hl?' bad':''}"${ok.has(k)?'':' disabled'}>${h}</button>`).join('')}</div>`}
       // match each answer to a name: tap an answer, then a name. A name goes to one answer; tapping it again moves it
@@ -210,7 +211,7 @@ function NetUIPhone(root,tr,id,getName,room,kind){
     // an answer the table didn't take (or never got): ask again, and then give the button back. Not every screen has a clock, so this comes before that
     if(P.sent){if(Date.now()-P.sent.t0>8000)unsend();else if(Date.now()-P.sent.at>3000){P.sent.at=Date.now();send(P.sent.m)}}
     if(!u.timer)return;const left=Math.max(0,u.timer.end-tvNow());
-    const f=root.querySelector('.dtfill'),s=root.querySelector('.dtsec');if(f){f.style.width=(100*left/u.timer.dur)+'%';f.classList.toggle('low',left<6000)}if(s)s.textContent=Math.ceil(left/1000);
+    const f=root.querySelector('.dtfill'),s=root.querySelector('.dtsec');if(f){f.style.width=Math.min(100,100*left/u.timer.dur)+'%';f.classList.toggle('low',left<6000)}if(s)s.textContent=Math.ceil(left/1000);
     if(P.sent)return;
     if(left<400&&u.blocks.some(b=>b.t=='submit')&&P.autoK!=u.key+'@'+u.timer.end){P.autoK=u.key+'@'+u.timer.end;submit(true)}},200);
   function unsend(){const b=root.querySelector('[data-a="submit"]');if(b){b.disabled=false;b.textContent=P.sent.label||'Send'}P.sent=null}

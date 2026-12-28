@@ -282,4 +282,4 @@ function NetDrawPhone(root,tr,id,getName,room){
 addPartyGame({id:'draw',name:'Doodle Telephone',icon:'☎️',min:3,players:'3 or more',
     blurb:'Write, draw, guess, repeat. Watch the message get silly as it goes around.',
     how:['Everyone secretly picks a word to start a chain.','Phones pass the chains around: draw the word you get, or guess what the drawing shows.','At the end the TV shows each chain from start to finish.','Score for guesses that match, and vote for your favorite moments.'],tv:()=>NetDrawTV,phone:()=>NetDrawPhone,
-    wall:['Draw & guess',0]});
+    wall:'Party games'});

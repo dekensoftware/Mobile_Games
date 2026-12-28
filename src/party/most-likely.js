@@ -45,4 +45,4 @@ function NetLikelyTV(root,tr,carry){
 addPartyGame({id:'likely',name:'Most Likely To',icon:'👉',min:3,players:'3 or more',
     blurb:'Who is most likely (or least likely) to… Everyone votes in secret.',
     how:['A question shows on the TV: who here is MOST likely, or LEAST likely, to do it?','Everyone votes for one player on their phone. Votes are secret.','Score a point if you voted with the most people.','Ten questions, then the final scores.'],tv:()=>NetLikelyTV,phone:()=>netUIPhone('likely'),
-    wall:['Party & team',1],phonesOnly:true});
+    wall:'Party games',phonesOnly:true});

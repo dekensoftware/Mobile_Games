@@ -11,14 +11,14 @@ OWN = {
     'games/tripeaks': 'tp', 'games/minesweeper': 'ms', 'games/nonogram': 'ng', 'games/sudoku': 'sd', 'games/sayings-data': 'cg', 'games/cryptogram': 'cg', 'games/word-guess': 'wg',
     'games/flush-rush': 'fr', 'party/flush-rush': 'fr', 'games/word-wheel': 'ww', 'games/mahjong': 'mj', 'games/hearts': 'hh', 'games/spades': 'spade', 'games/oh-hell': 'oh',
     'games/bullshit': 'bs', 'games/rummy': 'ru', 'games/canasta': 'ca', 'games/sergeant-major': 'sm', 'party/sergeant-major': 'sm', 'games/trump-table': 'tb', 'games/euchre': 'eu',
-    'games/pitch': 'pn', 'games/gin': 'gi', 'games/poker': 'pk', 'games/tripoli': 'tr', 'party/tripoli': 'tr', 'games/dominoes': 'dom', 'party/dominoes': 'dom', 'games/cat-tables': 'ct mao meow',
+    'games/pitch': 'pn', 'games/gin': 'gi', 'games/poker': 'pk', 'games/tripoli': 'tr', 'party/tripoli': 'tr', 'games/dominoes': 'dom', 'party/dominoes': 'dom', 'games/cat-tables': 'ct mao meow mf nm',
     'games/embers/': 'em', 'games/farm/': 'ag', 'games/lawn/': 'lw', 'games/pet/': 'pt pet',
     'games/arcade/kit': 'ac', 'games/arcade/hamster-rules': 'hr', 'games/arcade/hamster': 'hr', 'games/arcade/pipe-rules': 'pp', 'games/arcade/pipe': 'pp',
     'games/arcade/golf-rules': 'gf', 'games/arcade/golf': 'gf', 'party/golf': 'gf', 'games/arcade/bowl-rules': 'bw', 'games/arcade/bowl': 'bw', 'party/bowl': 'bw',
     'games/arcade/space-rules': 'sp', 'games/arcade/space': 'sp', 'party/space': 'sp', 'party/arcade': 'ar',
     'games/shows/sheet': 'ka sheet', 'games/shows/': 'gs ka kp ll es oc tw', 'party/shows': 'gs', 'party/study': 'std', 'party/import': 'imp', 'party/doodle-telephone-data': 'dt', 'party/doodle-telephone': 'dt', 'party/great-minds-data': 'gm_', 'party/great-minds': 'gm_', 'party/most-likely-data': 'ml', 'party/most-likely': 'ml',
     'party/live-sketch': 'sk lsk', 'party/picture-reveal-data': 'peek', 'party/picture-reveal': 'peek', 'party/kaboom': 'kb', 'party/caveman-data': 'cv', 'party/caveman': 'cv', 'party/fill-the-blank-data': 'fb', 'party/fill-the-blank': 'fb', 'party/family-data': 'fam class', 'party/family': 'fam',
-    'party/critter-pass': 'cp', 'party/cat-cards': 'cat', 'party/mao-rules': 'mao', 'party/mao': 'mao', 'party/mahjong-rules': 'hk', 'party/mahjong': 'hk', 'games/mahjong-tutorial': 'hk', 'party/meow-rules': 'meow', 'party/meow': 'meow', 'party/card-table': 'net', 'party/pictures': 'net',
+    'party/critter-pass': 'cp', 'party/cat-cards': 'cat', 'party/mao-rules': 'mao', 'party/mao': 'mao', 'party/mahjong-rules': 'hk', 'party/mahjong': 'hk', 'games/mahjong-tutorial': 'hk', 'party/meow-rules': 'meow', 'party/meow': 'meow', 'party/mineflinger-rules': 'mf', 'party/mineflinger': 'mf', 'party/not-me-rules': 'nm', 'party/not-me': 'nm', 'party/card-table': 'net', 'party/pictures': 'net',
 }
 
 

@@ -122,4 +122,4 @@ function NetFlushTV(root,tr,carry){
 addPartyGame({id:'flush',name:'Flush Rush',icon:'🚽',min:1,players:'1 or more · all one team · computers can join',
     blurb:'Work together to pipe every drain to the sewer before the poops overflow!',opts:'Easy, normal or hard',
     how:['Setup: roll a letter die and a number die, then find that square (column across the top, row down the side) to place 4 drains and a toilet.','On your turn, draw a card. A pipe? Turn it and lay it so it connects to the pipes from the tap. T-pipes let you branch off.','💩 A poop card fills the poop pipe. If it fills up, everything overflows. Ewww!','Hook the toilet up to flush a poop away. Once a game, the 🔧 Replace lets you lay a pipe over an old one (you get another if you’re ever stuck). Win when the sewer and all 4 drains are connected!'],tv:()=>NetFlushTV,phone:()=>netUIPhone('flush'),
-    wall:['Party & team',3],phonesOnly:true});
+    wall:'Party games',phonesOnly:true});

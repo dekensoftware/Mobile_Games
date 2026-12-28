@@ -296,4 +296,4 @@ function NetPhone(root,tr,id,getName,room){
 addPartyGame({id:'dom',name:'Dominoes',icon:'<svg viewBox="0 0 40 40"><rect x="11" y="2" width="18" height="36" rx="4" fill="#fff8e8" stroke="#16181d" stroke-width="2"/><path d="M13 20h14" stroke="#16181d" stroke-width="2"/><g fill="#16181d"><circle cx="16" cy="8" r="2"/><circle cx="24" cy="14" r="2"/><circle cx="20" cy="11" r="2"/><circle cx="16" cy="26" r="2"/><circle cx="24" cy="26" r="2"/><circle cx="16" cy="33" r="2"/><circle cx="24" cy="33" r="2"/></g></svg>',min:1,players:'1–4 · computers fill in',
     blurb:'Partners dominoes on the TV. Your tiles stay secret on your phone.',opts:'Partners block or All Fives',
     how:['Pick a seat at the table. North & South play East & West.','Your tiles are on your phone. Tap a bright tile to play it; dim ones don’t fit.','Can’t play? Pass. The first team to go out (or block with the fewest pips) scores.','In All Fives, make the ends add up to a multiple of 5 for bonus points.'],tv:()=>NetTV,phone:()=>NetPhone,
-    wall:['Tiles & more',0],phonesOnly:true});
+    wall:'Cards & tiles',phonesOnly:true});

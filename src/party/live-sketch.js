@@ -165,4 +165,4 @@ function NetSketchTV(root,tr,carry){
 addPartyGame({id:'sketch',name:'Live Sketch',icon:'✏️',min:2,players:'2 or more · teams need 3+',
     blurb:'Draw on your phone and it appears on the TV as you draw. Guess fast!',opts:'Out loud, typed, or teams',
     how:['The artist picks a word and draws it on their phone; it shows on the TV live.','Out loud: shout guesses. The artist taps who got it, and you both score.','Typed: type guesses on your phone. Sooner is more points.','Turn by turn (teams, or 3 players): two artists take turns adding to one drawing. Each turn shows on the TV only when it’s done, so you guess while the next part is being drawn. Anyone taps Got it; the point goes with the last turn shown.'],tv:()=>NetSketchTV,phone:()=>netUIPhone('sketch'),
-    wall:['Draw & guess',1]});
+    wall:'Party games'});

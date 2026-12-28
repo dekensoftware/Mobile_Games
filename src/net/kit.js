@@ -1,14 +1,14 @@
 /* Every Game Night game adds itself with addPartyGame({...}) at the bottom of its own file.
    id, name, icon, min, players, blurb, how   what the lists on the phones and the TV say
    tv:()=>...  phone:()=>...                  its TV and its phone (most use netUIPhone, which draws whatever the TV describes)
-   wall:[row, place]                          where it sits on the TV's wall of games
+   wall:'Cards & tiles' or 'Party games'      which of the two lists it's in (they're alphabetical)
    phonesOnly:true                            it works without a TV
     A game that shows more on the TV than its phones do also sets T.mid (see phones-only.js) */
 function netRoom(){const c='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<4;i++)s+=c[Math.floor(Math.random()*c.length)];return s=='PETS'?netRoom():s} // PETS is the monsters' trading post
-const NET_GAMES=[],NET_ENG={},NET_ROWS=['Card games','Tiles & more','Draw & guess','Party & team'];
+const NET_GAMES=[],NET_ENG={},NET_ROWS=['Cards & tiles','Party games'];
 function addPartyGame(g){NET_GAMES.push(g)}
 const netGame=id=>NET_GAMES.find(g=>g.id==id),netPhonesOnly=id=>{const g=netGame(id);return !!g&&!!g.phonesOnly};
-const netWall=()=>NET_ROWS.map(r=>[r,NET_GAMES.filter(g=>g.wall&&g.wall[0]==r).sort((a,b)=>a.wall[1]-b.wall[1]).map(g=>g.id)]);
+const netWall=()=>NET_ROWS.map(r=>[r,NET_GAMES.filter(g=>g.wall==r).sort((a,b)=>a.name.localeCompare(b.name)).map(g=>g.id)]);
 /* Seats at a card table: people in the order they joined (the host can mix them up), computers in whatever is left. */
 function cardSeats(T){
   T.order=[];T.seatName=p=>T.G.names[p];T.isCpu=p=>!T.G.ids[p];T.away=p=>{const id=T.G.ids[p];return id&&!T.alive(id)};

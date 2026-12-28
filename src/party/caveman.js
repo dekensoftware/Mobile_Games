@@ -107,4 +107,4 @@ function NetCaveTV(root,tr,carry){
 addPartyGame({id:'cave',name:'Caveman Clues',icon:'🦴',min:3,players:'3 or more · teams need 4+',
     blurb:'Give clues using only one-syllable words. Slip up and get bonked!',opts:'Two teams or everyone',
     how:['The clue giver sees a word on their phone (1 point) and a harder one (3 points). Got the 1? Keep it, or go for the 3 for 2 more.','Get people to say it using only words of ONE syllable. No acting it out!','Anyone else who hears a longer word slaps BONK! on their phone: you lose a point and the card.','Teams take turns. With everyone mode, the giver taps who guessed it and you both score.','When time runs out, the giver can still mark a word that was guessed just in time.'],tv:()=>NetCaveTV,phone:()=>netUIPhone('cave'),
-    wall:['Draw & guess',3]});
+    wall:'Party games'});

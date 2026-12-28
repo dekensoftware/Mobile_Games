@@ -53,4 +53,4 @@ function NetMeowTV(root,tr,carry){
 addPartyGame({id:'meow',name:'Meow',icon:MEOW_ICON,min:2,players:'2 to 10 · best with 3 to 8 · computers can join',
   blurb:'Mao’s friendlier cousin. Match the color or the number, and jump in out of turn if you hold the very same card.',
   how:['Match the color, the number or the picture. Can’t? Draw a card.','Draw 2s pile up on draw 2s, and draw 4s on draw 4s. Whoever can’t add one takes them all.','Swap trades your hand with somebody’s. Pass sends every hand to the next player.','Hold exactly the card that was just played? Play it, even when it isn’t your turn.','Down to one card, hit Meow! If somebody beats you to it, you draw 2.'],
-  tv:()=>NetMeowTV,phone:()=>netUIPhone('meow'),wall:['Tiles & more',5],phonesOnly:true});
+  tv:()=>NetMeowTV,phone:()=>netUIPhone('meow'),wall:'Cards & tiles',phonesOnly:true});

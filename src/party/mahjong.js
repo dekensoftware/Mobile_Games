@@ -91,4 +91,4 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 addPartyGame({id:'mahjong',name:'Mahjong',icon:MJ_ICON,min:1,players:'1 to 4 · computers fill the empty seats',
   blurb:'The real one, Hong Kong style. Draw a tile, throw a tile, and be first to four sets and a pair.',
   how:['Everyone has 13 tiles. On your turn draw one and throw one away.','A set is three alike, four alike, or a run of three in one suit. Four sets and a pair win.','Claim a thrown tile to finish a set: three or four alike from anyone, a run only from the player just before you.','Win with better hands for more chips. Whoever throws the winning tile pays double.','New to it? Tap How to play on your phone for the tutorial.'],
-  tv:()=>NetMahjongTV,phone:()=>(root,tr,id,getName,room)=>{hkDefs();setTimeout(hkFirst,600);return NetUIPhone(root,tr,id,getName,room,'mahjong')},wall:['Tiles & more',6],phonesOnly:true});
+  tv:()=>NetMahjongTV,phone:()=>(root,tr,id,getName,room)=>{hkDefs();setTimeout(hkFirst,600);return NetUIPhone(root,tr,id,getName,room,'mahjong')},wall:'Cards & tiles',phonesOnly:true});

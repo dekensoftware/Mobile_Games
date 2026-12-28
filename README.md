@@ -79,6 +79,8 @@ Needs Node and [Playwright](https://playwright.dev).
 
 **Mao and Meow** (`src/party/mao.js`, `meow.js`) are played on the same table. Their rules are in `mao-rules.js` and `meow-rules.js` with no screens in them. For Mao, `MAO_C` is every condition a secret rule can have, by how often it comes up, `MAO_D` is what it can make you do, and `MAO_W` says which go together. `node tests/mao.js x 200` plays 200 games (put `ALL=1` in front to see how often each rule went off), and `node tests/meow.js` does the same for Meow. `tests/cards.js` plays both through the real screens.
 
+**Mineflinger and Not Me!** (`src/party/mineflinger.js`, `not-me.js`) are built like Mahjong: the rules and the computer players are in `mineflinger-rules.js` and `not-me-rules.js` with no screens in them, and playing alone is the same table through `src/games/cat-tables.js`. `MF_BT` is what each boat is worth and `MF_T` how long things take; `NM_WORD` is every word a spin can land on. `tests/mineflinger.js` plays both alone, `tests/minesparty.js` with other people.
+
 **Little Monster** (`src/games/pet`) lives in real time: `rules.js` works out what happened since the last look, and `node tests/pet.js` raises a few hundred monsters under different kinds of care to check the balance. The monster is `D.pet`, not a saved game. `post.js` is the trading post, which uses the mailbox of a room code Game Night never gives out (PETS), so it needs no database rules of its own. `tests/monster.js` has two phones trade.
 
 The cat deck in `src/party/cat-cards.js` is shared by Mao and Meow. Playing them alone is `src/games/cat-tables.js`: the same game code at a table of its own, with a clock that stops while a menu is open.

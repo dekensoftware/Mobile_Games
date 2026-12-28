@@ -83,4 +83,4 @@ function NetBlankTV(root,tr,carry){
 addPartyGame({id:'blank',name:'Fill the Blank',icon:'🃏',min:3,players:'3 or more · computers can join',
     blurb:'Finish the sentence with the funniest card in your hand. The judge picks a winner.',opts:'Family deck or adults only, with or without players’ names on some of the cards',
     how:['Each round one player is the judge and a sentence with a blank shows on the TV.','Everyone else picks the card from their hand that finishes it best (or worst!).','The answers show on the TV without names. The judge picks a favorite.','The winner gets a point. First to 5 wins.'],tv:()=>NetBlankTV,phone:()=>netUIPhone('blank'),
-    wall:['Party & team',2],phonesOnly:true});
+    wall:'Party games',phonesOnly:true});

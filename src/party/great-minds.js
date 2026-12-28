@@ -52,4 +52,4 @@ function NetMindTV(root,tr,carry){
 addPartyGame({id:'mind',name:'Great Minds',icon:'🧠',min:2,players:'2 or more · computers can join',
     blurb:'Name a yellow fruit… Score for every person who says the same thing you did.',
     how:['A prompt shows on the TV, like “Name a farm animal”.','Everyone types one answer on their phone. No peeking!','You get a point for each other person who wrote the same answer.','Think like the group, not like a genius!'],tv:()=>NetMindTV,phone:()=>netUIPhone('mind'),
-    wall:['Party & team',0],phonesOnly:true});
+    wall:'Party games',phonesOnly:true});

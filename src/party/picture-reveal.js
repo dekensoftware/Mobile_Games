@@ -224,4 +224,4 @@ function NetPeekTV(root,tr,carry){
 addPartyGame({id:'peek',name:'Picture Reveal',icon:'🖼️',min:2,players:'2 or more',
     blurb:'A hidden picture slowly appears. Be the first to guess what it is.',opts:'Flipping squares or paint slingshot',
     how:['A picture is hidden on the TV and slowly shows itself.','Type your guesses on your phone. Wrong guesses flash on the TV.','Squares: the sooner you get it, the more points.','Paint slingshot: take turns flinging paint at the TV to uncover it. Everyone right on the same splat scores.'],tv:()=>NetPeekTV,phone:()=>netUIPhone('peek'),
-    wall:['Draw & guess',2]});
+    wall:'Party games'});

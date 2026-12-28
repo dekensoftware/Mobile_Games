@@ -90,4 +90,4 @@ function NetMaoTV(root,tr,carry){
 addPartyGame({id:'mao',name:'Mao',icon:MAO_ICON,min:2,players:'2 or more · best with 3 to 8 · computers can join',
   blurb:'Get rid of your cards by matching. But there are secret rules, and nobody will tell you what they are.',
   how:['Match the color or the number, or draw a card.','Secret rules make you honk 📯, throw confetti 🎉, start the disco, knock ✊ or draw. Forget and you draw a card. All you hear is what you did wrong.','Whoever has the most cards after a round adds a rule of their own.','Four rounds. The fewest cards left over wins, and then you see all the rules.','A ✕ under a card means somebody got a penalty over it. The color says who. A gray card is one they had to take back.','Rules that keep getting missed give themselves away: a hint after 5 misses, what sets it off after 10, and the whole rule after 15.','Stumped? Tap Give up. When more than half of you have, everybody sees the rules, and the next round gets new ones.'],
-  tv:()=>NetMaoTV,phone:()=>netUIPhone('mao'),wall:['Tiles & more',4],phonesOnly:true});
+  tv:()=>NetMaoTV,phone:()=>netUIPhone('mao'),wall:'Cards & tiles',phonesOnly:true});
