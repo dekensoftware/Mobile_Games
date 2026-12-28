@@ -115,6 +115,12 @@ PEEK_PICS.push(...[
 ['<path d="M60 66L16 44L34 22L60 36M140 66L184 44L166 22L140 36" fill="none" stroke-width="6" stroke="#7a4a22"/><path d="M52 78Q52 30 100 30Q148 30 148 78L136 142Q130 172 100 172Q70 172 64 142z" fill="#a8672f"/><ellipse cx="100" cy="146" rx="30" ry="22" fill="#d9a877"/><circle cx="80" cy="86" r="6" fill="#2b2b2b" stroke="none"/><circle cx="120" cy="86" r="6" fill="#2b2b2b" stroke="none"/><ellipse cx="100" cy="130" rx="15" ry="11" fill="#ff4f6d"/><path d="M90 154q10 8 20 0" fill="none" stroke-width="3"/><path d="M44 30L30 6M156 30L170 6" fill="none" stroke-width="7" stroke="#7a4a22"/><ellipse cx="44" cy="84" rx="16" ry="9" fill="#a8672f"/><ellipse cx="156" cy="84" rx="16" ry="9" fill="#a8672f"/>','reindeer|rudolph|deer|moose']
 ].map(([a,n])=>[PEEK_S(a),n]));
 const peekArt=em=>em.startsWith('<svg')?`<div class="pksv">${em}</div>`:`<span class="pke">${em}</span>`;
+// drawn here instead of with the emoji, which plenty of TVs are too old to have
+PEEK_PICS.find(p=>p[1]=='waffle')[0]=PEEK_S('<ellipse cx="100" cy="172" rx="84" ry="14" fill="#dfe6ee"/><rect x="30" y="26" width="140" height="140" rx="30" fill="#c9822f"/><g fill="#f1b862" stroke-width="3">'+[0,1,2,3].flatMap(y=>[0,1,2,3].map(x=>`<rect x="${41+x*31}" y="${37+y*31}" width="25" height="25" rx="5"/>`)).join('')+'</g><path d="M58 60Q56 42 80 46Q104 36 128 48Q152 48 146 74Q154 98 138 104Q134 128 124 126Q114 124 116 106Q98 114 92 104Q88 148 76 146Q64 144 68 108Q48 92 58 60z" fill="#8a4412" fill-opacity=".82" stroke-width="3"/><rect x="82" y="58" width="34" height="28" rx="5" fill="#ffe88a" transform="rotate(-10 99 72)"/>');
+/* can this screen draw this emoji? A TV that's a few years old is missing the newer ones and leaves a blank. A real emoji has its own colors, so anything that comes out in the ink it was asked for (or not at all, or as two pictures) is missing */
+let peekCx;function peekCan(e){if(e[0]=='<')return true;try{if(!peekCx){const c=document.createElement('canvas');c.width=c.height=48;peekCx=c.getContext('2d',{willReadFrequently:true});peekCx.font='32px sans-serif';peekCx.textBaseline='middle';peekCx.fillStyle='#ff00ff'}
+  const x=peekCx,ok=t=>{x.clearRect(0,0,48,48);x.fillText(t,2,24);const d=x.getImageData(0,0,48,48).data;for(let i=0;i<d.length;i+=4)if(d[i+3]>200&&(d[i+1]>40||d[i]<200||d[i+2]<200))return true;return false};
+  if(peekCan.on==null)peekCan.on=ok('🍎');return !peekCan.on||ok(e)&&x.measureText(e).width<x.measureText('🍎').width*1.5}catch(z){return true}}
 const PEEK_SIZE={grid:12,step:300,rounds:10,start:3,aim:10,look:6,splats:10,r:.13};
 const PEEK_COL=['#ff4f6d','#ffb020','#3dd17a','#3d9bff','#b066ff','#ff7a2f','#19c8c8','#ff5fd2'];
 function peekRand(seed){let s=seed>>>0||1;return()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return(s>>>0)/4294967296}}
@@ -152,7 +158,7 @@ function NetPeekTV(root,tr,carry){
   T.handle=m=>{const host=m.from==T.host,G=T.G;
     if(m.type=='opt'&&host&&T.phase=='lobby'&&m.id=='mode'&&MODES.some(x=>x[0]==m.val)){T.opts.mode=m.val;return}
     if(m.type=='start'&&host&&T.phase=='lobby'){const ids=T.players();if(ids.length<2)return;
-      T.G={mode:T.opts.mode,players:ids,names:ids.map(x=>T.cl[x].name),score:ids.map(()=>0),pics:dtShuf(PEEK_PICS.map((p,k)=>k)).slice(0,PEEK_SIZE.rounds),r:-1,sh:-1};tvSound('play');next();return}
+      T.G={mode:T.opts.mode,players:ids,names:ids.map(x=>T.cl[x].name),score:ids.map(()=>0),pics:dtShuf(PEEK_PICS.map((p,k)=>k).filter(k=>peekCan(PEEK_PICS[k][0]))).slice(0,PEEK_SIZE.rounds),r:-1,sh:-1};tvSound('play');next();return}
     
     if(!G)return;const i=G.players.indexOf(m.from);
     if(m.type=='fling'&&T.phase=='peek'&&G.mode=='paint'&&G.step=='aim'&&i==G.shooter&&m.k==G.r)return fling(+m.x,+m.y);

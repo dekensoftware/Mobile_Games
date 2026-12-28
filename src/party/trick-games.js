@@ -41,7 +41,7 @@ function NetTricksTV(kind){return function(root,tr,carry){
   function startPlay(){const st=T.G.st;st.bx=null;T.phase='play';st.phase='play';st.turn=st.leader=(st.dealer+1)%4;T.G.log=`${seatName(st.turn)} leads`}
   function bxGive(p,c){const G=T.G,st=G.st,x=st.bx[0],to=x.step=='give'?(x.b+2)%4:x.b;st.hands[p].splice(st.hands[p].indexOf(c),1);st.hands[to].push(c);hsort(st.hands[to]);G.recv[to]=[c.id];
     G.log=`${seatName(p)} passed a card to ${seatName(to)}`;if(x.step=='give')x.step='ret';else st.bx.shift();if(!st.bx.length)startPlay();tvSound('flip');kick()}
-  function play(p,c){const G=T.G,st=G.st,h=st.hands[p];h.splice(h.indexOf(c),1);st.trick.push({p,c});G.recv[p]=[];if(c.s==(SPD?0:1))st.broken=true;tvSound('play');
+  function play(p,c){const G=T.G,st=G.st,h=st.hands[p];h.splice(h.indexOf(c),1);st.trick.push({p,c});G.recv[p]=[];tvSound('play');if(!BID)hhSound(st,c);if(c.s==(SPD?0:1))st.broken=true;
     if(st.trick.length==4){T.phase='collect';G.log='';T.later(collect,1700)}else{st.turn=(p+1)%4;kick()}}
   function collect(){const G=T.G,st=G.st;if(T.phase!='collect')return;const ls=st.trick[0].c.s;let w=st.trick[0];
     st.trick.forEach(x=>{if(SPD?spadeBeats(x.c,w.c):OH?W(()=>ohBeats(x.c,w.c)):x.c.s==ls&&hv(x.c)>hv(w.c))w=x});
@@ -103,7 +103,7 @@ function NetTricksTV(kind){return function(root,tr,carry){
       return{ui:{key:'over',head:T.title,blocks:[{t:'msg',h:win?'🏆 You won!':'Game over',p:SPD?`${teamName(0)} ${st.ts[0]} · ${teamName(1)} ${st.ts[1]}`:G.names.map((n,q)=>`${n} ${st.scores[q]}`).join(' · ')}]}}}
     if(T.phase=='done'){const r=G.res;return{ui:{key:'done'+st.handNo,head:hd,blocks:[{t:'msg',h:`${OH?'Round':'Hand'} ${st.handNo+1} is over`,p:OH?(r.add[p]?`You made your bid: +${r.add[p]}`:`You bid ${r.bids[p]} and took ${r.tk[p]}. No points this round.`):SPD?`Your team ${r.add[team(p)]>0?'+':''}${r.add[team(p)]}. ${r.note.join('. ')}`:r.moon>=0?`${seatName(r.moon)} shot the moon! Everyone else takes 26.`:`You took ${r.add[p]} point${r.add[p]==1?'':'s'}.`},{t:'btn',a:'next',label:'Next hand',gold:1}]}}}
     if(T.phase=='pass'){if(G.pass[p])return{ui:{key:'pw'+st.handNo,head:hd,blocks:[{t:'msg',h:'Passed!',p:'Waiting for the others…'},view]}};
-      return{ui:{key:'pass'+st.handNo,buzz:1,turn:1,head:hd,blocks:[{t:'prompt',small:`To ${seatName((p+passD())%4)}`,h:`Pass 3 cards ${passDir()}`},{t:'hand',id:'sel',cards:mine.map(c=>hc(c,G,p))},{t:'submit',label:'Pass these 3'}]}}}
+      return{ui:{key:'pass'+st.handNo,buzz:1,turn:1,head:hd,blocks:[{t:'prompt',small:`To ${seatName((p+passD())%4)}`,h:`Pass 3 cards ${passDir()}`},{t:'hand',id:'sel',need:3,cards:mine.map(c=>hc(c,G,p))},{t:'submit',label:'Pass these 3'}]}}}
     if(T.phase=='bid'){const bids=st.bids.map((b,q)=>b==null?null:`${seatName(q)} ${OH?b:b===0?(st.blind[q]?'blind nil':'nil'):b}`).filter(Boolean).join(' · ');
       if(!G.look[p])return{ui:{key:'blind'+st.handNo,buzz:1,head:hd,blocks:[{t:'prompt',small:'Your team is 100 or more behind',h:'Bid blind nil?',p:'Decide before you look at your cards. Blind nil is worth 200 if you take no tricks, and costs 200 if you take any. You and your partner then swap one card.'},{t:'btn',a:'blind',label:'🙈 Bid blind nil',gold:1},{t:'btn',a:'look',label:'Look at my cards'}]}};
       if(st.turn==p){const part=st.bids[(p+2)%4],hook=OH&&p==st.dealer?W(()=>ohHook()):-1;

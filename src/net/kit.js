@@ -254,6 +254,13 @@ function tvSound(kind,n=0){ // the table's sounds: a clack for every tile, chime
   else if(kind=='say-horn'){const br=(t,f,d,v)=>[1,1.004,.5].forEach((m,i)=>{const o=actx.createOscillator(),g=actx.createGain(),l=actx.createBiquadFilter();o.type='sawtooth';o.frequency.setValueAtTime(f*m*.97,t);o.frequency.linearRampToValueAtTime(f*m,t+.04);l.type='lowpass';l.Q.value=1;l.frequency.setValueAtTime(500,t);l.frequency.linearRampToValueAtTime(3600,t+.07);l.frequency.linearRampToValueAtTime(1700,t+d);
       const w=i==2?v*.7:v;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(w,t+.03);g.gain.setValueAtTime(w,t+d*.7);g.gain.linearRampToValueAtTime(.0001,t+d);o.connect(l).connect(g).connect(out);o.start(t);o.stop(t+d+.02)});
     [[0,392,.13],[.15,392,.13],[.3,392,.13],[.45,523,.42],[.9,392,.2],[1.12,523,1.25]].forEach(([d,f,l])=>br(t0+d,f,l,.15));[659,784].forEach(f=>br(t0+1.12,f,1.25,.12));noise(t0+1.12,.9,6000,.6,.25,'highpass')}
+  else if(kind=='glass'){noise(t0+.03,.09,3200,.7,1.1);noise(t0+.03,.45,5200,.5,.4,'highpass');noise(t0+.09,.2,1900,3,.5);
+    for(let i=0;i<26;i++){const d=.04+Math.pow(Math.random(),1.7)*.95;tone(t0+d,2300+Math.random()*4800,.05+Math.random()*.2,.16*(1.15-d),i%3?'sine':'triangle')}} // the crack, then the pieces landing
+  else if(kind=='sad'){ // wah, wah, wah, waaaah: a trombone with a plunger, sagging at the end
+    [[.12,233,.34],[.54,220,.34],[.96,208,.34],[1.38,196,1.35]].forEach(([d,f,l],i)=>{const t=t0+d,g=actx.createGain(),b=actx.createBiquadFilter();b.type='lowpass';b.Q.value=4;b.frequency.setValueAtTime(420,t);b.frequency.linearRampToValueAtTime(1500,t+Math.min(.16,l/2));b.frequency.linearRampToValueAtTime(i==3?500:600,t+l);
+      if(i==3)for(let k=1;k<6;k++){b.frequency.linearRampToValueAtTime(k%2?1300:600,t+.16+k*.2)}
+      g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.34,t+.04);g.gain.setValueAtTime(.34,t+l*.7);g.gain.linearRampToValueAtTime(.0001,t+l);b.connect(g).connect(out);
+      [1,1.005].forEach(m=>{const o=actx.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(f*m*1.02,t);o.frequency.linearRampToValueAtTime(f*m,t+.08);if(i==3){for(let k=1;k<9;k++)o.frequency.linearRampToValueAtTime(f*m*(k%2?1.018:.982),t+.2+k*.09);o.frequency.linearRampToValueAtTime(f*m*.82,t+l)}o.connect(b);o.start(t);o.stop(t+l+.02)})})}
   else if(kind=='ding'){tone(t0,1320,.3,.1,'sine');tone(t0+.06,1760,.3,.06,'sine')}
   else if(kind=='pass'){tone(t0,330,.18,.18,'triangle');tone(t0+.16,247,.25,.16,'triangle')}
   else if(kind=='score'){const k=Math.min(6,Math.max(1,Math.round(n/5))),base=523*Math.pow(1.06,Math.min(12,k*2)),steps=[0,4,7,12,16,19];

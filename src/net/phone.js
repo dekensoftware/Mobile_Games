@@ -206,11 +206,17 @@ function NetUIPhone(root,tr,id,getName,room,kind){
   function flush(){const b=P.buf;if(!b||!b.pts.length)return;send({type:'ink',cid:P.cid,sid:b.sid,col:b.col,sz:b.sz,pts:b.pts});b.pts=[]}
   P.fl=setInterval(flush,70);
   // ---- the clock, and sending when time is up ----
-  P.tick=setInterval(()=>{const u=ui();if(!u||!u.timer)return;const left=Math.max(0,u.timer.end-tvNow());
+  P.tick=setInterval(()=>{const u=ui();if(!u)return;
+    // an answer the table didn't take (or never got): ask again, and then give the button back. Not every screen has a clock, so this comes before that
+    if(P.sent){if(Date.now()-P.sent.t0>8000)unsend();else if(Date.now()-P.sent.at>3000){P.sent.at=Date.now();send(P.sent.m)}}
+    if(!u.timer)return;const left=Math.max(0,u.timer.end-tvNow());
     const f=root.querySelector('.dtfill'),s=root.querySelector('.dtsec');if(f){f.style.width=(100*left/u.timer.dur)+'%';f.classList.toggle('low',left<6000)}if(s)s.textContent=Math.ceil(left/1000);
-    if(P.sent){if(Date.now()-P.sent.t0>12000){const b=root.querySelector('[data-a="submit"]');if(b){b.disabled=false;b.textContent=P.sent.label||'Send'}P.sent=null;return}if(Date.now()-P.sent.at>5000){P.sent.at=Date.now();send(P.sent.m)}return}
+    if(P.sent)return;
     if(left<400&&u.blocks.some(b=>b.t=='submit')&&P.autoK!=u.key+'@'+u.timer.end){P.autoK=u.key+'@'+u.timer.end;submit(true)}},200);
+  function unsend(){const b=root.querySelector('[data-a="submit"]');if(b){b.disabled=false;b.textContent=P.sent.label||'Send'}P.sent=null}
   function submit(auto,sure){const u=ui();if(P.sent)return;const vals={};
+    // the right number of cards: b.need says exactly how many, b.max the most, and otherwise it's at least one
+    if(!auto)for(const b of u.blocks)if(b.t=='hand'&&!b.view){const n=(P.vals[b.id]||[]).length,k=b.need;if(k&&n!=k)return toast(n>k?`Pick just ${k}. You have ${n}`:n?`Pick ${k-n} more card${k-n==1?'':'s'}`:`Pick ${k} cards first`);if(!n)return toast('Tap a card first');if(b.max&&n>b.max)return toast(`No more than ${b.max} cards`)}
     root.querySelectorAll('input[data-in]').forEach(x=>{P.vals[x.dataset.in]=x.value});
     for(const b of u.blocks){if(b.t=='hand')vals[b.id]=P.vals[b.id]||[];if(b.t=='text'||b.t=='pick'||b.t=='range'||b.t=='match'||b.t=='whose'||b.t=='photo'){vals[b.id]=P.vals[b.id]??null;if(!auto&&b.need&&(vals[b.id]==null||vals[b.id]===''))return toast(b.need)}}
     const ph=u.blocks.find(b=>b.t=='photo');if(ph&&!auto){const v=vals[ph.id];if(!v||!v.has)return toast('Choose a photo first');if(!ph.cap&&!v.tags.length)return toast('Tap who’s in it')}
@@ -232,7 +238,8 @@ function NetUIPhone(root,tr,id,getName,room,kind){
     if(b.dataset.opt)return send({type:'opt',id:b.dataset.opt,val:b.dataset.val});
     if(b.dataset.hc&&P.lp){P.lp=false;return}
     if(b.dataset.hc){const blk=ui().blocks.find(x=>x.t=='hand'&&x.id==b.dataset.hb);if(!blk)return;if(blk.view)return showInfo(b);let s=(P.vals[blk.id]||[]).slice();const c=b.dataset.hc;if(blk.dim&&blk.dim.map(String).includes(c))return toast('You can’t play that card right now');
-      s=s.includes(c)?s.filter(x=>x!=c):blk.one?[c]:[...s,c];P.vals[blk.id]=s;root.querySelectorAll(`[data-hb="${blk.id}"]`).forEach(x=>x.classList.toggle('on',s.includes(x.dataset.hc)));guideHL();return}
+      s=s.includes(c)?s.filter(x=>x!=c):blk.one?[c]:[...s,c];if(blk.need&&s.length>blk.need)s.shift(); // one too many: the first one picked goes back
+      P.vals[blk.id]=s;root.querySelectorAll(`[data-hb="${blk.id}"]`).forEach(x=>x.classList.toggle('on',s.includes(x.dataset.hc)));guideHL();return}
     if(b.dataset.pick){P.vals[b.dataset.pick]=b.dataset.val;root.querySelectorAll(`[data-pick="${b.dataset.pick}"]`).forEach(x=>x.classList.toggle('on',x==b));
       if(ui().blocks.some(x=>x.t=='pick'&&x.id==b.dataset.pick&&x.go))submit(false);return}
     if(b.dataset.col){P.col=b.dataset.col;root.querySelectorAll('[data-col]').forEach(x=>x.classList.toggle('on',x==b));root.querySelectorAll('[data-sz] i').forEach(i=>i.style.background=P.col);return}

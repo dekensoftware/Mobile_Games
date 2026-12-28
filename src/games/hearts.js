@@ -160,9 +160,11 @@ function hhKick(){
   if(S.phase=='bid'&&S.turn!=0){const t=S.turn;return hhLater(()=>{if(S.phase=='bid'&&S.turn==t){if(isSPD()&&spadeBlindAI(t))return spadeBid(t,0,true);spadeBid(t,isOH()?ohBidPick(t):spadeBidPick(t))}},700)}
   if(S.phase=='play'&&S.turn!=0){const t=S.turn,k=S.trickNo*4+S.trick.length;hhLater(()=>{if(S.phase=='play'&&S.turn==t&&S.trickNo*4+S.trick.length==k)hhPlay(t,hhPick(t))},600)}
 }
+// hearts breaking sounds like glass, and the queen of spades gets a sad trombone
+const hhSound=(st,c)=>{if(isQS(c))tvSound('sad');else if(c.s==1&&!st.broken)tvSound('glass')};
 function hhPlay(p,c){
   const h=S.hands[p];h.splice(h.findIndex(x=>x.id==c.id),1);c.up=true;S.trick.push({p,c});if(p==0)S.recv=[];
-  if(c.s==(isSPD()?0:1))S.broken=true;
+  if(!isSPD()&&!isOH())hhSound(S,c);if(c.s==(isSPD()?0:1))S.broken=true;
   if(S.trick.length==4){S.phase='collect';render();save();hhLater(hhCollect,1100)}
   else{S.turn=(p+1)%4;render();save();hhKick()}
 }

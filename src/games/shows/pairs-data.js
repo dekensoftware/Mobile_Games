@@ -1,0 +1,179 @@
+/* Double Take: the picture puzzles, the prizes and a few drawings.
+   A puzzle: "kind Answer|another way to say it = the puzzle". Kinds: P phrase, T thing, F food, A animal, L place, W title or name. In the puzzle, / starts a new line, {word} is a picture,
+   + puts two parts together, -FLY takes letters away, — is a line across, [X] is in a box, _x is small, and ~ is a space inside a word */
+const TW_KIND={P:'a phrase',T:'a thing',F:'something to eat or drink',A:'an animal',L:'a place',W:'a title'};
+const TW_PUZ=`
+P Believe it or not = {bee} + {leaf} / IT OR / {knot}
+P Raining cats and dogs = {rain} + ING / {cat} + S & / {dog} + S
+W Eye of the Tiger = {eye} / OF THE / {tiger}
+P Butterfly kisses = {butterfly} / {kiss} + ES
+P A piece of cake|piece of cake = A {peace} / OF / {cake}
+F Hot potato = {hot~dog} - DOG / {potato}
+T Cowboy boots|cowboy boot = {cow} + {boy} / {boot} + S
+P Monkey business = MON + {key} / BIZ + NESS
+T Handshake = {hand} + / SH + {cake} - C
+F Ice cream sundae = {eye} + {scream} / {sun} + DAY
+A Ladybug = LADY + {bug}
+T Fireplace = {fire} + PL + {ace}
+T Moonlight = {moon} + {light}
+P Snowball fight = {snow} + {ball} / F + {eye} + T
+T Can opener = {can} / O + {pen} + ER
+A Toucan = 2 + {can}
+W Candid Camera = {can} + DID / {camera}
+P Penny for your thoughts|a penny for your thoughts = {pen} + E / 4 YOUR / THAWTS
+P For Pete's sake = 4 / PETE'S / S + {cake} - C
+A Penguin = {pen} + G + {wine} - E
+F Peanut butter and jelly = P + E + {nut} / {butterfly} - FLY / & {jellyfish} - FISH
+P Bull's eye|bullseye = {bull} + S / {eye}
+P Once in a blue moon = 1 + CE / IN A / BLUE {moon}
+P Kiss and tell = {kiss} / & / {bell} - B + T
+P Home sweet home = {house} / {candy} / {house}
+F Eggs over easy = {egg} + S / OVER / E + Z
+P Easy as pie = E + Z / AS / 3.14
+P Cutie pie = Q + T / 3.14
+W Tea for Two = {tea} / 4 2
+F Fortune cookie|fortune cookies = 4 + {tune} / {cookie}
+F Tuna fish = 2 + NA / {fish}
+T Tulip = 2 + {lips} - S
+A Watchdog = {watch} + {dog}
+P Time flies = {clock} / {butterfly} / - BUTTER + S
+A Dragonfly = {dragon} + / {butterfly} - BUTTER
+T Crown jewels = {crown} / {jewel} + S
+T Earrings|earring = {ear} + {ring} + S
+T Shoehorn = {shoe} + {horn}
+A Unicorn = YOU + / KNEE + {corn}
+F Popcorn = POP + {corn}
+P Bear hug = {bear} / H + {bug} - B
+P The lion's share|lion's share = {lion} + S / SH + {chair} / - CH
+T High chair = HI / {chair}
+P Musical chairs = {music} + AL / {chair} + S
+P Chairman of the board = {chair} + {man} / OF THE / {skateboard} - SKATE
+T Cardboard box = {card} + {skateboard} / - SKATE / {box}
+P Jack in the box = JACK / IN THE / {box}
+T Cartoon = {car} + 2 + N
+T Cargo pants = {car} + GO / {pants}
+P Card shark = {card} / {shark}
+F Carrot cake = {car} + ROT / {cake}
+P Busy as a bee|as busy as a bee = {bus} + Y / AS A / {bee}
+P Spelling bee = SP + {bell} - B + ING / {bee}
+T Bean bag = {bee} + N / {bag}
+W Jack and the Beanstalk = JACK & THE / {bee} + N + S / + TALK
+P Honeymoon = {honey} + {moon}
+W Honey, I Shrunk the Kids = {honey} {eye} / _shrunk / THE {kid} + S
+P Ants in your pants|ants in my pants = {ant} + S / IN YOUR / {pants}
+P Smarty pants = SM + {art} + E / {pants}
+F Artichoke heart|artichoke hearts = {art} + E + / CHOKE / {heart}
+T Thumbtack = {thumb} + {tack}
+P Sweetheart = SWEET + {heart}
+T Fingernail = {finger} + {nail}
+P Snail mail = S + {nail} / {mail}
+F Milkshake = {milk} + / SH + {cake} - C
+P Earthquake = {earth} + QU / + {cake} - C
+A Rattlesnake = {rat} + TLE / + {snake}
+T Pirate ship = 3.14 + {rat} + E / {ship}
+F Pineapple = {pine} + {apple}
+F Applesauce = {apple} + {saw} + S
+T Seesaw|see saw = C + {saw}
+P I saw it coming = {eye} {saw} / IT / {comb} + ING
+A Seahorse = C + {horse}
+P She sells seashells|she sells sea shells = SHE / S + {bell} - B + S / C + {shell} + S
+W Fantasy Island = {fan} + TA + C / {eye} + LAND
+P Fan club = {fan} / {club}
+T Golf club = {golf} / {club}
+P Diamond in the rough|a diamond in the rough = {diamond} / IN THE / “RUFF!”
+P Ace in the hole = {ace} / IN THE / {hole}
+P Hole in one = {hole} / IN 1
+F Doughnut hole|donut hole = DO + {nut} / {hole}
+F Coconut = CO + CO + {nut}
+A Hammerhead shark = {hammer} + / HEAD / {shark}
+T Saxophone = S + {axe} + / O + {phone}
+T Taxicab|taxi = T + {axe} + E + / {crab} - R
+A Caterpillar = {cat} + ER + / {pill} + AR
+P Pillow fight = {pill} + O / F + {eye} + T
+T Catalog = {cat} + A + {log}
+P Copycat|copy cat = {cop} + E + {cat}
+T Pigpen = {pig} + {pen}
+A Elephant = L + F + {ant}
+T Antique|antiques = {ant} + EEK
+W Santa Claus = S + {ant} + A / CLAWS
+A Reindeer = {rain} + {deer}
+T Raincoat = {rain} + C + / {goat} - G
+T Rainbow = {rain} + {bow}
+P Elbow grease = L + {bow} / GREASE
+T Bow tie|bowtie = {bow} + {tie}
+P Tie the knot = {tie} / THE / {knot}
+L Thailand = {tie} + LAND
+P A whale of a time|whale of a time = A {whale} / OF A / {time}
+P Once upon a time = 1 + CE / UPON A / {time}
+P Ring a bell = {ring} / A / {bell}
+P Saved by the bell = SAVED / B + {eye} / THE {bell}
+W Bye Bye Birdie = B + {eye} / B + {eye} / {bird} + E
+P Bird's eye view|a bird's eye view = {bird} + S / {eye} / V + U
+P Night owl = N + {eye} + T / {owl}
+P Right as rain = R + {eye} + T / AS / {rain}
+T Lighthouse = L + {eye} + T / + {house}
+P Bite the bullet = B + {eye} + T / THE / {bull} + ET
+P Frog in my throat|frog in your throat|a frog in my throat = {frog} / IN MY / THR + {goat} - G
+P Whatever floats your boat = WHATEVER / FL + {goat} - G + S / YOUR {boat}
+P Hold your horses = H + OLD / YOUR / {horse} + S
+P I love you = {eye} / {heart} / {ewe}
+P Happy birthday to you|happy birthday = HAPPY / BIRTHDAY / 2 {ewe}
+P In a nutshell = IN A / {nut} + {shell}
+P Walking on eggshells|walk on eggshells = WALKING / ON / {egg} + {shell} + S
+F Pancake|pancakes = {pan} + {cake}
+W Peter Pan = PETER / {pan}
+L Japan = JA + {pan}
+L Kansas = {can} + ZAS
+L Canada = {can} + A + DA
+L Idaho = {eye} + DA + HO
+L Tennessee = 10 + S + C
+L Minnesota = MINI + {soda}
+L Arkansas = ARK + {can} + {saw}
+L Ireland = {eye} + R + LAND
+L Cuba = Q + BA
+L Paradise = {die} {die}
+P Excuse me = X + Q + S / ME
+P Forgive and forget = 4 + GIVE / & / 4 + GET
+T Tennis shoes|tennis shoe = 10 + IS / {shoe} + S
+P Hand in hand = {hand} / IN / {hand}
+P Foot in the door|a foot in the door = {foot} / IN THE / {door}
+P Head over heels = HEAD / — / HEELS
+P Mind over matter = MIND / — / MATTER
+P Man overboard = MAN / — / BOARD
+P I understand = STAND / — / I
+T Long underwear = WEAR / — / LONG
+T Sandbox = [SAND]
+P Backward glance|backwards glance = ECNALG
+P Reverse psychology = YGOLOHCYSP
+T Tricycle = CYCLE / CYCLE / CYCLE
+L Downtown = T / O / W / N
+P Touchdown|touch down = T / O / U / C / H
+F Scrambled eggs = G S E G
+P Side by side = SIDE SIDE
+P Just between friends|just between you and me = FRIEND / JUST / FRIEND
+P Read between the lines|reading between the lines = — / READ / —
+P Small talk = _talk
+P Quit following me|stop following me = ME QUIT
+W Three Blind Mice = MCE / MCE / MCE
+F Banana split = BAN ~ ANA
+T Square dance|square dancing = [DANCE]
+P Six feet underground|six feet under = GROUND / — / FEET FEET / FEET FEET / FEET FEET
+`;
+/* the pictures that aren't already in Picture Reveal: mostly plain old emoji every TV has */
+const TW_EMO={bee:'🐝',leaf:'🍃',rain:'🌧️',cat:'🐱',dog:'🐶',eye:'👁️',tiger:'🐯',butterfly:'🦋',kiss:'💋',peace:'☮️',cake:'🍰','hot dog':'🌭',potato:'🥔',cow:'🐮',boy:'👦',boot:'👢',key:'🔑',hand:'✋',scream:'😱',sun:'☀️',bug:'🐞',fire:'🔥',moon:'🌙',light:'💡',snow:'❄️',ball:'⚽',pen:'🖊️',camera:'📷',wine:'🍷',nut:'🌰',bull:'🐂',bell:'🔔',house:'🏠',candy:'🍬',egg:'🥚',tea:'🍵',tune:'🎵',cookie:'🍪',fish:'🐟',lips:'👄',watch:'⌚',clock:'🕒',time:'🕒',dragon:'🐲',crown:'👑',jewel:'💎',diamond:'💎',ear:'👂',ring:'💍',shoe:'👞',horn:'🎺',corn:'🌽',bear:'🐻',lion:'🦁',music:'🎶',man:'👨',box:'📦',car:'🚗',pants:'👖',shark:'🦈',bus:'🚌',bag:'👜',honey:'🍯',kid:'👧',ant:'🐜',art:'🎨',heart:'❤️',thumb:'👍',tack:'📌',finger:'👆',mail:'✉️',milk:'🥛',earth:'🌍',rat:'🐀',snake:'🐍',ship:'🚢',pine:'🌲',apple:'🍎',horse:'🐴',shell:'🐚',club:'♣️',golf:'⛳',hole:'🕳️',hammer:'🔨',phone:'📞',crab:'🦀',pill:'💊',cop:'👮',pig:'🐷',deer:'🦌',goat:'🐐',bow:'🎀',whale:'🐳',bird:'🐦',owl:'🦉',frog:'🐸',boat:'⛵',ewe:'🐑',soda:'🥤',die:'🎲',door:'🚪'};
+const TW_ART={
+  can:'<path d="M50 48V156q0 16 50 16t50-16V48z" fill="#c9d3dc"/><path d="M50 72V136q0 14 50 14t50-14V72q0 14-50 14T50 72z" fill="#ff4f6d"/><ellipse cx="100" cy="48" rx="50" ry="16" fill="#e8eef3"/><ellipse cx="100" cy="48" rx="38" ry="10" fill="#c9d3dc"/><circle cx="100" cy="116" r="15" fill="#fff"/>',
+  saw:'<path d="M66 72L188 96 188 112 178 124 168 112 158 124 148 112 138 124 128 112 118 124 108 112 98 124 88 112 78 124 66 116z" fill="#dbe3ea"/><path d="M14 74Q14 54 36 56L66 62V126L38 134Q12 134 14 112z" fill="#b5803f"/><path d="M30 80Q30 74 38 74L52 78V106L38 112Q30 112 30 104z" fill="#fff8e6"/>',
+  knot:'<path d="M14 128Q60 128 78 100 100 62 126 74 146 86 126 108 104 128 82 108 62 88 82 70 106 54 122 96 138 128 186 128" fill="none" stroke-width="24"/><path d="M14 128Q60 128 78 100 100 62 126 74 146 86 126 108 104 128 82 108 62 88 82 70 106 54 122 96 138 128 186 128" fill="none" stroke="#e0a860" stroke-width="16"/><path d="M22 122l8 10M40 118l10 10M58 108l12 8M150 120l-8 10M168 122l-6 10M112 66l6 12M84 66l8 10" fill="none" stroke="#8b5a2b" stroke-width="3"/>',
+  fan:'<rect x="93" y="120" width="14" height="50" fill="#8a96a3"/><ellipse cx="100" cy="176" rx="46" ry="12" fill="#5b6b7a"/><circle cx="100" cy="82" r="62" fill="#e6f3ff"/><path d="M100 82Q70 60 82 32 112 24 108 56zM100 82Q104 44 136 46 158 70 128 82zM100 82Q132 98 122 128 90 138 92 108zM100 82Q96 120 64 118 42 94 74 84z" fill="#3d9bff"/><circle cx="100" cy="82" r="12" fill="#ffd75e"/><circle cx="100" cy="82" r="62" fill="none" stroke-width="7"/>',
+  nail:'<path d="M88 44H112V146L100 186 88 146z" fill="#b8c4cf"/><path d="M106 48V144" fill="none" stroke="#fff" stroke-width="4"/><rect x="60" y="20" width="80" height="24" rx="8" fill="#dbe3ea"/><path d="M89 60H111M89 72H111" fill="none" stroke-width="3"/>',
+  axe:'<path d="M112 28L128 36 66 186 48 178z" fill="#b5803f"/><path d="M96 26Q140 16 176 38 182 72 164 106 142 84 94 84 78 82 82 54z" fill="#c9d3dc"/><path d="M176 38Q182 72 164 106L154 98Q168 70 164 36z" fill="#fff"/>',
+  comb:'<path d="M20 64Q20 48 36 48H164Q180 48 180 64V142H168V92H160V142H150V92H142V142H132V92H124V142H114V92H106V142H96V92H88V142H78V92H70V142H60V92H52V142H42V92H34V142H20z" fill="#b066ff"/>',
+  pan:'<path d="M128 104L190 62 196 74 138 122z" fill="#5e3a18"/><ellipse cx="84" cy="118" rx="70" ry="42" fill="#2f3742"/><ellipse cx="84" cy="110" rx="66" ry="36" fill="#5b6b7a"/><ellipse cx="84" cy="112" rx="52" ry="26" fill="#3a4652"/><path d="M50 104Q66 92 88 92" fill="none" stroke="#9fb0bf" stroke-width="5"/>',
+  chair:'<path d="M58 104V184M142 104V184M76 120V170M124 120V170" fill="none" stroke-width="14"/><path d="M58 104V184M142 104V184M76 120V170M124 120V170" fill="none" stroke="#b5803f" stroke-width="7"/><rect x="56" y="18" width="88" height="84" rx="10" fill="#b5803f"/><rect x="70" y="32" width="60" height="54" rx="6" fill="#ff4f6d"/><path d="M44 98H156L166 124H34z" fill="#ff4f6d"/>',
+  foot:'<path d="M72 14H122V96Q122 118 146 128 184 138 186 158 184 176 160 176H76Q58 176 60 150 68 120 66 90z" fill="#f2bd92"/><path d="M164 136q-6 8 2 14M148 130q-6 8 2 16" fill="none" stroke-width="3"/><path d="M176 146q10 2 10 12h-12z" fill="#ffe3cf" stroke-width="3"/>',
+  ace:'<rect x="42" y="14" width="116" height="172" rx="14" fill="#fff"/><path d="M100 60C76 88 66 96 66 112 66 130 88 132 96 120L90 140H110L104 120C112 132 134 130 134 112 134 96 124 88 100 60z" fill="#2b2b2b"/><path d="M56 48L64 26 72 48M59 41H69M144 152L136 174 128 152M141 159H131" fill="none"/>',
+  log:'<path d="M44 66H164Q186 66 186 102T164 138H44z" fill="#8b5a2b"/><path d="M72 84H150M88 102H172M70 120H140" fill="none" stroke="#5e3a18"/><ellipse cx="44" cy="102" rx="28" ry="36" fill="#e8c489"/><ellipse cx="44" cy="102" rx="17" ry="23" fill="none" stroke="#a8743a"/><ellipse cx="44" cy="102" rx="7" ry="10" fill="none" stroke="#a8743a"/><path d="M118 66L130 38 148 44 142 66z" fill="#8b5a2b"/>',
+  tie:'<path d="M80 16H120L112 48H88z" fill="#c42a48"/><path d="M88 48H112L132 146 100 186 68 146z" fill="#ff4f6d"/><path d="M80 88L116 68M75 114L122 86M70 140L128 108M84 164L131 136" fill="none" stroke="#ffd75e" stroke-width="7"/><path d="M88 48H112L132 146 100 186 68 146z" fill="none"/>'};
+TW_ART.card=TW_ART.ace;
+const TW_PRIZE=[['🚗','Used car',4000],['🌴','Beach trip',3500],['⛵','Sailboat',3000],['💎','Big diamond',2500],['🛁','Hot tub',2200],['🎹','Piano',2000],['🐴','Pony',1800],['🍦','Ice cream truck',1600],['⌚','Gold watch',1500],['🎈','Balloon ride',1300],['📺','Giant TV',1200],['👑','Tiny crown',1100],['🍕','Pizza for a year',1000],['💻','Laptop',900],['🚲','Fancy bike',800],['🎸','Guitar',700],['📷','Camera',600],['🐠','Goldfish',500],['🎡','Fair tickets',400],['🎩','Magic lessons',300],['🏆','Dusty trophy',200],['🧀','Lots of cheese',700],['🚀','Rocket ride',5000],['☂️','One umbrella',100]];

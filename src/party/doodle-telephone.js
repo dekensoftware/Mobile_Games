@@ -10,7 +10,7 @@ function dtFlood(x,sx,sy,col){if(sx<0||sy<0||sx>=400||sy>=400)return;const W=400
     for(let p=0;p<W*W;p++){const px=p%W;if(seen[p]||(px>0&&seen[p-1]==1)||(px<W-1&&seen[p+1]==1)||(p>=W&&seen[p-W]==1)||(p<W*W-W&&seen[p+W]==1)){const j=p*4;d[j]=nc[0];d[j+1]=nc[1];d[j+2]=nc[2];d[j+3]=255}} // one pixel past the edge, so no white halo is left next to soft lines
     x.putImageData(img,0,0)} // paint bucket: fills the area of one color around the tap
 function dtNorm(s){ // so "The Dogs!" and "dog" match: lower case, no a/an/the, no plurals, letters and numbers only
-  s=String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim();
+  s=String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/['’‘`]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim(); // Reese’s is reeses, so it doesn't matter who types the apostrophe
   return s.split(' ').filter(w=>w&&!['a','an','the','some'].includes(w)).map(w=>w.length>4&&w.endsWith('ies')?w.slice(0,-3)+'y':w.length>4&&/(s|x|z|ch|sh)es$/.test(w)?w.slice(0,-2):w.length>3&&w.endsWith('s')&&!w.endsWith('ss')?w.slice(0,-1):w).join(' ')}
 function dtLev(a,b){if(Math.abs(a.length-b.length)>2)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]==b[j-1]?0:1));p=c}return p[b.length]}
 function dtKidNorm(s){ // how a word sounds, roughly: "modor sickle" and "motorcycle" both come out "motrsikl"

@@ -64,7 +64,7 @@ function NetBSTV(root,tr,carry){
     if(T.phase=='reveal'){const me=st.loser==p;
       return{ui:{key:'rv'+st.trickNo,head:hd,blocks:[{t:'msg',h:st.lie?'Caught lying!':'It was true!',p:G.log+(me?' That’s you.':'')},vw]}}}
     if(st.turn==p){const have=mine.filter(c=>c.r==st.rank).length;
-      return{ui:{key:'pl'+st.trickNo,k:st.trickNo,turn:1,buzz:1,head:hd,blocks:[{t:'prompt',small:have?`You have ${have}`:'You have none, so bluff!',h:`Play 1 to 4 as ${BSR[st.rank]}`,p:'Pick the cards to put face down.'},{t:'hand',id:'sel',hl:nw,cards:mine.map(hc)},{t:'submit',label:`Play as ${BSR[st.rank]}`}]}}}
+      return{ui:{key:'pl'+st.trickNo,k:st.trickNo,turn:1,buzz:1,head:hd,blocks:[{t:'prompt',small:have?`You have ${have}`:'You have none, so bluff!',h:`Play 1 to 4 as ${BSR[st.rank]}`,p:'Pick the cards to put face down.'},{t:'hand',id:'sel',max:4,hl:nw,cards:mine.map(hc)},{t:'submit',label:`Play as ${BSR[st.rank]}`}]}}}
     return{ui:{key:'w'+st.trickNo,head:hd,blocks:[{t:'prompt',small:'',h:`${seatName(st.turn)} is playing ${BSR[st.rank]}`},vw]}}};
   // ---- the TV ----
   const SXY=[[640,560],[150,300],[640,96],[1130,300]];
