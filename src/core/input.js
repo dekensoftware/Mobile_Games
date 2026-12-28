@@ -67,7 +67,7 @@ function syncSettings(){
   const g=gm(),hints=!!g.autoHint,side=g.settings=='side',fc=g.settings=='freecell'&&!S.daily,pk=/^poker/.test(g.settings||'');$('sgPK').hidden=!pk;$('rowAnte').hidden=$('rowProg').hidden=g.settings=='poker-limit';
   if(pk){const ps=pkSet();document.querySelectorAll('#segAnte button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v==ps.ante));document.querySelectorAll('#segMax button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v==ps.max));$('sProg').checked=ps.prog}
   $('sGameH').textContent=g.name+' settings';
-  $('sgHints').hidden=!hints;$('sgSide').hidden=!side;$('sgFC').hidden=!fc;const mj=g.settings=='mahjong';$('sgMJ').hidden=!mj;if(mj)mjSync();$('sgNone').hidden=hints||side||fc||pk||mj;
+  $('sgHints').hidden=!hints;$('sgSide').hidden=!side;$('sgFC').hidden=!fc;const hk=g.settings=='mahjong4',mj=g.settings=='mahjong'||hk;$('sgMJ').hidden=!mj;$('hkTutGo').hidden=$('hkNote').hidden=!hk;$('rowMjz').hidden=$('mjNote').hidden=hk;if(mj)mjSync();$('sgNone').hidden=hints||side||fc||pk||mj;
   $('sHintNote').textContent=g.hintNote||'Highlights every card with a move that makes progress, after you stop playing for that long. Moves to an empty column aren’t shown.';
   $('sfcCount').textContent=done.size.toLocaleString()+' of 32,000';
 }

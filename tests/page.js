@@ -9,5 +9,5 @@ function hook(file,{look,more=''}={}){const s=fs.readFileSync(file,'utf8');if(!s
 /* serve it; srv.url is where */
 async function serve(f){const srv=require('http').createServer((q,r)=>{r.setHeader('Content-Type','text/html; charset=utf-8');r.end(fs.readFileSync(f))}).listen(0,'127.0.0.1');await new Promise(r=>srv.once('listening',r));srv.url=`http://127.0.0.1:${srv.address().port}/`;return srv}
 /* for addInitScript: what's saved on a phone that has been here before, unless there's something saved already. o: more settings, and `top` for things outside them */
-function firstSave(o={}){if(localStorage.solitaire2)return;const {top,...set}=o;localStorage.setItem('solitaire2',window.name&&window.name[0]=='{'?window.name:JSON.stringify({set:{mode:'k1',sfx:false,...set},saves:{},wins:{},done:'',at:0,once:{pl:1,pl2:1,wb:1,wr:1,wel:1,gcp:1},daily:{date:'2099-01-01',res:{},shown:{}},...top}))}
+function firstSave(o={}){if(localStorage.solitaire2)return;const {top,...set}=o;localStorage.setItem('solitaire2',window.name&&window.name[0]=='{'?window.name:JSON.stringify({set:{mode:'k1',sfx:false,hkTut:1,...set},saves:{},wins:{},done:'',at:0,once:{pl:1,pl2:1,wb:1,wr:1,wel:1,gcp:1},daily:{date:'2099-01-01',res:{},shown:{}},...top}))}
 module.exports={tmp,hook,serve,firstSave,HOOK};

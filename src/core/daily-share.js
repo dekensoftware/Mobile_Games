@@ -105,7 +105,7 @@ function openPlEdit(){
   const pl=D.set.playlist||[];
   let h=`<div class="fh"><h2>Playlist</h2><button class="sm" data-t="done">Done</button></div><p class="pnote" style="margin-top:0">Tap a game to add it, or tap it again to take it out. Use the arrows to change the order.</p>`;
   h+=`<div class="tlist" style="margin:10px 0 6px">${pl.map((m,i)=>`<div class="trow"><span class="tn">${i+1}</span><div class="tt"><b>${NAMES[m]}</b></div><button class="ic" data-up="${i}" aria-label="Move up">↑</button><button class="ic" data-dn="${i}" aria-label="Move down">↓</button><button class="ic" data-rm="${i}" aria-label="Remove">✕</button></div>`).join('')||'<p class="pnote">Nothing yet.</p>'}</div>`;
-  h+=FAM.filter(f=>!gameOf(f.modes[0][0]).noDaily).map(f=>`<h3>${f.name}</h3><div class="pchips">${f.modes.map(([m,l])=>`<button class="pchip${pl.includes(m)?' on':''}" data-add="${m}">${l=='Play'?f.name:l}</button>`).join('')}</div>`).join('');
+  h+=FAM.filter(f=>!gameOf(f.modes[0][0]).noDaily).map(f=>`<h3>${f.name}</h3><div class="pchips">${f.modes.filter(([m])=>!gameOf(m).noDaily).map(([m,l])=>`<button class="pchip${pl.includes(m)?' on':''}" data-add="${m}">${l=='Play'?f.name:l}</button>`).join('')}</div>`).join('');
   $('tdy').innerHTML=h;
 }
 $('today').addEventListener('click',e=>{

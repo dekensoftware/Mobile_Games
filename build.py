@@ -14,12 +14,12 @@ SRC = os.path.join(HERE, 'src')
 WEB = os.path.join(HERE, 'Mobile_Game')
 ORDER = {
     'css': '''app games/flush-rush-solo games/embers games/farm games/sudoku games/cryptogram games/mahjong games/trumps games/lawn games/arcade games/pet games/shows games/cat-tables table party/dominoes party/party party/kaboom party/overlays party/family party/menu party/caveman
-              party/fill-the-blank party/critter-pass party/tripoli party/flush-rush party/phones-only party/arcade party/mao party/meow party/cat-cards'''.split(),
+              party/fill-the-blank party/critter-pass party/tripoli party/flush-rush party/phones-only party/arcade party/mao party/meow party/cat-cards party/mahjong'''.split(),
     'js': '''core/state core/shared core/screen core/flow core/save core/input
              games/solitaire/deals games/solitaire/rules games/solitaire/hints
              games/klondike games/freecell games/spider games/tripeaks
              games/minesweeper games/nonogram games/sudoku games/sayings-data games/cryptogram games/word-guess games/flush-rush games/word-wheel games/mahjong
-             games/hearts games/spades games/oh-hell games/bullshit games/rummy games/canasta games/sergeant-major games/trump-table games/euchre games/pitch games/gin games/poker games/tripoli games/dominoes games/cat-tables
+             games/hearts games/spades games/oh-hell games/bullshit games/rummy games/canasta games/sergeant-major games/trump-table games/euchre games/pitch games/gin games/poker games/tripoli games/dominoes games/cat-tables games/mahjong-tutorial
              games/embers/rules games/embers/rivals games/embers/art games/embers/view games/embers/tutorial games/embers/lab
              games/farm/rules games/farm/families games/farm/art games/farm/view games/farm/lab
              games/lawn/rules games/lawn/art games/lawn/view
@@ -30,7 +30,7 @@ ORDER = {
              net/qr net/transport net/kit net/houses net/phone net/phones-only
              party/arcade party/golf party/bowl party/space party/dominoes party/doodle-telephone-data party/doodle-telephone party/great-minds-data party/great-minds party/import party/shows party/study party/most-likely-data party/most-likely party/live-sketch party/picture-reveal-data party/picture-reveal party/kaboom
              party/caveman-data party/caveman party/fill-the-blank-data party/fill-the-blank party/family-data party/family party/whose-lie party/critter-pass party/tripoli party/flush-rush
-             party/trick-games party/bullshit party/card-table party/rummy party/canasta party/sergeant-major party/euchre party/pitch party/gin party/tripoli-phones party/poker party/cat-cards party/mao-rules party/mao party/meow-rules party/meow party/pictures
+             party/trick-games party/bullshit party/card-table party/rummy party/canasta party/sergeant-major party/euchre party/pitch party/gin party/tripoli-phones party/poker party/cat-cards party/mao-rules party/mao party/meow-rules party/meow party/mahjong-rules party/mahjong party/pictures
              net/menu net/page'''.split(),
 }
 WEB_HEAD = '''<title>Games</title>

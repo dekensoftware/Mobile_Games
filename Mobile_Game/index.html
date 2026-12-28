@@ -557,10 +557,11 @@ body:has(#em:not([hidden])){background:#0a0e18}
 .mjw{flex:1;min-height:0;width:100%;display:grid;place-items:center;overflow:hidden}.mjb{position:relative}
 .mjt{position:absolute;width:var(--w);height:var(--h);cursor:pointer;transition:opacity .24s,transform .24s,visibility 0s .24s;border-radius:calc(var(--w)*.1)}
 .mjt.now{transition:none}
-.mjt:before,.mjt:after{content:"";position:absolute;inset:0;border-radius:inherit;transform:translate(var(--d),var(--d));background:#a86f24;box-shadow:calc(var(--d)*.7) calc(var(--d)*.9) calc(var(--d)*1.6) rgba(0,0,0,.42)}
-.mjt:after{transform:translate(calc(var(--d)*.5),calc(var(--d)*.5));background:#e2c88f;box-shadow:none}
-.mjt svg{position:absolute;inset:0;z-index:1;width:100%;height:100%;border-radius:inherit;background:linear-gradient(135deg,#fffdf5,#f3ead0);box-shadow:inset 0 0 0 1px rgba(92,64,20,.55)}
-.mjt.dim svg{filter:brightness(.72)}.mjt.dim:after{background:#b39c69}
+/* a tile's sides: the ivory half, then the wood, a sliver at a time so the corners are solid. Each tile is painted whole (isolation), so one that's higher up shows its sides over the ones below */
+.mjt{isolation:isolate}
+.mjt:before{content:"";position:absolute;inset:0;border-radius:inherit;background:#e9d29b;box-shadow:calc(var(--d)*0.08) calc(var(--d)*0.08) 0 #e9d29b,calc(var(--d)*0.16) calc(var(--d)*0.16) 0 #e9d29b,calc(var(--d)*0.25) calc(var(--d)*0.25) 0 #e9d29b,calc(var(--d)*0.33) calc(var(--d)*0.33) 0 #e9d29b,calc(var(--d)*0.42) calc(var(--d)*0.42) 0 #e9d29b,calc(var(--d)*0.50) calc(var(--d)*0.50) 0 #e9d29b,calc(var(--d)*0.58) calc(var(--d)*0.58) 0 #a5661c,calc(var(--d)*0.66) calc(var(--d)*0.66) 0 #a5661c,calc(var(--d)*0.75) calc(var(--d)*0.75) 0 #a5661c,calc(var(--d)*0.83) calc(var(--d)*0.83) 0 #a5661c,calc(var(--d)*0.92) calc(var(--d)*0.92) 0 #a5661c,calc(var(--d)*1.00) calc(var(--d)*1.00) 0 #a5661c,calc(var(--d)*1.9) calc(var(--d)*2.1) calc(var(--d)*1.5) rgba(0,0,0,.5)}
+.mjt svg{position:absolute;inset:0;z-index:1;width:100%;height:100%;border-radius:inherit;background:linear-gradient(135deg,#fffdf5,#f3ead0);box-shadow:inset 0 0 0 1px rgba(92,64,20,.6)}
+.mjt.dim svg{filter:brightness(.72)}
 .mjt.sel svg{background:#ffd75e;box-shadow:inset 0 0 0 max(2px,calc(var(--w)*.06)) #c22b2b}
 .mjt.hi svg{background:#bfe6ff;box-shadow:inset 0 0 0 max(2px,calc(var(--w)*.06)) #1457c8;animation:mjhi .8s ease-in-out 3 alternate}
 .mjt.gone{opacity:0;transform:translateY(-14px) scale(1.18);visibility:hidden;pointer-events:none}
@@ -1469,6 +1470,55 @@ body.nettv>header,body.nettv>main,body.nettv>footer,body.nettv>#today{display:no
 .mhand .mwc{width:100%;height:84px}.mhand.sm .mwc{height:70px}.mhand.xs .mwc{height:52px;border-width:2px;border-radius:7px}.nph .mhand .dim .mwc{filter:brightness(.55) saturate(.7)}.mhand.view button{pointer-events:none}
 .mwic .mwc{width:20px;height:28px;border-width:1.5px;border-radius:5px;transform:rotate(-10deg)}.mwic .mwc+.mwc{margin-left:-6px;transform:rotate(10deg)}
 .nlay .mshow .mwc{width:66px;height:94px}.phtml .mshow .mwc{width:34px;height:48px;border-width:2px;border-radius:6px}
+/* Mahjong for four: --tw is how wide a tile is */
+.hkt{display:inline-block;width:var(--tw,18px);height:calc(var(--tw,18px)*1.3);flex:none;border-radius:calc(var(--tw,18px)*.12);background:linear-gradient(135deg,#fffdf5,#f3ead0);box-shadow:1px 1.5px 0 #b98232;overflow:hidden;font-style:normal}.hkt svg,.hkhand svg,.hktq svg{display:block;width:100%;height:100%}.hkt.bk{background:linear-gradient(135deg,#2f9a63,#17643c)}
+.hkt.new{box-shadow:0 0 0 2px #ffd75e}.hkt.own{box-shadow:0 0 0 1.5px #ffc933}
+.hkm{display:inline-flex;gap:1px}.hkms{display:flex;flex-wrap:wrap;gap:3px 6px;margin:3px 0}
+.pph.pk-mahjong,.ntv.hkm4{background:radial-gradient(circle at 50% 40%,#17684a,#0a3527 80%)}
+.nph.pk-mahjong{gap:8px}.pk-mahjong .pb:has(.hko){flex:0 1 auto;min-height:110px;overflow-y:auto;scrollbar-width:none}.pk-mahjong .pb:has(.hkhand){flex:none;margin-top:auto}#ct .nph.pk-mahjong{padding:8px 10px 10px}
+.hkinf{display:flex;align-items:center;gap:8px;font:500 15px/1.2 Barlow,sans-serif}.hkinf span:nth-child(2){margin-left:auto;opacity:.85}.nph .hkinf button{min-height:36px;padding:0 11px;font-size:15px;border-radius:18px;flex:none}
+.hko{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px;--tw:calc((min(100vw,480px) - 20px - 12px - 48px)/var(--n6,18) - 1.1px)}@media(min-height:760px){.hko{--n6:15}.hkq{min-height:132px}.hkq p{font-size:16px}.hkq small{font-size:13.5px}}@media(min-height:800px){.hko{--n6:12.5}}
+.hkq{background:rgba(0,0,0,.22);border-radius:10px;padding:5px 6px 6px;min-width:0;border:2px solid transparent;min-height:106px}.hkq.on{border-color:#ffd75e}.hkq p{margin:0;font:700 15px/1.2 Barlow,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hkq small{display:block;font-size:12.5px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hkd{display:flex;flex-wrap:wrap;gap:2px 1px}.hkq .hkd{margin-top:4px}
+.hktv{min-height:0;margin-top:8px;display:flex;justify-content:center;--tw:54px}
+.hkmy{display:flex;flex-wrap:wrap;align-items:center;gap:5px 9px;min-height:30px;--tw:23px}.hkmd{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 1px;--tw:17px}.hkmd small{font-size:13px;opacity:.8;margin-right:5px}
+.hksay{display:flex;align-items:center;gap:12px;background:rgba(0,0,0,.26);border-radius:14px;padding:9px 12px;min-height:58px;box-sizing:border-box;--tw:46px}.hksay.me,.hksay.cl{background:rgba(0,0,0,.42)}.hksay>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.hksay b{font:700 20px/1.12 "Barlow Condensed",sans-serif}.hksay.me>div>b,.hksay.cl>div>b{color:#ffd75e}.hksay span{font:500 15px/1.3 Barlow,sans-serif}
+.hkco{display:flex;flex-direction:column;gap:2px;border-left:3px solid #7fd1ff;padding-left:9px}.hkco b{font-size:19px;color:#a9e0ff}
+.hkhand{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px 4px;max-width:480px;width:100%;align-self:center}
+.nph .hkhand button{position:relative;min-height:0;padding:0;aspect-ratio:60/78;border-radius:6px;background:none;overflow:visible;transition:transform .12s;touch-action:manipulation;opacity:1}
+.hkhand svg{border-radius:6px;background:linear-gradient(135deg,#fffdf5,#f3ead0);box-shadow:2px 3px 0 #b98232}.hkhand button.dr svg{box-shadow:0 0 0 2.5px #7fd1ff,2px 3px 0 2px #b98232}
+.hkhand button:after{content:"";position:absolute;left:12%;right:12%;bottom:-5px;height:5px;border-radius:3px;z-index:1}.hkhand .gs:after{background:#4fe08a}.hkhand .gp:after{background:#6db8ff}.hkhand .gh:after{background:#ffd23f}
+.hkhand .co{animation:hkco .7s ease-in-out infinite alternate}.hkhand .co svg{box-shadow:0 0 0 3px #7fd1ff,2px 3px 0 2px #b98232}@keyframes hkco{to{transform:translateY(-6px)}}
+.hkbt{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;--tw:20px}.nph .hkbt button{flex:1 1 30%;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:18px;padding:4px 6px}.nph .hkbt .go{background:#fff;color:#16181d}.hkbt .go b{font:700 18px/1 "Barlow Condensed",sans-serif}.nph .hkbt .hkthrow{opacity:.4}.nph .hkbt button.co{box-shadow:0 0 0 4px #7fd1ff;animation:hkbc .7s ease-in-out infinite alternate}@keyframes hkbc{to{transform:scale(1.03)}}
+.hkbar{display:flex;gap:8px}.nph .hkbar button{flex:1;font-size:16px}
+@media(max-height:650px){.pk-mahjong .pb:has(.hko){min-height:74px}.hksay{padding:6px 10px;min-height:46px;--tw:36px}.hksay span{font-size:14.500px;line-height:1.22}.hkco b{font-size:18px}.nph .hkbt button{min-height:46px}.hkbt{min-height:46px}.hkhand{max-width:318px}.nph.pk-mahjong{gap:6px}}
+.nph.ctset .ctseg button[data-ct=len],.nph.ctset .ctseg button[data-ct=lv]{flex:0 0 78px;width:78px;font-size:16px}
+/* the end of a hand */
+.hkres{background:rgba(0,0,0,.28);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:9px;--tw:26px}.hkres h2{font:800 34px/1 "Barlow Condensed",sans-serif;margin:0;color:#ffd75e}.hkres p{margin:0;font:500 16px/1.35 Barlow,sans-serif}.hksm{opacity:.9;font-size:15px!important}
+.hkwin{display:flex;flex-wrap:wrap;gap:8px 10px}.hkwin .f{opacity:.9;--tw:20px;align-self:flex-end}
+.hkpts{font:500 16px/1.3 Barlow,sans-serif}.hkpts div,.hkch div{display:flex;gap:10px;padding:4px 0;border-top:1px solid rgba(255,255,255,.14)}.hkpts div span,.hkch div b{flex:1}.hkpts .t{font-weight:700;color:#ffd75e}.hkch{font:500 17px/1.3 Barlow,sans-serif}.hkch span{opacity:.8;min-width:44px;text-align:right}.hkch em{font-style:normal;font-weight:700;min-width:52px;text-align:right}.hkch .me{color:#ffd75e}
+/* the TV: everybody's side of the table, and the last tile in the middle */
+.hktb{position:absolute;left:20px;right:20px;top:64px;bottom:14px}.hkp{position:absolute;box-sizing:border-box;background:rgba(0,0,0,.22);border-radius:16px;border:3px solid transparent;padding:8px 14px;--tw:32px}.hkp.on{border-color:#ffd75e;background:rgba(0,0,0,.34)}
+.hkp.s0,.hkp.s2{left:320px;width:600px;height:206px}.hkp.s0{bottom:0}.hkp.s2{top:0}.hkp.s1,.hkp.s3{top:0;bottom:0;width:306px}.hkp.s3{left:0;top:40px;--tw:36px}.hkp.s1{right:0;top:40px;--tw:36px}
+.hkp p{margin:0 0 5px;display:flex;align-items:center;gap:10px;font:500 21px/1.1 Barlow,sans-serif}.hkp p i{font:800 22px/32px "Barlow Condensed",sans-serif;width:32px;text-align:center;border-radius:8px;background:#fdf8ea;color:#1d4f9e}.hkp p b{font:700 28px/1 "Barlow Condensed",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hkp p span{margin-left:auto;white-space:nowrap;opacity:.9}.hkp.s1 p,.hkp.s3 p{flex-wrap:wrap}
+.hkp .hkms{--tw:27px}.hkbk{display:inline-flex;gap:1px;--tw:15px;align-items:flex-end}.hkp .hkd{gap:4px 2px;margin-top:6px}.hkp em{position:absolute;right:18px;top:44px;font:800 44px/1 "Barlow Condensed",sans-serif;color:#ffd75e;text-shadow:0 3px 10px #000;animation:hksy .3s}@keyframes hksy{0%{transform:scale(.4)}70%{transform:scale(1.15)}}
+.hkc{position:absolute;left:320px;width:600px;top:216px;bottom:216px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;--tw:88px}.hkc small{font:500 21px/1.1 Barlow,sans-serif;opacity:.9}.hkc b{font:700 28px/1.1 "Barlow Condensed",sans-serif;color:#ffd75e}
+.hkend{position:absolute;inset:66px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}.hkend h1{margin:0;font:800 48px/1 "Barlow Condensed",sans-serif;color:#ffd75e}.hkend .hkres{width:900px;--tw:44px;padding:20px 26px}.hkend .hkres h2{font-size:46px}.hkend .hkres p,.hkend .hkpts,.hkend .hkch{font-size:22px}.hkend .hksm{font-size:20px!important}.hkend .hkpts{columns:2;column-gap:40px}.hkend .hkpts div{break-inside:avoid}.hkend .hkch{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+/* the tutorial */
+#hktut{position:fixed;left:0;right:0;top:var(--vt,0px);height:var(--vh,100dvh);z-index:10050;background:radial-gradient(circle at 50% 20%,#17684a,#0a3527 80%);color:#fff;display:flex;flex-direction:column;font:500 18px/1.42 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);box-sizing:border-box}
+#hktut>div{width:100%;max-width:620px;margin:0 auto;box-sizing:border-box}#hktut button{font:600 18px/1.2 Barlow,sans-serif;min-height:50px;border:0;border-radius:14px;padding:8px 16px;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;flex:none}#hktut button.gold{background:#ffd75e;color:#16181d;font-weight:700}
+.hktb0{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:24px;text-align:center}.hktb0 h1{font:800 46px/1 "Barlow Condensed",sans-serif;margin:0;color:#ffd75e}.hktb0 p{margin:0 0 10px}.hktb0 small{opacity:.85;font-size:16px}.hktic{font-size:64px;line-height:1}
+.hkth{display:flex;align-items:center;gap:10px;padding:10px 14px 6px}.hkth b{flex:1;font:700 24px/1.1 "Barlow Condensed",sans-serif;text-align:center}#hktut .hkth button{width:46px;min-height:46px;padding:0;font-size:20px}.hkth b:first-child{text-align:left;padding-left:6px}
+.hktp{display:flex;gap:5px;padding:0 16px 4px}.hktp i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.2)}.hktp i.on{background:#ffd75e}
+.hktc{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 18px 16px;display:flex;flex-direction:column;gap:12px}.hktc.in>*{animation:hkin .28s both}@keyframes hkin{from{opacity:0;transform:translateY(8px)}}.hktc h2{margin:0;font:800 34px/1.05 "Barlow Condensed",sans-serif;color:#ffd75e}.hktc p{margin:0}.hktc ul{margin:0;padding-left:22px}.hktc li{margin:5px 0}
+.hktr{--tw:min(34px,calc((100vw - 60px)/9 - 4px))}.hktr small{display:block;font-size:16px;opacity:.9;margin-bottom:5px}.hktr>div{display:flex;flex-wrap:wrap;gap:4px;padding:0 2px 3px}.hktr.g{--tw:min(30px,calc((100vw - 60px)/11))}.hktr.g>div{gap:6px 11px}.hktr .gs{box-shadow:0 4px 0 #4fe08a}.hktr .gp{box-shadow:0 4px 0 #6db8ff}.hktr .gh{box-shadow:0 4px 0 #ffd23f}
+.hktq{display:grid;grid-template-columns:repeat(7,minmax(0,54px));gap:9px 7px;justify-content:center;margin-top:6px}#hktut .hktq button{min-height:0;padding:0;aspect-ratio:60/78;border-radius:7px;background:none;transition:transform .12s}.hktq svg{border-radius:7px;background:linear-gradient(135deg,#fffdf5,#f3ead0);box-shadow:2px 3px 0 #b98232}#hktut .hktq .on{transform:translateY(-8px)}.hktq .on svg{box-shadow:0 0 0 3px #ffd75e}.hktq .ok svg{box-shadow:0 0 0 4px #4fe08a}
+.hkta{display:flex;flex-direction:column;gap:9px;margin-top:4px;--tw:34px}#hktut .hkta button{min-height:58px;display:flex;align-items:center;justify-content:center}#hktut .hkta .ok{background:#1f9d57}#hktut .hkta .no{background:#a83232}
+.hkts{border-radius:14px;padding:12px 14px;background:rgba(0,0,0,.4);border-left:5px solid #ff8a70}.hkts.ok{border-color:#4fe08a}
+.hktf{display:flex;gap:10px;padding:10px 16px 14px}#hktut .hktf button{flex:1}#hktut .hktf .gold{flex:2}
+.hktl{display:flex;flex-direction:column;gap:8px}#hktut .hktl button{display:flex;align-items:center;gap:12px;text-align:left}.hktl i{font:800 20px/32px "Barlow Condensed",sans-serif;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.3);text-align:center;flex:none}.hktl em{margin-left:auto;font-style:normal;color:#7ff0ae;font-weight:800}
+.hktt{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;text-align:center;font-size:16px}.hktt div{background:rgba(0,0,0,.25);border-radius:10px;padding:6px 2px}.hktt b,.hktt span{display:block}.hktt span{color:#ffd75e;font-weight:700}
+@media(prefers-reduced-motion:reduce){.hkhand .co,.nph .hkbt button.co,.hktc.in>*{animation:none}}
 </style>
 </head>
 <body>
@@ -1513,10 +1563,12 @@ body.nettv>header,body.nettv>main,body.nettv>footer,body.nettv>#today{display:no
   <label class="sw" id="rowProg"><span>Raise the limit every 5 hands</span><input type="checkbox" id="sProg"><i></i></label>
   <p class="note">Changes start with the next hand.</p>
   </div>
-  <div id="sgMJ"><div class="row"><span>Tile size</span><div class="seg" id="segMjz"><button data-v="1">Fit</button><button data-v="1.5">Big</button><button data-v="2">Bigger</button></div></div>
+  <div id="sgMJ"><button class="wide" id="hkTutGo">📖 How to play: the tutorial</button>
+  <div class="row" id="rowMjz"><span>Tile size</span><div class="seg" id="segMjz"><button data-v="1">Fit</button><button data-v="1.5">Big</button><button data-v="2">Bigger</button></div></div>
   <div class="row"><span>Tiles</span><div class="seg" id="segMjs" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button data-v="0">Classic</button><button data-v="1">Simple</button></div></div>
   <div id="mjSample" aria-hidden="true"></div>
-  <p class="note">With big tiles, slide a finger to move around the board. Simple tiles have large numbers and a color for each family.</p></div>
+  <p class="note" id="hkNote">Simple tiles have large numbers and a color for each suit. The Help button at the top of the table turns the marks and the coach on and off.</p>
+  <p class="note" id="mjNote">With big tiles, slide a finger to move around the board. Simple tiles have large numbers and a color for each family.</p></div>
   <p class="note" id="sgNone">This game has no settings of its own.</p>
   <h3>Record</h3>
   <button class="wide" id="sList">Your stats</button>
@@ -1598,13 +1650,15 @@ const board=$('board'),els=[],P=[],KEY='solitaire2';
    points() line() pic() mini() close()   how a finished daily scores and what gets shared
    noDaily   there is no daily of this game
    keeps(st)   a finished game worth coming back to (it can be carried on), so opening it doesn't deal a new one
+   under:[id, heading, heading]   no place of its own in the Games list: it's in with that game, and these are the headings over that game's modes and this one's
    netHead, endWait           online: it writes its own title line; how long to look at the table before the hand's result (ms)
    undo, solitaire, view, settings, words   what the shared screen should offer
    Anything left out gets the ordinary behavior. */
 const GAMES=[],NAMES={},MODES=[],FAM=[],SVGI={},VIEWS=['ms','ng','wd','wg','fr','em','ag','sd','cg','mj','lw','jz','pp','gf','bw','si','pt','ct','gs'],BY_MODE={};
 function addGame(g){
   if(g.base)Object.setPrototypeOf(g,GAMES.find(x=>x.id==g.base));
-  GAMES.push(g);SVGI[g.id]=g.svg;FAM.push({cat:g.cat,name:g.name,icon:g.id,modes:Object.entries(g.modes).map(([m,x])=>[m,x[1]]),fc:!!g.numberedDeals});
+  GAMES.push(g);SVGI[g.id]=g.svg;const ms=Object.entries(g.modes).map(([m,x])=>[m,x[1]]),under=g.under&&FAM.find(f=>f.icon==g.under[0]);
+  if(under){under.more=[ms[0][0],...g.under.slice(1)];under.modes.push(...ms)}else FAM.push({cat:g.cat,name:g.name,icon:g.id,modes:ms,fc:!!g.numberedDeals});
   for(const m in g.modes){if(BY_MODE[m])console.error('Two games use the mode '+m);NAMES[m]=g.modes[m][0];MODES.push(m);BY_MODE[m]=g}
 }
 const dailyModes=()=>MODES.filter(m=>!BY_MODE[m].noDaily);
@@ -1971,7 +2025,7 @@ function syncSettings(){
   const g=gm(),hints=!!g.autoHint,side=g.settings=='side',fc=g.settings=='freecell'&&!S.daily,pk=/^poker/.test(g.settings||'');$('sgPK').hidden=!pk;$('rowAnte').hidden=$('rowProg').hidden=g.settings=='poker-limit';
   if(pk){const ps=pkSet();document.querySelectorAll('#segAnte button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v==ps.ante));document.querySelectorAll('#segMax button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v==ps.max));$('sProg').checked=ps.prog}
   $('sGameH').textContent=g.name+' settings';
-  $('sgHints').hidden=!hints;$('sgSide').hidden=!side;$('sgFC').hidden=!fc;const mj=g.settings=='mahjong';$('sgMJ').hidden=!mj;if(mj)mjSync();$('sgNone').hidden=hints||side||fc||pk||mj;
+  $('sgHints').hidden=!hints;$('sgSide').hidden=!side;$('sgFC').hidden=!fc;const hk=g.settings=='mahjong4',mj=g.settings=='mahjong'||hk;$('sgMJ').hidden=!mj;$('hkTutGo').hidden=$('hkNote').hidden=!hk;$('rowMjz').hidden=$('mjNote').hidden=hk;if(mj)mjSync();$('sgNone').hidden=hints||side||fc||pk||mj;
   $('sHintNote').textContent=g.hintNote||'Highlights every card with a move that makes progress, after you stop playing for that long. Moves to an empty column aren’t shown.';
   $('sfcCount').textContent=done.size.toLocaleString()+' of 32,000';
 }
@@ -3937,12 +3991,13 @@ mjB.addEventListener('click',e=>{const t=mjZoom()>1&&e.target.closest('.mjt');if
 let mjHn=0;
 function mjHint(){if(won||S.gaveUp)return;const op=mjOpen();if(!op.length)return toast('No matches left. Undo, or shuffle the rest.');mjSel=-1;const L=mjL(),l=op[mjHn++%op.length].slice().sort((a,b)=>L[b][2]-L[a][2]);mjHi=l.slice(0,2);touched=true;startTimer();mjRender();mjShow(mjHi)}
 function mjSync(){for(const [id,v] of [['segMjz',mjZoom()],['segMjs',D.set.mjSet?1:0]])document.querySelectorAll(`#${id} button`).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v==v));$('mjSample').innerHTML=[2,13,23,28,31,34,38].map(i=>`<svg viewBox="0 0 60 78">${mjArt()[i]}</svg>`).join('')}
-$('segMjz').onclick=$('segMjs').onclick=e=>{const b=e.target.closest('button');if(!b)return;D.set[b.parentNode.id=='segMjz'?'mjZoom':'mjSet']=+b.dataset.v;touched=true;syncSettings();save(false);if(gm().id=='mahjong')render()};
+$('segMjz').onclick=$('segMjs').onclick=e=>{const b=e.target.closest('button');if(!b)return;D.set[b.parentNode.id=='segMjz'?'mjZoom':'mjSet']=+b.dataset.v;touched=true;syncSettings();save(false);if(gm().id=='mahjong')render();else hkDefs()};
+const MJ_ICON='<svg viewBox="0 0 44 44"><rect x="9" y="7" width="29" height="35" rx="4" fill="#b98232"/><rect x="6" y="4" width="29" height="35" rx="4" fill="#fdf8ea"/><g fill="none" stroke-width="3"><circle cx="20.500" cy="13" r="5" stroke="#1c7a45"/><circle cx="20.500" cy="30" r="5" stroke="#c22b2b"/></g><circle cx="20.500" cy="13" r="1.600" fill="#1c7a45"/><circle cx="20.500" cy="30" r="1.600" fill="#c22b2b"/></svg>';
 addGame({
   id:'mahjong',name:'Mahjong',cat:'Solitaire',
   modes:{i1:['Mahjong · Turtle','Turtle'],i2:['Mahjong · Cat','Cat'],i3:['Mahjong · Castle','Castle'],i4:['Mahjong · Crab','Crab'],i5:['Mahjong · Spider','Spider'],i6:['Mahjong · Dragon','Dragon']},
   view:'mj',settings:'mahjong',undo:true,numbered:true,
-  svg:'<svg viewBox="0 0 44 44"><rect x="9" y="7" width="29" height="35" rx="4" fill="#b98232"/><rect x="6" y="4" width="29" height="35" rx="4" fill="#fdf8ea"/><g fill="none" stroke-width="3"><circle cx="20.500" cy="13" r="5" stroke="#1c7a45"/><circle cx="20.500" cy="30" r="5" stroke="#c22b2b"/></g><circle cx="20.500" cy="13" r="1.600" fill="#1c7a45"/><circle cx="20.500" cy="30" r="1.600" fill="#c22b2b"/></svg>',
+  svg:MJ_ICON,
   deal(mode,num){return mjNew(mode,num)},
   daily(mode,{dn}){return mjNew(mode,1000000+dn)},
   layout(){mjBuild()},
@@ -6472,26 +6527,26 @@ addGame({
 /* ---------- Mao and Meow alone against the computer. It's the same game as Game Night (src/party/mao.js and meow.js) at a table of its own: no TV, no room code,
    and the same screen a phone shows. ctBase stands in for what the TV page usually gives a game (netBase in src/net/kit.js).
    The clock is the table's own, so it stops while a menu is open or the app is put away. ---------- */
-const CT={u1:{id:'mao',t:'Mao',bl:'Match the color or the number and get rid of your cards. There are secret rules too, and all you’ll hear is what you did wrong.'},u2:{id:'meow',t:'Meow',bl:'Match the color or the number. Stack up draw 2s, swap hands, and jump in when you hold the very same card.'}};let ctT=null,ctP=null,ctTm=null;
-const ctEl=()=>$('ct'),ctOpt=()=>Object.assign({n:3,r:'4'},D.set.ct),ctCov=()=>document.hidden||[...document.querySelectorAll('.ov,.sheet,#pick,#today')].some(x=>!x.hidden),ctMe=()=>String(D.set.netName||'').trim().slice(0,16)||'Player 1';
+const CT={u1:{id:'mao',t:'Mao',bl:'Match the color or the number and get rid of your cards. There are secret rules too, and all you’ll hear is what you did wrong.'},u2:{id:'meow',t:'Meow',bl:'Match the color or the number. Stack up draw 2s, swap hands, and jump in when you hold the very same card.'},u3:{id:'mahjong',t:'Mahjong',hi:1,bl:'The real game, Hong Kong style, against three computer players. Draw a tile, throw a tile, and be first to four sets and a pair.'}};let ctT=null,ctP=null,ctTm=null;
+const ctEl=()=>$('ct'),ctOpt=()=>Object.assign({n:3,r:'4',len:'one',lv:'0'},D.set.ct),ctCov=()=>document.hidden||[...document.querySelectorAll('.ov,.sheet,#pick,#today,#hktut')].some(x=>!x.hidden),ctMe=()=>String(D.set.netName||'').trim().slice(0,16)||'Player 1';
 function ctStop(){clearInterval(ctTm);const T=ctT,P=ctP;ctT=ctP=null;if(T){T.dead=1;T.tok++;T.onPause&&T.onPause();Object.values(T.botT).forEach(clearTimeout)}if(P&&P.stop)P.stop()}
 function ctBase(carry,kind,title){const names=carry.ctNames,cl={me:{name:names[0],last:0,kid:!!D.set.netKid}},box=document.createElement('div');names.slice(1).forEach((n,i)=>{cl['bot'+(i+1)]={name:n,bot:1,last:0}});let v=0,last=Date.now(),t0=last,sent='',sv=0;
   const T={solo:1,kind,title,room:'',cl,host:'me',phase:'lobby',tok:0,sent:{},opts:{},botT:{},lays:{},box,stage:box,inn:ctEl(),popL:ctEl().querySelector('.ctfx'),now:()=>t0+v,alive:id=>!!cl[id],isBot:id=>!!(cl[id]&&cl[id].bot),isKid:id=>!!(cl[id]&&cl[id].kid),paint(){},layer(){},flash(){},banner:()=>'',send(){}};
   T.later=(f,ms)=>{const k=T.tok;setTimeout(()=>{if(k==T.tok&&!T.dead){f();T.push()}},ms)};T.tr={on:m=>{if(T.dead)return;T.handle(m);T.push()}};
   T.push=()=>{if(T.dead||!ctP)return;ctP.off=T.now()-Date.now();const u=netFin(T,'me',T.view('me')),k=JSON.stringify(u);if(k!=sent){sent=k;ctP.tr.on(Object.assign({type:'view',to:'me',kind},u))}
     for(const id in cl)if(cl[id].bot&&!T.botT[id]){const r=T.bot(id);if(r){const go=()=>{T.botT[id]=0;if(T.dead)return;if(ctCov()){T.botT[id]=setTimeout(go,400);return}const q=T.bot(id);if(q){const {wait,...m}=q;T.tr.on(Object.assign({from:id},m))}};T.botT[id]=setTimeout(go,r.wait||1400)}}
-    if(T.phase!='lobby'){const was=S.st&&S.st.phase;S.st=JSON.parse(JSON.stringify(T.snap()));S.nm=names;touched=true;if(T.phase=='final'&&was!='final'&&T.G.score[0]==Math.min(...T.G.score))D.wins[S.mode]=(D.wins[S.mode]||0)+1;if(T.phase=='final'&&was!='final'||Date.now()-sv>1500){sv=Date.now();save(false)}ui()}};
+    if(T.phase!='lobby'){const was=S.st&&S.st.phase;S.st=JSON.parse(JSON.stringify(T.snap()));S.nm=names;touched=true;if(T.phase=='final'&&was!='final'&&T.G.score[0]==(CT[S.mode].hi?Math.max(1,...T.G.score):Math.min(...T.G.score)))D.wins[S.mode]=(D.wins[S.mode]||0)+1;if(T.phase=='final'&&was!='final'||Date.now()-sv>1500){sv=Date.now();save(false)}ui()}};
   ctTm=setInterval(()=>{const n=Date.now(),d=n-last;last=n;if(T.dead)return;if(ctEl().hidden||!S||S.ctk!=T.ctk)return ctStop();if(!ctCov()){v+=Math.min(400,d);if(++T.n%12==0)T.push()}ctP.off=T.now()-Date.now()},100);T.n=0;return T}
-function ctPlay(names,state,rounds){ctStop();const g=CT[S.mode],el=ctEl();el.innerHTML='<div class="ctp"></div><div class="ctfx"></div>';ctFit();S.ctk=S.ctk||Date.now();const carry={solo:1,ctNames:names,state};
-  const T=ctT=(g.id=='mao'?NetMaoTV:NetMeowTV)(null,null,carry);T.ctk=S.ctk;const tr={send:m=>{if(!ctT||m.type=='hello'||m.type=='ping')return;if(m.type=='again')return newGame();T.tr.on(Object.assign(m,{from:'me'}))}};ctP=NetUIPhone(el.firstChild,tr,'me',ctMe,null,g.id);
-  if(!state){if(rounds)T.opts.rounds=rounds;T.handle({from:'me',type:'start'})}T.push()}
+function ctPlay(names,state,opts){ctStop();const g=CT[S.mode],el=ctEl();el.innerHTML='<div class="ctp"></div><div class="ctfx"></div>';ctFit();S.ctk=S.ctk||Date.now();const carry={solo:1,ctNames:names,state};
+  const T=ctT=({mao:NetMaoTV,meow:NetMeowTV,mahjong:NetMahjongTV})[g.id](null,null,carry);T.ctk=S.ctk;const tr={send:m=>{if(!ctT||m.type=='hello'||m.type=='ping')return;if(m.type=='again')return newGame();if(m.type=='help'){D.set.hkHelp=+m.val;save(false)}T.tr.on(Object.assign(m,{from:'me'}))}};ctP=NetUIPhone(el.firstChild,tr,'me',ctMe,null,g.id);
+  if(!state){Object.assign(T.opts,opts);if(g.id=='mahjong')T.help.me=D.set.hkHelp??1;T.handle({from:'me',type:'start'})}T.push()}
 function ctSetup(){const g=CT[S.mode],o=ctOpt(),el=ctEl(),seg=(k,l,opts)=>`<div class="ctseg"><span>${l}</span>${opts.map(([v,t])=>`<button data-ct="${k}" data-v="${v}" class="${String(o[k])==String(v)?'on':''}">${t}</button>`).join('')}</div>`;
-  el.innerHTML=`<div class="ctp"><div class="nph pph pk-${g.id} ctset"><div class="ctic">${gm().svg}</div><h1>${g.t}</h1><p>${g.bl}</p>${seg('n','Computer players',[[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5']])}${g.id=='meow'?seg('r','Rounds',[['1','1'],['4','4'],['8','8']]):''}<button class="gold" data-ct="go">Deal the cards</button><p class="nnote">You can also play with other people: Games → Game Night.</p></div></div>`}
+  el.innerHTML=`<div class="ctp"><div class="nph pph pk-${g.id} ctset"><div class="ctic">${gm().svg}</div><h1>${g.t}</h1><p>${g.bl}</p>${g.id=='mahjong'?seg('lv','Computers',HK_LV.map((n,i)=>[i,n]))+seg('len','How long',[['one','1 hand'],['east','1 round'],['full','4 rounds']]):seg('n','Computer players',[[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5']])}${g.id=='meow'?seg('r','Rounds',[['1','1'],['4','4'],['8','8']]):''}<button class="gold" data-ct="go">${g.id=='mahjong'?'Deal the tiles':'Deal the cards'}</button><p class="nnote">You can also play with other people: Games → Game Night.</p></div></div>`;if(g.id=='mahjong'){hkDefs();hkFirst()}}
 function ctGo(){if(!S||!CT[S.mode]||ctEl().hidden)return;if(S.st&&S.nm)ctPlay(S.nm,S.st);else{ctStop();ctSetup()}}
 function ctFit(){const el=ctEl(),f=el.querySelector('.ctfx');if(!f)return;const w=el.clientWidth,h=el.clientHeight,k=Math.max(w/1280,h/720);f.style.transform=`translate(${(w-1280*k)/2}px,${(h-720*k)/2}px) scale(${k})`}
 const ctGame={cat:'Against the computer',view:'ct',plainSave:true,noDaily:true,
   deal(mode){return{mode,st:null}},layout(){ctStop();ctEl().innerHTML='';setTimeout(ctGo,0)},render(){ctFit()}, // a moment later, because when the app opens on this game the party games haven't loaded yet
-  head(B){const G=S.st&&S.st.G;$('ttl').textContent=CT[S.mode].t;$('stat').textContent=G?S.st.phase=='final'?'Game over':`Round ${G.round} of ${G.rounds||4} · ${G.score[0]} card${G.score[0]==1?'':'s'}`:'';B('bHint',false)},
+  head(B){const G=S.st&&S.st.G;$('ttl').textContent=CT[S.mode].t;$('stat').textContent=G?S.st.phase=='final'?'Game over':`Round ${G.round} of ${G.rounds||4} · ${G.score[0]} card${G.score[0]==1?'':'s'}`:'';B('bHint',false);if(G&&S.mode=='u3')$('stat').textContent=S.st.phase=='final'?'Game over':G.len=='one'?'':`${HK_WIND[G.round]} round · hand ${G.hand}`},
   freshStart(){return true},ended(){return !!S.st&&S.st.phase=='final'},busy(){return !!S.st&&S.st.phase=='play'},begun(x){return !!x.st&&x.st.phase=='play'}};
 const MAO_ICON='<svg viewBox="0 0 44 44"><rect x="2" y="2" width="40" height="40" rx="9" fill="#c8202b"/><path d="M9 20Q9 13 22 13Q35 13 35 20Q37 38 22 39Q7 38 9 20Z" fill="#f0a35a" stroke="#16181d" stroke-width="1.500"/><path d="M8 18Q6 27 10.500 30.500Q14 29 13.500 20Z" fill="#6f625a" stroke="#16181d" stroke-width="1.300"/><path d="M36 18Q38 27 33.500 30.500Q30 29 30.500 20Z" fill="#6f625a" stroke="#16181d" stroke-width="1.300"/><path d="M12.500 14Q13 6.500 22 6.500Q31 6.500 31.500 14Z" fill="#4b413c" stroke="#16181d" stroke-width="1.300"/><path d="M7.500 15L8 3.500L17.500 11.500ZM36.500 15L36 3.500L26.500 11.500Z" fill="#f0a35a" stroke="#16181d" stroke-width="1.500" stroke-linejoin="round"/><path d="M9.600 11L9.900 6.700L13.500 10ZM34.400 11L34.100 6.700L30.500 10Z" fill="#f2a7a0"/><rect x="7.500" y="10.500" width="29" height="10" rx="5" fill="#8a7b71" stroke="#16181d" stroke-width="1.300"/><path d="M22 10.300L23.500 14H27.500L24.400 16.300L25.500 20L22 17.800L18.500 20L19.600 16.300L16.500 14H20.500Z" fill="#ff3b30" stroke="#ffd34d" stroke-width=".900"/><path d="M16 23.200L20 24.600M28 23.200L24 24.600" stroke="#16181d" stroke-width="1.500" stroke-linecap="round"/><circle cx="18" cy="27" r="1.900" fill="#16181d"/><circle cx="26" cy="27" r="1.900" fill="#16181d"/><path d="M20.500 30.500H23.500L22 32Z" fill="#c9505b"/><path d="M18.500 34.300Q20.500 35 22 33.200Q23.500 35 25.500 34.300M10.500 31.500L17 32M11.500 35.500L17 34M33.500 31.500L27 32M32.500 35.500L27 34" stroke="#16181d" stroke-width="1.100" fill="none" stroke-linecap="round"/></svg>',MEOW_ICON='<svg viewBox="0 0 44 44"><rect x="2" y="2" width="40" height="40" rx="9" fill="#3f7fd0"/><path d="M7 20L8 6L17 12Q22 10.500 27 12L36 6L37 20Q39 38 22 39Q5 38 7 20Z" fill="#fff4e0" stroke="#16181d" stroke-width="1.600"/><path d="M10 10L15 13.200L10 16.500ZM34 10L29 13.200L34 16.500Z" fill="#f2a7a0"/><path d="M22 11.500V16M18.700 12V15M25.300 12V15" stroke="#e39a4d" stroke-width="1.900" stroke-linecap="round"/><path d="M12.500 21.500Q15.200 17.800 18 21.500M26 21.500Q28.800 17.800 31.500 21.500" stroke="#16181d" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M20 23.500H24L22 25.600Z" fill="#e0716c"/><path d="M16.500 27.500Q22 25.800 27.500 27.500Q27.500 36 22 36Q16.500 36 16.500 27.500Z" fill="#a8252f" stroke="#16181d" stroke-width="1.400"/><path d="M18.300 33.300Q22 30 25.700 33.300Q24.300 36 22 36Q19.700 36 18.300 33.300Z" fill="#ff8d8d"/><path d="M18.300 27.300L19.400 29.600L20.500 27ZM23.500 27L24.600 29.600L25.700 27.300Z" fill="#fff"/><path d="M4.500 24.500L12.500 26M4.500 30L12.500 29M39.500 24.500L31.500 26M39.500 30L31.500 29" stroke="#16181d" stroke-width="1.100" stroke-linecap="round"/></svg>';
 addGame(Object.assign({id:'maosolo',name:'Mao',modes:{u1:['Mao','Secret rules']},svg:MAO_ICON,
@@ -6502,9 +6557,99 @@ addGame(Object.assign({id:'meowsolo',name:'Meow',modes:{u2:['Meow','Color cards'
   help:()=>({t:'Meow',goal:'Get rid of your cards before the computers do.',
     rules:['Match the color, the number or the picture. Can’t? Draw a card. If it fits you can play it right away.','Draw 2s pile up on draw 2s, and draw 4s on draw 4s. Whoever can’t add one takes them all.','Swap trades your hand with somebody’s. Pass sends every hand to the next player.','Hold exactly the card that was just played? Play it, even when it isn’t your turn, and play goes on from you.','Down to one card, hit Meow! If a computer beats you to it, you draw 2. You can catch them, too.','Each round scores the cards left in your hand. The lowest total wins.'],
     ui:['On your turn, cards that don’t fit are dimmed. Nothing tells you when you can jump in.','The clock stops while a menu is open or the app is put away.','To play with other people, open Games and then Game Night.']})},ctGame));
+addGame(Object.assign({id:'mahjong4',name:'Mahjong',under:['mahjong','Solitaire','Four players: the real game'],modes:{u3:['Mahjong · Four players','Hong Kong style']},svg:MJ_ICON,settings:'mahjong4',
+  help:()=>({t:'Mahjong, four players',goal:'Be the first to make four sets and a pair. The tutorial in Settings teaches it from the beginning.',
+    rules:['A set is a chow (a run of three in one suit), a pung (three alike) or a kong (four alike). Winds and dragons can’t be in runs.','On your turn, draw a tile and throw one. Play goes to the right.','Take a thrown tile to finish a pung or a kong from anybody, or a chow from the player on your left. The set goes face up and stays there.','You can win on anybody’s throw. Any four sets and a pair will do.','A kong gets you an extra tile. Flowers and seasons are bonuses, and you get another tile for those too.','Each point about doubles the chips: 0 points is 1 chip, 1 is 2, 2 is 4, 3 is 8, 4 is 16, and 10 is the most, for 128.',
+      '<b>1 point each:</b> drawing the winning tile, claiming nothing before you win, all runs, a set of any dragon, a set of your own or the round’s wind, your own flower or season, no flowers or seasons at all.','<b>Bigger:</b> four sets of three alike 3, one suit plus winds or dragons 3, all one suit 7, two dragon sets and a dragon pair 5, all three dragons 8, and a few rare ones worth 10.','Whoever threw the winning tile pays double. If the winner drew it, everybody pays double.','The dealer is East and keeps the deal after a win or when nobody wins. A round is over when everybody has dealt.'],
+    ui:['Tap a tile to pick it up, then tap it again to throw it.','Help at the top of the table: Marks shows how your hand fits together (green for a set, blue for the pair, yellow for half of a set). Coach tells you what to do and why.','There’s no clock when you play alone.','Settings has the tutorial and a simpler set of tiles.','To play with other people, open Games and then Game Night.']})},ctGame));
 $('ct').addEventListener('click',e=>{const b=e.target.closest('[data-ct]');if(!b)return;const k=b.dataset.ct;if(k!='go'){D.set.ct=Object.assign(ctOpt(),{[k]:k=='n'?+b.dataset.v:b.dataset.v});touched=true;save(false);return ctSetup()}
-  const o=ctOpt();ctPlay([ctMe(),...shuffle(NET_BOTS.slice()).slice(0,o.n)],null,S.mode=='u2'?o.r:0)});
+  const o=ctOpt(),mj=S.mode=='u3';ctPlay([ctMe(),...shuffle(NET_BOTS.slice()).slice(0,mj?3:o.n)],null,mj?{len:o.len,lv:String(o.lv)}:S.mode=='u2'?{rounds:o.r}:{})});
 addEventListener('resize',ctFit);
+/* ---------- The tutorial for four-player mahjong. It's offered the first time somebody plays, and it's in Settings after that (and in the lobby at Game Night).
+   A step: h (heading), x (text), r (rows of [label, tiles, group them?]), and maybe a question:
+   pick: how many tiles to tap, from: the tiles, ok(kinds picked) says if it's right, good and no: what to say. n: how many right answers there are, if any of them will do
+   ask: [[answer, right?, what to say], ...]. An answer in {braces} is drawn as tiles.
+   Tiles are written like '123d 55b e R': dots, bamboo, characters, e s w n, and the Red, Green and White dragons. f1-f4 are flowers and a1-a4 seasons. tests/hktutorial.js checks the answers against the real rules ---------- */
+function hkP(s){return s.split(' ').flatMap(w=>{const u={d:0,b:9,c:18}[w.slice(-1)];if(/^[fa]\d$/.test(w))return[(w[0]=='f'?33:37)+ +w[1]];return /^\d/.test(w)?[...w.slice(0,-1)].map(n=>u+ +n-1):[...w].map(x=>({e:27,s:28,w:29,n:30,R:31,G:32,W:33})[x])})}
+const hkSame=(...sets)=>l=>sets.some(s=>hkP(s).sort((a,b)=>a-b).join()==l.join());
+const HK_TUT=[
+  {t:'The tiles',s:[
+    {h:'Three suits',x:'There are three suits, numbered 1 to 9, with four of every tile. It’s like a deck of cards with four copies of each card.',r:[['Dots: count the circles','123456789d'],['Bamboo: count the sticks','123456789b'],['Characters: the number is in the corner','123456789c']],b:'set'},
+    {h:'Winds and dragons',x:'These have no numbers. There are four of each of these too.',r:[['Winds: east, south, west, north','eswn'],['Dragons: red, green, white','RGW']]},
+    {h:'Find it',x:'Tap the 1 of bamboo.',pick:1,from:'1d 1c W 1b 2b e',ok:hkSame('1b'),good:'Right. In the classic set the 1 of bamboo is a bird, which fools everybody once.',no:'Not that one. In the classic set, the 1 of bamboo is a bird instead of a single stick.'},
+    {h:'Flowers and seasons',x:'There’s only one of each, and they never go in your hand. When you draw one, it’s set aside as a bonus and you get another tile. The game does that for you.',r:[['Flowers','f1 f2 f3 f4'],['Seasons','a1 a2 a3 a4']]}]},
+  {t:'What you’re building',s:[
+    {h:'Four sets and a pair',x:'That’s the whole goal. Your hand holds 13 tiles, and the 14th one finishes it. If you know rummy, you know most of this game.',r:[['A winning hand','123d 567b 888c RRR ee',1]]},
+    {h:'The three kinds of sets',r:[['Chow: a run of three in one suit','456d',1],['Pung: three alike','999b',1],['Kong: four alike. It still counts as one set','WWWW',1]],x:'The pair is any two alike.'},
+    {h:'Make a run',x:'Tap three tiles that make a chow.',pick:3,from:'2d 4b 3d 7d 9b 4d 5c',ok:hkSame('234d'),good:'2, 3 and 4 of dots: in order, and all one suit.',no:'A run needs three numbers in a row, all from the same suit.'},
+    {h:'Three alike',x:'Tap three tiles that make a pung.',pick:3,from:'e 5b 5c 5b s 5d 5b',ok:hkSame('555b'),good:'Three 5s of bamboo. A 5 from another suit wouldn’t count.',no:'They all have to be exactly the same tile, suit and all.'},
+    {h:'Which one is a set?',ask:[['{8d 9d 1d}',0,'Runs don’t go around the corner. After 9 there’s nothing.'],['{e s w}',0,'Winds and dragons can’t make a run. They only work as three alike.'],['{6c 7c 8c}',1,'Three in a row in one suit.']]},
+    {h:'Does this hand win?',r:[['','345d 77b 222c GGG 789c',1]],ask:[['Yes',1,'Two runs, two pungs and a pair of 7s: four sets and a pair.'],['No',0,'Count again: 3-4-5 of dots, three 2s, three green dragons, 7-8-9, and a pair of 7s. That’s four sets and a pair.']]}]},
+  {t:'Your turn',s:[
+    {h:'Draw one, throw one',x:'On your turn you draw a tile, so you have 14. If they make four sets and a pair, you win. If not, throw one away face up, and you’re back to 13.\n\nThe turn goes to the player on your right. Your hand is sorted for you, and the tile you just drew is at the end.'},
+    {h:'What would you throw?',x:'You drew the north wind. Tap a tile that isn’t helping.',pick:1,n:2,from:'234d 9d 67b 55c 888c 3c 4c n',ok:hkSame('n','9d'),good:'Good throw. The north wind and the 9 of dots both have nothing next to them, so either one can go.',no:'That one is part of something. Look for a tile with no match and nothing close to it.'},
+    {h:'Almost a set',x:'Two tiles that need one more are half of a set. Some halves are better than others.',r:[['Needs a 3 or a 6: eight tiles can finish it','45c',1],['Needs a 7: only four tiles can','68b',1],['Needs a 7: only four tiles can','89d',1]]},
+    {h:'Which half would you keep?',ask:[['{5d 6d}',1,'A 4 or a 7 finishes it. That’s twice as many chances.'],['{1d 2d}',0,'Only a 3 finishes that one. There’s nothing below the 1.']]}]},
+  {t:'Taking a thrown tile',s:[
+    {h:'Pung! Chow!',x:'When somebody throws a tile that finishes a set, you can take it instead of drawing.\n\n• Pung or kong (three or four alike): from anybody, even when it isn’t your turn.\n• Chow (a run): only from the player on your left, who plays just before you.\n• The tile that wins: from anybody, for any kind of set.'},
+    {h:'The player on your left throws this',x:'You’re holding a 4 and a 6 of dots. Can you take it?',r:[['Thrown','5d'],['Yours','46d']],ask:[['Yes: chow',1,'They play just before you, so you can finish a run with their tile.'],['No',0,'You can. A run can come from the player on your left, and only from them.']]},
+    {h:'Now the player across from you throws it',x:'Same tiles. Can you take it?',r:[['Thrown','5d'],['Yours','46d']],ask:[['Yes: chow',0,'Not from across the table. A run can only come from the player on your left, unless it wins the game for you.'],['No',1,'Right. Runs only come from the player on your left.']]},
+    {h:'And if you had two 5s?',x:'The player across from you throws the 5 of dots.',r:[['Thrown','5d'],['Yours','55d']],ask:[['Yes: pung',1,'Three alike can come from anybody. Play then goes on from you, so the players in between lose their turns.'],['No',0,'You can. Three alike can come from anybody at the table.']]},
+    {h:'What it costs',x:'A set you claim goes face up on the table. It’s locked: you can’t change it later, and everybody can see it. You also lose the point for claiming nothing.\n\nSo take a tile when it gets you closer to winning, and let it go when it doesn’t. The game only asks you when you really could take one.\n\nIf two people want the same tile, winning comes first, then a pung or kong, then a chow.'},
+    {h:'Kongs',x:'A kong uses up four tiles for one set, so you get an extra tile to make up for it. You can make one from four in your hand, or by adding the fourth tile to a pung you claimed, or by taking a thrown tile when you’re holding the other three.',r:[['Four alike, one set','3333b',1]]}]},
+  {t:'Ready to win',s:[
+    {h:'One tile away',x:'When one more tile would finish your hand, you’re ready. Now you’re waiting for that tile, from the wall or from anybody’s throw.',r:[['Ready: a 6 or a 9 wins','123d 456b 78c RRR ee',1]]},
+    {h:'What wins?',x:'Tap both tiles that would finish this hand.',r:[['Your hand','123d 456b 999c RR ss',1]],pick:2,from:'9c R 4b s 1d e',ok:hkSame('s R'),good:'Either one turns a pair into a set, and the other pair stays a pair.',no:'You have three sets and two pairs. Which tiles would turn one of the pairs into a set?'},
+    {h:'One more',x:'Tap both tiles that would finish this hand.',r:[['Your hand','234d 666b 88c 45c GGG',1]],pick:2,from:'6c 8c 3c 5c 6b G',ok:hkSame('36c'),good:'3-4-5 or 4-5-6. This is the best kind of half to be left with.',no:'Everything is finished but the 4-5 of characters. What goes on either end?'},
+    {h:'Winning',x:'When your tile comes, a gold Mahjong! button shows up. Tap it and you win.\n\nIt can happen when it isn’t your turn. If two players could win on the same tile, it goes to whoever would play sooner.\n\nIf the wall runs out first, nobody wins and the hand is dealt again.'}]},
+  {t:'Seats and winds',s:[
+    {h:'The dealer is East',x:'The dealer is East and goes first. Going around to the right, the others are South, West and North.\n\nIf the dealer wins, or nobody does, the same player deals again. Otherwise the deal moves to the right, and everybody’s wind changes. One round is over when all four have dealt.',r:[['Your wind is shown at the top of the screen','eswn']]},
+    {h:'Why it matters',x:'Three of your own wind are worth a point, and so are three of the round’s wind. In the first round, that’s East. Three of anybody else’s wind still make a set, but they aren’t worth anything extra.\n\nEach flower and season belongs to a wind too. Yours is worth a point and has a gold edge.',r:[['East, south, west, north','f1 f2 f3 f4'],['','a1 a2 a3 a4']]}]},
+  {t:'Points and chips',s:[
+    {h:'Any hand wins',x:'You never need points to win. But a hand with more points wins more chips, and it goes up quickly.',tb:[['Points',...[0,1,2,3,4,5,6,7,8,9,10]],['Chips',...HK_BASE_T()]]},
+    {h:'The easy points',x:'One point each. Lots of hands get two or three of these.',l:['You drew the winning tile yourself','You didn’t claim any tiles before the winning one','All four sets are runs','A set of any dragon','A set of your own wind, or of the round’s wind','Your own flower or season','No flowers or seasons at all']},
+    {h:'The bigger ones',r:[['3 points: every set is three alike','222d 555b 999b eee 77c',1],['3 points: one suit, plus winds or dragons','123b 456b 777b WWW nn',1],['7 points: all one suit','123c 345c 678c 999c 22c',1]],x:'There are rare ones worth even more, like all three dragons. Ten points is the most a hand can get.'},
+    {h:'Count this one',x:'You drew the last tile yourself and didn’t claim anything. You have one flower, and it isn’t yours.',r:[['','123d 456d 789d RRR 55d',1]],score:{self:1},ask:[['3 points',0,'That’s only the one suit plus dragons. There’s more.'],['4 points',0,'One suit plus dragons is 3, and the set of red dragons makes 4. You also drew it yourself and claimed nothing.'],['6 points',1,'3 for one suit plus dragons, 1 for the red dragons, 1 for drawing it yourself, 1 for claiming nothing.']]},
+    {h:'Who pays?',x:'If you win on somebody’s throw, everybody pays you, and the player who threw it pays double. If you draw the winning tile yourself, everybody pays double.\n\nSo late in the hand, be careful what you throw.'}]},
+  {t:'Playing well',s:[
+    {h:'At the start',x:'Throw your loose winds first, then loose dragons, then loose 1s and 9s. Tiles from the middle, like 4, 5 and 6, can be part of the most runs, so keep them longest.\n\nHold on to a pair of dragons or of your own wind. A third one is easy to claim, and it’s worth a point.'},
+    {h:'Speed usually wins',x:'Hands are often over after about eight or nine turns each. A cheap hand that gets there first beats a fancy one that doesn’t. Go for a big hand only when your first tiles already lean that way.'},
+    {h:'Playing it safe',x:'If somebody has three sets on the table, they’re close. A tile they already threw is a safe one to throw at them, because they didn’t need it. So is a wind when you can see the other three.'},
+    {h:'Help while you play',x:'The Help button at the top of the table has three settings:\n\n• Marks shows how your hand fits together and how many tiles you are from being ready. Green is a set, blue is your pair, and yellow is half of a set.\n• Coach does that and tells you what to do each turn, and why.\n• Off leaves you alone.',r:[['Marks','123d 55b 67c n','marks']]},
+    {h:'Try it',x:'The best way to learn is to play one. In the practice hand you get a good start, easy computer players, no clock, and the coach explaining every turn.\n\nYou can come back to this tutorial any time in Settings.',end:1}]}];
+function HK_BASE_T(){return[1,2,4,8,16,24,32,48,64,96,128]}
+let hkTu=null;
+function hkFirst(){if(D.set.hkTut||hkTu||document.getElementById('hktut'))return;hkShell('<div class="hktb0"><div class="hktic">🀄</div><h1>New to mahjong?</h1><p>The tutorial starts from nothing. It takes about ten minutes, and you can stop any time.</p><button class="gold" data-hku="go">Show me how to play</button><button data-hku="skip">I know how to play</button><small>It’s in Settings if you want it later.</small></div>')}
+function hkShell(h){let e=document.getElementById('hktut');if(!e){e=document.createElement('div');e.id='hktut';e.setAttribute('role','dialog');document.body.appendChild(e);hkDefs();e.addEventListener('click',hkTutTap)}e.innerHTML=h;return e}
+function hkTutSeen(){if(!D.set.hkTut){D.set.hkTut=1;touched=true;save(false)}}
+function hkTutClose(){hkTu=null;const e=document.getElementById('hktut');if(e)e.remove();if(ctT)ctT.push()}
+function hkTutOpen(){hkTutSeen();const at=D.set.hkTutAt;hkTu=at?null:{c:0,s:0,got:[],ok:0};if(hkTu)hkTutDraw();else hkTutList()}
+function hkTutList(){hkTu=null;const at=D.set.hkTutAt||[0,0];hkShell(`<div class="hkth"><b>How to play mahjong</b><button data-hku="x" aria-label="Close">✕</button></div><div class="hktc"><div class="hktl">${HK_TUT.map((c,i)=>`<button data-hku="ch" data-v="${i}"><i>${i+1}</i>${c.t}${i<at[0]?'<em>✓</em>':''}</button>`).join('')}</div></div><div class="hktf"><button class="gold" data-hku="res">${at[0]>=HK_TUT.length?'Start over':at[0]||at[1]?'Pick up where I left off':'Start'}</button></div>`)}
+const hkTiles=(s,g)=>g=='marks'?(()=>{const l=hkP(s),c=Array(34).fill(0);l.forEach(k=>c[k]++);const n={},ts=l.map(k=>k*4+(n[k]=(n[k]||0)+1)-1),m=hkMarks(ts,1);return ts.map(t=>hkT(hkK(t),' g'+(m[t]||''))).join('')})():g?s.split(' ').reduce((a,w)=>{const l=hkP(w);return a+`<span class="hkm">${l.map(k=>hkT(k)).join('')}</span>`},''):hkP(s).map(k=>hkT(k)).join('');
+function hkTutDraw(anim=1){const u=hkTu,c=HK_TUT[u.c],s=c.s[u.s],q=s.pick||s.ask,tot=c.s.length;D.set.hkTutAt=[u.c,u.s];const from=s.from&&hkP(s.from),net=typeof netPh!='undefined'&&netPh;
+  const e=hkShell(`<div class="hkth"><button data-hku="list" aria-label="All chapters">☰</button><b>${u.c+1}. ${c.t}</b><button data-hku="x" aria-label="Close">✕</button></div><div class="hktp">${c.s.map((_,i)=>`<i class="${i<=u.s?'on':''}"></i>`).join('')}</div>
+  <div class="hktc${anim?' in':''}"><h2>${s.h}</h2>${(s.x||'').split('\n\n').map(p=>p?`<p>${p.split('\n').join('<br>')}</p>`:'').join('')}${s.l?`<ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${s.tb?`<div class="hktt">${s.tb[0].map((v,i)=>`<div><b>${v}</b><span>${s.tb[1][i]}</span></div>`).join('')}</div>`:''}
+  ${(s.r||[]).map(([l,t,g])=>`<div class="hktr${g?' g':''}">${l?`<small>${l}</small>`:''}<div>${hkTiles(t,g)}</div></div>`).join('')}${s.b=='set'?'<button data-hku="set">Hard to read? Try the '+(D.set.mjSet?'classic':'simple')+' tiles</button>':''}
+  ${from?`<div class="hktq">${from.map((k,i)=>`<button data-hku="pick" data-v="${i}" class="${u.got.includes(i)?'on':''}${u.ok&&u.got.includes(i)?' ok':''}" aria-label="${hkNm(k)}">${hkArt(k)}</button>`).join('')}</div>`:''}
+  ${s.ask?`<div class="hkta">${s.ask.map(([a,r],i)=>`<button data-hku="ans" data-v="${i}" class="${u.got.includes(i)?r?'ok':'no':''}">${a[0]=='{'?`<span class="hkm">${hkTiles(a.slice(1,-1))}</span>`:a}</button>`).join('')}</div>`:''}
+  ${u.say?`<div class="hkts ${u.ok?'ok':'no'}">${u.say}</div>`:''}</div>
+  <div class="hktf">${u.c||u.s?'<button data-hku="back">Back</button>':''}${s.end?net?'<button class="gold" data-hku="done">Back to the table</button>':'<button data-hku="done">Done</button><button class="gold" data-hku="prac">Play the practice hand</button>':`<button class="${q&&!u.ok?'':'gold'}" data-hku="next">${q&&!u.ok?'Skip':u.s==tot-1?'Next: '+HK_TUT[u.c+1].t:'Next'}</button>`}</div>`);
+  if(u.say){const x=e.querySelector('.hkts');x.scrollIntoView&&x.scrollIntoView({block:'nearest'})}}
+function hkTutGo(c,s){hkTu={c,s,got:[],ok:0,say:''};hkTutDraw()}
+function hkTutTap(ev){const b=ev.target.closest('[data-hku]');if(!b)return;const a=b.dataset.hku,v=+b.dataset.v,u=hkTu;
+  if(a=='go')return hkTutOpen();if(a=='skip'){hkTutSeen();return hkTutClose()}if(a=='x'){save(false);return hkTutClose()}if(a=='list')return hkTutList();
+  if(a=='ch')return hkTutGo(v,0);if(a=='res'){const at=D.set.hkTutAt||[0,0];return at[0]>=HK_TUT.length?hkTutGo(0,0):hkTutGo(...at)}
+  if(a=='set'){D.set.mjSet=D.set.mjSet?0:1;hkDefs();return hkTutDraw(0)}
+  if(a=='done'||a=='prac'){D.set.hkTutAt=[HK_TUT.length,0];save(false);hkTutClose();if(a=='prac')hkPractice();return}
+  const s=HK_TUT[u.c].s[u.s];
+  if(a=='next'){if(u.s<HK_TUT[u.c].s.length-1)hkTutGo(u.c,u.s+1);else hkTutGo(u.c+1,0);return save(false)}
+  if(a=='back')return u.s?hkTutGo(u.c,u.s-1):hkTutGo(u.c-1,HK_TUT[u.c-1].s.length-1);
+  if(u.ok)return;
+  if(a=='pick'){if(u.bad){u.got=[];u.bad=0;u.say=''}const i=u.got.indexOf(v);if(i>=0)u.got.splice(i,1);else u.got.push(v);if(u.got.length==s.pick){const f=hkP(s.from);u.ok=s.ok(u.got.map(j=>f[j]).sort((x,y)=>x-y))?1:0;u.bad=u.ok?0:1;u.say=u.ok?s.good:s.no;sfx(u.ok?'ding':'pop')}return hkTutDraw(0)}
+  if(a=='ans'){u.got=[v];u.ok=s.ask[v][1];u.say=(u.ok?'Yes! ':'No. ')+s.ask[v][2];return hkTutDraw(0)}}
+/* one hand with the coach on, easy players and a good start */
+function hkPractice(){if(S.mode!='u3'||S.daily)newGame('u3');setTimeout(()=>{D.set.hkHelp=2;ctPlay([ctMe(),...shuffle(NET_BOTS.slice()).slice(0,3)],null,{len:'one',lv:'0',easy:1})},60)}
+$('hkTutGo').onclick=()=>{$('sheet').hidden=true;hkTutOpen()};
 /* ---------- Embers: the rules ----------
    A galactic empire has fallen. Four governors, each giving a handful of orders a year, compete for what is left.
    Nothing in this file or rivals.js touches the screen, so whole games can be run without one (tests/embers.js, and the Balance lab in the game).
@@ -14129,7 +14274,7 @@ function openPlEdit(){
   const pl=D.set.playlist||[];
   let h=`<div class="fh"><h2>Playlist</h2><button class="sm" data-t="done">Done</button></div><p class="pnote" style="margin-top:0">Tap a game to add it, or tap it again to take it out. Use the arrows to change the order.</p>`;
   h+=`<div class="tlist" style="margin:10px 0 6px">${pl.map((m,i)=>`<div class="trow"><span class="tn">${i+1}</span><div class="tt"><b>${NAMES[m]}</b></div><button class="ic" data-up="${i}" aria-label="Move up">↑</button><button class="ic" data-dn="${i}" aria-label="Move down">↓</button><button class="ic" data-rm="${i}" aria-label="Remove">✕</button></div>`).join('')||'<p class="pnote">Nothing yet.</p>'}</div>`;
-  h+=FAM.filter(f=>!gameOf(f.modes[0][0]).noDaily).map(f=>`<h3>${f.name}</h3><div class="pchips">${f.modes.map(([m,l])=>`<button class="pchip${pl.includes(m)?' on':''}" data-add="${m}">${l=='Play'?f.name:l}</button>`).join('')}</div>`).join('');
+  h+=FAM.filter(f=>!gameOf(f.modes[0][0]).noDaily).map(f=>`<h3>${f.name}</h3><div class="pchips">${f.modes.filter(([m])=>!gameOf(m).noDaily).map(([m,l])=>`<button class="pchip${pl.includes(m)?' on':''}" data-add="${m}">${l=='Play'?f.name:l}</button>`).join('')}</div>`).join('');
   $('tdy').innerHTML=h;
 }
 $('today').addEventListener('click',e=>{
@@ -14248,7 +14393,8 @@ $('pick').addEventListener('click',e=>{
 });
 function openLevels(f){ // pick a level (or a FreeCell deal number) for a game with several
   const cur=S.mode;$('lvT').textContent=f.name;
-  $('lvB').innerHTML=`<div class="pchips lv">${f.modes.map(([m,l])=>`<button class="pchip${m==cur?' on':''}" data-m="${m}">${l}${unfin(m)?'<i title="Unfinished"></i>':''}</button>`).join('')}</div>`+
+  const chips=l=>`<div class="pchips lv">${l.map(([m,l])=>`<button class="pchip${m==cur?' on':''}" data-m="${m}">${l}${unfin(m)?'<i title="Unfinished"></i>':''}</button>`).join('')}</div>`,at=f.more?f.modes.findIndex(x=>x[0]==f.more[0]):-1;
+  $('lvB').innerHTML=(f.more?`<h3>${f.more[1]}</h3>${chips(f.modes.slice(0,at))}<h3>${f.more[2]}</h3>${chips(f.modes.slice(at))}`:chips(f.modes))+
     (f.fc?`<p class="note" style="margin:10px 0 4px">${f.modes.length?'Or play a numbered deal:':''}</p><div class="pfc"><input id="fcNum" inputmode="numeric" autocomplete="off" aria-label="FreeCell game number" value="${nextFC(0)}"><button id="fcGo">Play #</button></div>`:'');
   $('lvl').hidden=false;
 }
@@ -14889,7 +15035,7 @@ function netPartyKit(T,min,blurb){ // lobby, scores and clock helpers shared by 
   T.lobbyHtml=(extra='')=>{const pl=T.players();
     return `<div class="nlob"><div class="nlobL"><h1>${T.title}</h1>${T.qrBlock()}</div>
       <div class="dtlobR"><h2>Players · ${pl.length}</h2><div class="dtpl${pl.length>10?' many':''}">${pl.map(id=>`<span>${escHtml(T.cl[id].name)}${id==T.host?' <em>host</em>':''}</span>`).join('')||'<i>Nobody yet</i>'}</div>
-      <p>${blurb}</p>${extra}${T.imp?T.imp.html():''}<p class="nsmall">${pl.length<min?`You need at least ${min} players.`:'Everyone who joins plays.'}</p></div></div>
+      <p>${blurb}</p>${extra}${T.imp?T.imp.html():''}<p class="nsmall">${pl.length<min?`You need at least ${min} players.`:pl.length>(T.maxP||99)?`The first ${T.maxP} who joined play this one.`:'Everyone who joins plays.'}</p></div></div>
       <p class="nlobF">The host presses <b>Start</b> on their phone.</p>`};
   T.lobbyUI=(id,hostBlocks=[])=>{const pl=T.players().map(x=>T.cl[x].name),host=T.host==id;
     return{key:'lobby',head:T.title,blocks:[{t:'name',host},{t:'players',label:`Playing ${T.title} (${pl.length})`,items:pl,ids:host?T.players():null},
@@ -18501,6 +18647,231 @@ addPartyGame({id:'meow',name:'Meow',icon:MEOW_ICON,min:2,players:'2 to 10 · bes
   blurb:'Mao’s friendlier cousin. Match the color or the number, and jump in out of turn if you hold the very same card.',
   how:['Match the color, the number or the picture. Can’t? Draw a card.','Draw 2s pile up on draw 2s, and draw 4s on draw 4s. Whoever can’t add one takes them all.','Swap trades your hand with somebody’s. Pass sends every hand to the next player.','Hold exactly the card that was just played? Play it, even when it isn’t your turn.','Down to one card, hit Meow! If somebody beats you to it, you draw 2.'],
   tv:()=>NetMeowTV,phone:()=>netUIPhone('meow'),wall:['Tiles & more',5],phonesOnly:true});
+/* ---------- Mahjong for four, Hong Kong style: the rules and the computer players, with no screens in here (tests/hkmahjong.js plays them).
+   A tile is a number: 0 to 135 are four of each kind (kind = tile >> 2), and 136 to 143 are the flowers and seasons, one of each (kinds 34 to 41).
+   Kinds: 0-8 dots, 9-17 bamboo, 18-26 characters, 27-30 east south west north, 31-33 red green white. They're also the places in MJ_ART.
+   Play goes from player p to p+1, who sits on p's right. Any four sets and a pair wins.
+   G.step: 'turn' somebody has a tile to throw · 'claim' people are deciding about the last tile · 'gap' a moment before the next draw ---------- */
+const HK={turn:60000,claim:20000,gap:750,done:45000},HK_BASE=[1,2,4,8,16,24,32,48,64,96,128],HK_WIND=['East','South','West','North'],HK_SUIT=['dots','bamboo','characters'],HK_LV=['Easy','Medium','Hard'];
+const hkK=t=>t<136?t>>2:t-102,hkSuit=k=>k<27?k/9|0:-1,hkMix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const hkNm=k=>k<27?`${k%9+1} of ${HK_SUIT[hkSuit(k)]}`:k<31?HK_WIND[k-27].toLowerCase()+' wind':k<34?['red','green','white'][k-31]+' dragon':k<38?'flower':'season';
+const hkWindOf=(G,p)=>(p-G.dealer+4)%4,hkFl=k=>(k-34)%4; // which seat a flower or season belongs to
+const hkCnt=l=>{const c=Array(34).fill(0);for(const t of l)if(t<136)c[t>>2]++;return c};
+
+/* How far a hand is from winning. Each suit is taken apart every way there is: hkTab gives, for a pair or not and each number of sets, the way with the most half-finished sets.
+   An entry is [pair, sets, halves, groups]; a group is [what, tile, tile...] with places in the suit. Suits are remembered, since the same ones come up all the time */
+let hkMemo=new Map();
+function hkTab(key,hon){const id=(hon?'h':'')+key,hit=hkMemo.get(id);if(hit)return hit;const i=[...key].findIndex(c=>c!='0');let out;
+  if(i<0)out=[[0,0,0,[]]];else{const best={},c=[...key].map(Number);
+    const go=(use,what,dp,ds,dh)=>{const d=c.slice();for(const u of use)if(--d[u]<0)return;for(const [p,s,h,g] of hkTab(d.join(''),hon)){const P=p+dp,Z=s+ds,H=Math.min(h+dh,5),k=P*9+Z;if(P>1)continue;if(!best[k]||best[k][2]<H)best[k]=[P,Z,H,what?[[what,...use],...g]:g]}};
+    if(!hon&&i<7)go([i,i+1,i+2],'s',0,1,0);go([i,i,i],'s',0,1,0);go([i,i],'p',1,0,0);go([i,i],'h',0,0,1);if(!hon){if(i<8)go([i,i+1],'h',0,0,1);if(i<7)go([i,i+2],'h',0,0,1)}go([i],'',0,0,0);out=Object.values(best)}
+  if(hkMemo.size>30000)hkMemo=new Map();hkMemo.set(id,out);return out}
+/* c: how many of each kind; m: sets already on the table. Returns [tiles away from winning: -1 has won, 0 is ready, the best way to see the hand] */
+function hkSee(c,m){let cur=[[0,m,0,[]]];for(let s=0;s<4;s++){const tab=hkTab(c.slice(s*9,s<3?s*9+9:34).join(''),s==3),nx={};for(const [p,z,h,g] of cur)for(const [P,Z,H,q] of tab){if(p+P>1||z+Z>4)continue;const k=(p+P)*9+z+Z,v=h+H;if(!nx[k]||nx[k][2]<v)nx[k]=[p+P,z+Z,v,q.length?g.concat(q.map(x=>[x[0],...x.slice(1).map(y=>y+s*9)])):g]}cur=Object.values(nx)}
+  let b=99,w=null;for(const x of cur){const v=8-2*x[1]-Math.min(x[2],4-x[1])-x[0];if(v<b||v==b&&(x[1]>w[1]||x[1]==w[1]&&x[0]>w[0])){b=v;w=x}}return[b,w[3]]}
+/* the same answer without the groups, for the computer players, who ask it thousands of times: a suit as a number in base 5, and for each [pair * 5 + sets] the most half-finished sets, or -1 */
+let hkFast=new Map();const hkSlot=new Int8Array(10),hkSlot2=new Int8Array(10);
+function hkRow(c,s){const n=s<3?9:7;let k=s==3?1:0;for(let i=s*9;i<s*9+n;i++)k=k*5+c[i];if(s==3)k=-k;let r=hkFast.get(k);if(r)return r;r=new Int8Array(10).fill(-1);for(const [p,z,h] of hkTab(c.slice(s*9,s*9+n).join(''),s==3))if(z<5)r[p*5+z]=Math.max(r[p*5+z],h);if(hkFast.size>60000)hkFast=new Map();hkFast.set(k,r);return r}
+function hkNum(c,m){let a=hkSlot,b=hkSlot2;a.fill(-1);a[m]=0;for(let s=0;s<4;s++){const r=hkRow(c,s);b.fill(-1);for(let i=0;i<10;i++)if(a[i]>=0)for(let j=0;j<10;j++)if(r[j]>=0){const p=(i>4)+(j>4),z=i%5+j%5;if(p>1||z>4)continue;const v=a[i]+r[j];if(v>b[p*5+z])b[p*5+z]=v}const t=a;a=b;b=t}
+  let w=99;for(let i=0;i<10;i++)if(a[i]>=0)w=Math.min(w,8-2*(i%5)-Math.min(a[i],4-i%5)-(i>4));return w}
+const HK_ORPH=[0,8,9,17,18,26,27,28,29,30,31,32,33],hkOrph=c=>{let n=0,p=0;for(const k of HK_ORPH){if(c[k])n++;if(c[k]>1)p=1}return 13-n-p};
+const hkAway=(c,m)=>{const a=hkNum(c,m);return m||a<1?a:Math.min(a,hkOrph(c))},hkIsWin=(c,m)=>hkAway(c,m)==-1;
+const hkWaits=(c,m)=>{const o=[];for(let k=0;k<34;k++)if(c[k]<4){c[k]++;if(hkIsWin(c,m))o.push(k);c[k]--}return o};
+
+/* What a winning hand is worth. h: {c, melds, fl, wind, round, self, last, kong, rob}. Returns {f, list:[[what, points]], sets, pair} for the best way to count it */
+function hkWays(c){const out=[],d=c.slice(),sets=[];const go=(i,pair)=>{while(i<34&&!d[i])i++;if(i>33){if(pair!=null)out.push({sets:sets.slice(),pair});return}
+    if(d[i]>2){d[i]-=3;sets.push([i,i,i]);go(i,pair);sets.pop();d[i]+=3}if(pair==null&&d[i]>1){d[i]-=2;go(i,i);d[i]+=2}
+    if(i<27&&i%9<7&&d[i+1]&&d[i+2]){d[i]--;d[i+1]--;d[i+2]--;sets.push([i,i+1,i+2]);go(i,pair);sets.pop();d[i]++;d[i+1]++;d[i+2]++}};go(0,null);return out}
+function hkScore(h){const open=h.melds.some(m=>m.k!='ckong'),own=[],add=(l,n,f)=>l.push([n,f]);
+  if(h.self)add(own,'You drew it yourself',1);if(!open)add(own,'No tiles claimed before winning',1);
+  if(!h.fl.length)add(own,'No flowers or seasons',1);h.fl.forEach(k=>{if(hkFl(k)==h.wind)add(own,k<38?'Your own flower':'Your own season',1)});for(const s of [34,38])if([0,1,2,3].every(i=>h.fl.includes(s+i)))add(own,s==34?'All four flowers':'All four seasons',1);
+  if(h.kong)add(own,'Won on a kong’s extra tile',1);if(h.rob)add(own,'Robbed a kong',1);if(h.last)add(own,'Won on the very last tile',1);
+  let ways=hkWays(h.c);if(!ways.length&&!h.melds.length)ways=[{sets:[],pair:null,orph:1}];let best=null;
+  for(const w of ways){const l=own.slice(),sets=h.melds.map(m=>m.t.map(hkK).sort((a,b)=>a-b)).concat(w.sets),tr=sets.filter(s=>s[0]==s[1]).map(s=>s[0]),all=sets.flat().concat(w.pair==null?[]:[w.pair]),su=new Set(all.filter(k=>k<27).map(hkSuit)),hon=all.some(k=>k>26);
+    if(w.orph)add(l,'Thirteen orphans',10);else{
+      const dr=tr.filter(k=>k>30),wi=tr.filter(k=>k>26&&k<31);dr.forEach(k=>add(l,`Three ${hkNm(k)}s`,1));if(dr.length==3)add(l,'All three dragons',5);if(dr.length==2&&w.pair>30)add(l,'Two dragon sets and a dragon pair',3);
+      if(wi.length==4)add(l,'All four winds',10);else if(wi.length==3&&w.pair>26&&w.pair<31)add(l,'Three wind sets and a wind pair',6);if(wi.includes(27+h.wind))add(l,`Three of your own wind (${HK_WIND[h.wind].toLowerCase()})`,1);if(wi.includes(27+h.round))add(l,`Three of the round’s wind (${HK_WIND[h.round].toLowerCase()})`,1);
+      if(!su.size)add(l,'Only winds and dragons',10);else{if(su.size==1)add(l,hon?'One suit, plus winds or dragons':'All one suit',hon?3:7);if(!hon&&all.every(k=>k%9==0||k%9==8))add(l,'Only 1s and 9s',10)}
+      if(tr.length==4)add(l,'Four sets of the same tile',3);if(!tr.length)add(l,'All runs',1)}
+    const f=Math.min(10,l.reduce((a,x)=>a+x[1],0));if(!best||f>best.f)best={f,list:l,sets:w.sets,pair:w.pair,orph:w.orph}}
+  return best}
+
+/* ---- the table ---- */
+function hkNew(names,ids,now,o={}){const G={names,ids,len:o.len||'east',lv:o.lv||names.map(()=>1),kid:o.kid?1:0,free:o.free?1:0,score:[0,0,0,0],won:[0,0,0,0],first:o.first!=null?o.first:Math.floor(Math.random()*4),round:0,hand:0,rep:0,ev:[],away:[],v:0,easy:o.easy?1:0};G.dealer=G.first;hkDeal(G,now);return G}
+const hkMs=(G,ms)=>G.free?0:G.kid?ms*1.5:ms,hkClock=(G,now,ms)=>{G.at=now;G.dur=hkMs(G,ms);G.end=G.dur?now+G.dur:0};
+function hkDeal(G,now){for(let k=0;k<400;k++){const w=hkMix([...Array(144)].map((_,i)=>i));Object.assign(G,{phase:'play',wall:w,hands:[0,1,2,3].map(()=>w.splice(0,13)),melds:[[],[],[],[]],fl:[[],[],[],[]],disc:[[],[],[],[]],drawn:null,last:null,cl:null,said:{},rob:null,kd:0,res:null,say:null,log:[]});
+    for(let i=0;i<4;i++){const p=(G.dealer+i)%4;let j;while((j=G.hands[p].findIndex(t=>t>135))>=0){G.fl[p].push(hkK(G.hands[p].splice(j,1)[0]));G.hands[p].push(w.pop())}}
+    const a=G.easy&&hkAway(hkCnt(G.hands[0]),0);if(!G.easy||a==2&&hkCnt(G.hands[0]).slice(27).some(n=>n==1))break} // the practice hand: a good start for the first player, with an easy tile to throw
+  G.hand++;G.ev.push({k:'deal'});hkDraw(G,G.dealer,now)}
+function hkDraw(G,p,now,back){let t;G.turn=p;G.cl=null;G.said={};G.rob=null;G.v++;if(!back)G.kd=0;
+  for(;;){if(!G.wall.length)return hkEnd(G,-1,now);t=back?G.wall.pop():G.wall.shift();if(t<136)break;G.fl[p].push(hkK(t));G.ev.push({k:'flower',p,t:hkK(t)});back=1}
+  G.hands[p].push(t);G.drawn=t;G.step='turn';G.ev.push({k:'draw',p});hkClock(G,now,HK.turn)}
+const hkM=(G,p)=>G.melds[p].length;
+/* what the player whose turn it is could do besides throwing: [win, kinds to kong] */
+function hkOwn(G,p){if(G.step!='turn'||G.turn!=p||G.drawn==null)return{win:false,kong:[]};const c=hkCnt(G.hands[p]);return{win:hkIsWin(c,hkM(G,p)),kong:G.wall.length?c.map((n,k)=>n==4||n&&G.melds[p].some(m=>m.k=='pung'&&hkK(m.t[0])==k)?k:-1).filter(k=>k>=0):[]}}
+/* what each of the others could do with a tile that was just thrown */
+function hkClaims(G,p,t,rob){const o={},k=hkK(t);for(let i=1;i<4;i++){const q=(p+i)%4,c=hkCnt(G.hands[q]),r={};c[k]++;if(hkIsWin(c,hkM(G,q)))r.win=1;c[k]--;
+    if(!rob&&G.wall.length){if(c[k]>1)r.pung=1;if(c[k]==3)r.kong=1;if(i==1&&k<27){const l=[k-2,k-1,k].filter(a=>a>=0&&hkSuit(a)==hkSuit(k)&&a%9<7&&[a,a+1,a+2].every(x=>x==k||c[x]));if(l.length)r.chow=l}}
+    if(Object.keys(r).length)o[q]=r}return Object.keys(o).length?o:null}
+const hkSay=(G,p,x,now)=>{G.say={p,x,t:now};G.log.unshift({p,x,t:now});G.log=G.log.slice(0,4)};
+function hkThrow(G,p,t,now){const h=G.hands[p];h.splice(h.indexOf(t),1);G.disc[p].push(t);G.last={p,t};G.drawn=null;G.kd=0;G.v++;G.said={};G.ev.push({k:'out',p,t:hkK(t)});G.cl=hkClaims(G,p,t);if(G.cl){G.step='claim';hkClock(G,now,HK.claim)}else{G.step='gap';G.at=now}}
+const hkTake=(G,p,k,n)=>{const h=G.hands[p],o=[];for(let i=0;i<n;i++)o.push(h.splice(h.findIndex(t=>hkK(t)==k),1)[0]);return o};
+/* the claims, once nobody who hasn't answered could still beat the best one: a win, then a pung or kong, then a run. Two who could win: whoever plays sooner */
+function hkSettle(G,now){const L=G.last,f=G.rob?G.rob.p:L.p,rank=(q,a)=>a=='win'?30-(q-f+4)%4:a=='chow'?10:a=='pass'?0:20,top=o=>o.win?'win':o.pung?'pung':'chow';let b=null,wait=-1;
+  for(const q in G.cl){const s=G.said[q];if(s){const r=rank(+q,s[0]);if(r&&(!b||r>b.r))b={q:+q,a:s[0],v:s[1],r}}else wait=Math.max(wait,rank(+q,top(G.cl[q])))}
+  if(wait>(b?b.r:-1))return false;G.v++;
+  if(!b){if(G.rob){const r=G.rob;hkAddKong(G,r.p,r.t,now)}else{G.step='gap';G.at=now-HK.gap*.6;G.cl=null}return true}
+  const {q,a}=b,t=G.rob?G.rob.t:L.t,k=hkK(t);
+  if(a=='win'){if(!G.rob)G.disc[f].pop();else{const h=G.hands[f];h.splice(h.indexOf(t),1)}G.hands[q].push(t);hkEnd(G,q,now,f);return true}
+  G.disc[f].pop();const mine=a=='chow'?[b.v,b.v+1,b.v+2].filter(x=>x!=k).flatMap(x=>hkTake(G,q,x,1)):hkTake(G,q,k,a=='pung'?2:3);G.melds[q].push({k:a,t:a=='chow'?[...mine,t].sort((x,y)=>x-y):[...mine,t],from:f});
+  G.last=null;G.ev.push({k:'claim',p:q,a});hkSay(G,q,a=='chow'?'Chow!':a=='pung'?'Pung!':'Kong!',now);G.cl=null;G.said={};
+  if(a=='kong'){G.kd=1;hkDraw(G,q,now,1)}else{G.turn=q;G.drawn=null;G.step='turn';hkClock(G,now,HK.turn)}return true}
+function hkAddKong(G,p,t,now){hkTake(G,p,hkK(t),1);const m=G.melds[p].find(m=>m.k=='pung'&&hkK(m.t[0])==hkK(t));m.k='kong';m.t.push(t);G.rob=null;G.ev.push({k:'claim',p,a:'kong'});G.kd=1;hkDraw(G,p,now,1)}
+function hkAct(G,p,a,v,now){if(!(p>=0&&p<4))return false;
+  if(a=='deal'){if(G.phase!='done'||now-G.at<800)return false;hkNext(G,now);return true}
+  if(G.phase!='play')return false;
+  if(G.step=='turn'&&G.turn==p){const o=hkOwn(G,p);
+    if(a=='win'&&o.win){hkEnd(G,p,now);return true}
+    if(a=='kong'&&o.kong.includes(+v)){const k=+v;G.v++;if(hkCnt(G.hands[p])[k]==4){G.melds[p].push({k:'ckong',t:hkTake(G,p,k,4),from:p});hkSay(G,p,'Kong!',now);G.ev.push({k:'claim',p,a:'kong'});G.kd=1;hkDraw(G,p,now,1);return true}
+      const t=G.hands[p].find(x=>hkK(x)==k),cl=hkClaims(G,p,t,1);hkSay(G,p,'Kong!',now);if(cl){G.rob={p,t};G.cl=cl;G.said={};G.step='claim';hkClock(G,now,HK.claim)}else hkAddKong(G,p,t,now);return true}
+    if(a=='out'&&G.hands[p].includes(+v)){hkThrow(G,p,+v,now);return true}return false}
+  if(G.step=='claim'&&G.cl[p]&&!G.said[p]){const o=G.cl[p];if(a=='pass'||a=='win'&&o.win||a=='pung'&&o.pung||a=='kong'&&o.kong||a=='chow'&&o.chow&&o.chow.includes(+v)){G.said[p]=[a,+v||0];G.v++;hkSettle(G,now);return true}}
+  return false}
+/* time going by: the next draw, and playing for somebody who's gone or out of time */
+function hkStep(G,now){if(G.phase=='done'){if(G.end&&now>=G.end){hkNext(G,now);return true}return false}if(G.phase!='play')return false;
+  if(G.step=='gap'){if(now-G.at<HK.gap)return false;hkDraw(G,(G.last.p+1)%4,now);return true}
+  const late=G.end&&now>=G.end,gone=p=>G.away[p]&&now-G.at>3500;
+  if(G.step=='turn'){if(!late&&!gone(G.turn))return false;const o=hkOwn(G,G.turn);if(o.win)hkEnd(G,G.turn,now);else hkThrow(G,G.turn,late&&G.drawn!=null?G.drawn:hkPick(G,G.turn,2).t,now);return true}
+  let ch=false;for(const q in G.cl)if(!G.said[q]&&(late||gone(+q))){G.said[q]=[G.cl[q].win?'win':'pass',0];ch=true}if(ch)hkSettle(G,now);return ch}
+function hkEnd(G,w,now,from){const d=[0,0,0,0];let r={w:-1,pay:d};G.v++;
+  if(w>=0){const s=hkScore({c:hkCnt(G.hands[w]),melds:G.melds[w],fl:G.fl[w],wind:hkWindOf(G,w),round:G.round,self:from==null,last:!G.wall.length,kong:from==null&&G.kd,rob:!!G.rob}),b=HK_BASE[s.f];for(let p=0;p<4;p++)if(p!=w){d[p]=-b*(from==null||from==p?2:1);d[w]-=d[p]}
+    G.won[w]++;r={w,from:from==null?-1:from,b,pay:d,s,t:G.hands[w][G.hands[w].length-1]};d.forEach((x,p)=>G.score[p]+=x);hkSay(G,w,'Mahjong!',now)}
+  Object.assign(G,{res:r,cl:null,step:'',drawn:null});
+  // the dealer keeps the deal after winning, or when nobody won
+  const stay=w<0||w==G.dealer,nd=stay?G.dealer:(G.dealer+1)%4,nr=!stay&&nd==G.first?G.round+1:G.round;r.next=[nd,nr,stay?1:0];
+  G.phase=G.len=='one'||nr>=(G.len=='full'?4:1)?'over':'done';hkClock(G,now,HK.done);G.ev.push({k:G.phase,w})}
+function hkNext(G,now){const [d,r,s]=G.res.next;G.dealer=d;G.round=r;G.rep=s?G.rep+1:0;hkDeal(G,now)}
+
+/* ---- the computer players, and the coach, who thinks the way they do ---- */
+function hkSeen(G,p){const c=hkCnt(G.hands[p]);for(let q=0;q<4;q++){for(const t of G.disc[q])c[hkK(t)]++;for(const m of G.melds[q])if(m.k!='ckong'||q==p)for(const t of m.t)c[hkK(t)]++}return c}
+/* how many tiles, of those not seen, would bring this hand closer */
+function hkGood(c,m,seen,a=hkAway(c,m)){let n=0;const l=[];for(let k=0;k<34;k++){if(c[k]>3||seen[k]>3||!c[k]&&(k>26||!(k%9&&c[k-1]||k%9<8&&c[k+1]||k%9>1&&c[k-2]||k%9<7&&c[k+2]))&&a<5&&!(m==0&&hkOrph(c)==a))continue;c[k]++;if(hkAway(c,m)<a){n+=4-seen[k];l.push(k)}c[k]--}return[n,l]}
+/* roughly what a hand could be worth: one suit, dragons and winds, and nothing claimed */
+function hkWorth(G,p,c,melds){const su=[0,0,0];let hon=0;c.forEach((n,k)=>k<27?su[hkSuit(k)]+=n:hon+=n);melds.forEach(m=>{const k=hkK(m.t[0]);k<27?su[hkSuit(k)]+=3:hon+=3});const top=Math.max(...su),n=su[0]+su[1]+su[2]+hon;let v=0;if(top+hon>=n-2)v+=(top+hon==n?3:top+hon==n-1?1.6:.8);
+  const w=27+hkWindOf(G,p),has=k=>c[k]+(melds.some(m=>hkK(m.t[0])==k&&m.k!='chow')?3:0);for(const k of [31,32,33,w,27+G.round])v+=has(k)>2?1:has(k)==2?.4:0;return v}
+/* how risky a tile is to throw at somebody who looks close: nothing they threw themselves, and not much if most of its kind can be seen */
+function hkRisk(G,p,k,seen){let r=0;for(let q=0;q<4;q++)if(q!=p){const near=hkM(G,q)*.22+(G.wall.length<50?.25:0)+(G.wall.length<25?.25:0);if(near<.4||G.disc[q].some(t=>hkK(t)==k))continue;r+=near*(k>26?[1,.8,.35,0][Math.min(3,seen[k]-1)]||0:k%9==0||k%9==8?.6:k%9<3||k%9>5?.85:1)}return r}
+/* what to throw: {t, a: tiles away after it, n: tiles that help, l: which} */
+function hkPick(G,p,lv){const h=G.hands[p],c=hkCnt(h),m=hkM(G,p),seen=hkSeen(G,p),ks=[...new Set(h.map(hkK))];let l=ks.map(k=>{c[k]--;const a=hkAway(c,m);c[k]++;return{k,a}}),b=Math.min(...l.map(x=>x.a));
+  l=l.filter(x=>x.a==b);for(const x of l){c[x.k]--;const [n,g]=hkGood(c,m,seen,x.a);x.n=n;x.l=g;const lone=x.k>26?c[x.k]?0:2.5-(seen[x.k]-1)*-.3:x.k%9==0||x.k%9==8?1.2:x.k%9==1||x.k%9==7?.6:0;
+    x.v=n*(b<1?1.6:.9)+(c[x.k]?0:lone);if(lv>1){x.v+=hkWorth(G,p,c,G.melds[p])*(b>2?15:8);const hot=hkRisk(G,p,x.k,seen);x.v-=hot*(b>1?20:b==1?8:2)}if(lv<2)x.v=lv?x.v*.6+Math.random()*9:Math.random()*30+(lone||0)*4;c[x.k]++}
+  if(lv<2&&Math.random()<(lv?.03:.12))return{t:h[Math.floor(Math.random()*h.length)],a:b,n:0,l:[]};
+  l.sort((x,y)=>y.v-x.v);const x=l[0];return Object.assign({t:h.find(t=>hkK(t)==x.k)},x)}
+/* what to do about a tile somebody threw: [what, with what, tiles away before, tiles away after] */
+function hkWant(G,p,lv){const o=G.cl[p];if(o.win)return['win',0,0,-1];const c=hkCnt(G.hands[p]),m=hkM(G,p),a=hkAway(c,m),k=hkK(G.last.t);let b=['pass',0,a,a],bv=0;
+  const tryIt=(what,v,use)=>{for(const u of use)c[u]--;let A=99;if(what=='kong')A=hkAway(c,m+1);else for(let i=0;i<34;i++)if(c[i]){c[i]--;A=Math.min(A,hkAway(c,m+1));c[i]++}
+    let g=(a-A)*10;const prize=k>30||k==27+G.round||k==27+hkWindOf(G,p);if(what!='chow'&&prize)g+=6;if(lv>1){const all=c.slice();const me=G.melds[p].concat({k:what,t:what=='chow'?[v*4,v*4+4,v*4+8]:[k*4,k*4,k*4]}),w0=hkWorth(G,p,hkCnt(G.hands[p]),G.melds[p]),w1=hkWorth(G,p,all,me);g+=(w1-w0)*4}if(what=='kong')g+=A<=a?1:-20;
+    for(const u of use)c[u]++;if(A>a)g=-1;if(g>bv){bv=g;b=[what,v,a,A]}};
+  if(o.pung)tryIt('pung',0,[k,k]);if(o.kong)tryIt('kong',0,[k,k,k]);if(o.chow)for(const s of o.chow)tryIt('chow',s,[s,s+1,s+2].filter(x=>x!=k));
+  if(lv<2&&b[0]!='pass'&&Math.random()<(lv?.2:.45))return['pass',0,a,a];return b}
+function hkWantKong(G,p,lv){const o=hkOwn(G,p);for(const k of o.kong){const c=hkCnt(G.hands[p]),m=hkM(G,p),a=hkAway(c,m),n=c[k];c[k]=0;if(hkAway(c,n==4?m+1:m)<=a)return k}return null}
+function hkBot(G,p,now){if(G.phase!='play')return null;const lv=G.lv[p];
+  if(G.step=='turn'&&G.turn==p){const o=hkOwn(G,p),w=(G.drawn==null?1100:1000)+Math.random()*900;if(o.win)return['win',0,w];const k=lv?hkWantKong(G,p,lv):null;return k!=null?['kong',k,w]:['out',hkPick(G,p,lv).t,w]}
+  if(G.step=='claim'&&G.cl[p]&&!G.said[p]){const w=hkWant(G,p,lv);return[w[0],w[1],700+Math.random()*800]}return null}
+/* ===== Mahjong for four, Hong Kong style. The rules and the computer players are in mahjong-rules.js; this is the TV, the phones and the coach. Playing alone is the same table (src/games/cat-tables.js) =====
+   A tile on the screen only names its picture (#hkf0 and up), so what goes to the phones stays small and everybody can choose their own set of tiles. */
+function hkDefs(){let e=document.getElementById('hkdefs');if(!e){e=document.createElement('div');e.id='hkdefs';e.setAttribute('aria-hidden','true');document.body.appendChild(e)}const k=D.set.mjSet?1:0;if(e._k!==k){e._k=k;e.innerHTML=`<svg width="0" height="0"><defs>${mjArt().map((a,i)=>`<g id="hkf${i}">${a}</g>`).join('')}</defs></svg>`}}
+const hkArt=k=>`<svg viewBox="0 0 60 78"><use href="#hkf${k}"/></svg>`,hkT=(k,x='')=>`<i class="hkt${x}">${hkArt(k)}</i>`,hkBk='<i class="hkt bk"></i>',hkCap=s=>s[0].toUpperCase()+s.slice(1);
+const hkMeld=(m,mine)=>`<span class="hkm">${m.t.map((t,i)=>m.k=='ckong'&&(!mine||i==0||i==3)?hkBk:hkT(hkK(t))).join('')}</span>`;
+const hkList=(l,or='or')=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' '+or+' '+l[l.length-1];
+/* "3, 6 or 9 of dots, or a red dragon" */
+function hkSpeak(ks){const o=[];for(let s=0;s<3;s++){const l=ks.filter(k=>hkSuit(k)==s);if(l.length)o.push(hkList(l.map(k=>String(k%9+1)))+' of '+HK_SUIT[s])}ks.filter(k=>k>26).forEach(k=>o.push(hkNm(k)));return o.length>2?hkList(o):o.join(' or ')}
+/* the coach: what a good player would do here and why. {h: what to do, p: why, t: a tile to point at, a: a button to point at} */
+function hkCoach(G,p){if(G.phase!='play')return null;const c=hkCnt(G.hands[p]),m=hkM(G,p),ready=l=>l.length?`any ${hkSpeak(l)} wins`:'';
+  if(G.step=='claim'&&G.cl[p]&&!G.said[p]){const o=G.cl[p],w=hkWant(G,p,2),k=hkK(G.rob?G.rob.t:G.last.t),n=hkNm(k);
+    if(w[0]=='win')return{h:'Take it. You win!',p:`The ${n} finishes your fourth set or your pair.`,a:'win'};
+    if(w[0]=='pass'){const a=hkAway(c,m);return{h:'Pass',p:a==0?`You’re already ready to win. Wait for your tile: ${ready(hkWaits(c,m))}.`:o.pung&&!o.chow?`You have two of these, but taking it wouldn’t get you closer. Those tiles do more where they are.`:'Taking it wouldn’t get you any closer to winning, and it would show everybody part of your hand.',a:'pass'}}
+    return{h:`Take it: ${w[0]=='chow'?'chow':w[0]}`,p:`It finishes a set${w[0]=='chow'?` (${w[1]%9+1}-${w[1]%9+2}-${w[1]%9+3})`:` of ${hkNm(k)}s`}${w[3]<w[2]?w[3]==0?', and then you’re one tile from winning':', so you’re a step closer':''}. The set goes face up on the table and stays there.`,a:w[0],v:w[1]}}
+  if(G.step=='turn'&&G.turn==p){const o=hkOwn(G,p);if(o.win)return{h:'You have it: four sets and a pair!',p:'Tap Mahjong! to win.',a:'win'};
+    const kg=hkWantKong(G,p,2);if(kg!=null)return{h:`Kong: you have all four ${hkNm(kg)}s`,p:'They count as one set, and you get an extra tile.',a:'kong',v:kg};
+    const x=hkPick(G,p,2),k=x.k,seen=hkSeen(G,p);c[k]--;const near=k<27&&[k-2,k-1,k+1,k+2].some(j=>j>=0&&hkSuit(j)==hkSuit(k)&&c[j]),tail=x.a==0?`Then you’re ready: ${ready(hkWaits(c,m))}.`:x.l.length?`Then a ${hkSpeak(x.l.slice(0,5))} would help${x.l.length>5?', and there are others':''}.`:'';
+    const sets=hkSee(c,m)[1],inRun=c[k]&&sets.some(g=>g[0]=='s'&&g[1]!=g[2]&&g.includes(k))&&!sets.some(g=>g[0]=='p'&&g[1]==k);const why=inRun&&c[k]==1?'You only need one of these, for your run. This one is extra.':c[k]>1?'You already have a set of these, and the fourth one isn’t needed.':c[k]?'You have more pairs than you need, and only the last pair of the hand stays a pair.':k>26?seen[k]>2?'Most of these are gone, so you can’t make a set of them.':'It’s all alone. Winds and dragons can’t be in a run, so you’d need two more just like it.':!near?'Nothing in your hand goes with it.':'It’s doing the least for your hand. The other tiles have better chances of turning into sets.';
+    return{h:`Throw the ${hkNm(k)}`,p:why+' '+tail,t:x.t}}
+  return null}
+/* what each tile in the hand is part of: a set, the pair, half of a set, or nothing */
+function hkMarks(ts,m){const o={},l=ts.slice(),g=hkSee(hkCnt(ts),m)[1];let h=4-m-g.filter(x=>x[0]=='s').length;for(const x of g){if(x[0]=='h'&&--h<0)continue;for(const k of x.slice(1)){const i=l.findIndex(t=>hkK(t)==k);if(i>=0)o[l.splice(i,1)[0]]=x[0]}}return o}
+/* the end of a hand, on any screen */
+function hkResult(G,i,big){const r=G.res,nm=p=>p==i?'You':escHtml(G.names[p]);if(!r)return'';if(r.w<0)return`<div class="hkres"><h2>Nobody won</h2><p>The wall ran out of tiles. The same dealer deals again.</p>${hkChips(G,i)}</div>`;
+  const s=r.s,me=r.w==i,used=[],set=(ks,x='')=>`<span class="hkm${x}">${ks.map(k=>hkT(k)).join('')}</span>`,hd=s.orph?set(G.hands[r.w].map(hkK).sort((a,b)=>a-b)):s.sets.map(x=>set(x)).join('')+set([s.pair,s.pair]);
+  return`<div class="hkres"><h2>${me?'🀄 You win!':`${nm(r.w)} wins!`}</h2><p>${r.from<0?`${me?'You':'They'} drew the winning tile`:`${nm(r.from)} threw the winning tile`}: ${hkNm(hkK(r.t))}</p><div class="hkwin">${G.melds[r.w].map(m=>hkMeld(m,1)).join('')}${hd}${G.fl[r.w].length?set(G.fl[r.w],' f'):''}</div>
+    <div class="hkpts">${s.list.length?s.list.map(([n,f])=>`<div><span>${me?n:n.replace(/^You drew it yourself/,'Drew it themselves').replace(/^Your own/,'Their own').replace('your own','their own')}</span><b>${f}</b></div>`).join(''):'<div><span>A plain hand: four sets and a pair</span><b>0</b></div>'}<div class="t"><span>${s.f} point${s.f==1?'':'s'}${s.list.reduce((a,x)=>a+x[1],0)>10?' (10 is the most)':''}, worth</span><b>${r.b} chip${r.b==1?'':'s'}</b></div></div>
+    <p class="hksm">${r.from<0?'Everybody pays double, because the winning tile was drawn.':`Everybody pays ${me?'you':nm(r.w)}. ${nm(r.from)==='You'?'You pay':nm(r.from)+' pays'} double for throwing it.`}</p>${hkChips(G,i)}</div>`}
+const hkSg=n=>n>0?'+'+n:n<0?'−'+-n:'0',hkChips=(G,i)=>`<div class="hkch">${[0,1,2,3].sort((a,b)=>G.score[b]-G.score[a]).map(p=>`<div class="${p==i?'me':''}"><b>${p==i?'You':escHtml(G.names[p])}</b><span>${G.res?hkSg(G.res.pay[p]):''}</span><em>${hkSg(G.score[p])}</em></div>`).join('')}</div>`;
+function NetMahjongTV(root,tr,carry){
+  const T=netBase(root,tr,carry,'mahjong','Mahjong','pty hkm4');hkDefs();Object.assign(T,{G:null,help:{}});T.morph=true;T.maxP=4;T.opts={len:'east',lv:'0'};const LEN=[['one','One hand'],['east','One round'],['full','Full game']],LVS=HK_LV.map((n,i)=>[String(i),n]),HELP=['Off','Marks','Coach'];
+  netPartyKit(T,1,'The real game, Hong Kong style. Draw a tile, throw a tile, and be first to four sets and a pair. Four play, and computers fill the empty seats.');
+  T.isBreak=()=>T.phase=='final'||!!T.G&&T.G.phase!='play';const now=()=>T.now(),nm=p=>escHtml(T.G.names[p]),wind=(G,p)=>HK_WIND[hkWindOf(G,p)],helpOf=id=>T.help[id]??1;
+  T.handle=m=>{const host=m.from==T.host,G=T.G;if(m.type=='help'||m.type=='opt'&&m.id=='help'){if([0,1,2].includes(+m.val))T.help[m.from]=+m.val;return}
+    if(m.type=='opt'&&host&&T.phase=='lobby'){if(m.id=='len'&&LEN.some(x=>x[0]==m.val))T.opts.len=m.val;if(m.id=='lv'&&LVS.some(x=>x[0]==m.val))T.opts.lv=m.val;return}
+    if(m.type=='start'&&host&&T.phase=='lobby')return start();
+    if(!G||T.phase!='play')return;const i=G.ids.indexOf(m.from);if(i<0||!['out','win','pung','kong','chow','pass','deal'].includes(m.type))return;hkAct(G,i,m.type,m.val,now());after()};
+  function start(){let ids=T.players(),n=1;ids=ids.filter(x=>!T.isBot(x)).concat(ids.filter(T.isBot)).slice(0,4);if(!ids.length)return;while(ids.length<4){while(T.cl['bot'+n])n++;const nm=NET_BOTS.find(x=>!Object.values(T.cl).some(c=>c.name==x))||'🤖 Bot';T.cl['bot'+n]={name:nm,bot:1,last:0};ids.push('bot'+n)}
+    if(!T.solo){const h=ids.filter(x=>!T.isBot(x)),b=ids.filter(T.isBot);if(h.length==2)ids=[h[0],b[0],h[1],b[1]]} // two people sit across from each other
+    T.G=hkNew(ids.map(x=>T.cl[x].name),ids,now(),{len:T.opts.len,lv:ids.map(()=>+T.opts.lv),kid:ids.some(T.isKid),free:T.solo,easy:T.opts.easy,first:T.opts.easy?0:null});T.phase='play';after()}
+  T.iv=setInterval(()=>{const G=T.G;if(T.dead||T.phase!='play'||!G)return;G.away=G.ids.map(x=>!T.alive(x));if(hkStep(G,now())){after();T.push()}},120);T.onPause=()=>clearInterval(T.iv);
+  function after(){const G=T.G;if(!G)return;for(const e of G.ev.splice(0)){if(e.k=='out')tvSound('play');else if(e.k=='claim')tvSound(e.a=='kong'?'gong':'knock');else if(e.k=='flower')tvSound('ding');else if(e.k=='deal')tvSound('swoosh');else if(e.k=='done'||e.k=='over'){if(G.res.w>=0){tvSound('win');tvConfetti(T.popL,120)}else tvSound('pass')}if(e.k=='over')T.phase='final'}
+    T.ck=T.phase=='play'&&G.phase=='play'&&G.end&&G.step!='gap'?{end:G.end,dur:G.dur}:null}
+  // ---- the phones ----
+  const table=(G,i)=>`<div class="hko">${[3,2,1].map(d=>{const p=(i+d)%4,on=G.step=='turn'&&G.turn==p;return`<div class="hkq${on?' on':''}"><p><b>${nm(p)}</b></p><small>${wind(G,p)}${p==G.dealer?' · dealer':''} · ${hkSg(G.score[p])}</small>${G.melds[p].length||G.fl[p].length?`<div class="hkms">${G.melds[p].map(m=>hkMeld(m)).join('')}${G.fl[p].map(k=>hkT(k,hkFl(k)==hkWindOf(G,p)?' own':'')).join('')}</div>`:''}<div class="hkd">${thrown(G,p)}</div></div>`}).join('')}</div>`;
+  const thrown=(G,p)=>G.disc[p].map((t,j)=>hkT(hkK(t),G.last&&G.last.p==p&&j==G.disc[p].length-1&&G.step!='turn'?' new':'')).join('');
+  let memo={};const coach=(G,i)=>{const k=i+'/'+G.v+'/'+G.hand;if(memo[i]&&memo[i].k==k)return memo[i].r;const r=hkCoach(G,i);memo[i]={k,r};return r};
+  T.view=id=>{const G=T.G,i=G?G.ids.indexOf(id):-1,host=T.host==id,t=now(),hl=helpOf(id),flat=!!(T.solo||netPocketOn);
+    if(T.phase=='lobby'){const u=T.lobbyUI(id,[{t:'opt',id:'len',label:'How long',opts:LEN,val:T.opts.len},{t:'opt',id:'lv',label:'Computers',opts:LVS,val:T.opts.lv}]);u.blocks.splice(u.blocks.length-1,0,{t:'opt',id:'help',label:'Help',opts:HELP.map((n,k)=>[String(k),n]),val:String(hl)},{t:'html',h:'<div class="hkbar"><button data-hkl="tut">📖 How to play</button><button data-hkl="set">🀄 Change the tiles</button></div>'});u.key='lobby'+T.opts.len+T.opts.lv+hl;return{ui:u}}
+    if(i<0)return{ui:Object.assign(T.watchUI(),{key:'w'})};
+    if(T.phase=='final'){const pl=1+G.score.filter(x=>x>G.score[i]).length;return{ui:{key:'final',head:'Mahjong',blocks:[...(G.len=='one'?[]:[{t:'msg',h:pl==1?'🏆 You won the most chips!':'You came in '+['','1st','2nd','3rd','4th'][pl]}]),{t:'html',h:hkResult(G,i)}]}}}
+    const hd=`${HK_WIND[G.round]} round`;
+    if(G.phase!='play')return{ui:{key:'bt'+G.hand,head:hd,buzz:1,timer:T.solo?undefined:{end:G.end,dur:G.dur},blocks:[{t:'html',h:hkResult(G,i)},{t:'btn',a:'deal',label:'Next hand',gold:1}]}};
+    const me=G.step=='turn'&&G.turn==i,cl=G.step=='claim'&&G.cl[i]&&!G.said[i]?G.cl[i]:null,h=G.hands[i],dr=me?G.drawn:null,mk=hl?hkMarks(h,hkM(G,i)):{},co=hl>1?coach(G,i):null,own=me?hkOwn(G,i):null;
+    const ts=h.filter(x=>x!==dr).sort((a,b)=>a-b).concat(dr!=null?[dr]:[]),lt=cl?hkK(G.rob?G.rob.t:G.last.t):null,by=cl?(G.rob||G.last).p:0;
+    const tile=x=>`<button class="${mk[x]?'g'+mk[x]:''}${x===dr?' dr':''}${co&&co.t===x?' co':''}"${me?` data-a="out" data-val="${x}"`:' disabled'} aria-label="${hkNm(hkK(x))}">${hkArt(hkK(x))}</button>`;
+    const say=G.say&&t-G.say.t<3500&&G.say.p!=i?`${nm(G.say.p)}: ${G.say.x}`:'';let big,small;
+    if(cl)[big,small]=[`${nm(by)} ${G.rob?'is adding to a pung with':'threw'} the ${hkNm(lt)}`,'Do you want it?'];
+    else if(me)[big,small]=own.win?['You have a winning hand!','']:[dr!=null?`You drew the ${hkNm(hkK(dr))}`:'Now throw a tile','Tap a tile, then tap it again to throw it'];
+    else[big,small]=[say||(G.step=='claim'?'Somebody may want that tile…':G.step=='gap'?`${nm(G.last.p)==nm(i)?'You':nm(G.last.p)} threw the ${hkNm(hkK(G.last.t))}`:`${nm(G.turn)}’s turn`),''];
+    let hint='';if(co)hint=`<div class="hkco"><b>${escHtml(co.h)}</b><span>${escHtml(co.p)}</span></div>`;
+    else if(hl&&G.step!='gap'){const c=hkCnt(h),m=hkM(G,i),d=me?Math.max(0,hkAway(c,m)):hkAway(c,m),w=!me&&d==0?hkWaits(c,m):null;small=w?`Ready! You win with a ${hkSpeak(w)}`:own&&own.win?'':cl?small:d==0&&me?`${small}. The right one makes you ready`:`${small?small+'. ':''}${d} tile${d==1?'':'s'} from being ready`}
+    const on=x=>co&&co.a==x?' co':'',bt=[];const three=ks=>ks.map(k=>hkT(k)).join('');
+    if(cl){if(cl.win)bt.push(`<button class="gold${on('win')}" data-a="win">Mahjong!</button>`);if(cl.pung)bt.push(`<button class="go${on('pung')}" data-a="pung"><b>Pung</b><span class="hkm">${three([lt,lt,lt])}</span></button>`);if(cl.kong)bt.push(`<button class="go${on('kong')}" data-a="kong"><b>Kong</b><span class="hkm">${three([lt,lt,lt,lt])}</span></button>`);for(const s of cl.chow||[])bt.push(`<button class="go${co&&co.a=='chow'&&co.v==s?' co':''}" data-a="chow" data-val="${s}"><b>Chow</b><span class="hkm">${three([s,s+1,s+2])}</span></button>`);bt.push(`<button class="${on('pass').trim()}" data-a="pass">Pass</button>`)}
+    else if(me){if(own.win)bt.push(`<button class="gold${on('win')}" data-a="win">Mahjong!</button>`);for(const k of own.kong)bt.push(`<button class="go${on('kong')}" data-a="kong" data-val="${k}"><b>Kong</b><span class="hkm">${three([k,k,k,k])}</span></button>`);bt.push('<button class="gold hkthrow" data-hkl="throw">Throw it</button>')}
+    return{ui:{key:`p${G.hand}-${me?'m'+G.v:cl?'c'+G.v:'w'}`,buzz:me||cl?1:0,turn:me||cl?1:0,calm:1,head:hd,timer:T.solo?undefined:{end:G.end,dur:G.dur},blocks:[
+      {t:'html',h:`<div class="hkinf"><span>You’re <b>${wind(G,i)}</b>${i==G.dealer?' (dealer)':''} · <b>${hkSg(G.score[i])}</b></span><span>${G.wall.length} left</span><button data-a="help" data-val="${(hl+1)%3}">Help: ${HELP[hl]}</button></div>`+(flat?table(G,i):`<div class="hktv">${G.last?hkT(hkK(G.last.t)):''}</div>`)},
+      {t:'html',h:`<div class="hkmy">${G.melds[i].map(m=>hkMeld(m,1)).join('')}${G.fl[i].map(k=>hkT(k,hkFl(k)==hkWindOf(G,i)?' own':'')).join('')}${flat&&G.disc[i].length?`<span class="hkmd"><small>You threw</small>${thrown(G,i)}</span>`:''}</div>`},
+      {t:'html',h:`<div class="hksay${cl?' cl':me?' me':''}">${cl?hkT(lt):''}<div><b>${big}</b>${hint||(small?`<span>${small}</span>`:'')}</div></div>`},
+      {t:'html',h:`<div class="hkhand${me?' my':''}">${ts.map(tile).join('')}</div>`},
+      {t:'html',h:`<div class="hkbt n${bt.length}">${bt.join('')}</div>`}]}}};
+  // ---- the TV ----
+  T.draw=()=>{const G=T.G,t=now();const h=`<div class="ntitle"><b>Mahjong</b><span>${G&&T.phase=='play'?`${HK_WIND[G.round]} round · hand ${G.hand} · `:''}Room ${T.room}</span></div>`+T.banner();
+    if(T.phase=='lobby'){T.paint(h+T.lobbyHtml());return}
+    if(T.phase=='final'||G.phase!='play'){const w=[0,1,2,3].filter(p=>G.score[p]==Math.max(...G.score));T.paint(h+`<div class="hkend">${T.phase=='final'&&G.len!='one'?`<h1>🏆 ${w.map(nm).join(' & ')} ${w.length>1?'tie':'wins the game'}!</h1>`:''}${hkResult(G,-1,1)}<p class="hksm">${T.phase=='final'?netAgain():'Anyone can start the next hand from their phone.'}</p></div>`);return}
+    const say=G.say&&t-G.say.t<2600?G.say:null;
+    T.paint(h+`<div class="hktb">${[0,1,2,3].map(p=>`<div class="hkp s${p}${G.step=='turn'&&G.turn==p?' on':''}"><p><i>${wind(G,p)[0]}</i><b>${nm(p)}</b><span>${p==G.dealer?'dealer · ':''}${hkSg(G.score[p])}</span></p><div class="hkms">${G.melds[p].map(m=>hkMeld(m)).join('')}${G.fl[p].map(k=>hkT(k,hkFl(k)==hkWindOf(G,p)?' own':'')).join('')}<span class="hkbk">${hkBk.repeat(G.hands[p].length)}</span></div><div class="hkd">${thrown(G,p)}</div>${say&&say.p==p?`<em>${say.x}</em>`:''}</div>`).join('')}
+      <div class="hkc"><small>${HK_WIND[G.round]} round</small>${G.last?hkT(hkK(G.last.t))+`<b>${hkCap(hkNm(hkK(G.last.t)))}</b>`:'<b>Good luck!</b>'}<small>${G.wall.length} tiles left</small></div></div>`)};
+  T.bot=id=>{const G=T.G;if(!G||T.phase!='play')return null;const i=G.ids.indexOf(id),b=i<0?null:hkBot(G,i,now());return b&&{type:b[0],val:b[1],wait:b[2]}};
+  T.snap=()=>({phase:T.phase,opts:T.opts,help:T.help,G:Object.assign({},T.G,{ev:[],say:null,log:[]})});
+  const st=carry&&carry.state;if(st&&st.G){T.phase=st.phase;T.opts=st.opts||T.opts;T.help=st.help||{};const G=T.G=st.G,t=now();if(T.phase=='play'){G.away=[];G.ev=[];const d=G.end?G.dur:0;G.at=t;G.end=d?t+d:0}after()}
+  T.push(true);return T}
+/* what a tap does before it goes to the table: the first tap on a tile picks it up, and the second one throws it. The picked tile is marked with a style of its own, so drawing the screen again doesn't lose it */
+let hkUp=null;const hkUpCss=document.head.appendChild(document.createElement('style'));
+function hkLift(v){hkUp=v;hkUpCss.textContent=v==null?'':`.hkhand [data-val="${v}"]{transform:translateY(-12px);z-index:2}.hkhand [data-val="${v}"] svg{box-shadow:0 0 0 3px #ffd75e,0 8px 12px rgba(0,0,0,.5)}.nph .hkbt .hkthrow{opacity:1;pointer-events:auto}`}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.hkhand [data-a=out]');if(t){if(hkUp!=t.dataset.val){hkLift(t.dataset.val);sfx('pop');e.stopPropagation()}else hkLift(null);return}
+  const b=e.target.closest&&e.target.closest('[data-hkl]');if(!b)return;e.stopPropagation();const k=b.dataset.hkl;
+  if(k=='throw'){const x=hkUp!=null&&document.querySelector(`.hkhand [data-val="${hkUp}"]`);if(x)x.click();else toast('Tap a tile first')}
+  if(k=='set'){D.set.mjSet=D.set.mjSet?0:1;save(false);hkDefs();toast(D.set.mjSet?'Simple tiles: big numbers and colors':'Classic tiles')}
+  if(k=='tut')hkTutOpen()},true);
+addPartyGame({id:'mahjong',name:'Mahjong',icon:MJ_ICON,min:1,players:'1 to 4 · computers fill the empty seats',
+  blurb:'The real one, Hong Kong style. Draw a tile, throw a tile, and be first to four sets and a pair.',
+  how:['Everyone has 13 tiles. On your turn draw one and throw one away.','A set is three alike, four alike, or a run of three in one suit. Four sets and a pair win.','Claim a thrown tile to finish a set: three or four alike from anyone, a run only from the player just before you.','Win with better hands for more chips. Whoever throws the winning tile pays double.','New to it? Tap How to play on your phone for the tutorial.'],
+  tv:()=>NetMahjongTV,phone:()=>(root,tr,id,getName,room)=>{hkDefs();setTimeout(hkFirst,600);return NetUIPhone(root,tr,id,getName,room,'mahjong')},wall:['Tiles & more',6],phonesOnly:true});
 /* a picture of each game on the TV: files next to the page on the web, tucked inside it on the Pi (build.py fills this in from src/img/tv) */
 const NET_SHOT={"blank":"img/tv/blank.jpg","bs":"img/tv/bs.jpg","canasta":"img/tv/canasta.jpg","cave":"img/tv/cave.jpg","charts":"img/tv/charts.jpg","critter":"img/tv/critter.jpg","dom":"img/tv/dom.jpg","draw":"img/tv/draw.jpg","euchre":"img/tv/euchre.jpg","flush":"img/tv/flush.jpg","gin":"img/tv/gin.jpg","hearts":"img/tv/hearts.jpg","kaboom":"img/tv/kaboom.jpg","likely":"img/tv/likely.jpg","mao":"img/tv/mao.jpg","meow":"img/tv/meow.jpg","mind":"img/tv/mind.jpg","ohell":"img/tv/ohell.jpg","peek":"img/tv/peek.jpg","photo":"img/tv/photo.jpg","pitch":"img/tv/pitch.jpg","poker":"img/tv/poker.jpg","quiz":"img/tv/quiz.jpg","rummy":"img/tv/rummy.jpg","said":"img/tv/said.jpg","sarge":"img/tv/sarge.jpg","sketch":"img/tv/sketch.jpg","spades":"img/tv/spades.jpg","study":"img/tv/study.jpg","survey":"img/tv/survey.jpg","tri":"img/tv/tri.jpg","truths":"img/tv/truths.jpg","wheel":"img/tv/wheel.jpg"};
 /* ===== The game list: everyone browses on their phone, the TV shows them all; the host picks one ===== */

@@ -12,13 +12,15 @@ const board=$('board'),els=[],P=[],KEY='solitaire2';
    points() line() pic() mini() close()   how a finished daily scores and what gets shared
    noDaily   there is no daily of this game
    keeps(st)   a finished game worth coming back to (it can be carried on), so opening it doesn't deal a new one
+   under:[id, heading, heading]   no place of its own in the Games list: it's in with that game, and these are the headings over that game's modes and this one's
    netHead, endWait           online: it writes its own title line; how long to look at the table before the hand's result (ms)
    undo, solitaire, view, settings, words   what the shared screen should offer
    Anything left out gets the ordinary behavior. */
 const GAMES=[],NAMES={},MODES=[],FAM=[],SVGI={},VIEWS=['ms','ng','wd','wg','fr','em','ag','sd','cg','mj','lw','jz','pp','gf','bw','si','pt','ct','gs'],BY_MODE={};
 function addGame(g){
   if(g.base)Object.setPrototypeOf(g,GAMES.find(x=>x.id==g.base));
-  GAMES.push(g);SVGI[g.id]=g.svg;FAM.push({cat:g.cat,name:g.name,icon:g.id,modes:Object.entries(g.modes).map(([m,x])=>[m,x[1]]),fc:!!g.numberedDeals});
+  GAMES.push(g);SVGI[g.id]=g.svg;const ms=Object.entries(g.modes).map(([m,x])=>[m,x[1]]),under=g.under&&FAM.find(f=>f.icon==g.under[0]);
+  if(under){under.more=[ms[0][0],...g.under.slice(1)];under.modes.push(...ms)}else FAM.push({cat:g.cat,name:g.name,icon:g.id,modes:ms,fc:!!g.numberedDeals});
   for(const m in g.modes){if(BY_MODE[m])console.error('Two games use the mode '+m);NAMES[m]=g.modes[m][0];MODES.push(m);BY_MODE[m]=g}
 }
 const dailyModes=()=>MODES.filter(m=>!BY_MODE[m].noDaily);

@@ -12,7 +12,7 @@ import concurrent.futures, os, subprocess, sys, tempfile, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 # the long ones first, so they aren't left running alone at the end
-TESTS = """family houses notv study online ending tables showsnet partyarcade spaceparty import door solo lists mahjong golfbowl quizintro crypto
+TESTS = """family houses notv study online ending tables showsnet partyarcade spaceparty import door solo lists mahjong hktutorial hkparty hkmahjong golfbowl quizintro crypto
            embers farm lawn arcade shows mao meow pet cards monster cats-solo space intros taps pi web""".split()
 ALONE = {'web', 'pi'}  # these use the built web copy or the Pi's own port
 

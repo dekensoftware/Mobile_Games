@@ -5,7 +5,7 @@ function netPartyKit(T,min,blurb){ // lobby, scores and clock helpers shared by 
   T.lobbyHtml=(extra='')=>{const pl=T.players();
     return `<div class="nlob"><div class="nlobL"><h1>${T.title}</h1>${T.qrBlock()}</div>
       <div class="dtlobR"><h2>Players · ${pl.length}</h2><div class="dtpl${pl.length>10?' many':''}">${pl.map(id=>`<span>${escHtml(T.cl[id].name)}${id==T.host?' <em>host</em>':''}</span>`).join('')||'<i>Nobody yet</i>'}</div>
-      <p>${blurb}</p>${extra}${T.imp?T.imp.html():''}<p class="nsmall">${pl.length<min?`You need at least ${min} players.`:'Everyone who joins plays.'}</p></div></div>
+      <p>${blurb}</p>${extra}${T.imp?T.imp.html():''}<p class="nsmall">${pl.length<min?`You need at least ${min} players.`:pl.length>(T.maxP||99)?`The first ${T.maxP} who joined play this one.`:'Everyone who joins plays.'}</p></div></div>
       <p class="nlobF">The host presses <b>Start</b> on their phone.</p>`};
   T.lobbyUI=(id,hostBlocks=[])=>{const pl=T.players().map(x=>T.cl[x].name),host=T.host==id;
     return{key:'lobby',head:T.title,blocks:[{t:'name',host},{t:'players',label:`Playing ${T.title} (${pl.length})`,items:pl,ids:host?T.players():null},

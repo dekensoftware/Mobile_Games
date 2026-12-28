@@ -87,12 +87,13 @@ mjB.addEventListener('click',e=>{const t=mjZoom()>1&&e.target.closest('.mjt');if
 let mjHn=0;
 function mjHint(){if(won||S.gaveUp)return;const op=mjOpen();if(!op.length)return toast('No matches left. Undo, or shuffle the rest.');mjSel=-1;const L=mjL(),l=op[mjHn++%op.length].slice().sort((a,b)=>L[b][2]-L[a][2]);mjHi=l.slice(0,2);touched=true;startTimer();mjRender();mjShow(mjHi)}
 function mjSync(){for(const [id,v] of [['segMjz',mjZoom()],['segMjs',D.set.mjSet?1:0]])document.querySelectorAll(`#${id} button`).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v==v));$('mjSample').innerHTML=[2,13,23,28,31,34,38].map(i=>`<svg viewBox="0 0 60 78">${mjArt()[i]}</svg>`).join('')}
-$('segMjz').onclick=$('segMjs').onclick=e=>{const b=e.target.closest('button');if(!b)return;D.set[b.parentNode.id=='segMjz'?'mjZoom':'mjSet']=+b.dataset.v;touched=true;syncSettings();save(false);if(gm().id=='mahjong')render()};
+$('segMjz').onclick=$('segMjs').onclick=e=>{const b=e.target.closest('button');if(!b)return;D.set[b.parentNode.id=='segMjz'?'mjZoom':'mjSet']=+b.dataset.v;touched=true;syncSettings();save(false);if(gm().id=='mahjong')render();else hkDefs()};
+const MJ_ICON='<svg viewBox="0 0 44 44"><rect x="9" y="7" width="29" height="35" rx="4" fill="#b98232"/><rect x="6" y="4" width="29" height="35" rx="4" fill="#fdf8ea"/><g fill="none" stroke-width="3"><circle cx="20.500" cy="13" r="5" stroke="#1c7a45"/><circle cx="20.500" cy="30" r="5" stroke="#c22b2b"/></g><circle cx="20.500" cy="13" r="1.600" fill="#1c7a45"/><circle cx="20.500" cy="30" r="1.600" fill="#c22b2b"/></svg>';
 addGame({
   id:'mahjong',name:'Mahjong',cat:'Solitaire',
   modes:{i1:['Mahjong · Turtle','Turtle'],i2:['Mahjong · Cat','Cat'],i3:['Mahjong · Castle','Castle'],i4:['Mahjong · Crab','Crab'],i5:['Mahjong · Spider','Spider'],i6:['Mahjong · Dragon','Dragon']},
   view:'mj',settings:'mahjong',undo:true,numbered:true,
-  svg:'<svg viewBox="0 0 44 44"><rect x="9" y="7" width="29" height="35" rx="4" fill="#b98232"/><rect x="6" y="4" width="29" height="35" rx="4" fill="#fdf8ea"/><g fill="none" stroke-width="3"><circle cx="20.500" cy="13" r="5" stroke="#1c7a45"/><circle cx="20.500" cy="30" r="5" stroke="#c22b2b"/></g><circle cx="20.500" cy="13" r="1.600" fill="#1c7a45"/><circle cx="20.500" cy="30" r="1.600" fill="#c22b2b"/></svg>',
+  svg:MJ_ICON,
   deal(mode,num){return mjNew(mode,num)},
   daily(mode,{dn}){return mjNew(mode,1000000+dn)},
   layout(){mjBuild()},

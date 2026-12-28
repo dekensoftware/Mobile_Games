@@ -5,10 +5,11 @@
 .mjw{flex:1;min-height:0;width:100%;display:grid;place-items:center;overflow:hidden}.mjb{position:relative}
 .mjt{position:absolute;width:var(--w);height:var(--h);cursor:pointer;transition:opacity .24s,transform .24s,visibility 0s .24s;border-radius:calc(var(--w)*.1)}
 .mjt.now{transition:none}
-.mjt:before,.mjt:after{content:"";position:absolute;inset:0;border-radius:inherit;transform:translate(var(--d),var(--d));background:#a86f24;box-shadow:calc(var(--d)*.7) calc(var(--d)*.9) calc(var(--d)*1.6) rgba(0,0,0,.42)}
-.mjt:after{transform:translate(calc(var(--d)*.5),calc(var(--d)*.5));background:#e2c88f;box-shadow:none}
-.mjt svg{position:absolute;inset:0;z-index:1;width:100%;height:100%;border-radius:inherit;background:linear-gradient(135deg,#fffdf5,#f3ead0);box-shadow:inset 0 0 0 1px rgba(92,64,20,.55)}
-.mjt.dim svg{filter:brightness(.72)}.mjt.dim:after{background:#b39c69}
+/* a tile's sides: the ivory half, then the wood, a sliver at a time so the corners are solid. Each tile is painted whole (isolation), so one that's higher up shows its sides over the ones below */
+.mjt{isolation:isolate}
+.mjt:before{content:"";position:absolute;inset:0;border-radius:inherit;background:#e9d29b;box-shadow:calc(var(--d)*0.08) calc(var(--d)*0.08) 0 #e9d29b,calc(var(--d)*0.16) calc(var(--d)*0.16) 0 #e9d29b,calc(var(--d)*0.25) calc(var(--d)*0.25) 0 #e9d29b,calc(var(--d)*0.33) calc(var(--d)*0.33) 0 #e9d29b,calc(var(--d)*0.42) calc(var(--d)*0.42) 0 #e9d29b,calc(var(--d)*0.50) calc(var(--d)*0.50) 0 #e9d29b,calc(var(--d)*0.58) calc(var(--d)*0.58) 0 #a5661c,calc(var(--d)*0.66) calc(var(--d)*0.66) 0 #a5661c,calc(var(--d)*0.75) calc(var(--d)*0.75) 0 #a5661c,calc(var(--d)*0.83) calc(var(--d)*0.83) 0 #a5661c,calc(var(--d)*0.92) calc(var(--d)*0.92) 0 #a5661c,calc(var(--d)*1.00) calc(var(--d)*1.00) 0 #a5661c,calc(var(--d)*1.9) calc(var(--d)*2.1) calc(var(--d)*1.5) rgba(0,0,0,.5)}
+.mjt svg{position:absolute;inset:0;z-index:1;width:100%;height:100%;border-radius:inherit;background:linear-gradient(135deg,#fffdf5,#f3ead0);box-shadow:inset 0 0 0 1px rgba(92,64,20,.6)}
+.mjt.dim svg{filter:brightness(.72)}
 .mjt.sel svg{background:#ffd75e;box-shadow:inset 0 0 0 max(2px,calc(var(--w)*.06)) #c22b2b}
 .mjt.hi svg{background:#bfe6ff;box-shadow:inset 0 0 0 max(2px,calc(var(--w)*.06)) #1457c8;animation:mjhi .8s ease-in-out 3 alternate}
 .mjt.gone{opacity:0;transform:translateY(-14px) scale(1.18);visibility:hidden;pointer-events:none}

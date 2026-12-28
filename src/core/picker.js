@@ -46,7 +46,8 @@ $('pick').addEventListener('click',e=>{
 });
 function openLevels(f){ // pick a level (or a FreeCell deal number) for a game with several
   const cur=S.mode;$('lvT').textContent=f.name;
-  $('lvB').innerHTML=`<div class="pchips lv">${f.modes.map(([m,l])=>`<button class="pchip${m==cur?' on':''}" data-m="${m}">${l}${unfin(m)?'<i title="Unfinished"></i>':''}</button>`).join('')}</div>`+
+  const chips=l=>`<div class="pchips lv">${l.map(([m,l])=>`<button class="pchip${m==cur?' on':''}" data-m="${m}">${l}${unfin(m)?'<i title="Unfinished"></i>':''}</button>`).join('')}</div>`,at=f.more?f.modes.findIndex(x=>x[0]==f.more[0]):-1;
+  $('lvB').innerHTML=(f.more?`<h3>${f.more[1]}</h3>${chips(f.modes.slice(0,at))}<h3>${f.more[2]}</h3>${chips(f.modes.slice(at))}`:chips(f.modes))+
     (f.fc?`<p class="note" style="margin:10px 0 4px">${f.modes.length?'Or play a numbered deal:':''}</p><div class="pfc"><input id="fcNum" inputmode="numeric" autocomplete="off" aria-label="FreeCell game number" value="${nextFC(0)}"><button id="fcGo">Play #</button></div>`:'');
   $('lvl').hidden=false;
 }

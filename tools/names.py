@@ -18,13 +18,13 @@ OWN = {
     'games/arcade/space-rules': 'sp', 'games/arcade/space': 'sp', 'party/space': 'sp', 'party/arcade': 'ar',
     'games/shows/sheet': 'ka sheet', 'games/shows/': 'gs ka kp ll es oc', 'party/shows': 'gs', 'party/study': 'std', 'party/import': 'imp', 'party/doodle-telephone-data': 'dt', 'party/doodle-telephone': 'dt', 'party/great-minds-data': 'gm_', 'party/great-minds': 'gm_', 'party/most-likely-data': 'ml', 'party/most-likely': 'ml',
     'party/live-sketch': 'sk lsk', 'party/picture-reveal-data': 'peek', 'party/picture-reveal': 'peek', 'party/kaboom': 'kb', 'party/caveman-data': 'cv', 'party/caveman': 'cv', 'party/fill-the-blank-data': 'fb', 'party/fill-the-blank': 'fb', 'party/family-data': 'fam class', 'party/family': 'fam',
-    'party/critter-pass': 'cp', 'party/cat-cards': 'cat', 'party/mao-rules': 'mao', 'party/mao': 'mao', 'party/meow-rules': 'meow', 'party/meow': 'meow', 'party/card-table': 'net', 'party/pictures': 'net',
+    'party/critter-pass': 'cp', 'party/cat-cards': 'cat', 'party/mao-rules': 'mao', 'party/mao': 'mao', 'party/mahjong-rules': 'hk', 'party/mahjong': 'hk', 'games/mahjong-tutorial': 'hk', 'party/meow-rules': 'meow', 'party/meow': 'meow', 'party/card-table': 'net', 'party/pictures': 'net',
 }
 
 
 # Styles. These sheets are for everybody; every other one belongs to its game, and LEND says who else may use it
 SHARED = {'app', 'table', 'party/party', 'party/overlays', 'party/menu', 'party/phones-only', 'games/flush-rush-solo', 'games/trumps'}
-LEND = {'party/arcade': 'arcade golf bowl space', 'party/family': 'family whose-lie', 'party/mao': 'mao meow', 'party/cat-cards': 'cat-cards mao meow', 'games/shows': 'shows study import', 'games/arcade': 'arcade space golf bowl',
+LEND = {'party/arcade': 'arcade golf bowl space', 'party/family': 'family whose-lie', 'party/mahjong': 'mahjong mahjong-tutorial', 'party/mao': 'mao meow', 'party/cat-cards': 'cat-cards mao meow', 'games/shows': 'shows study import', 'games/arcade': 'arcade space golf bowl',
         'party/tripoli': 'tripoli card-table gin euchre bullshit trick-games'}
 
 
