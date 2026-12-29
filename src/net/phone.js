@@ -97,6 +97,7 @@ function NetUIPhone(root,tr,id,getName,room,kind){
       case 'text':return `<input class="ptext" data-in="${b.id}" maxlength="${b.max||24}" placeholder="${escHtml(b.ph||'')}" autocomplete="off" autocapitalize="off" value="${escHtml(P.vals[b.id]||'')}">`;
       case 'pick':return `<div class="ppick">${b.opts.map(([val,l])=>`<button data-pick="${b.id}" data-val="${val}" class="${String(P.vals[b.id])==String(val)?'on':''}">${escHtml(l)}</button>`).join('')}</div>`;
       case 'btn':return `<button class="${b.gold?'gold':''}${b.end?' nend':''}" data-a="${b.a}"${b.val!=null?` data-val="${escHtml(String(b.val))}"`:''}${b.off?' disabled':''}>${escHtml(b.label)}</button>`;
+      case 'handbtn':return `<button data-a="${b.a}" data-hand="${b.id}">${escHtml(b.label)}</button>`; // does something with the card that's picked in a hand
       case 'submit':return `<button class="gold" data-a="submit">${escHtml(b.label||'Send')}</button>`;
       case 'feed':return `<div class="pfeed">${b.items.map(x=>`<span class="${x.ok?'ok':''}">${escHtml(x.t)}</span>`).join('')}</div>`;
       case 'canvas':{const z=netZ(),tab=document.documentElement.classList.contains('ntab'),side=tab&&innerWidth>innerHeight*1.15, // a sideways tablet: the drawing on the left, the colors beside it
@@ -250,6 +251,7 @@ function NetUIPhone(root,tr,id,getName,room,kind){
     if(a=='clear'){if(P.lock||!P.cv)return;const x=P.cv.getContext('2d');P.undo.push(x.getImageData(0,0,400,400));x.fillStyle='#fff';x.fillRect(0,0,400,400);if(P.bgImg&&P.bg)x.drawImage(P.bgImg,0,0,400,400);flush();send({type:'clear',cid:P.cid});return}
     if(a=='leave'){P.seats().forEach(x=>P.send({type:'leave',from:x.id}));return P.onLeave&&P.onLeave()}
     if(a=='submit')return submit(false);
+    if(b.dataset.hand){if(P.sent)return;const c=(P.vals[b.dataset.hand]||[])[0];if(c==null)return toast('Tap a card first');P.vals[b.dataset.hand]=[];return send({type:a,val:c})}
     if(b.dataset.ask&&!confirm(b.dataset.ask))return;
     if(a=='endgame'&&!ui().fin&&!confirm('End this game for everyone and go back to the game list?'))return;
     if(a)send({type:a,val:b.dataset.val,...(b.dataset.n!=null?{n:+b.dataset.n}:{})});

@@ -112,7 +112,7 @@ function pnRender(){const st=S,ten=pnTen(st),me=st.turn==0;let msg='';
     gold:p=>ten&&st.maker>=0&&st.phase!='bid'&&st.maker%2==p%2&&st.cap[p%2]>=Math.min(st.high,25),
     extra:({cw,ch,cx,cy,seat})=>{[...st.stock,...st.disc].forEach((c,i)=>{c.up=false;put(c,cx-cw/2,-ch*2,1+i,'')})}})}
 addGame({
-  id:'pitch',name:'Pitch',cat:'Against the computer',
+  id:'pitch',name:'Pitch & High Nine',cat:'Against the computer',
   modes:{hp:['Pitch · 10 points','10 points, to 52'],hi:['Pitch · High, Low, Jack, Game','High, Low, Jack, Game'],h9:['Pitch · High Nine','High Nine, 25 points, to 52']},
   base:'hearts',ownOrder:true,netHead:true,
   svg:'<svg viewBox="0 0 44 44"><g transform="rotate(12 22 22)"><rect x="12" y="6" width="22" height="32" rx="3" fill="#fff" stroke="#16181d"/><text x="23" y="28" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="19" text-anchor="middle" fill="#c8102e">3♥︎</text></g><path d="M3 15h9M1 23h8M4 31h8" stroke="#ffd75e" stroke-width="2.6" stroke-linecap="round"/></svg>',

@@ -5542,7 +5542,7 @@ function pnRender(){const st=S,ten=pnTen(st),me=st.turn==0;let msg='';
     gold:p=>ten&&st.maker>=0&&st.phase!='bid'&&st.maker%2==p%2&&st.cap[p%2]>=Math.min(st.high,25),
     extra:({cw,ch,cx,cy,seat})=>{[...st.stock,...st.disc].forEach((c,i)=>{c.up=false;put(c,cx-cw/2,-ch*2,1+i,'')})}})}
 addGame({
-  id:'pitch',name:'Pitch',cat:'Against the computer',
+  id:'pitch',name:'Pitch & High Nine',cat:'Against the computer',
   modes:{hp:['Pitch · 10 points','10 points, to 52'],hi:['Pitch · High, Low, Jack, Game','High, Low, Jack, Game'],h9:['Pitch · High Nine','High Nine, 25 points, to 52']},
   base:'hearts',ownOrder:true,netHead:true,
   svg:'<svg viewBox="0 0 44 44"><g transform="rotate(12 22 22)"><rect x="12" y="6" width="22" height="32" rx="3" fill="#fff" stroke="#16181d"/><text x="23" y="28" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="19" text-anchor="middle" fill="#c8102e">3♥︎</text></g><path d="M3 15h9M1 23h8M4 31h8" stroke="#ffd75e" stroke-width="2.6" stroke-linecap="round"/></svg>',
@@ -14656,7 +14656,9 @@ try{
   if('serviceWorker' in navigator&&location.protocol=='https:'&&window.top===window){
     const had=!!navigator.serviceWorker.controller;
     navigator.serviceWorker.register('sw.js').then(reg=>{
-      const show=()=>{$('upd').hidden=false};
+      // a TV has nobody to tap "update", and its own screen covers the button: it updates by itself, between games so nobody is cut off. The table and the phones at it carry on after the reload
+      const tvGo=()=>{if(!reg.waiting)return;if(netTV&&!netTV.busy())reg.waiting.postMessage('skip');else setTimeout(tvGo,3000)};
+      const show=()=>{$('upd').hidden=false;if(netIsTV())tvGo()};
       if(reg.waiting&&navigator.serviceWorker.controller)show();
       reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state=='installed'&&navigator.serviceWorker.controller)show()})});
       $('upd').onclick=()=>{save(false);$('upd').textContent='Updating…';if(reg.waiting)reg.waiting.postMessage('skip');setTimeout(hardReload,2500)};
@@ -15456,6 +15458,7 @@ function NetUIPhone(root,tr,id,getName,room,kind){
       case 'text':return `<input class="ptext" data-in="${b.id}" maxlength="${b.max||24}" placeholder="${escHtml(b.ph||'')}" autocomplete="off" autocapitalize="off" value="${escHtml(P.vals[b.id]||'')}">`;
       case 'pick':return `<div class="ppick">${b.opts.map(([val,l])=>`<button data-pick="${b.id}" data-val="${val}" class="${String(P.vals[b.id])==String(val)?'on':''}">${escHtml(l)}</button>`).join('')}</div>`;
       case 'btn':return `<button class="${b.gold?'gold':''}${b.end?' nend':''}" data-a="${b.a}"${b.val!=null?` data-val="${escHtml(String(b.val))}"`:''}${b.off?' disabled':''}>${escHtml(b.label)}</button>`;
+      case 'handbtn':return `<button data-a="${b.a}" data-hand="${b.id}">${escHtml(b.label)}</button>`; // does something with the card that's picked in a hand
       case 'submit':return `<button class="gold" data-a="submit">${escHtml(b.label||'Send')}</button>`;
       case 'feed':return `<div class="pfeed">${b.items.map(x=>`<span class="${x.ok?'ok':''}">${escHtml(x.t)}</span>`).join('')}</div>`;
       case 'canvas':{const z=netZ(),tab=document.documentElement.classList.contains('ntab'),side=tab&&innerWidth>innerHeight*1.15, // a sideways tablet: the drawing on the left, the colors beside it
@@ -15609,6 +15612,7 @@ function NetUIPhone(root,tr,id,getName,room,kind){
     if(a=='clear'){if(P.lock||!P.cv)return;const x=P.cv.getContext('2d');P.undo.push(x.getImageData(0,0,400,400));x.fillStyle='#fff';x.fillRect(0,0,400,400);if(P.bgImg&&P.bg)x.drawImage(P.bgImg,0,0,400,400);flush();send({type:'clear',cid:P.cid});return}
     if(a=='leave'){P.seats().forEach(x=>P.send({type:'leave',from:x.id}));return P.onLeave&&P.onLeave()}
     if(a=='submit')return submit(false);
+    if(b.dataset.hand){if(P.sent)return;const c=(P.vals[b.dataset.hand]||[])[0];if(c==null)return toast('Tap a card first');P.vals[b.dataset.hand]=[];return send({type:a,val:c})}
     if(b.dataset.ask&&!confirm(b.dataset.ask))return;
     if(a=='endgame'&&!ui().fin&&!confirm('End this game for everyone and go back to the game list?'))return;
     if(a)send({type:a,val:b.dataset.val,...(b.dataset.n!=null?{n:+b.dataset.n}:{})});
@@ -17399,6 +17403,7 @@ function NetBlankTV(root,tr,carry){
     if(m.type=='answer'&&T.phase=='pick'&&m.k==G.r&&i!=G.judge&&G.subs[i]==null){const c=Number((m.vals&&m.vals.sel||[])[0]);
       if(!G.hands[i].includes(c))return;G.subs[i]=c;G.hands[i].splice(G.hands[i].indexOf(c),1);tvSound('ding');
       if(G.players.every((p,j)=>j==G.judge||G.subs[j]!=null||!alive(p)))T.later(judge,700);return}
+    if(m.type=='toss'&&T.phase=='pick'&&i!=G.judge&&G.subs[i]==null&&!G.toss[i]&&G.hands[i].length>1){const k=G.hands[i].indexOf(Number(m.val));if(k<0)return;G.hands[i].splice(k,1);G.toss[i]=1;return} // one a round. The hand fills back up when the next round starts, so that's two new cards
     if(m.type=='answer'&&T.phase=='judge'&&m.k==G.r&&i==G.judge){const k=parseInt(m.vals&&m.vals.w);if(k>=0&&k<G.ord.length)return win(k);return}
     if(m.type=='next'&&T.phase=='show')next()};
   T.onLeft=()=>{const G=T.G;if(G&&T.phase=='pick'&&G.players.every((p,j)=>j==G.judge||G.subs[j]!=null||!alive(p)))T.later(judge,700)};
@@ -17411,7 +17416,7 @@ function NetBlankTV(root,tr,carry){
   function next(){const G=T.G;const top=Math.max(...G.score);if(top>=WIN){T.phase='final';T.clockSet(0);tvSound('big');setTimeout(()=>tvConfetti(T.popL,200),250);return}
     G.r++;let n=0;do{G.judge=(G.judge+1)%G.players.length;n++}while((!alive(G.players[G.judge])||T.isBot(G.players[G.judge]))&&n<=G.players.length);
     G.hands.forEach((h,j)=>{while(h.length<(G.hs||HAND))h.push(draw(G))});
-    if(!G.qd.length)G.qd=mixed(PK(G).q.length,G.xq.length,.35);G.q=G.qd.pop();G.subs=G.players.map(()=>null);G.ord=null;G.win=null;
+    if(!G.qd.length)G.qd=mixed(PK(G).q.length,G.xq.length,.35);G.q=G.qd.pop();G.subs=G.players.map(()=>null);G.toss=G.players.map(()=>0);G.ord=null;G.win=null;
     T.phase='pick';T.clockSet(PICK);const r=G.r;T.later(()=>{if(T.G&&T.G.r==r&&T.phase=='pick')judge()},PICK*1000+1500)}
   function judge(){const G=T.G;if(T.phase!='pick')return;
     G.players.forEach((p,j)=>{if(j!=G.judge&&G.subs[j]==null&&alive(p)&&G.hands[j].length){const c=G.hands[j].splice(Math.floor(Math.random()*G.hands[j].length),1)[0];G.subs[j]=c;G.auto=(G.auto||[]).concat(j)}});
@@ -17426,7 +17431,7 @@ function NetBlankTV(root,tr,carry){
     const q=cQ(G,G.q),hd=`Round ${G.r+1} · first to ${WIN}`,jn=G.names[G.judge],jd=i==G.judge;
     if(T.phase=='pick'){if(jd)return{ui:{key:'pj'+G.r,head:hd,timer:T.ck,blocks:[{t:'prompt',small:'You’re the judge this round',h:q},{t:'msg',h:'Sit back',p:'The others are picking their cards'}]}};
       if(G.subs[i]!=null)return{ui:{key:'ps'+G.r,head:hd,blocks:[{t:'prompt',small:'You played',h:cA(G,G.subs[i])},{t:'msg',h:'Sent!',p:`${jn} will judge`}]}};
-      return{ui:{key:'pk'+G.r,k:G.r,buzz:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:`${jn} is judging`,h:q},{t:'hand',id:'sel',one:1,cards:G.hands[i].map(c=>card(G,c))},{t:'submit',label:'Play this card'}]}}}
+      const ts=G.toss[i];return{ui:{key:'pk'+G.r+(ts?'t':''),k:G.r,buzz:ts?0:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:`${jn} is judging`,h:q},{t:'hand',id:'sel',one:1,cards:G.hands[i].map(c=>card(G,c))},{t:'submit',label:'Play this card'},ts?{t:'note',p:'You tossed one. You’ll get two new cards next round.'}:{t:'handbtn',a:'toss',id:'sel',label:'Toss this card'}]}}}
     if(T.phase=='judge'){if(jd)return{ui:{key:'jj'+G.r,k:G.r,buzz:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:'Pick your favorite',h:q},{t:'pick',id:'w',go:1,opts:G.ord.map((j,k)=>[k,cA(G,G.subs[j])])}]}};
       return{ui:{key:'jw'+G.r,head:hd,timer:T.ck,blocks:[{t:'msg',h:`${jn} is judging…`,p:'Watch the TV'}]}}}
     const won=G.win==i;
@@ -17454,7 +17459,7 @@ function NetBlankTV(root,tr,carry){
   T.bot=id=>{const G=T.G;if(!G||T.phase!='pick')return null;const i=G.players.indexOf(id);if(i<0||i==G.judge||G.subs[i]!=null||!G.hands[i].length)return null;
     return{type:'answer',k:G.r,vals:{sel:[G.hands[i][Math.floor(Math.random()*G.hands[i].length)]]},wait:2500+Math.random()*5000}};
   T.snap=()=>({phase:T.phase,G:T.G,opts:T.opts});
-  const st=carry&&carry.state;if(st&&st.G){T.phase=st.phase;T.G=st.G;T.opts=st.opts||T.opts;const G=T.G;G.xq=G.xq||[];G.xa=G.xa||[];
+  const st=carry&&carry.state;if(st&&st.G){T.phase=st.phase;T.G=st.G;T.opts=st.opts||T.opts;const G=T.G;G.toss=G.toss||G.players.map(()=>0);G.xq=G.xq||[];G.xa=G.xa||[];
     if(T.phase=='pick'){T.clockSet(PICK);const r=G.r;T.later(()=>{if(T.G&&T.G.r==r&&T.phase=='pick')judge()},PICK*1000)}
     else if(T.phase=='judge'){T.clockSet(JUDGE);const r=G.r;T.later(()=>{if(T.G&&T.G.r==r&&T.phase=='judge')win(0)},JUDGE*1000)}}
   T.push(true);return T;
@@ -17462,7 +17467,7 @@ function NetBlankTV(root,tr,carry){
 /* how it shows up in the Game Night list */
 addPartyGame({id:'blank',name:'Fill the Blank',icon:'🃏',min:3,players:'3 or more · computers can join',
     blurb:'Finish the sentence with the funniest card in your hand. The judge picks a winner.',opts:'Family deck or adults only, with or without players’ names on some of the cards',
-    how:['Each round one player is the judge and a sentence with a blank shows on the TV.','Everyone else picks the card from their hand that finishes it best (or worst!).','The answers show on the TV without names. The judge picks a favorite.','The winner gets a point. First to 5 wins.'],tv:()=>NetBlankTV,phone:()=>netUIPhone('blank'),
+    how:['Each round one player is the judge and a sentence with a blank shows on the TV.','Everyone else picks the card from their hand that finishes it best (or worst!).','Stuck with a dud? Once a round, before you play, you can toss a card. You’ll get two new ones for the next round.','The answers show on the TV without names. The judge picks a favorite.','The winner gets a point. First to 5 wins.'],tv:()=>NetBlankTV,phone:()=>netUIPhone('blank'),
     wall:'Party games',phonesOnly:true});
 /* ===== Questions and cards about the people in the room. {A} and {B} become players' names when a game starts ===== */
 const FAM_WS_Q={
@@ -18601,7 +18606,7 @@ NET_ENG.pitch={title:'Pitch',vars:[['hp','10 points'],['hi','High, Low, Jack, Ga
     say2:(st,n)=>`${n(st.last.maker)} bid ${pnSay(st.last.bid)} and ${st.last.add[st.last.maker%2]>0?'made it':'got set'}.`,
     blurb:'Partners sit across the table. Bid how many points your team will take, name trumps, then win the cards that score.',
     how:['10 points: nine cards each, bid 5 to 10. The winner names trumps, then everyone trades the rest of their cards for new ones.','The ace, jack, off-jack, both jokers, 10 and 2 of trumps are worth a point each, and the 3 is worth three. First team to 52.','High, Low, Jack, Game: six cards each, bid 2 to 4. The first card led sets trumps. First team to 11.','High Nine: nine cards each, bid 10 to 25 until three have passed. The bidder names trumps and gets the leftover cards. Both 9s of the trump color are worth nine points. First team to 52.','Follow suit or play a trump (in High Nine, you have to follow suit). Miss your bid and lose that many points.']};
-addPartyGame({id:'pitch',name:NET_ENG.pitch.title,icon:'🎯',min:1,players:'1 to 4 · partners · computers fill empty seats',blurb:NET_ENG.pitch.blurb,how:NET_ENG.pitch.how,tv:()=>NetEngTV('pitch'),phone:()=>netUIPhone('pitch'),
+addPartyGame({id:'pitch',name:'Pitch & High Nine',icon:'🎯',min:1,players:'1 to 4 · partners · computers fill empty seats',blurb:NET_ENG.pitch.blurb,how:NET_ENG.pitch.how,tv:()=>NetEngTV('pitch'),phone:()=>netUIPhone('pitch'),
     wall:'Cards & tiles',phonesOnly:true});
 /* Gin Rummy at a Game Night table: the rules are the single-player ones (src/games); this says who may do what, and how to turn the table for each phone */
 NET_ENG.gin={title:'Gin Rummy',vars:[['hg','To 100']],make:m=>giNew(null,m),seats:()=>GI_P,kick:()=>giKick(),max:2,

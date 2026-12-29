@@ -19,6 +19,7 @@ function NetBlankTV(root,tr,carry){
     if(m.type=='answer'&&T.phase=='pick'&&m.k==G.r&&i!=G.judge&&G.subs[i]==null){const c=Number((m.vals&&m.vals.sel||[])[0]);
       if(!G.hands[i].includes(c))return;G.subs[i]=c;G.hands[i].splice(G.hands[i].indexOf(c),1);tvSound('ding');
       if(G.players.every((p,j)=>j==G.judge||G.subs[j]!=null||!alive(p)))T.later(judge,700);return}
+    if(m.type=='toss'&&T.phase=='pick'&&i!=G.judge&&G.subs[i]==null&&!G.toss[i]&&G.hands[i].length>1){const k=G.hands[i].indexOf(Number(m.val));if(k<0)return;G.hands[i].splice(k,1);G.toss[i]=1;return} // one a round. The hand fills back up when the next round starts, so that's two new cards
     if(m.type=='answer'&&T.phase=='judge'&&m.k==G.r&&i==G.judge){const k=parseInt(m.vals&&m.vals.w);if(k>=0&&k<G.ord.length)return win(k);return}
     if(m.type=='next'&&T.phase=='show')next()};
   T.onLeft=()=>{const G=T.G;if(G&&T.phase=='pick'&&G.players.every((p,j)=>j==G.judge||G.subs[j]!=null||!alive(p)))T.later(judge,700)};
@@ -31,7 +32,7 @@ function NetBlankTV(root,tr,carry){
   function next(){const G=T.G;const top=Math.max(...G.score);if(top>=WIN){T.phase='final';T.clockSet(0);tvSound('big');setTimeout(()=>tvConfetti(T.popL,200),250);return}
     G.r++;let n=0;do{G.judge=(G.judge+1)%G.players.length;n++}while((!alive(G.players[G.judge])||T.isBot(G.players[G.judge]))&&n<=G.players.length);
     G.hands.forEach((h,j)=>{while(h.length<(G.hs||HAND))h.push(draw(G))});
-    if(!G.qd.length)G.qd=mixed(PK(G).q.length,G.xq.length,.35);G.q=G.qd.pop();G.subs=G.players.map(()=>null);G.ord=null;G.win=null;
+    if(!G.qd.length)G.qd=mixed(PK(G).q.length,G.xq.length,.35);G.q=G.qd.pop();G.subs=G.players.map(()=>null);G.toss=G.players.map(()=>0);G.ord=null;G.win=null;
     T.phase='pick';T.clockSet(PICK);const r=G.r;T.later(()=>{if(T.G&&T.G.r==r&&T.phase=='pick')judge()},PICK*1000+1500)}
   function judge(){const G=T.G;if(T.phase!='pick')return;
     G.players.forEach((p,j)=>{if(j!=G.judge&&G.subs[j]==null&&alive(p)&&G.hands[j].length){const c=G.hands[j].splice(Math.floor(Math.random()*G.hands[j].length),1)[0];G.subs[j]=c;G.auto=(G.auto||[]).concat(j)}});
@@ -46,7 +47,7 @@ function NetBlankTV(root,tr,carry){
     const q=cQ(G,G.q),hd=`Round ${G.r+1} · first to ${WIN}`,jn=G.names[G.judge],jd=i==G.judge;
     if(T.phase=='pick'){if(jd)return{ui:{key:'pj'+G.r,head:hd,timer:T.ck,blocks:[{t:'prompt',small:'You’re the judge this round',h:q},{t:'msg',h:'Sit back',p:'The others are picking their cards'}]}};
       if(G.subs[i]!=null)return{ui:{key:'ps'+G.r,head:hd,blocks:[{t:'prompt',small:'You played',h:cA(G,G.subs[i])},{t:'msg',h:'Sent!',p:`${jn} will judge`}]}};
-      return{ui:{key:'pk'+G.r,k:G.r,buzz:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:`${jn} is judging`,h:q},{t:'hand',id:'sel',one:1,cards:G.hands[i].map(c=>card(G,c))},{t:'submit',label:'Play this card'}]}}}
+      const ts=G.toss[i];return{ui:{key:'pk'+G.r+(ts?'t':''),k:G.r,buzz:ts?0:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:`${jn} is judging`,h:q},{t:'hand',id:'sel',one:1,cards:G.hands[i].map(c=>card(G,c))},{t:'submit',label:'Play this card'},ts?{t:'note',p:'You tossed one. You’ll get two new cards next round.'}:{t:'handbtn',a:'toss',id:'sel',label:'Toss this card'}]}}}
     if(T.phase=='judge'){if(jd)return{ui:{key:'jj'+G.r,k:G.r,buzz:1,head:hd,timer:T.ck,blocks:[{t:'prompt',small:'Pick your favorite',h:q},{t:'pick',id:'w',go:1,opts:G.ord.map((j,k)=>[k,cA(G,G.subs[j])])}]}};
       return{ui:{key:'jw'+G.r,head:hd,timer:T.ck,blocks:[{t:'msg',h:`${jn} is judging…`,p:'Watch the TV'}]}}}
     const won=G.win==i;
@@ -74,7 +75,7 @@ function NetBlankTV(root,tr,carry){
   T.bot=id=>{const G=T.G;if(!G||T.phase!='pick')return null;const i=G.players.indexOf(id);if(i<0||i==G.judge||G.subs[i]!=null||!G.hands[i].length)return null;
     return{type:'answer',k:G.r,vals:{sel:[G.hands[i][Math.floor(Math.random()*G.hands[i].length)]]},wait:2500+Math.random()*5000}};
   T.snap=()=>({phase:T.phase,G:T.G,opts:T.opts});
-  const st=carry&&carry.state;if(st&&st.G){T.phase=st.phase;T.G=st.G;T.opts=st.opts||T.opts;const G=T.G;G.xq=G.xq||[];G.xa=G.xa||[];
+  const st=carry&&carry.state;if(st&&st.G){T.phase=st.phase;T.G=st.G;T.opts=st.opts||T.opts;const G=T.G;G.toss=G.toss||G.players.map(()=>0);G.xq=G.xq||[];G.xa=G.xa||[];
     if(T.phase=='pick'){T.clockSet(PICK);const r=G.r;T.later(()=>{if(T.G&&T.G.r==r&&T.phase=='pick')judge()},PICK*1000)}
     else if(T.phase=='judge'){T.clockSet(JUDGE);const r=G.r;T.later(()=>{if(T.G&&T.G.r==r&&T.phase=='judge')win(0)},JUDGE*1000)}}
   T.push(true);return T;
@@ -82,5 +83,5 @@ function NetBlankTV(root,tr,carry){
 /* how it shows up in the Game Night list */
 addPartyGame({id:'blank',name:'Fill the Blank',icon:'🃏',min:3,players:'3 or more · computers can join',
     blurb:'Finish the sentence with the funniest card in your hand. The judge picks a winner.',opts:'Family deck or adults only, with or without players’ names on some of the cards',
-    how:['Each round one player is the judge and a sentence with a blank shows on the TV.','Everyone else picks the card from their hand that finishes it best (or worst!).','The answers show on the TV without names. The judge picks a favorite.','The winner gets a point. First to 5 wins.'],tv:()=>NetBlankTV,phone:()=>netUIPhone('blank'),
+    how:['Each round one player is the judge and a sentence with a blank shows on the TV.','Everyone else picks the card from their hand that finishes it best (or worst!).','Stuck with a dud? Once a round, before you play, you can toss a card. You’ll get two new ones for the next round.','The answers show on the TV without names. The judge picks a favorite.','The winner gets a point. First to 5 wins.'],tv:()=>NetBlankTV,phone:()=>netUIPhone('blank'),
     wall:'Party games',phonesOnly:true});

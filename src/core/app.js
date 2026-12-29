@@ -39,7 +39,9 @@ try{
   if('serviceWorker' in navigator&&location.protocol=='https:'&&window.top===window){
     const had=!!navigator.serviceWorker.controller;
     navigator.serviceWorker.register('sw.js').then(reg=>{
-      const show=()=>{$('upd').hidden=false};
+      // a TV has nobody to tap "update", and its own screen covers the button: it updates by itself, between games so nobody is cut off. The table and the phones at it carry on after the reload
+      const tvGo=()=>{if(!reg.waiting)return;if(netTV&&!netTV.busy())reg.waiting.postMessage('skip');else setTimeout(tvGo,3000)};
+      const show=()=>{$('upd').hidden=false;if(netIsTV())tvGo()};
       if(reg.waiting&&navigator.serviceWorker.controller)show();
       reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state=='installed'&&navigator.serviceWorker.controller)show()})});
       $('upd').onclick=()=>{save(false);$('upd').textContent='Updating…';if(reg.waiting)reg.waiting.postMessage('skip');setTimeout(hardReload,2500)};
