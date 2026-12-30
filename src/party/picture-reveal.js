@@ -167,8 +167,9 @@ function NetPeekTV(root,tr,carry){
       if(ans.some(a=>dtMatch(g,a,null,T.isKid(m.from)))){G.got.push(i);const p=G.mode=='paint'?1:PTS[G.got.length-1]||1;G.gain[i]=p;G.score[i]+=p;tvSound('score',p*5);
         if(G.mode=='paint'&&G.got.length==1)lastCall();
         if(G.players.every((x,j)=>G.got.includes(j)||!alive(x)))T.later(endRound,800)}
-      else{G.miss[i]=(G.miss[i]||[]).concat(g).slice(-3);G.tries[i]=(G.tries[i]||0)+1;tvSound('pass');T.flash(`<b>${escHtml(G.names[i])}</b> ${escHtml(g)}? <i>✗</i>`)}}
+      else{T.guessed(G.r,i,g,ans[0],G.mode=='paint'?1:PTS[G.got.length]||1);G.miss[i]=(G.miss[i]||[]).concat(g).slice(-3);G.tries[i]=(G.tries[i]||0)+1;tvSound('pass');T.flash(`<b>${escHtml(G.names[i])}</b> ${escHtml(g)}? <i>✗</i>`)}}
     if(m.type=='next'&&T.phase=='show')next()};
+  netGuesses(T,e=>{const G=T.G;G.score[e.j]+=e.pts;if(e.r==G.r&&T.phase=='show'){G.got.push(e.j);G.gain[e.j]+=e.pts}});T.guessOk=e=>e.r==T.G.r&&T.G.got.includes(e.j);
   T.onLeft=()=>{const G=T.G;if(G&&T.phase=='peek'&&G.players.every((x,j)=>G.got.includes(j)||!alive(x)))T.later(endRound,800)};
   function next(){const G=T.G;G.r++;if(G.r>=G.pics.length){T.phase='final';T.clockSet(0);layout();tvSound('big');setTimeout(()=>tvConfetti(T.popL,200),250);return}
     G.got=[];G.gain=G.players.map(()=>0);G.miss={};G.tries={};T.phase='peek';tvSound('play');
@@ -182,8 +183,8 @@ function NetPeekTV(root,tr,carry){
   function fling(x,y){const G=T.G;if(!isFinite(x)||!isFinite(y))return;const j=()=>(Math.random()-.5)*.06;
     const s={x:Math.max(.04,Math.min(.96,x+j())),y:Math.max(.04,Math.min(.96,y+j())),seed:Math.floor(Math.random()*1e9),col:PEEK_COL[G.splats.length%PEEK_COL.length],by:G.shooter};
     G.splats.push(s);G.step='fly';T.clockSet(0);const r=G.r;
-    fly(s,()=>T.wrap(()=>{if(!T.G||T.G.r!=r||T.phase!='peek')return;G.step='look';T.clockSet(PEEK_SIZE.look);T.push();
-      T.later(()=>{if(T.G&&T.G.r==r&&T.phase=='peek'&&G.step=='look'){if(G.splats.length>=PEEK_SIZE.splats||G.got.length)endRound();else aim()}},PEEK_SIZE.look*1000+400)}))}
+    fly(s,()=>T.wrap(()=>{if(!T.G||T.G.r!=r||T.phase!='peek')return;G.step='look';const more=Math.min(8,Math.max(0,PEEK_PICS[G.pics[r]][1].split('|')[0].length-7)*.6),lk=Math.round(PEEK_SIZE.look+more);T.clockSet(lk);T.push(); // a longer name takes longer to type
+      T.later(()=>{if(T.G&&T.G.r==r&&T.phase=='peek'&&G.step=='look'){if(G.splats.length>=PEEK_SIZE.splats||G.got.length)endRound();else aim()}},(T.ck?T.ck.dur:lk*1000)+400)}))}
   // paint: once someone has it, everyone else gets until the end of this splat's guessing time (or a few seconds, if the next person was already aiming); then the picture shows
   function lastCall(){const G=T.G;if(G.step=='aim'){G.step='look';T.clockSet(5);const r=G.r;T.later(()=>{if(T.G&&T.G.r==r&&T.phase=='peek')endRound()},5400)}}
   function endRound(){const G=T.G;if(T.phase!='peek')return;T.phase='show';G.shown=N;G.step=null;T.clockSet(0);G.got.length?tvSound('ding'):tvSound('pass');

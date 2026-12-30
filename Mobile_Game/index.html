@@ -952,6 +952,10 @@ body.nettv>header,body.nettv>main,body.nettv>footer,body.nettv>#today{display:no
 #nsayf{position:fixed;left:8px;right:60px;top:calc(env(safe-area-inset-top,0px) + 4px);z-index:135;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}body.nghost #nsayf{right:110px}#nsayf>div{display:flex;align-items:center;gap:10px;max-width:min(100%,420px);box-sizing:border-box;padding:5px 14px;border-radius:16px;background:#ffd75e;color:#16181d;box-shadow:0 6px 20px rgba(0,0,0,.45);animation:nsayf 5.5s ease-out both}#nsayf i{font:normal 30px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}#nsayf span{min-width:0}#nsayf small{display:block;font:600 13px/1.2 Barlow,sans-serif;opacity:.75}#nsayf b{display:block;font:700 18px/1.2 Barlow,sans-serif;overflow-wrap:anywhere}
 @keyframes nsayf{0%{transform:translateY(-24px);opacity:0}6%,88%{transform:none;opacity:1}100%{transform:translateY(-14px);opacity:0}}
 #nsays .nname input{flex:1 1 auto;min-width:0}#nsays .nname button{flex:0 0 auto}#nsays .nhush{width:100%;min-height:44px;margin-top:14px;border:0;border-radius:14px;background:#eef1ee;font-size:15px}
+
+.nphT .nrlb{min-height:0;width:auto;margin:0;padding:5px 10px;border:0;border-radius:99px;background:rgba(255,255,255,.18);color:inherit;font:700 13px Barlow,sans-serif;white-space:nowrap;flex:none;box-shadow:none}
+.nrll{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow:auto}.nrll button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;width:100%;margin:0;padding:10px 12px;border:1px solid #d8cfbb;border-radius:12px;background:#fff;color:#16181d;font:600 15px Barlow,sans-serif;box-shadow:none}.nrll b{font-size:17px}.nrll small{font-size:13px;color:#5a5f69;font-weight:500}
+#netOff{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:140;margin:auto;max-width:420px;box-sizing:border-box;padding:10px 14px;border-radius:12px;background:#16181d;color:#fff;font:600 15px Barlow,sans-serif;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.4);pointer-events:none}
 /* TV dominoes, sized for across the room: the board is a cross through the middle, everything else sits in the corners */
 .ntv .nseat{transform:none;padding:12px 20px;gap:10px;font:600 30px Barlow,sans-serif}.ntv .nseat.l{align-items:flex-start}.ntv .nseat.r{align-items:flex-end}
 .ntv .nseat span{font-size:21px}.ntv .nbk{gap:5px;min-height:36px}.ntv .nbk i{width:18px;height:36px;border-radius:4px}.ntv .nrev{gap:6px}
@@ -13389,6 +13393,11 @@ const TW_PRIZE=[['🚗','Used car',4000],['🌴','Beach trip',3500],['⛵','Sail
 const GS={},gsEv=(G,k)=>{G.ev=[(G.ev?G.ev[0]:0)+1,k]};
 function gsGo(G,ph,ms,now){if(G.kid&&ms>=8000)ms*=1.5; // a kid at the table: more time
   G.ph=ph;G.end=ms?now+ms:0;G.dur=ms||0;G.pn=(G.pn||0)+1;G.bt=G.P.map(()=>0)}
+/* typing takes time: most of a second for each letter past the first twelve, so a long answer gets a longer clock, up to 25 seconds more. l is every way of saying it */
+const gsMore=l=>Math.min(25000,Math.max(0,Math.max(0,...[].concat(l).map(t=>String(t||'').length))-12)*850);
+/* and nobody is cut off in the middle of a word: while somebody is typing, there are always a few seconds left (up to 15 more in all) */
+function gsTyping(G,p,now){const mine=['ans','face','tsolve','bsolve'].includes(G.ph)&&G.who==p||['play','steal','solve'].includes(G.ph)&&G.cur==p&&!(G.k=='survey'&&G.run)||G.ph=='fans'&&G.fp.includes(p)&&G.fa[p]==null;if(!mine||!G.end)return false;
+  if(!G.ty||G.ty[0]!=G.pn)G.ty=[G.pn,15000];const add=Math.min(G.ty[1],4500-(G.end-now));if(!(add>0))return false;G.ty[1]-=add;G.end+=add}
 const gsRnd=n=>Math.floor(Math.random()*n),gsMix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=gsRnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 /* is this answer close enough? small typing slips, extra little words, "what is", and a last name alone are all fine */
 const GS_LIT=new Set('a an the some my your their his her our its of to in on at for from with and or is are was were what who whats whos where it they you i do get go have be being something someone'.split(' '));
@@ -13397,23 +13406,28 @@ const gsWords=s=>{const w=dtNorm(s).split(' ').filter(Boolean),k=w.filter(x=>!GS
 const GS_NAMED='Iceland Ireland Austria Australia Niger Nigeria Iran Iraq Slovakia Slovenia Mali Malawi Malta Malaysia Mauritius Mauritania Paraguay Uruguay Guinea Guyana Gambia Zambia Zimbabwe Namibia Latvia Lithuania Libya Liberia Lebanon India Indiana Indonesia Dominica Dominican Romania Armenia Albania Algeria Angola Andorra Bolivia Bosnia Botswana Bulgaria Burma Belarus Belgium Belize Benin Brunei Bahrain Bahamas Barbados Bermuda Bangladesh Cambodia Cameroon Canada Colombia Columbia Croatia Denmark Ecuador Egypt England Estonia Ethiopia Finland France Greece Greenland Grenada Granada Guatemala Haiti Honduras Hungary Israel Italy Jamaica Japan Jordan Kenya Korea Kuwait Kosovo Macedonia Moldova Monaco Mongolia Montana Montenegro Morocco Mozambique Myanmar Nepal Netherlands Nicaragua Norway Pakistan Panama Peru Poland Portugal Qatar Russia Rwanda Samoa Senegal Serbia Siberia Syria Singapore Somalia Spain Sudan Suriname Sweden Switzerland Swaziland Taiwan Tanzania Thailand Tonga Tunisia Turkey Uganda Ukraine Vatican Venezuela Vietnam Yemen Scotland Wales Arizona Arkansas Kansas Texas Virginia Georgia Carolina Dakota Alabama Alaska Florida Louisiana Nebraska Nevada Oregon Tennessee Michigan Minnesota Missouri Mississippi'.split(' ');
 let gsKn=null;const gsKnown=()=>{if(gsKn)return gsKn;gsKn=new Set();const add=t=>{const w=gsWords(t);gsKn.add(w.join(''));w.forEach(x=>x.length>3&&gsKn.add(x))};GS_NAMED.forEach(add);KA_CATS.forEach(c=>c.q.forEach(q=>[...q.a,...q.w].forEach(add)));KA_FINAL.forEach(q=>[...q.a,...q.x].forEach(add));ES_DATA.forEach(q=>q.a.forEach(a=>a.t.forEach(add)));OC_DATA.forEach(q=>{q.a.forEach(a=>a.t.forEach(add));q.x.forEach(t=>t.forEach(add))});return gsKn};
 const gsForm=(x,y)=>{const [a,b]=x.length<y.length?[x,y]:[y,x];return b.startsWith(a)&&/^(n|an|d|ed|r|er|ing)$/.test(b.slice(a.length))&&!(GS_NAMED.includes(x[0].toUpperCase()+x.slice(1))&&GS_NAMED.includes(y[0].toUpperCase()+y.slice(1)))}; // Africa and African are the same idea
-const gsNear=(x,y)=>x==y||y.length>4&&dtLev(x,y)<=(y.length>8?2:1)&&!(gsKnown().has(x)&&dtKidNorm(x)!=dtKidNorm(y)&&!gsForm(x,y)),gsExact=(x,alts)=>alts.some(a=>gsWords(a).join('')==gsWords(x).join(''));
-function gsSame(guess,alts){const g=gsWords(guess);if(!g.length)return false;const gs=g.join(' ');
-  return alts.some(a=>{const t=gsWords(a),ts=t.join(' ');if(!t.length)return false;if(gs==ts||g.join('')==t.join(''))return true;if(t.some(w=>w.length==1&&!g.includes(w)))return false; // Model A isn't Model T
-    if(/^[\d ]+$/.test(ts)||ts.length<3)return g.length<4&&g.includes(ts);
+const gsNear=(x,y)=>x==y||y.length>4&&!/\d/.test(x+y)&&dtLev(x,y)<=(y.length>8?2:1)&&!(gsKnown().has(x)&&dtKidNorm(x)!=dtKidNorm(y)&&!gsForm(x,y)),gsExact=(x,alts)=>alts.some(a=>gsWords(a).join('')==gsWords(x).join('')||gsWords(dtNum(a)).join('')==gsWords(dtNum(x)).join(''));
+/* as typed, and then again with every number as digits, so seven and 7 are the same answer */
+const GS_UNIT=/^(\d[\d.]*) (mile|foot|feet|inch|inche|yard|year|day|week|month|hour|minute|second|dollar|cent|percent|degree|pound|ounce|time|people|point|player|mph|gallon|card|game|state)s?$/;
+function gsSame(guess,alts){const g=dtNum(guess),D=dtDig(g).split(' ');if(D[0])alts=alts.filter(a=>{const t=dtDig(dtNum(a));return !t||t.split(' ').every(n=>D.includes(n))}); // fifty-two isn't fifty
+  if(gsSame1(guess,alts))return true;if(D[0]&&alts.some(a=>{const m=dtNum(a).match(GS_UNIT);return m&&m[1]==g}))return true;return alts.some(a=>{const t=dtNum(a);return dtDig(g)+dtDig(t)!=dtDig(guess)+dtDig(a)&&!!dtDig(t)&&gsSame1(g,[t],a)})}
+function gsSame1(guess,alts,raw){const g=gsWords(guess);if(!g.length)return false;const gs=g.join(' ');
+  return alts.some(a=>{const t=gsWords(a),ts=t.join(' ');if(!t.length)return false;if(gs==ts||g.join('')==t.join(''))return true;if(t.some(w=>w.length==1&&!g.includes(w))||raw&&t.some(w=>/^\d+(st|nd|rd|th)?$/.test(w)&&!g.includes(w)))return false; // Model A isn't Model T
+    if(/^[\d ]+$/.test(ts)||ts.length<3)return g.length<4&&g.includes(ts)&&g.every(w=>w==ts||!/^\d+$/.test(w));
     const near=gsNear;if(near(g.join(''),t.join('')))return true;
     if(t.every(w=>g.some(x=>near(x,w)))&&g.length<=t.length+4)return true; // everything in the answer is in the guess
     const L=Math.max(...t.map(w=>w.length));return t.length>1&&g.every(w=>t.some(x=>near(w,x)))&&t.some(w=>w.length==L&&g.some(x=>near(x,w)))&&L>3})}
 /* for the lists of what people say: other words for the same thing. Pasta sauce is spaghetti sauce, and swimming is swim */
-const GS_SYN={};'spaghetti pasta|soda pop coke cola|couch sofa|tv television|car auto automobile vehicle|police cop policeman policewoman officer|trash garbage rubbish|mom mother mommy mama|dad father daddy|grandma grandmother granny|grandpa grandfather|kid child children|phone cellphone telephone smartphone iphone|purse handbag pocketbook|bike bicycle|fridge refrigerator|plane airplane aircraft|doctor physician|store shop|gift present|photo picture pic photograph|pant trouser|taxi cab|commercial ad advertisement|lawyer attorney|coat jacket|cup mug glass|money cash|rug carpet|bathroom restroom washroom toilet|bunny rabbit|movie film|bucket pail|faucet tap spigot|vomit puke barf|pee urinate|poop poo|sick ill|mad angry|scared afraid|oven stove|job work|exercise workout|dinner supper|bug insect|rock stone|shell seashell|wood forest|highway freeway interstate|road street|stair step|lamp light|hat cap|friend buddy pal|house home|vacation holiday trip|hamburger burger|donut doughnut|glove mitten|tub bathtub|buy purchase|yell scream shout holler|talk chat speak|clean tidy|cry weep|run jog|lawn grass yard|dog puppy pup|cat kitten kitty|pig hog|boat ship|sleep nap|pistol gun|luggage suitcase|sneaker shoe|firefighter fireman|mailman mail postman|spouse wife husband|tale story|jelly jam|flashlight torch|pajama pj|homework schoolwork|mayo mayonnaise|vet veterinarian|sauce gravy|book novel|supermarket grocery|dentist orthodontist|rooster chicken hen|pill medicine medication|beer alcohol|snack munchie|ache pain|present gift|stream creek|stocking sock|sweater sweatshirt hoodie|napkin serviette|meal food|shovel spade|fast quick|large big huge|small little tiny'.split('|').forEach(l=>{const w=l.split(' ');w.forEach(x=>GS_SYN[x]=GS_SYN[x]||w[0])});
+const GS_SYN={};'spaghetti pasta|soda pop coke cola|couch sofa|tv television|car auto automobile vehicle|police cop policeman policewoman officer|trash garbage rubbish|mom mother mommy mama|dad father daddy|grandma grandmother granny|grandpa grandfather|kid child children|phone cellphone telephone smartphone iphone|purse handbag pocketbook|bike bicycle|fridge refrigerator|plane airplane aircraft|doctor physician|store shop|gift present|photo picture pic photograph|pant trouser|taxi cab|commercial ad advertisement|lawyer attorney|coat jacket|cup mug glass|money cash|rug carpet|bathroom restroom washroom toilet|bunny rabbit|movie film|bucket pail|faucet tap spigot|vomit puke barf|pee urinate|poop poo|sick ill|mad angry|scared afraid|oven stove|job work|exercise workout|dinner supper|bug insect|rock stone|shell seashell|wood forest|highway freeway interstate|road street|stair step|lamp light|hat cap|friend buddy pal|house home|vacation holiday trip|hamburger burger|donut doughnut|glove mitten|tub bathtub|buy purchase|yell scream shout holler|talk chat speak|clean tidy|cry weep|run jog|lawn grass yard|dog puppy pup|cat kitten kitty|pig hog|boat ship|sleep nap|pistol gun|luggage suitcase|sneaker shoe|firefighter fireman|mailman mail postman|spouse wife husband|tale story|jelly jam|flashlight torch|pajama pj|homework schoolwork|mayo mayonnaise|vet veterinarian|sauce gravy|book novel|supermarket grocery|dentist orthodontist|rooster chicken hen|pill medicine medication|beer alcohol|snack munchie|ache pain|present gift|stream creek|stocking sock|sweater sweatshirt hoodie|napkin serviette|meal food|shovel spade|fast quick|large big huge|small little tiny'.split('|').forEach(l=>{const w=l.split(' ').map(dtNorm);w.forEach(x=>GS_SYN[x]=GS_SYN[x]||w[0])});
 const gsStem=w=>{let r=w;for(const e of ['ing','ed'])if(r.length>e.length+2&&r.endsWith(e)&&/[aeiouy]/.test(r.slice(0,-e.length))){r=r.slice(0,-e.length).replace(/([^aeiouls])\1$/,'$1');break}return r.length>3?r.replace(/e$/,''):r},gsSyn2={};for(const k in GS_SYN)gsSyn2[gsStem(k)]=GS_SYN[k];
 const gsCanon=s=>gsWords(String(s).toLowerCase().replace(/\b(cell|mobile|smart) ?phones?\b/g,'phone').replace(/\b(tennis|running) shoes?\b/g,'shoe').replace(/\bthrow(ing)? up\b/g,'vomit').replace(/\bwork(ing)? out\b/g,'exercise').replace(/\b(trash|garbage) ?(can|bin)s?\b/g,'trashcan').replace(/\bice box\b/g,'fridge')).map(w=>GS_SYN[w]||gsSyn2[gsStem(w)]||gsStem(w));
-function gsAlike(guess,alts){const g=gsCanon(guess);return !!g.length&&alts.some(a=>{const t=gsCanon(a);return g.join(' ')==t.join(' ')||t.join('').length>2&&t.every(w=>g.includes(w))&&g.length<=t.length+4})}
+function gsAlike(guess,alts){return gsAlike1(guess,alts)||/\d/.test(dtNum(guess))&&gsAlike1(dtNum(guess),alts.map(dtNum))}
+function gsAlike1(guess,alts){const g=gsCanon(guess);return !!g.length&&alts.some(a=>{const t=gsCanon(a);return g.join(' ')==t.join(' ')||t.join('').length>2&&t.every(w=>g.includes(w))&&g.length<=t.length+4})}
 function gsStep(G,now){let did=false;const e=GS[G.k];
   if(G.end&&now>=G.end){e.time(G,now);did=true}
   G.P.forEach((p,i)=>{if(!p.b||G.ph=='over')return;const t=G.bt[i];if(t===0){const m=e.bot(G,i);G.bt[i]=m?{at:now+m[2],a:m[0],x:m[1]}:1}else if(t.at&&now>=t.at){const n=G.pn;G.bt[i]=1;gsAct(G,i,t.a,t.x,now);did=true;if(G.pn==n&&G.bt[i]===1&&e.more)G.bt[i]=0}});if(e.tick&&e.tick(G,now))did=true;return did}
-function gsAct(G,p,a,x,now){const f=GS[G.k].act[a];if(!f||!(p>=0&&p<G.P.length))return false;return f(G,p,x,now)!==false}
-const gsView=(G,p)=>{const v=JSON.parse(JSON.stringify(G));v.me=p;for(const k of ['bt','rs','un','lg','pc','ff','fk'])delete v[k];GS[G.k].hide(v,p,G);return v};
+function gsAct(G,p,a,x,now){if(a=='typ')return p>=0&&p<G.P.length&&!!G.end&&gsTyping(G,p,now)!==false;const f=GS[G.k].act[a];if(!f||!(p>=0&&p<G.P.length))return false;return f(G,p,x,now)!==false}
+const gsView=(G,p)=>{const v=JSON.parse(JSON.stringify(G));v.me=p;for(const k of ['bt','rs','un','lg','pc','ff','fk','rl','ty','kn','no'])delete v[k];GS[G.k].hide(v,p,G);return v};
 const gsTxt=x=>String(x==null?'':x).trim().slice(0,70);
 /* ===== When the computer judged an answer wrong, the person in charge puts it right (Everybody Says and Off the Charts; Know It All has its own way, below) =====
    unsay: an answer that was close but not the same is taken back right away, and play goes on from there as a miss.
@@ -13453,18 +13467,27 @@ GS.quiz={title:'Know It All',icon:'💡',min:3,max:6,
   same:(G,x,a)=>G.cx?kaSame(x,a):gsSame(x,a),
   start(G,now){gsEv(G,'intro');gsGo(G,'intro',3200,now)},
   val:G=>KA_ROW[G.cell/6|0]*(G.run?2:G.rd+1),clue:G=>gsCat(G,G.R[G.rd].cats[G.cell%6]).q[G.cell/6|0],
+  /* how much longer for a long answer. Word games like Before and After need some working out first, too */
+  xt(G,f){if(G.opt||G.o.ans=='loud')return 0;const q=f?gsFinQ(G):this.clue(G);return q?gsMore(q.a[0])+(!f&&/^Before and After/.test(gsCat(G,G.R[G.rd].cats[G.cell%6]).n)?8000:0):0},
   read:q=>1300+q.length*42,rdc(G){const q=this.clue(G);return this.read(q.q)+(q.pic?1500:0)},
   wr(G){return this.clue(G).w},opts(G){return gsMix([this.clue(G).a[0],...this.wr(G)])},
   pick(G,k,now){const R_=G.R[G.rd];if(!(k>=0&&k<30)||R_.done[k])return false;R_.done[k]=1;G.cell=k;G.cn=(G.cn||0)+1;G.who=-1;G.out=[];G.said='';G.ok=null;G.opt=G.o.ans=='pick'?this.opts(G):null;G.lock=G.P.map(()=>0);G.ps=[];
-    G.left--;if(R_.bet.includes(k)){G.bet=0;G.who=G.ctl;gsEv(G,'bet');gsGo(G,'bet',G.run?0:25000,now)}else if(G.run){G.who=0;gsEv(G,'open');gsGo(G,'ans',G.o.all?0:this.rdc(G)+(G.opt?9000:18000),now)}else{gsEv(G,'open');gsGo(G,'read',this.rdc(G),now)}},
+    G.left--;if(R_.bet.includes(k)){G.bet=0;G.who=G.ctl;gsEv(G,'bet');gsGo(G,'bet',G.run?0:25000,now)}else if(G.run){G.who=0;gsEv(G,'open');gsGo(G,'ans',G.o.all?0:this.rdc(G)+this.xt(G)+(G.opt?9000:18000),now)}else{gsEv(G,'open');gsGo(G,'read',this.rdc(G),now)}},
   top(G){return Math.max(G.sc[G.who],1000*(G.run?2:G.rd+1))},
   judge(G,x,now,force){const p=G.who,st=G.o.study,v=G.bet||this.val(G)*(G.run&&G.streak>=2?2:1);G.said=gsTxt(x);G.ok=force!=null?!!force:!!G.said&&this.same(G,G.said,this.clue(G).a);G.amt=v;const typed=this.typed(G,p);
     if(G.run){G.pst=G.streak;if(G.ok){G.sc[0]+=v;G.streak++}else{if(G.bet)G.sc[0]-=v;if(!G.o.all)G.x++;G.streak=0}if(G.log)G.log.push({c:gsCat(G,G.R[G.rd].cats[G.cell%6]).n,q:this.clue(G).q,pic:this.clue(G).pic,a:this.clue(G).a[0],ok:G.ok?1:0});gsEv(G,G.ok?'right':'wrong');return gsGo(G,'show',G.ok?3200:G.o.all?0:typed?8000:4200,now)} // three in a row, and the money doubles until you miss
-    G.pc=G.ctl;G.lost=!G.ok&&(G.bet||!G.o.keep)?v:0;G.sc[p]+=G.ok?v:-G.lost;gsEv(G,G.ok?'right':'wrong');
+    G.pc=G.ctl;G.lost=!G.ok&&(G.bet||!G.o.keep)?v:0;G.sc[p]+=G.ok?v:-G.lost;this.note(G,typed,{p,x:G.said,ok:G.ok?1:0,amt:v,lost:G.bet||!G.o.keep?v:0,cn:G.cn,q:this.clue(G).q,a:this.clue(G).a});gsEv(G,G.ok?'right':'wrong');
     if(G.ok)G.ctl=p;else G.out.push(p);gsGo(G,G.ok||G.bet||G.out.length>=G.P.length?'show':'miss',G.ok||G.bet||G.out.length>=G.P.length?st?0:typed&&this.can(Object.assign({},G,{ph:'show'}))?5500:3400:st?2600:typed?3600:1700,now)},
   /* somebody typed a real answer and it was turned down: the person in charge can say it was right after all */
   typed:(G,p)=>!G.o.study&&G.o.ans!='pick'&&G.P[p]&&!G.P[p].b,
   can(G){const f=G.ph=='fshow',p=f?G.ord[G.fi]:G.who,x=f?G.fa[p]:G.said;return ['miss','show','fshow'].includes(G.ph)&&G.ok!=null&&p>=0&&!!this.typed(G,p)&&!!x&&(!G.ok||!G.run&&!gsExact(x,(f?gsFinQ(G):this.clue(G)).a))}, // or a close one was accepted, and it was really something else
+  /* the person in charge can change their mind about any answer so far, not only the one that's up. G.rl is the latest ones: turned down, or close and accepted */
+  note(G,typed,e){if(!typed||G.run||G.o.study||!e.x||e.ok&&gsExact(e.x,e.a))return;G.rn=(G.rn||0)+1;e.id=G.rn;e.a=e.a[0];G.rl=[e,...(G.rl||[])].slice(0,12)},
+  rules(G){const up=e=>!e.f&&e.cn==G.cn&&['miss','read','buzz','ans'].includes(G.ph)||e.f&&['fans','fshow'].includes(G.ph)&&G.fi<G.ord.length-1;
+    return(G.rl||[]).map(e=>({id:e.id,x:e.x,p:e.p,ok:e.ok,q:e.q,a:up(e)?'':e.a,d:(e.ok?-1:1)*(e.amt+e.lost)}))},
+  rerule(G,id,now){const e=(G.rl||[]).find(e=>e.id==id);if(!e)return false;const p=e.p,was=G.sc[p],cur=e.f?G.ph=='fshow'&&G.ord[G.fi]==p:e.cn==G.cn&&G.cell>=0&&(['miss','show'].includes(G.ph)&&G.who==p||!e.ok&&['miss','buzz','ans'].includes(G.ph));
+    if(cur){if(!e.f&&!['show'].includes(G.ph))Object.assign(G,{ph:'miss',who:p,said:e.x,ok:!!e.ok,amt:e.amt,lost:e.ok?0:e.lost});if(this.flip(G,now)===false)return false}else{G.sc[p]+=(e.ok?-1:1)*(e.amt+e.lost);G.pn++}
+    e.ok=e.ok?0:1;return G.sc[p]-was},
   /* nobody left who could still buzz: no need to sit and wait */
   tick(G,now){if(G.ph!='buzz'||G.o.study||G.run||G.end<=now+700||!G.P.every((p,i)=>G.out.includes(i)||G.ps[i]||p.b&&G.bt[i]===1))return false;G.end=now+700;return true},
   /* the teacher changes their mind, or the computer's: a wrong answer was right after all, or the other way around */
@@ -13476,22 +13499,22 @@ GS.quiz={title:'Know It All',icon:'💡',min:3,max:6,
     G.cell=-1;gsGo(G,'pick',G.run?0:G.o.study?45000:25000,now)},
   time(G,now){const R_=G.R[G.rd];switch(G.ph){case 'intro':case 'cats':case 'show':return this.next2(G,now);
       case 'pick':{const l=R_.done.map((d,i)=>d?-1:i).filter(i=>i>=0);return this.pick(G,l[0],now)}
-      case 'bet':G.bet=G.bet||Math.min(this.top(G),this.val(G));gsEv(G,'open');return gsGo(G,'ans',this.rdc(G)+(G.o.study?45000:22000),now);
+      case 'bet':G.bet=G.bet||Math.min(this.top(G),this.val(G));gsEv(G,'open');return gsGo(G,'ans',this.rdc(G)+this.xt(G)+(G.o.study?45000:22000),now);
       case 'read':gsEv(G,'go');return gsGo(G,'buzz',G.o.study?15000:8000,now);case 'buzz':gsEv(G,'none');return gsGo(G,'show',G.o.study?0:3400,now);case 'ans':return this.judge(G,'',now);
       case 'miss':G.who=-1;gsEv(G,'go');return gsGo(G,'buzz',G.o.study?10000:6000,now);
-      case 'fbet':G.fp.forEach(p=>{if(G.fb[p]==null)G.fb[p]=0});gsEv(G,'open');return gsGo(G,'fans',this.read(gsFinQ(G).q)+(G.o.study?60000:32000),now);
+      case 'fbet':G.fp.forEach(p=>{if(G.fb[p]==null)G.fb[p]=0});gsEv(G,'open');return gsGo(G,'fans',this.read(gsFinQ(G).q)+this.xt(G,1)+(G.o.study?60000:32000),now);
       case 'fans':G.ord=G.fp.slice().sort((a,b)=>G.sc[a]-G.sc[b]);G.fi=-1;return this.fnext(G,now);case 'fshow':return this.fnext(G,now)}},
   /* before a board opens, its categories come up one at a time, with a line about each (it’s in quiz-data.js). Somebody's own questions go straight to the board */
   cat(G,i,now){const c=G.R[G.rd].cats;if(i>=c.length)return this.board(G,now);G.ci=i;gsEv(G,'cat');gsGo(G,'cats',1900+kaIntro(gsCat(G,c[i]).n).length*26,now)},
   skip(G,now){if(G.ph!='cats'&&G.ph!='intro')return false;this.board(G,now)},
   board(G,now){G.ph='intro';G.ci=-1;this.next2(G,now)},
   next2(G,now){if(G.ph=='intro'&&!G.cx&&G.ci!==-1)return this.cat(G,0,now);if(G.ph=='cats')return this.cat(G,G.ci+1,now);if(G.ph=='intro'){G.ci=null;G.cell=-1;gsGo(G,'pick',G.run?0:G.o.study?45000:25000,now)}else this.next(G,now)},
-  fnext(G,now){G.fi++;if(G.fi>=G.ord.length){gsEv(G,'over');return gsGo(G,'over',0,now)}const p=G.ord[G.fi];G.ok=!!G.fa[p]&&this.same(G,G.fa[p],gsFinQ(G).a);G.sc[p]+=G.ok?G.fb[p]:-G.fb[p];gsEv(G,G.ok?'right':'wrong');gsGo(G,'fshow',G.o.study?0:this.can(Object.assign({},G,{ph:'fshow'}))?6500:4200,now)},
+  fnext(G,now){G.fi++;if(G.fi>=G.ord.length){gsEv(G,'over');return gsGo(G,'over',0,now)}const p=G.ord[G.fi];G.ok=!!G.fa[p]&&this.same(G,G.fa[p],gsFinQ(G).a);G.sc[p]+=G.ok?G.fb[p]:-G.fb[p];this.note(G,this.typed(G,p),{p,x:G.fa[p]||'',ok:G.ok?1:0,amt:G.fb[p],lost:G.fb[p],f:1,q:gsFinQ(G).q,a:gsFinQ(G).a});gsEv(G,G.ok?'right':'wrong');gsGo(G,'fshow',G.o.study?0:this.can(Object.assign({},G,{ph:'fshow'}))?6500:4200,now)},
   act:{skip(G,p,x,now){return GS.quiz.skip(G,now)},
     pick(G,p,k,now){if(G.ph!='pick'||p!=G.ctl)return false;return GS.quiz.pick(G,+k,now)},
-    buzz(G,p,x,now){if(G.ph=='read'){G.lock[p]=now+700;return false}if(G.ph!='buzz'||G.out.includes(p)||G.ps[p]||now<G.lock[p])return false;G.who=p;gsEv(G,'buzz');gsGo(G,'ans',G.o.study?G.o.ans=='loud'?60000:G.opt?20000:40000:G.opt?9000:18000,now)}, // too early costs you a moment
+    buzz(G,p,x,now){if(G.ph=='read'){G.lock[p]=now+700;return false}if(G.ph!='buzz'||G.out.includes(p)||G.ps[p]||now<G.lock[p])return false;G.who=p;gsEv(G,'buzz');gsGo(G,'ans',G.o.study?G.o.ans=='loud'?60000:G.opt?20000:40000+GS.quiz.xt(G):G.opt?9000:18000+GS.quiz.xt(G),now)}, // too early costs you a moment
     pass(G,p){if(G.ph!='read'&&G.ph!='buzz'||G.o.study||G.run||G.out.includes(p)||G.ps[p])return false;G.ps[p]=1},
-    bet(G,p,n,now){if(G.ph!='bet'||p!=G.who)return false;G.bet=Math.max(5,Math.min(GS.quiz.top(G),Math.round(+n)||5));gsEv(G,'open');gsGo(G,'ans',GS.quiz.rdc(G)+(G.o.study?45000:22000),now)},
+    bet(G,p,n,now){if(G.ph!='bet'||p!=G.who)return false;G.bet=Math.max(5,Math.min(GS.quiz.top(G),Math.round(+n)||5));gsEv(G,'open');gsGo(G,'ans',GS.quiz.rdc(G)+GS.quiz.xt(G)+(G.o.study?45000:22000),now)},
     say(G,p,x,now){if(G.ph=='ans'&&p==G.who&&G.o.ans!='loud')return GS.quiz.judge(G,x,now);if(G.ph=='fans'&&G.fp.includes(p)&&G.fa[p]==null){G.fa[p]=gsTxt(x);gsEv(G,'in');if(G.fp.every(q=>G.fa[q]!=null))GS.quiz.time(G,now);return}return false},
     fbet(G,p,n,now){if(G.ph!='fbet'||!G.fp.includes(p)||G.fb[p]!=null)return false;G.fb[p]=Math.max(0,Math.min(GS.quiz.most(G,p),Math.round(+n)||0));gsEv(G,'in');if(G.fp.every(q=>G.fb[q]!=null))GS.quiz.time(G,now)},
     next(G,p,x,now){if(G.ph!='show'||!G.run&&G.end-now>2200)return false;GS.quiz.next(G,now)}},
@@ -13513,6 +13536,29 @@ const LL_W=[500,900,700,300,800,550,400,'B',600,350,650,900,'L',700,600,450,500,
 /* Scrambled: a letter goes in the next open square of its word, in the order it was called, so the words still have to be unscrambled. Letters in G.pin are in their right places: that costs $250, or comes free on the starred spaces of the wheel */
 const LL_STAR=[1,8,13,19];
 const llP=(G,i)=>(G.own||LL_DATA)[i],esQ=(G,i)=>(G.own||ES_DATA)[i];
+/* ---- reading a Lucky Letters board the way a person does: v is what's on the screen, got the letters called. Everyday words come from all the text in the four game shows.
+   known: a saying in this category that fits. guess: the likeliest word for each blank, and odds that they're all right. p: how likely each letter is to be up there. f: how much is showing.
+   When it's scrambled, a word only has to hold the letters showing, in any order, except the ones pinned in place */
+let LL_LEX=null,llMemo={};
+function llLex(){if(LL_LEX)return LL_LEX;const n=new Map(),add=(t,k)=>gsTxt2W(t).forEach(w=>n.set(w,(n.get(w)||0)+k));LL_DATA.forEach(x=>add(x[1],2));KA_CATS.forEach(c=>c.q.forEach(q=>{add(q.q,1);q.a.forEach(a=>add(a,1))}));ES_DATA.forEach(q=>{add(q.q,1);q.a.forEach(a=>a.t.forEach(t=>add(t,1)))});OC_DATA.forEach(q=>q.a.forEach(a=>a.t.forEach(t=>add(t,1))));
+  LL_LEX={};n.forEach((c,w)=>(LL_LEX[w.length]=LL_LEX[w.length]||[]).push([w,Math.pow(c,.8)]));return LL_LEX}
+const gsTxt2W=t=>String(t).toUpperCase().replace(/[’‘]/g,"'").split(/[^A-Z']+/).filter(w=>/[A-Z]/.test(w));
+const LL_EN={E:.6,T:.5,A:.48,O:.45,N:.44,I:.44,R:.44,S:.44,L:.34,H:.28,D:.27,C:.27,G:.22,U:.21,M:.21,P:.2,B:.2,F:.15,Y:.15,W:.14,K:.13,V:.08,X:.02,J:.02,Z:.02,Q:.01};
+/* could this word (or saying) be what's on the board? */
+function llFits(w,b,at,pins,got,toss){if(w.length!=b.length)return false;const need=[],have=[];
+  for(let i=0;i<w.length;i++){const c=b[i],x=w[i],L=x>='A'&&x<='Z';if(c!='_'&&!(c>='A'&&c<='Z')||!L){if(c!=x)return false;continue}
+    if(!pins||pins[at+i]){if(c=='_'?!toss&&got.includes(x):c!=x)return false}else{have.push(x);if(c!='_')need.push(c)}}
+  if(!pins)return true;for(const c of need){const i=have.indexOf(c);if(i<0)return false;have.splice(i,1)}return toss||!have.some(x=>got.includes(x))}
+function llRead(v,got,toss,all,no){const key=v.cat+v.t+got+(v.pins||'')+no;if(llMemo.key==key&&llMemo.all==all)return llMemo.r;const flat=s=>s.replace(/[^A-Z]/g,''),b=v.t,sq=(b.match(/[A-Z_]/g)||[]).length,f=(sq-(b.match(/_/g)||[]).length)/sq-(v.pins?.08:0),lex=llLex(),miss={},p={};let odds=1,guess=b;
+  const known=(all.find(x=>x[0]==v.cat&&!no.includes(flat(x[1]))&&x[1].split(' ').length==b.split(' ').length&&(()=>{let at=0;return x[1].length==b.length&&x[1].split(' ').every((w,i)=>{const z=b.split(' ')[i],ok=llFits(w,z,at,v.pins,got,toss);at+=z.length+1;return ok})})())||[])[1]||'';
+  for(const m of b.matchAll(/[A-Z_']+/g)){const w=m[0],at=m.index;if(!w.includes('_')&&(!v.pins||[...w].every((c,i)=>c=="'"||v.pins[at+i])))continue;const c=(lex[w.length]||[]).filter(([x])=>llFits(x,w,at,v.pins,got,toss)),sum=c.reduce((t,x)=>t+x[1],0);
+    if(!sum){odds=0;const n=(w.match(/_/g)||[]).length;for(const l in LL_EN)miss[l]=(miss[l]??1)*Math.pow(1-LL_EN[l]/6,n);continue}
+    const hid=new Map();let top=c[0];for(const x of c){if(x[1]>top[1])top=x;for(const l of new Set(x[0]))if(l!="'"&&!got.includes(l))hid.set(l,(hid.get(l)||0)+x[1])}
+    hid.forEach((q,l)=>miss[l]=(miss[l]??1)*(1-q/sum));odds*=top[1]/sum;guess=guess.slice(0,at)+top[0]+guess.slice(at+w.length)}
+  for(const l in LL_EN)p[l]=1-(miss[l]??1);if(guess.includes('_')||no.includes(flat(guess))){guess='';odds=0}const r={f,known,guess,odds,p};llMemo={key,all,r};return r}
+/* somebody who knows the answer calls a letter that's in it. Anybody else goes by what looks likely and by habit (T, N, S, R first), which is sometimes wrong */
+function llPick(set,k,got,R){const l=[...set].filter(c=>!got.includes(c));if(!l.length)return '';const sure=k?l.filter(c=>k.includes(c)):[];if(sure.length)return sure[gsRnd(sure.length)];
+  const w=l.map(c=>Math.pow(.02+(R.p[c]||0)*.75+(LL_EN[c]||0)*.25,4.5));let x=Math.random()*w.reduce((a,b)=>a+b,0);return l[w.findIndex(q=>(x-=q)<=0)]||l[0]}
 GS.wheel={title:'Lucky Letters',icon:'🎡',min:3,max:6,
   make(P,o,used=[],own=null){const LL_DATA_=own||LL_DATA,N=o.len=='full'&&!o.run?5:3,all=LL_DATA_.map((_,i)=>i),fr=all.filter(i=>!used.includes(i)),ix=own?all:gsMix(fr.length>N+2?fr:all),pz=[],cats=new Set();
     for(const i of ix){if(pz.length>=N+1)break;const c=LL_DATA_[i][0];if(cats.has(c)&&!own)continue;cats.add(c);pz.push(i)} // a different category each time; the first is the toss-up
@@ -13535,17 +13581,22 @@ GS.wheel={title:'Lucky Letters',icon:'🎡',min:3,max:6,
   loose(G){const t=this.ans(G),p=this.mixed(G).pin;return[...G.got].filter(c=>[...t].some((x,i)=>x==c&&!p[i]))},
   toss(G,now){gsGo(G,'toss',850,now)},
   turn(G,now,p=G.cur){G.cur=p;if(!this.left(G,LL_ABC).length&&!(this.scr(G)&&this.loose(G).length))return this.won(G,p,now,true);gsGo(G,'turn',15000,now)},
-  pass(G,now,why){G.msg=why;if(G.run)G.x++;const n=(G.cur+1)%G.P.length;gsGo(G,'pass',1900,now);G.nx=n},
+  pass(G,now,why){G.msg=why;if(G.run)G.x++;if(G.kn&&G.kn.rd==G.rd)G.kn.at=G.kn.at.map(x=>x-.012); // the longer it goes on, the more it comes to people
+    const n=(G.cur+1)%G.P.length;gsGo(G,'pass',1900,now);G.nx=n},
+  /* wrong guesses at this puzzle. They can only be put right once it's showing, so the person in charge isn't told anything early. It takes the puzzle away from whoever got it */
+  note(G,p,x){if(G.P[p].b||!gsTxt(x)||G.run||G.bon)return;G.rn=(G.rn||0)+1;G.rl=[{id:G.rn,p,x:gsTxt(x),rd:G.rd,rm:G.rm[p]},...(G.rl||[]).filter(e=>e.rd==G.rd)].slice(0,8)},
+  rules(G){return G.ph!='won'||G.bon||G.run?[]:(G.rl||[]).filter(e=>e.rd==G.rd&&e.p!=G.who).map(e=>({id:e.id,x:e.x,p:e.p,ok:0,q:'',a:this.ans(G),d:G.rd?Math.max(1000*this.mul(G),e.rm):1000,from:G.who}))},
+  rerule(G,id,now){const e=this.rules(G).find(e=>e.id==id);if(!e)return false;if(G.who>=0)G.sc[G.who]-=G.win;const w=G.rl.find(x=>x.id==id);G.rm[e.p]=w.rm;if(!G.rd)G.cur=e.p;this.won(G,e.p,now);return G.win},
   won(G,p,now){G.who=p;const m=G.rd?Math.max(1000*this.mul(G),G.rm[p]):1000;G.sc[p]+=m;G.win=m;G.all=1;gsEv(G,'solve');gsGo(G,'won',5600,now)},
-  next(G,now){G.rd++;G.x=0;G.all=0;G.got='';G.pin='';G.rev=[];G.out=[];G.rm=G.P.map(()=>0);G.msg='';if(G.rd<=G.N){G.cur=G.rd==1?G.cur:(G.st+1)%G.P.length;G.st=G.cur;gsEv(G,'intro');return gsGo(G,'intro',3000,now)}
+  next(G,now){G.rd++;G.x=0;G.all=0;G.got='';G.pin='';G.no=[];G.rev=[];G.out=[];G.rm=G.P.map(()=>0);G.msg='';if(G.rd<=G.N){G.cur=G.rd==1?G.cur:(G.st+1)%G.P.length;G.st=G.cur;gsEv(G,'intro');return gsGo(G,'intro',3000,now)}
     if(G.run&&!G.sc[0]){G.rd=G.N;G.all=1;gsEv(G,'over');return gsGo(G,'over',0,now)}
     G.bon=1;const t=Math.max(...G.sc);G.who=G.sc.indexOf(t);G.cur=G.who;G.got='RSTLNE';G.bp='';gsEv(G,'bet');gsGo(G,'bpick',30000,now)},
   time(G,now){switch(G.ph){case 'intro':return G.rd?this.turn(G,now):this.toss(G,now);
       case 'toss':if(G.mix){this.tset(G);const t=this.ans(G),l=[...t].map((c,i)=>/[A-Z]/.test(c)&&!G.rev.includes(i)?i:-1).filter(i=>i>=0);let go=G.out.length<G.P.length;
           if(go&&l.length){const i=l[gsRnd(l.length)],w=this.tword(G,i);G.rev.push(i);const at=w.find(k=>G.tl[k]=='_');G.tl[at]=t[i];if(w.length==1)G.tp[at]=1}else if(go)go=this.tfix(G);
-          if(!go){G.all=1;G.who=-1;G.cur=gsRnd(G.P.length);gsEv(G,'none');return gsGo(G,'won',4200,now)}const b=G.bt;gsEv(G,'letter');gsGo(G,'toss',l.length>1?850:l.length?2200:1300,now);G.bt=b;return}
+          if(!go){G.all=1;G.who=-1;G.cur=gsRnd(G.P.length);gsEv(G,'none');return gsGo(G,'won',4200,now)}gsEv(G,'letter');gsGo(G,'toss',l.length>1?850:l.length?2200:1300,now);return}
         {const t=this.ans(G),l=[...t].map((c,i)=>/[A-Z]/.test(c)&&!G.rev.includes(i)?i:-1).filter(i=>i>=0);if(l.length<=1||G.out.length>=G.P.length){G.all=1;G.who=-1;G.cur=gsRnd(G.P.length);gsEv(G,'none');return gsGo(G,'won',4200,now)}
-        G.rev.push(l[gsRnd(l.length)]);const b=G.bt;gsEv(G,'letter');gsGo(G,'toss',850,now);G.bt=b;return} // the computers keep the moment they had already picked
+        G.rev.push(l[gsRnd(l.length)]);gsEv(G,'letter');gsGo(G,'toss',850,now);return}
       case 'tsolve':return this.miss(G,now);case 'turn':gsEv(G,'none');return this.pass(G,now,'Out of time');
       case 'spin':{const w=LL_W[G.w];if(w=='B'){G.rm[G.cur]=0;gsEv(G,'bust');return this.pass(G,now,'Bankrupt!')}if(w=='L'){gsEv(G,'none');return this.pass(G,now,'Lose a turn')}gsEv(G,'land');return gsGo(G,'letter',20000,now)}
       case 'letter':case 'vowel':case 'place':gsEv(G,'none');return this.pass(G,now,'Out of time');case 'solve':gsEv(G,'wrong');return this.pass(G,now,'Out of time');
@@ -13570,21 +13621,26 @@ GS.wheel={title:'Lucky Letters',icon:'🎡',min:3,max:6,
       if(!/^[A-Z]$/.test(c)||G.got.includes(c)||p!=(G.ph=='bpick'?G.who:G.cur))return false;const v=LL_VOW.includes(c);
       if(G.ph=='bpick'){if(!GS.wheel.bmay(G).includes(c))return false;G.bp+=c;G.got+=c;gsEv(G,'in');if(G.bp.length>=4+(G.mix?1:0))GS.wheel.bgo(G,now);return}
       if(G.ph=='letter'&&!v)return GS.wheel.guess(G,p,c,now);if(G.ph=='vowel'&&v)return GS.wheel.guess(G,p,c,now,1);return false},
-    say(G,p,x,now){const W=GS.wheel,ok=W.flat(gsTxt2(x))==W.flat(W.ans(G));
-      if(G.ph=='tsolve'&&p==G.who){if(ok){G.cur=p;return W.won(G,p,now)}return W.miss(G,now)}
-      if(G.ph=='solve'&&p==G.cur){if(ok)return W.won(G,p,now);gsEv(G,'wrong');return W.pass(G,now,'That’s not it')}
+    say(G,p,x,now){const W=GS.wheel,ok=W.flat(gsTxt2(x))==W.flat(W.ans(G));if(!ok&&(['tsolve','bsolve'].includes(G.ph)&&p==G.who||G.ph=='solve'&&p==G.cur))(G.no=G.no||[]).push(W.flat(gsTxt2(x)));
+      if(G.ph=='tsolve'&&p==G.who){if(ok){G.cur=p;return W.won(G,p,now)}W.note(G,p,x);return W.miss(G,now)}
+      if(G.ph=='solve'&&p==G.cur){if(ok)return W.won(G,p,now);W.note(G,p,x);gsEv(G,'wrong');return W.pass(G,now,'That’s not it')}
       if(G.ph=='bsolve'&&p==G.who){if(!ok){gsEv(G,'wrong');G.bt[p]=0;return}G.all=1;G.bw=25000;G.sc[p]+=25000;gsEv(G,'solve');return gsGo(G,'bend',5600,now)}return false},
     back(G,p,x,now){if(G.ph!='solve'&&G.ph!='place'||p!=G.cur)return false;G.ph='turn';G.bt=G.P.map(()=>0)}},
-  bot(G,p){const t=this.ans(G),L=[...this.flat(t)],scr=this.scr(G),f=L.filter((c,i)=>G.got.includes(c)).length/L.length-(scr?.1:0);
-    if(G.ph=='turn'&&p==G.cur&&scr&&G.rm[p]>=500&&f>.4&&this.loose(G).length&&Math.random()<.22)return['place',0,1500];if(G.ph=='place'&&p==G.cur)return['letter',gsMix(this.loose(G))[0],1500];
-    if(G.ph=='toss'&&!G.out.includes(p))return['buzz',0,L.length*850*(G.mix?.75+Math.random()*1.1:.45+Math.random()*.6)];
-    if(G.ph=='tsolve'&&p==G.who)return['say',Math.random()<.85?t:'?',2200+gsRnd(1500)];
-    if(G.ph=='turn'&&p==G.cur){if(Math.random()<(f>.88?.97:f>.75?.6:f>.6?.25:f>.5?.06:0)||!this.left(G,LL_FREQ).length&&(G.rm[p]<250||f>.8))return['solve',0,1700];if(G.rm[p]>=250&&this.left(G,LL_VOW).length&&(Math.random()<.35||!this.left(G,LL_FREQ).length))return['vowel',0,1500];if(!this.left(G,LL_FREQ).length)return['solve',0,1500];return['spin',0,1200+gsRnd(800)]}
-    if(G.ph=='letter'&&p==G.cur||G.ph=='vowel'&&p==G.cur){const v=G.ph=='vowel',set=v?'EAOIU':LL_FREQ,good=this.left(G,set),bad=[...set].filter(c=>!G.got.includes(c)&&!good.includes(c));return['letter',good.length&&(Math.random()<.68+f*.25||!bad.length)?gsMix(good)[0]:bad[gsRnd(Math.min(4,bad.length))],1500+gsRnd(1200)]}
-    if(G.ph=='solve'&&p==G.cur)return['say',Math.random()<(scr?.8:.93)?t:'I HAVE NO IDEA',2300];
-    if(G.ph=='bpick'&&p==G.who){const m=[...this.bmay(G)],g=m.filter(c=>'DCMPGBH'.includes(c)),l=g.length&&(m.length==g.length||G.bp.length<3)?g:m.filter(c=>LL_VOW.includes(c)).concat(g);return['letter',l[gsRnd(Math.min(3,l.length))],900]}
-    if(G.ph=='bfix'&&p==G.who)return['letter',gsMix(this.loose(G))[0],1800];
-    if(G.ph=='bsolve'&&p==G.who)return Math.random()<.1+f*.6?['say',t,5000+gsRnd(12000)]:null;return null},
+  /* the computers play from the board alone. They get what a phone gets (hide), so there's no answer to peek at: see llRead */
+  bot(G,p){const v={};this.hide(v,p,G);if(!G.kn||G.kn.rd!=G.rd)G.kn={rd:G.rd,at:G.P.map(()=>(G.bon?.68+Math.random()*.6:G.rd?.62+Math.random()*.38:.55+Math.random()*.42)+(v.cat=='Before and After'?.06:0)+(G.mix?.06:0))};
+    const no=G.no||[],R=llRead(v,G.got,v.toss,G.own||LL_DATA,no),k=R.f>=G.kn.at[p]?R.known:'',sure=k||(R.odds>.6&&R.f>.55?R.guess:''),any=k||R.guess;
+    const pick=set=>llPick(set,k,G.got,R); // which letter to call
+    if(G.ph=='toss')return!G.out.includes(p)&&sure?['buzz',0,250+gsRnd(550)]:null;
+    if(G.ph=='tsolve')return p==G.who?['say',sure||any||'?',2200+gsRnd(1500)]:null;
+    if(G.ph=='bpick'||G.ph=='bsolve'||G.ph=='bfix'){if(p!=G.who)return null;if(G.ph=='bpick')return['letter',pick(this.bmay(G)),900];if(G.ph=='bfix')return['letter',gsMix(v.lo)[0],1800];const x=k||(R.odds>.6?R.guess:'');return x?['say',x,4000+gsRnd(9000)]:null}
+    if(p!=G.cur)return null;const V=[...LL_VOW].filter(c=>!G.got.includes(c)).join('');
+    switch(G.ph){
+      case 'turn':{const buy=G.rm[p]>=250&&V,pv=buy?Math.max(...[...V].map(c=>k?+k.includes(c):R.p[c]||0)):0,hid=(v.t.match(/_/g)||[]).length;
+        if(v.lo&&v.lo.length&&G.rm[p]>=500&&R.f>.4&&!sure&&Math.random()<.25)return['place',0,1500];
+        if(sure&&(!v.cons||hid<4||Math.random()<.7))return['solve',0,1700]; // knows it: mostly solves, and sometimes spins again for more money
+        if(buy&&(!v.cons||pv>.45&&Math.random()<.4))return['vowel',0,1500];return v.cons?['spin',0,1200+gsRnd(800)]:['solve',0,1700]}
+      case 'letter':return['letter',pick([...LL_FREQ].filter(c=>!G.got.includes(c)).join('')),1500+gsRnd(1400)];case 'vowel':return['letter',pick(V),1500+gsRnd(1200)];
+      case 'place':return['letter',gsMix(v.lo)[0],1500];case 'solve':return['say',any||'I HAVE NO IDEA',2300]}return null},
   more:1,
   hide(v,p,G){const t=this.ans(G),toss=!G.bon&&!G.rd,wait=G.ph=='bpick';v.cat=llP(G,G.bon?G.bz:G.pz[Math.min(G.rd,G.N)])[0];v.t=[...t].map((c,i)=>!/[A-Z]/.test(c)?c:G.all||(toss?G.rev.includes(i):G.got.includes(c)&&!(wait&&!'RSTLNE'.includes(c)))?c:'_').join('');v.toss=toss;delete v.pz;delete v.bz;delete v.used;delete v.rev;
     delete v.pin;delete v.tl;delete v.tp;if(G.ph=='bpick')v.may=this.bmay(G);if(toss&&G.mix&&!G.all){this.tset(G);v.t=G.tl.join('');v.pins=G.tp}else if(this.scr(G)&&!G.all){const x=this.mixed(G,wait?'RSTLNE':G.got);v.t=x.t;v.pins=x.pin;v.lo=this.loose(G)}
@@ -13600,14 +13656,15 @@ GS.survey={title:'Everybody Says',icon:'📋',min:4,max:10,
   start(G,now){gsEv(G,'intro');this.round(G,now)},
   round(G,now){G.open=[];G.lg=[];G.un='';G.pot=0;G.x=0;G.tm=-1;G.cur=-1;G.said='';G.ok=null;G.who=-1;G.f1=null;const a=this.mem(G,0),b=this.mem(G,1);G.fo=G.run?[0,0]:[a[G.rd%a.length],b[G.rd%b.length]];gsGo(G,'intro',2600,now)},
   /* for the money: one clock for the whole board. It stops while an answer is being checked */
+  xt:(G,q)=>gsMore((q||GS.survey.q(G)).a.map(a=>a.t[0])), // by the longest answer up there, which doesn't give any one of them away
   CLK:40000,beat(G,now){const ms=G.lft==null?this.CLK:G.lft;G.cur=0;G.tm=0;G.said='';G.ok=null;gsGo(G,'play',ms,now);G.dur=this.CLK},
   add(G,i){G.open.push(i);G.pot+=this.q(G).a[i].n*G.mul[G.rd]},
   all(G){return G.open.length>=this.q(G).a.length},
-  turn(G,now){if(G.run)return this.beat(G,now);const m=this.mem(G,G.tm);G.cur=m[(m.indexOf(G.cur)+1)%m.length];G.said='';G.ok=null;gsGo(G,'play',30000,now)},
+  turn(G,now){if(G.run)return this.beat(G,now);const m=this.mem(G,G.tm);G.cur=m[(m.indexOf(G.cur)+1)%m.length];G.said='';G.ok=null;gsGo(G,'play',30000+this.xt(G),now)},
   time(G,now){switch(G.ph){case 'intro':gsEv(G,'open');return gsGo(G,'read',1500+this.q(G).q.length*45,now);case 'read':gsEv(G,'go');if(G.run){G.lft=null;return this.beat(G,now)}return gsGo(G,'buzz',12000,now);
-      case 'buzz':G.who=G.fo[gsRnd(2)];gsEv(G,'buzz');return gsGo(G,'face',16000,now);case 'face':return this.face(G,'',now);
+      case 'buzz':G.who=G.fo[gsRnd(2)];gsEv(G,'buzz');return gsGo(G,'face',16000+this.xt(G),now);case 'face':return this.face(G,'',now);
       case 'faced':return this.faced(G,now);case 'choose':return this.choose(G,1,now);
-      case 'play':if(G.run)return this.end(G,0,now);return this.said(G,'',now);case 'heard':{if(this.all(G)||G.run&&G.x>=3)return this.end(G,G.tm,now);if(G.x>=3){const o=this.mem(G,1-G.tm);G.cur=o[G.rd%o.length];G.said='';G.ok=null;gsEv(G,'bet');return gsGo(G,'steal',35000,now)}return this.turn(G,now)}
+      case 'play':if(G.run)return this.end(G,0,now);return this.said(G,'',now);case 'heard':{if(this.all(G)||G.run&&G.x>=3)return this.end(G,G.tm,now);if(G.x>=3){const o=this.mem(G,1-G.tm);G.cur=o[G.rd%o.length];G.said='';G.ok=null;gsEv(G,'bet');return gsGo(G,'steal',35000+this.xt(G),now)}return this.turn(G,now)}
       case 'steal':return this.steal(G,'',now);case 'stolen':return this.end(G,G.ok?1-G.tm:G.tm,now);
       case 'end':{const l=this.q(G).a.map((_,i)=>i).filter(i=>!G.open.includes(i));if(l.length){G.open.push(l[l.length-1]);gsEv(G,'flip');return gsGo(G,'end',l.length>1?800:G.lg.some(e=>e.x&&e.i<0&&!e.d&&!G.P[e.p].b)?6000:3000,now)}G.rd++;if(G.rd<G.N)return this.start(G,now);return this.fast(G,now)}
       case 'fin':return this.fgo(G,now);case 'fm':return this.fdone(G,now);
@@ -13617,7 +13674,7 @@ GS.survey={title:'Everybody Says',icon:'📋',min:4,max:10,
   face(G,x,now,force){const q=this.q(G),i=force!=null?force:this.find(q,x,G.open);gsMark(G,i,i>=0?q.a[i].t:[],x);gsLog(G,G.who,x,i,'f');G.said=gsTxt(x);G.ok=i>=0;gsEv(G,G.ok?'right':'wrong');if(G.ok)this.add(G,i);
     if(!G.f1){G.f1={p:G.who,i};G.fw=i==0?G.who:-1;G.f2=0}else{const a=G.f1.i<0?99:G.f1.i,b=i<0?99:i;G.f2=1;G.fw=a==99&&b==99?-2:b<a?G.who:G.f1.p}gsGo(G,'faced',2100,now)},
   faced(G,now){if(G.fw>=0){G.tm=G.fw%2;G.cur=G.fw;return gsGo(G,'choose',15000,now)}
-    if(G.fw==-1){G.who=G.fo[0]==G.who?G.fo[1]:G.fo[0];G.said='';G.ok=null;return gsGo(G,'face',16000,now)}
+    if(G.fw==-1){G.who=G.fo[0]==G.who?G.fo[1]:G.fo[0];G.said='';G.ok=null;return gsGo(G,'face',16000+this.xt(G),now)}
     G.tm=gsRnd(2);G.cur=G.fo[G.tm];return this.choose(G,1,now)}, // neither one had it: a coin decides
   choose(G,play,now){if(!play)G.tm=1-G.tm;G.cur=G.fo[G.tm];gsEv(G,'in');this.turn(G,now)},
   said(G,x,now,force){G.lft=Math.max(1500,G.end-now);const i=force!=null?force:this.find(this.q(G),x,G.open);gsMark(G,i,i>=0?this.q(G).a[i].t:[],x);G.said=gsTxt(x);G.ok=i>=0;if(i>=0)this.add(G,i);else G.x++;G.dup=i<0&&force==null&&this.find(this.q(G),x)>=0;gsLog(G,G.cur,x,i,'p',G.dup?{d:1}:{});if(G.run&&G.dup)G.x--;gsEv(G,G.ok?'right':'wrong');gsGo(G,'heard',G.run?1100:2000,now)},
@@ -13630,12 +13687,12 @@ GS.survey={title:'Everybody Says',icon:'📋',min:4,max:10,
   tally(G){const q=this.q(G),got=[...new Set(G.lg.map(e=>e.i).filter(i=>i>=0))],x=G.lg.filter(e=>e.h=='p'&&e.i<0&&!(G.run&&e.d)).length,s=G.lg.find(e=>e.h=='s');G.sc[G.wt]-=G.win;G.x=Math.min(3,x);G.pot=got.reduce((t,i)=>t+q.a[i].n*G.mul[G.rd],0);G.wt=!G.run&&x>=3&&s&&s.i>=0?1-G.tm:G.tm;G.clr=G.run&&got.length>=q.a.length?1:0;G.win=G.run?G.pot*100+(G.clr?5000:0):G.pot;G.sc[G.wt]+=G.win},
   end(G,t,now){G.un='';G.wt=t;G.win=G.run?G.pot*100+(this.all(G)?5000:0):G.pot;G.clr=G.run&&this.all(G)?1:0;G.sc[t]+=G.win;gsEv(G,'solve');gsGo(G,'end',2200,now)},
   fast(G,now){G.ft=G.run||G.sc[0]>=G.sc[1]?0:1;const m=this.mem(G,G.ft);G.fp=[m[0],m[1%m.length]];G.fd=[Array(5).fill(''),Array(5).fill('')];G.fi=0;G.fs=-1;gsEv(G,'bet');gsGo(G,'fin',G.run?6500:5000,now)},
-  fgo(G,now){G.fs=-1;G.dp=Array(5).fill(0);gsEv(G,'open');gsGo(G,'fm',G.run?45000:G.fi?70000:60000,now)},
+  fgo(G,now){G.fs=-1;G.dp=Array(5).fill(0);gsEv(G,'open');gsGo(G,'fm',(G.run?45000:G.fi?70000:60000)+Math.min(30000,G.fq.reduce((t,i)=>t+this.xt(G,esQ(G,i))*.5,0)),now)},
   fidx(G,w,k){const f=G.ff&&G.ff[w][k];return f!=null?f:this.find(esQ(G,G.fq[k]),G.fd[w][k])},
   fres(G,w,k){const i=this.fidx(G,w,k);if(i<0||w&&i==this.fidx(G,0,k))return 0;return esQ(G,G.fq[k]).a[i].n},
   ftot(G){let t=0;for(let w=0;w<2;w++)for(let k=0;k<5;k++)if(w<G.fi||w==G.fi&&k<=G.fs&&G.ph!='fm')t+=this.fres(G,w,k);return t},
   fdone(G,now){gsEv(G,'none');gsGo(G,'fshow',1400,now);G.fs=-1},
-  act:{buzz(G,p,x,now){if(G.ph!='buzz'&&G.ph!='read'||!G.fo.includes(p))return false;G.who=p;gsEv(G,'buzz');gsGo(G,'face',16000,now)},
+  act:{buzz(G,p,x,now){if(G.ph!='buzz'&&G.ph!='read'||!G.fo.includes(p))return false;G.who=p;gsEv(G,'buzz');gsGo(G,'face',16000+GS.survey.xt(G),now)},
     say(G,p,x,now){const V=GS.survey;if(G.ph=='face'&&p==G.who)return V.face(G,x,now);if(G.run&&G.ph=='heard'&&G.x<3&&!V.all(G)&&gsTxt(x))V.turn(G,now);if(G.ph=='play'&&p==G.cur)return V.said(G,x,now);if(G.ph=='steal'&&p==G.cur)return V.steal(G,x,now);return false},
     choose(G,p,x,now){if(G.ph!='choose'||p!=G.cur)return false;return GS.survey.choose(G,+x,now)},
     draft(G,p,x){if(G.ph!='fm'||p!=G.fp[G.fi]||!Array.isArray(x)||!(x[0]>=0&&x[0]<5))return false;const V=GS.survey,k=x[0],q=esQ(G,G.fq[k]);G.fd[G.fi][k]=gsTxt(x[1]);if(G.fi){const i=V.find(q,x[1]);G.dp[k]=G.fd[0][k]&&(i>=0?i==V.find(q,G.fd[0][k]):gsSame(x[1]||'',[G.fd[0][k]]))?1:0}},
@@ -13663,7 +13720,7 @@ GS.charts={title:'Off the Charts',icon:'📊',min:3,max:6,
   start(G,now){gsEv(G,G.rd?'open':'intro');G.how='';G.lg=[];G.un='';G.open=[];G.by=[];G.near=[];G.hint=[];G.hs=G.P.map(()=>0);G.cold=0;G.cur=-1;G.said='';G.ok=null;for(const k of ['pts','miss','out'])G[k]=G.P.map(()=>0);gsGo(G,'intro',3600,now)},
   find(L,x,skip=[]){const g=gsTxt(x);if(!g)return -1;const w=gsWords(g),dir=['west','north','south','east','new'].filter(d=>w.includes(d)),ok=t=>dir.every(d=>gsWords(t).includes(d)); // West Virginia isn't Virginia
     const look=l=>{const hit=f=>l.findIndex((a,i)=>!skip.includes(l==L.a?i:-1)&&f(l==L.a?a.t:a));const i=hit(t=>t.some(y=>gsWords(y).join(' ')==w.join(' ')));return i>=0?i:hit(t=>gsSame(g,t.filter(ok)))},ex=(l,f)=>l.findIndex((x,i)=>!(l==L.a&&skip.includes(i))&&gsWords(f(x)).join(' ')==w.join(' ')),e1=ex(L.a,x=>x.t[0]);if(e1>=0)return e1;const e2=ex(L.x,x=>x[0]);if(e2>=0)return 100+e2;const i=look(L.a);if(i>=0)return i;const j=look(L.x);if(j>=0)return 100+j;return L.e=='Claude'||L.e=='Yours'?L.a.findIndex((a,i)=>!skip.includes(i)&&gsAlike(g,a.t)):-1},
-  turn(G,now,again){const n=G.P.length;if(G.open.length>=this.L(G).a.length||G.out.every(Boolean))return this.done(G,now);if(!again){let c=G.cur<0?(G.st+G.rd-1+n)%n:G.cur;do c=(c+1)%n;while(G.out[c]);G.cur=c}G.said='';G.ok=null;G.how='';gsGo(G,'play',G.run?45000:35000,now)},
+  turn(G,now,again){const n=G.P.length;if(G.open.length>=this.L(G).a.length||G.out.every(Boolean))return this.done(G,now);if(!again){let c=G.cur<0?(G.st+G.rd-1+n)%n:G.cur;do c=(c+1)%n;while(G.out[c]);G.cur=c}G.said='';G.ok=null;G.how='';gsGo(G,'play',(G.run?45000:35000)+gsMore(this.L(G).a.map(a=>a.t[0])),now)},
   /* a hint: the first letter and the length of a hidden answer. Everybody sees it, and that answer is worth half from then on */
   val:(G,i)=>(i+1)*(G.run?1000:10)*GS.charts.mul(G)/(G.hint[i]?2:1),
   mask:t=>t.replace(/ \(.*\)/,'').split(' ').map((w,j)=>[...w].map((c,k)=>j==0&&k==0||!/[\p{L}\d]/u.test(c)?c:'_').join('')).join('   '),
@@ -13704,7 +13761,7 @@ const twPic=n=>{if(TW_ART[n])return PEEK_S(TW_ART[n]);const p=PEEK_PICS.find(p=>
 const twCan=p=>typeof peekCan!='function'||twPics(p).every(n=>peekCan(twPic(n))); // only puzzles this screen can draw
 const twVal=l=>l.reduce((a,i)=>a+(i<0?1000:TW_PRIZE[i][2]),0);
 /* every word counts here: "tiger" isn't "eye of the tiger". A slip or two is fine */
-const twSame=(g,alts)=>{const near=(x,t)=>x==t||dtLev(x,t)<=(t.length>11?2:t.length>5?1:0),j=s=>dtNorm(s).replace(/ /g,''),raw=s=>s.toLowerCase().replace(/[^a-z0-9]/g,''),x=j(g);return !!x&&alts.some(a=>{if(near(x,j(a))||near(raw(g),raw(a)))return true;const w=gsWords(a),q=gsWords(g);return w.length>1&&w.join('').length>5&&w.join(' ')==q.join(' ')})};
+const twSame=(g,alts)=>{const near=(x,t)=>x==t||dtLev(x,t)<=(t.length>11?2:t.length>5?1:0),j=s=>dtNorm(s).replace(/ /g,''),raw=s=>s.toLowerCase().replace(/[^a-z0-9]/g,''),x=j(g),n=s=>j(dtNum(s));return !!x&&alts.some(a=>{if(dtDig(g)==dtDig(a)&&(near(x,j(a))||near(raw(g),raw(a)))||n(g)==n(a))return true;const w=gsWords(a),q=gsWords(g);return w.length>1&&w.join('').length>5&&w.join(' ')==q.join(' ')})};
 GS.pairs={title:'Double Take',icon:'🧩',min:3,max:6,SOLVE:2000,
   make(P,o,used=[]){const N=o.run?3:o.len=='full'?4:2,all=gsMix(twList.map((_,i)=>i)).filter(i=>twCan(twList[i])),f=all.filter(i=>!used.includes(i)),l=(f.length>=N?f:all).slice(0,N);
     // not two that are only letters, or two of the same kind of place, in one game when it can be helped
@@ -13714,7 +13771,7 @@ GS.pairs={title:'Double Take',icon:'🧩',min:3,max:6,SOLVE:2000,
   start(G,now){const pr=gsMix(TW_PRIZE.map((_,i)=>i)).slice(0,12);Object.assign(G,{b:gsMix([...pr,...pr,'W','W','W','W','T','T']),gone:Array(30).fill(0),sel:[],got:G.P.map(()=>[]),sn:{},t:0,x:0,pot:10000,who:-1,said:'',msg:'',all:0,lt:0,ok:null,win:0,cur:(G.st+G.rd)%G.P.length});gsEv(G,G.rd?'open':'intro');gsGo(G,'intro',3600,now)},
   left:G=>G.b.map((_,i)=>i).filter(i=>!G.gone[i]),
   one(G,now){G.sel=[];G.said='';G.msg='';if(this.left(G).length<2){G.gone=G.gone.map(()=>1);G.all=1;return this.ask(G,now)}gsGo(G,'one',G.run?30000:25000,now)},
-  ask(G,now){G.said='';gsGo(G,'solve',G.run?60000:35000,now)},
+  ask(G,now){G.said='';gsGo(G,'solve',(G.run?60000:35000)+gsMore(this.Z(G).a[0]),now)},
   next(G,now){G.cur=(G.cur+1)%G.P.length;if(G.all&&!G.run&&++G.lt>=G.P.length)return this.end(G,-1,now);this.one(G,now)},
   see(G,i){G.sn[i]=G.t},
   /* the second square is up: is it a pair? */
@@ -13731,7 +13788,10 @@ GS.pairs={title:'Double Take',icon:'🧩',min:3,max:6,SOLVE:2000,
     case 'offer':return this.one(G,now);case 'solve':return this.said(G,'',now);
     case 'heard':if(G.ok)return this.end(G,G.cur,now);if(G.run&&G.x>=3)return this.end(G,-1,now);return this.next(G,now);
     case 'won':G.rd++;if(G.rd<G.N)return this.start(G,now);G.rd--;gsEv(G,'over');return gsGo(G,'over',0,now)}},
-  said(G,x,now){G.said=gsTxt(x);G.ok=twSame(x,this.Z(G).a);if(!G.ok)G.x++;gsEv(G,G.ok?'in':'wrong');gsGo(G,'heard',G.ok?1100:2300,now)},
+  /* a guess that was turned down can be put right once the puzzle is showing */
+  rules(G){return G.ph!='won'||G.run?[]:(G.rl||[]).filter(e=>e.rd==G.rd&&e.p!=G.who).map(e=>({id:e.id,x:e.x,p:e.p,ok:0,q:'',a:this.Z(G).a[0],d:twVal(G.got[e.p])+this.SOLVE,from:G.who}))},
+  rerule(G,id,now){const e=this.rules(G).find(e=>e.id==id);if(!e)return false;if(G.who>=0)G.sc[G.who]-=G.win;this.end(G,e.p,now);return G.win},
+  said(G,x,now){G.said=gsTxt(x);G.ok=twSame(x,this.Z(G).a);if(!G.ok)G.x++;if(!G.ok&&!G.run&&!G.P[G.cur].b&&G.said){G.rn=(G.rn||0)+1;G.rl=[{id:G.rn,p:G.cur,x:G.said,rd:G.rd},...(G.rl||[]).filter(e=>e.rd==G.rd)].slice(0,8)}gsEv(G,G.ok?'in':'wrong');gsGo(G,'heard',G.ok?1100:2300,now)},
   act:{pick(G,p,x,now){if(!(G.ph=='one'||G.ph=='two')||p!=G.cur||!Number.isInteger(x)||x<0||x>29||G.gone[x]||G.sel.includes(x))return false;G.sel.push(x);if(G.ph=='two')return GS.pairs.pair(G,now);gsEv(G,'in');gsGo(G,'two',G.run?30000:25000,now)},
     solve(G,p,x,now){if(p!=G.cur||!(G.ph=='offer'||G.run&&G.ph=='one'))return false;gsEv(G,'in');GS.pairs.ask(G,now)},
     go(G,p,x,now){if(p!=G.cur||G.ph!='offer')return false;GS.pairs.one(G,now)},
@@ -13976,10 +14036,12 @@ function gsBind(el,send){if(el._gs){el._gs=send;return}el._gs=send;const go=(a,x
   el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();if(b.disabled||b._t){b._t=0;return}const d=b.dataset;
     if(d.gsay)return say(d.gsay);if(d.gsq!=null){const r=el.querySelector('[data-gsr]');r.value=d.gsq;el.querySelector('[data-gsl]').textContent=gsM(+r.value);return}if(d.gsbet)return go(d.gsbet,+el.querySelector('[data-gsr]').value);if(d.gs)go(d.gs,d.x==null?null:JSON.parse(d.x))});
   el.addEventListener('focusin',e=>{const i=e.target;if(i.dataset&&i.dataset.gsi)gsTyK=i.dataset.k});
-  el.addEventListener('input',e=>{const i=e.target;if(i.dataset.gsi)gsTy[i.dataset.k]=i.value;if(i.dataset.gsr!=null){el.querySelector('[data-gsl]').textContent=gsM(+i.value);return}if(/^d\d$/.test(i.dataset.gsi||'')){clearTimeout(i._d);i._d=setTimeout(()=>go('draft',[+i.dataset.gsi[1],i.value]),250)}});
+  el.addEventListener('input',e=>{const i=e.target;if(i.dataset.gsi)gsTy[i.dataset.k]=i.value;if(i.dataset.gsi=='say'&&Date.now()-(el._ty||0)>1200){el._ty=Date.now();go('typ',null)}if(i.dataset.gsr!=null){el.querySelector('[data-gsl]').textContent=gsM(+i.value);return}if(/^d\d$/.test(i.dataset.gsi||'')){clearTimeout(i._d);i._d=setTimeout(()=>go('draft',[+i.dataset.gsi[1],i.value]),250)}});
   el.addEventListener('keydown',e=>{const i=e.target;if(!i.dataset||!i.dataset.gsi)return;e.stopPropagation();if(e.key!='Enter')return;e.preventDefault();if(i.dataset.gsi=='say')return say('say');clearTimeout(i._d);go('draft',[+i.dataset.gsi[1],i.value]);const n=el.querySelector(`[data-gsi="d${+i.dataset.gsi[1]+1}"]`);n?n.focus():i.blur()})}
 /* every clock on the page runs from here. el._now is the time where the game is being run */
-setInterval(()=>{document.querySelectorAll('.gst[data-end]').forEach(c=>{const h=c.closest('[data-gsroot]'),now=h&&h._now?h._now():Date.now(),q=Math.max(0,Math.min(1,(c.dataset.end-now)/c.dataset.dur));c.firstChild.style.width=q*100+'%';c.classList.toggle('low',(c.dataset.end-now)<5000);const n=Math.ceil((c.dataset.end-now)/1000);if(n!==c._n){c._n=n;if(n>0&&n<=5&&h&&h._loud&&!document.hidden&&/p-(ans|fans|bet|fbet|play|steal|face|fm|tsolve|turn|letter|vowel|solve|bpick|bsolve)\b/.test(c.parentNode.className))gsTick5(n)}})},100);
+setInterval(()=>{document.querySelectorAll('.gst[data-end]').forEach(c=>{const h=c.closest('[data-gsroot]'),now=h&&h._now?h._now():Date.now(),q=Math.max(0,Math.min(1,(c.dataset.end-now)/c.dataset.dur));c.firstChild.style.width=q*100+'%';c.classList.toggle('low',(c.dataset.end-now)<5000);
+  // out of time with an answer typed and not sent: it goes in as it is
+  if(c.dataset.end-now<350&&c._au!=c.dataset.end&&h&&h._gs&&!document.hidden){c._au=c.dataset.end;const i=h.querySelector('input[data-gsi="say"]');if(i&&i.value.trim()&&!/p-(solve|bsolve)\b/.test(c.parentNode.className)){const t=i.value.trim();i.value='';delete gsTy[i.dataset.k];h._gs('say',t)}}const n=Math.ceil((c.dataset.end-now)/1000);if(n!==c._n){c._n=n;if(n>0&&n<=5&&h&&h._loud&&!document.hidden&&/p-(ans|fans|bet|fbet|play|steal|face|fm|tsolve|turn|letter|vowel|solve|bpick|bsolve)\b/.test(c.parentNode.className))gsTick5(n)}})},100);
 /* ---------- The game shows: the band, the crowd and the buzzers. Everything is made on the spot from tones and noise, so there are no sound files.
    gsCue(v,vol,x) plays the sound for what just happened in v; gsBedFor(v) names the music that goes under a part of the show, and gsBedSet starts, keeps or stops it ---------- */
 let gsA=null;
@@ -14923,12 +14985,17 @@ function netBC(){ // windows of the same browser on this computer
   let bc=null;try{bc=new BroadcastChannel('games-net')}catch(e){return null}
   const me={on:null,send:m=>{try{bc.postMessage(m)}catch(e){}},close(){bc.close()}};bc.onmessage=e=>me.on&&me.on(e.data);return me;
 }
+/* A connection can die without saying so, most of all on a phone that was asleep or switched from Wi‑Fi. A phone hears from its table every second and a half (me.heard),
+   so when that stops, or the phone wakes up or comes back online to silence, redo() makes a fresh connection. It tries less and less often when the table really is gone */
+function netWatchdog(me,phone,redo){let last=Date.now(),gap=9000;const quiet=()=>Date.now()-(me.heard||0),go=()=>{last=Date.now();redo()};
+  const iv=setInterval(()=>{if(me.dead)return clearInterval(iv);if(!phone||!me.heard||document.hidden)return;if(quiet()<4000)gap=9000;else if(quiet()>8000&&Date.now()-last>gap){gap=Math.min(60000,gap*1.6);go()}},1000);
+  const back=()=>{if(me.dead||document.hidden)return;setTimeout(()=>{if(!me.dead&&phone&&me.heard&&quiet()>3000&&Date.now()-last>3000)go()},2500)};document.addEventListener('visibilitychange',back);addEventListener('online',back)}
 function netWS(o={}){ // the Pi passes messages along: to one phone, to everyone at this table, or (all:true) to every screen in the house
   const q=new URLSearchParams({room:o.room||'',id:o.id||'',role:o.role||'phone'});
-  const me={on:null,q:[],ws:null,send(m){const s=JSON.stringify(m);if(me.ws&&me.ws.readyState==1)me.ws.send(s);else me.q.push(s)},close(){me.dead=true;me.ws&&me.ws.close()}};
+  const me={on:null,q:[],ws:null,send(m){const s=JSON.stringify(m);if(me.ws&&me.ws.readyState==1)me.ws.send(s);else if(m.type!='ping')me.q.push(s)},close(){me.dead=true;me.ws&&me.ws.close()}};
   const open=()=>{if(me.dead)return;let ws;try{ws=new WebSocket(`ws://${location.host}/ws?${q}`)}catch(e){return}me.ws=ws;
-    ws.onopen=()=>{while(me.q.length)ws.send(me.q.shift())};ws.onmessage=e=>{try{me.on&&me.on(JSON.parse(e.data))}catch(x){}};ws.onclose=()=>setTimeout(open,2000)};
-  open();return me;
+    ws.onopen=()=>{while(me.q.length)ws.send(me.q.shift())};ws.onmessage=e=>{me.heard=Date.now();try{me.on&&me.on(JSON.parse(e.data))}catch(x){}};ws.onclose=()=>setTimeout(open,2000)};
+  netWatchdog(me,o.role=='phone'&&!!o.room,()=>{const w=me.ws;if(w){w.onclose=w.onmessage=null;try{w.close()}catch(e){}}open()});open();return me;
 }
 const netOnPi=()=>location.protocol=='http:'&&location.hostname!='localhost'&&location.hostname!='127.0.0.1';
 /* Over the internet (the GitHub copy): Firebase's Realtime Database passes the messages instead of the Pi.
@@ -14946,19 +15013,22 @@ function netFB(o={}){
   const room=String(o.room||'').toUpperCase().replace(/[^A-Z0-9]/g,''),tv=o.role=='tv',id=tv?'tv':String(o.id||netId),base=`rooms/${room}/`,key=x=>String(x).replace(/[.#$\[\]\/]/g,'_');
   const me={on:null,reliable:true,q:[],F:null,off:[],stat(o){if(!tv||!me.F)return;const d=new Date(),day=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
     const F=me.F,w=F.push(F.ref(F.db,'stats/'+day),Object.assign(o,{room,t:Date.now()}));if(w&&w.catch)w.catch(e=>console.warn('stats',e));
-    if(F.increment&&/^[a-z]{2,12}$/.test(o.g)){const u=F.update(F.ref(F.db,'totals/'+o.g),{games:F.increment(1),people:F.increment(o.n)});if(u&&u.catch)u.catch(e=>console.warn('totals',e))}},send(m){if(me.F)put(m);else me.q.push(m)},close(){me.dead=true;me.off.forEach(f=>{try{f()}catch(e){}});me.off=[]}};
+    if(F.increment&&/^[a-z]{2,12}$/.test(o.g)){const u=F.update(F.ref(F.db,'totals/'+o.g),{games:F.increment(1),people:F.increment(o.n)});if(u&&u.catch)u.catch(e=>console.warn('totals',e))}},send(m){if(me.F)put(m);else if(m.type!='ping')me.q.push(m)},close(){me.dead=true;me.off.forEach(f=>{try{f()}catch(e){}});me.off=[]}};
   const put=m=>{const F=me.F;let j;try{j=JSON.stringify(m)}catch(e){return}const v={j};
     const w=tv?(m.type=='tv'?F.set(F.ref(F.db,base+'tv'),v):m.to?F.push(F.ref(F.db,base+'in/'+key(m.to)),v):null):F.push(F.ref(F.db,base+'in/'+key(m.to||'tv')),v);
     if(m.tmp&&w){const rm=()=>{try{const x=F.remove(w);x&&x.catch&&x.catch(()=>{})}catch(e){}};setTimeout(rm,25000);try{const x=F.onDisconnect(w).remove();x&&x.catch&&x.catch(()=>{})}catch(e){}} // a picture: whoever gets it deletes it at once, and if nobody does, it goes in 25 seconds or when this screen closes
+    if(tv&&m.type=='tv'&&w&&w.then){const t=Date.now();me.ask=me.ask||t;w.then(()=>{me.ask=0},()=>{me.ask=0});if(t-me.ask>10000&&t-(me.redid||0)>15000){me.redid=t;netFBRedo()}} // the TV's own check: the internet hasn't answered in ten seconds
     if(w&&w.catch)w.catch(e=>netFBErr(e))};
-  const deliver=v=>{if(!v||typeof v.j!='string'||!me.on)return;let m;try{m=JSON.parse(v.j)}catch(e){return}try{me.on(m)}catch(e){console.error(e)}};
-  netFBLoad().then(F=>{if(me.dead)return;me.F=F;const inb=F.ref(F.db,base+'in/'+key(id));
-    if(tv){F.remove(F.ref(F.db,base+'in')).catch(()=>{});F.onDisconnect(F.ref(F.db,base+'tv')).remove()}
-    F.onDisconnect(inb).remove();
+  const deliver=v=>{if(!v||typeof v.j!='string'||!me.on)return;me.heard=Date.now();let m;try{m=JSON.parse(v.j)}catch(e){return}try{me.on(m)}catch(e){console.error(e)}};
+  let tries=0;const begin=()=>netFBLoad().then(F=>{if(me.dead)return;me.F=F;const inb=F.ref(F.db,base+'in/'+key(id));
+    if(tv)F.remove(F.ref(F.db,base+'in')).catch(()=>{});
+    // what to tidy up if this screen goes away. It's used up each time the connection drops, so it's set again every time it comes back
+    me.off.push(F.onValue(F.ref(F.db,'.info/connected'),sn=>{if(sn.val()===false)return;for(const r of tv?[F.ref(F.db,base+'tv'),inb]:[inb])try{const x=F.onDisconnect(r).remove();x&&x.catch&&x.catch(()=>{})}catch(e){}}));
     me.off.push(F.onChildAdded(inb,sn=>{const v=sn.val();F.remove(sn.ref).catch(()=>{});deliver(v)}));
     if(!tv)me.off.push(F.onValue(F.ref(F.db,base+'tv'),sn=>deliver(sn.val())));
-    while(me.q.length)put(me.q.shift())}).catch(e=>netFBErr(e));
-  return me}
+    while(me.q.length)put(me.q.shift())}).catch(e=>{netFBErr(e);if(!me.dead)setTimeout(()=>me.dead||begin(),Math.min(15000,2500*++tries))}); // a bad moment while starting up isn't the end of it
+  netWatchdog(me,!tv,netFBRedo);begin();return me}
+let netFBAt=0;function netFBRedo(){if(!netFBP||Date.now()-netFBAt<4000)return;netFBAt=Date.now();netFBP.then(F=>{if(!F.goOffline)return;F.goOffline(F.db);setTimeout(()=>F.goOnline(F.db),150)}).catch(()=>{})}
 function netFBErr(e){console.warn('Game Night connection:',e);if(netFBErr.t&&Date.now()-netFBErr.t<15000)return;netFBErr.t=Date.now();
   toast(/permission|PERMISSION/.test(String(e&&(e.code||e.message)))?'Game Night is blocked by the database rules':'Game Night can’t reach the internet right now')}
 function netTransport(o){if(netOnPi())return netWS(o);if(o&&o.room&&netWeb())return netFB(o);return netBC()}
@@ -15023,22 +15093,23 @@ function netFin(T,id,v){if(!v.ui||!netOver(T))return v;const u=v.ui,can=!netClas
 function netEnd(T,id,v){const u=v.ui,can=!netClass()||id==T.host;if(can&&!v.look&&T.idle)v.till=T.idle;if(!u){if(can&&!v.look)v.fin=1;return}
   if(v.look){v.ui=Object.assign({},u,{blocks:u.blocks.filter(b=>!(b.t=='btn'&&b.a=='again'))});return}if(!can)return;
   const pa=b=>b.t=='btn'&&b.a=='again';v.ui=Object.assign({},u,{fin:1,blocks:[...u.blocks.filter(b=>!pa(b)),...u.blocks.filter(pa),{t:'btn',a:'endgame',label:'All games'}]})}
+const NET_GONE=15000; // how long a phone can be quiet before the game goes on without it
 function netBase(root,tr,carry,kind,title,cls){if(carry&&carry.solo)return ctBase(carry,kind,title); // one person against the computer (src/games/cat-tables.js)
   const T={root,tr,kind,title,impWas:carry&&carry.imp,room:carry&&carry.room||netRoom(),cl:carry&&carry.cl||{},host:carry&&carry.host||null,phase:'lobby',tok:0,n:0,sent:{},lk:{sig:null,until:0},back:null,wrap:f=>f()};
-  // the host keeps their place for a few seconds after the TV reloads, and in class for five minutes, so the teacher's screen never lands on a student's phone because the teacher's went to sleep
-  T.born=Date.now();T.holdHost=()=>{const h=T.cl[T.host],q=Date.now();return !!h&&netClass()&&q-h.last<300000};
+  // the host keeps their place for 25 seconds when their phone goes quiet, and in class for five minutes, so the teacher's screen never lands on a student's phone because the teacher's went to sleep
+  T.born=Date.now();T.holdHost=()=>{const h=T.cl[T.host],q=Date.now();return !!h&&q-h.last<(netClass()?300000:25000)&&h.last>0};
   // after a reload nobody is host until the one we had checks in, or doesn't for a while
   T.hostWas=null;if(T.host&&!T.cl[T.host]){T.hostWas=T.host;T.host=null}const saved=id=>T.hostWas&&T.hostWas!=id&&Date.now()-T.born<(netClass()?300000:9000);
-  T.now=()=>Date.now();T.alive=id=>!!(id&&T.cl[id]&&(T.cl[id].bot||Date.now()-T.cl[id].last<7000));T.isBot=id=>!!(T.cl[id]&&T.cl[id].bot);
+  T.now=()=>Date.now();T.alive=id=>!!(id&&T.cl[id]&&(T.cl[id].bot||Date.now()-T.cl[id].last<NET_GONE));T.isBot=id=>!!(T.cl[id]&&T.cl[id].bot);
   (carry&&carry.bots||[]).forEach(([id,name])=>{T.cl[id]={name,bot:1,last:0}});T.send=m=>{const c=m.to&&T.cl[m.to];if(c&&c.via)m=Object.assign({},m,{to:c.via,for:m.to});T.tr.send(m)};
   T.tr.on=m=>T.wrap(()=>{
-    if(m._server){if(m._server=='left'&&m.room==T.room&&T.cl[m.id]){T.cl[m.id].last=0;T.onLeft&&T.onLeft(m.id);T.push()}return} // the Pi says a phone dropped
+    if(m._server){if(m._server=='left'&&m.room==T.room&&T.cl[m.id]){const c=T.cl[m.id];c.last=Math.min(c.last,Date.now()-NET_GONE+5000)}return} // the Pi says a phone dropped: it has five seconds to come back
     if(m.to&&m.to!='tv'||m.room&&m.room!=T.room||!m.from||m.from=='tv')return;
     if(netKicked[m.from]){if(m.type=='hello')delete netKicked[m.from];else return}
     if(m.mr)return netHouseMsg(T,m); // another house's TV
     if(netClass())classClean(m);
     const c=T.cl[m.from]=T.cl[m.from]||{name:'Player',last:0};c.last=Date.now();if(m.h)c.h=+m.h||1;if(m.name){c.nm=String(m.name).slice(0,16);c.name=netHTagged(T,c)}if(m.kid!=null)c.kid=!!m.kid;if(String(m.from).includes('~'))c.via=String(m.from).split('~')[0];
-    if(m.type=='hello')T.sent[m.from]=null;
+    if(m.type=='hello'||m.got!=null&&c.vn&&m.got!=c.vn&&Date.now()-c.vt>2500)T.sent[m.from]=null; // it says which screen it has. Not the last one sent? Then that got lost, and it goes again
     if((!T.host||!T.alive(T.host)&&!T.holdHost())&&!c.bot&&!c.via&&!saved(m.from)){T.host=m.from;T.hostWas=null}
     if(m.type=='tmsg'){c.via||netMsgGot(T,m);return}
     if(m.type=='game'&&m.from==T.host&&T.phase=='lobby'&&m.game!=T.kind&&T.switchTo&&(!netPocketOn||netPhonesOnly(m.game))&&!(netClass()&&CLASS_NO.includes(m.game)))return T.switchTo(m.game);
@@ -15046,13 +15117,14 @@ function netBase(root,tr,carry,kind,title,cls){if(carry&&carry.solo)return ctBas
     if(m.type=='endgame'&&m.from==T.host&&T.kind!='menu'&&T.switchTo)return T.switchTo('menu');
     if(m.type=='sethost'&&m.from==T.host&&T.alive(m.id)&&!T.cl[m.id].bot&&!T.cl[m.id].via){T.host=m.id;T.flash&&T.flash(`<b>${escHtml(T.cl[m.id].name)}</b> is the host now`);T.push(true);return}
     if(m.type=='kick'&&m.from==T.host&&m.id&&m.id!=T.host&&T.cl[m.id]){const ids=[m.id,...Object.keys(T.cl).filter(x=>T.cl[x].via==m.id)];
-      ids.forEach(id=>{const k=T.cl[id];if(!k)return;if(k.bot){delete T.cl[id];return}netKicked[id]=1;k.last=0;T.send({type:'kicked',to:id});T.onLeft&&T.onLeft(id)});
+      ids.forEach(id=>{const k=T.cl[id];if(!k)return;if(k.bot){delete T.cl[id];return}netKicked[id]=1;k.last=0;k.off=1;T.send({type:'kicked',to:id});T.onLeft&&T.onLeft(id)});
       T.flash&&T.flash(`<b>${escHtml(T.cl[m.id]?T.cl[m.id].name:'A player')}</b> left the table`);T.push(true);return}
     if(T.bot&&m.from==T.host&&T.phase=='lobby'&&(m.type=='addbot'||m.type=='rmbot')){const bs=Object.keys(T.cl).filter(T.isBot);
       if(m.type=='rmbot'&&bs.length)delete T.cl[bs[bs.length-1]];
       if(m.type=='addbot'&&T.players().length<(T.maxP||8)){const used=bs.map(b=>T.cl[b].name),nm=NET_BOTS.find(n=>!used.includes(n))||'🤖 Bot';let k=1;while(T.cl['bot'+k])k++;T.cl['bot'+k]={name:nm,bot:1,last:0}}
       return T.push()}
     if(T.imp&&T.imp.msg(m))return T.push();
+    if(m.type=='ruling'){if(m.from==T.host&&T.rules&&T.phase!='lobby'){const r=T.rules().find(r=>r.id===m.id);if(r&&(!r.to||r.to.some(t=>t[0]===m.pick))){const t=T.rerule(r.id,m.pick);if(t){tvSound('ding');T.flash(`⚖️ ${t}`)}T.push()}}return}
     if(netLocked(T,m))return;if(m.type=='goback'){if(m.from==T.host&&netCanBack(T)&&T.restore)T.restore(JSON.parse(T.back.st));return}
     if(m.type=='stir'){if(T.idle)T.idle=Math.max(T.idle,Date.now()+NET_IDLE);return T.push()}
     const quiet=netStep(T,m)=='quiet'; // live drawing strokes don't need every phone's screen rechecked
@@ -15066,14 +15138,16 @@ function netBase(root,tr,carry,kind,title,cls){if(carry&&carry.solo)return ctBas
     const vs=[];for(const id in T.cl)if(T.alive(id)&&!T.cl[id].bot)vs.push([id,Object.assign(netFin(T,id,(netPocketOn?pocketView:(T,id,v)=>v)(T,id,T.imp?T.imp.view(id,T.view(id)):T.view(id))),{type:'view',to:id,kind:T.kind,room:T.room},id==T.host?{tbl}:{},lk?{lk}:{})]);netLookAt(T,vs);
     netIdle(T);if(T.dead)return;for(const [id,v] of vs){
       if(id==T.host&&!v.look&&netCanBack(T)){v.back=1;if(v.ui)v.ui=Object.assign({},v.ui,{blocks:[...v.ui.blocks,{t:'btn',a:'goback',label:'↩ Back to the last results'}]})}
+      // answers the host can change their mind about: T.rules() is a list of {id, q, x: what was said, n: who, ok, y: what the button says, h and p: what it asks first}, and T.rerule(id) does it
+      if(id==T.host&&T.rules&&v.ui&&T.phase!='lobby'){const l=T.rules().slice(0,10);if(l.length)v.rl=l}
       if(netOver(T))netEnd(T,id,v);else if(v.ui&&!v.look&&id==T.host&&T.kind!='menu'&&T.phase!='lobby'&&(T.isBreak?T.isBreak():/^(show|reveal|final)$/.test(T.phase)))v.ui=Object.assign({},v.ui,{blocks:[...v.ui.blocks,{t:'btn',a:'endgame',label:'End game · back to the game list',end:1}]});
-      const k=JSON.stringify(v);if(force||T.sent[id]!=k){T.sent[id]=k;T.send(v)}}
+      const k=JSON.stringify(v);if(force||T.sent[id]!=k){T.sent[id]=k;const c=T.cl[id];c.vn=(c.vn||0)+1;c.vt=Date.now();T.send(Object.assign({},v,{vn:c.vn}))}}
     if(T.bot)for(const id in T.cl)if(T.cl[id].bot&&!T.botT[id]){const r=T.bot(id);if(r)T.botT[id]=setTimeout(()=>{T.botT[id]=0;if(T.dead||!T.cl[id])return; // a computer player "thinks" a moment, then looks again before it acts
         const r2=T.bot(id);if(r2){const {wait,...msg}=r2;T.tr.on(Object.assign({from:id,room:T.room},msg))}},r.wait||1400)}
     T.autosave()});
   T.botT={};
   T.beat=setInterval(()=>{T.send({type:'tv',all:true,room:T.room,from:'tv',now:Date.now(),game:T.kind,title:T.title,pocket:netPocketOn?1:0});
-    for(const id in T.cl)if(!T.alive(id)&&Date.now()-T.cl[id].last>60000&&!(id==T.host&&T.holdHost()))delete T.cl[id];
+    for(const id in T.cl){const c=T.cl[id],on=T.alive(id);if(!on&&!c.off&&c.last){c.off=1;T.onLeft&&T.wrap(()=>T.onLeft(id))}else if(on)c.off=0;if(!on&&Date.now()-c.last>60000&&!(id==T.host&&T.holdHost())){delete T.cl[id];delete T.sent[id]}}
     if(T.host&&!T.alive(T.host)&&!T.holdHost()){T.host=null;const k=(T.hostPick&&T.hostPick())||Object.keys(T.cl).find(id=>T.alive(id)&&!T.cl[id].bot);if(k)T.host=k}
     T.push(!T.tr.reliable&&++T.n%4==0)},1500);
   // the screen: laid out at 1280×720 and scaled to fit
@@ -15160,14 +15234,19 @@ function netGearFill(sh){const t=netG.t,me=netG.P.id;if(!t)return sh.remove();
   sh.innerHTML=`<div class="ngbox"><div class="nghd"><b>⚙️ Host options</b><button data-g="close">Done</button></div><h4>At the table</h4>
     ${t.pl.map(([id,n,bot,kid,via])=>`<div class="ngrow"><span>${bot?'🤖 ':kid?'🧒 ':''}${escHtml(n)}${id==me?' <em>you · host</em>':''}</span>${id==me?'':`${bot||via?'':`<button data-g="host" data-id="${escHtml(id)}" data-n="${escHtml(n)}">Make host</button>`}<button class="ngx" data-g="kick" data-id="${escHtml(id)}" data-n="${escHtml(n)}">Remove</button>`}</div>`).join('')}
     ${t.game?`<button class="ngend" data-g="end">End ${escHtml(t.game)} · back to the game list</button>`:'<p class="ngn">Pick a game from the list to play.</p>'}</div>`}
+/* the table has gone quiet: say so, instead of leaving somebody tapping a screen that isn't listening */
+let netQuietT=0;function netQuiet(P){clearInterval(netQuietT);let shown=Date.now();netQuietT=setInterval(()=>{let e=document.getElementById('netOff');const q=Date.now()-P.heard;if(document.hidden){shown=Date.now();return}
+  if(P.dead||!P.root.isConnected||q<7000||Date.now()-shown<4000){if(e)e.remove();if(!P.root.isConnected)clearInterval(netQuietT);return}
+  if(!e){e=document.createElement('div');e.id='netOff';e.setAttribute('role','status');document.body.appendChild(e)}const t=q>40000?'Can’t reach the table. Your spot is saved, and this keeps trying.':'Reconnecting… your spot is saved.';if(e.textContent!=t)e.textContent=t},1000)}
 function netPhoneBase(P,kind,onView){ // what every phone shares: talking to the TV, keeping time with it, changing games with it
-  P.off=0;P.send=m=>P.tr.send(Object.assign({from:P.as||P.id,to:'tv',name:P.asName||P.getName()},P.room?{room:P.room}:{},m));
+  P.off=0;P.got={};P.heard=Date.now();netQuiet(P);P.send=m=>P.tr.send(Object.assign({from:P.as||P.id,to:'tv',name:P.asName||P.getName()},P.room?{room:P.room}:{},m));
   // the end of a game: count down on the button, and tell the table somebody's still reading
   let stir=0;const st=()=>{if(P.dead)return;if(P.v&&P.v.till&&Date.now()-stir>2500){stir=Date.now();P.send({type:'stir'})}};for(const e of ['pointerdown','scroll','touchmove'])P.root.addEventListener(e,st,{capture:true,passive:true});
   const cnt=setInterval(()=>{if(P.dead)return clearInterval(cnt);const t=P.v&&P.v.till;if(!t||P.v.ui&&!P.v.ui.fin)return;const b=P.root.querySelector('.nph [data-a="endgame"]'),n=Math.max(0,Math.ceil((t-Date.now()-P.off)/1000)),s=n>15?'All games':`All games (${n})`;if(b&&b.textContent!=s)b.textContent=s},300);
   P.seats=()=>[{id:P.id,name:P.getName(),kid:!!D.set.netKid},...(P.seatsOK?netSeats().map((n,k)=>({id:P.id+'~'+(k+1),name:n,kid:!!(D.set.netKids||{})[n]})):[])];
-  P.tr.on=m=>{if(P.dead||m._server)return;if(m.type=='tv'){if(m.now&&(!P.room||m.room==P.room)){P.off=m.now-Date.now()}return}
+  P.tr.on=m=>{if(P.dead||m._server)return;if(m.type=='tv'){if(m.now&&(!P.room||m.room==P.room)){P.off=m.now-Date.now();P.heard=Date.now()}return}
     if(m.to!=P.id||P.room&&m.room&&m.room!=P.room)return;if(m.for&&m.for!=P.id&&!P.multi)return; // only game screens that can switch between people take the others' screens
+    P.heard=Date.now();if(m.type=='view')P.got[m.for||P.id]=m.vn;
     if(m.type=='setdata'){if(Array.isArray(m.rows)&&m.rows.length){kaKeep({n:String(m.n||'Class questions').slice(0,40),rows:m.rows});gsOpt().set=String(m.n||'Class questions').slice(0,40);save(false);toast('Saved. To study, open Games → Know It All')}return}
     if(m.type=='moved')return netMoved(P,m);
     if(m.type=='say')return netSayShow(m);
@@ -15176,8 +15255,9 @@ function netPhoneBase(P,kind,onView){ // what every phone shares: talking to the
       if(!sub){toast('The host took you off the table');return P.onLeave&&P.onLeave()}
       const L=netSeats(),last=L.length,n=L[sub-1];if(n==null)return;L.splice(sub-1,1);D.set.netSeats=L;save(false);L.forEach((x,k)=>P.send({type:'ping',from:P.id+'~'+(k+1),name:x}));if(last>L.length)P.send({type:'leave',from:P.id+'~'+last});toast(`The host took ${n} off the table`);P.vk='';return}
     if((m.kind||'dom')!=kind){const g=NET_GAMES.find(x=>x.id==m.kind);if(g)netSwapPhone(P,g.phone(),m);return}
-    onView(m)};
-  const beat=t=>P.seats().forEach(x=>P.send({type:t,from:x.id,name:x.name,kid:x.kid?1:0,h:netHouse}));P.ping=setInterval(()=>beat('ping'),2000);beat('hello');
+    const {vn,...v}=m;onView(v)};
+  const beat=t=>P.seats().forEach(x=>P.send({type:t,from:x.id,name:x.name,kid:x.kid?1:0,h:netHouse,...(x.id==P.id||P.multi?{got:P.got[x.id]||0}:{})}));P.ping=setInterval(()=>beat('ping'),2000);beat('hello');
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!P.dead)beat('ping')});
 }
 const netChooser=cur=>`<button class="nback" data-game="menu">← All games</button>`;
 const NSEAT=['South','West','North','East'],NTEAM=['North & South','East & West'],NCOL=['#5aa9ff','#ff9f43'];
@@ -15380,6 +15460,13 @@ function netPartyKit(T,min,blurb){ // lobby, scores and clock helpers shared by 
   T.clockHtml=()=>T.ck&&T.ck.end?`<div class="pclkw"><span class="dtclk">${Math.max(0,Math.ceil((T.ck.end-Date.now())/1000))}</span><div class="dttv"><i class="dttvf" style="width:${Math.max(0,100*(T.ck.end-Date.now())/T.ck.dur)}%"></i></div></div>`:'';
 }
 
+/* wrong guesses the host can count after all, once the answer is out. The closest ones come first. put(e) gives the points, e.pts of them */
+function netGuesses(T,put){const L=()=>T.G.wg=T.G.wg||[],at=()=>T.phase=='reveal'||T.phase=='show'||T.phase=='final',J=s=>dtNorm(s).replace(/ /g,'');
+  T.guessed=(r,j,x,a,pts)=>{const l=L();if(l.some(e=>e.r==r&&e.j==j&&J(e.x)==J(x)))return;l.push({id:r+'-'+j+'-'+l.length,r,j,x,a,pts});if(l.length>80)l.splice(0,l.length-80)};
+  const far=e=>{let p=[...Array(J(e.a).length+1).keys()];const a=J(e.x),b=J(e.a);for(let i=1;i<=a.length;i++){const c=[i];for(let k=1;k<=b.length;k++)c[k]=Math.min(p[k]+1,c[k-1]+1,p[k-1]+(a[i-1]==b[k-1]?0:1));p=c}return p[b.length]/Math.max(1,a.length,b.length)};
+  T.rules=()=>{const G=T.G;if(!G||!at()||!G.wg)return[];const r=Math.max(...G.wg.map(e=>e.r)),open=G.wg.filter(e=>!(G.wok||[]).includes(e.r+'-'+e.j)&&e.r>=r-1&&!T.guessOk(e));return open.sort((a,b)=>b.r-a.r||far(a)-far(b)).slice(0,8).map(e=>({id:e.id,q:'It was '+e.a,x:e.x,n:G.names[e.j],ok:0,h:`Count “${e.x}” as right?`,p:`It was ${e.a}. ${G.names[e.j]} gets ${e.pts} point${e.pts>1?'s':''}.`,y:'Yes, it was right'}))};
+  T.rerule=id=>{const G=T.G,e=G.wg.find(e=>e.id==id);(G.wok=G.wok||[]).push(e.r+'-'+e.j);put(e);return`The host counted <b>${escHtml(G.names[e.j])}</b>’s “${escHtml(e.x)}”`}}
+
 /* ----- the phone for every party game: it draws whatever screen the TV describes ----- */
 // update the TV picture in place: only what changed is touched, so nothing re-animates or flickers each second
 function netMorph(a,b){const isAr=n=>n.dataset&&n.dataset.ar,ja=[...a.childNodes].findIndex(isAr),jb=[...b.childNodes].findIndex(isAr);
@@ -15421,12 +15508,12 @@ function NetUIPhone(root,tr,id,getName,room,kind){
   function showCover(){root.innerHTML=`<div class="nph ncover"><p>📱 Pass the phone to</p><h1>${escHtml(P.cover)}</h1><button class="gold" data-a="uncover">I’m ${escHtml(P.cover)}. Show me!</button></div>`}
   const myName=()=>P.asName||getName();
   const ui=()=>P.v&&P.v.ui;
-  function update(){const u=ui();if(!u||P.cover)return;
+  function update(){const u=ui();if(!u||P.cover)return;const kp=P.v.rl&&root.querySelector('.pask.nrls,.pask.nrlk'); // the game can move on while the host is deciding
     if(u.key!=P.key){const t=isTurn(u),nw=t&&!P.wasTurn;P.wasTurn=t;if(u.buzz||nw)try{navigator.vibrate&&navigator.vibrate(nw?[120,80,120]:150)}catch(e){}const ae=document.activeElement,foc=ae&&root.contains(ae)&&ae.dataset&&ae.dataset.in;if(foc&&P.carry)P.carry[foc]=ae.value;P.key=u.key;P.vals=P.carry||{};P.carry=null;P.sent=null;P.wtry=0;root.querySelectorAll('.pask').forEach(x=>x.remove());if(u.calm&&P.soft==soft(u)){const n=root.querySelector('.nph');n.classList.toggle('myturn',t);const hd=n.querySelector('.nphT span:last-child');if(hd)hd.textContent=u.head||'';patch(u)}else full();if(nw&&!u.calm)turnBanner();
       if(foc){const x=root.querySelector(`input[data-in="${foc}"]`);if(x&&x.value){x.focus();try{x.setSelectionRange(x.value.length,x.value.length)}catch(e){}}}}
     else if(root.querySelectorAll('[data-b]').length!=u.blocks.length){const a=document.activeElement,f=a&&root.contains(a)&&a.dataset&&a.dataset.in,at=f&&a.selectionStart;full();if(f){const x=root.querySelector(`input[data-in="${f}"]`);if(x){x.focus();try{x.setSelectionRange(at,at)}catch(e){}}}}
     else patch(u);
-    root.querySelectorAll('.psl canvas').forEach(slingInit);const wk=u.blocks.find(b=>b.t=='whose');if(wk)whoseChk(wk)}
+    ruleBtn();if(kp&&!kp.isConnected)root.appendChild(kp);root.querySelectorAll('.psl canvas').forEach(slingInit);const wk=u.blocks.find(b=>b.t=='whose');if(wk)whoseChk(wk)}
   // a "calm" screen (Mao, Meow) goes from turn to turn without being drawn again: only what's different is touched, so nothing jumps or replays
   const soft=u=>u.blocks.map(b=>b.t).join()+!!u.timer;
   function patch(u){u.blocks.forEach((b,i)=>{const el=root.querySelector(`[data-b="${i}"]`);if(b.t=='gs')return gsMount(el,b);if(b.t=='ar')return arMount(el,b);if(!el||b.t=='canvas'||b.t=='text'||b.t=='range'||b.t=='name'||b.t=='whose'||(b.t=='sling'&&P.slDrag))return;const h=block(b,i);if(el.dataset.h!==h){el.dataset.h=h;if(u.calm){const t=document.createElement('div');t.innerHTML=h;netMorph(el,t)}else el.innerHTML=h}})}
@@ -15442,7 +15529,9 @@ function NetUIPhone(root,tr,id,getName,room,kind){
     root.querySelectorAll('input[data-in]').forEach(x=>x.addEventListener('input',()=>{P.vals[x.dataset.in]=x.value;const l=x.dataset.max&&root.querySelector(`[data-rv="${x.dataset.in}"]`);if(l)l.textContent=rangeTxt(+x.value,+x.dataset.max)}));
     if(typing){const n=root.querySelector('#nmIn');if(n){n.value=typing.v;n.focus();try{n.setSelectionRange(typing.s,typing.s)}catch(e){}}}}
   // a game show: the same screens as playing alone (src/games/shows/screens.js), with the clock kept by the TV
-  function gsMount(el,b){if(!el)return;el.dataset.gsroot='1';el._now=tvNow;gsBind(el,(a,x)=>{const c=ui().blocks.find(z=>z.t=='gs');send({type:'gs',a,x,pn:c&&c.v.pn})});gsPaint(el,b.v,b.m);gsShow(b.v,'ph',el,b.m,{vol:.7})}
+  function gsMount(el,b){if(!el)return;el.dataset.gsroot='1';el._now=tvNow;gsBind(el,(a,x)=>{if(a=='right'){const r=(P.v.rl||[])[0];return r&&ruleAsk(r)}
+    if(a=='unsay'||a=='fixto'){const v=ui().blocks.find(z=>z.t=='gs').v,s=t=>`“${t}”`,go=()=>send({type:'gs',a,x});if(a=='unsay')return askBox(`Take back ${s(v.uns?v.uns[1]:'that')}?`,['It will count as a miss, and the points come off.'],'Leave it','Yes, take it back',go);const r=(v.fxl||[]).find(r=>r[0]==x[0]),t=(v.fxa||[]).find(r=>r[0]==x[1]);if(r)return askBox(t?`Count ${s(r[2])} as ${s(t[1])}?`:`Count ${s(r[2])} as wrong?`,['The scores for this round will be added up again.'],'Leave it','Yes, change it',go)}
+    const c=ui().blocks.find(z=>z.t=='gs');send({type:'gs',a,x,pn:c&&c.v.pn})});gsPaint(el,b.v,b.m);gsShow(b.v,'ph',el,b.m,{vol:.7})}
   // golf and bowling: a moving picture that goes on by itself. It's kept when the rest of the screen is drawn again (src/party/arcade.js)
   function arMount(el,b){if(!el)return;const k=(P.as||P.id)+b.k+b.v.key;if(!P.ar||P.ar.key!=k)P.ar={key:k,el:Object.assign(document.createElement('div'),{className:'arbox ar-'+b.k})};if(P.ar.el.parentNode!=el){el.innerHTML='';el.appendChild(P.ar.el)}arFeed(P.ar.el,b.k,b.v,tvNow,m=>send(m))}
   function block(b,i){const v=P.v;
@@ -15530,7 +15619,16 @@ function NetUIPhone(root,tr,id,getName,room,kind){
     root.querySelectorAll('select[data-wn]').forEach(e=>{const n=(v[e.dataset.wn]||{}).n;e.classList.toggle('bad',n==null?!!P.wtry:use[n]>3);e.classList.toggle('none',n==null)});return{blank,over}}
   root.addEventListener('change',e=>{const d=e.target.dataset;if(P.dead||!d||d.wn==null&&d.wl==null)return;const bk=ui().blocks.find(x=>x.t=='whose'),v=P.vals[bk.id],r=d.wn??d.wl,x=v[r]=v[r]||{n:null,l:0};if(d.wn!=null)x.n=e.target.value===''?null:+e.target.value;else x.l=+e.target.value;send({type:'mpart',k:bk.k,v});whoseChk(bk)});
   // a question over the screen, with two answers. yes is the quieter one
-  function askBox(h,ps,no,yes,f){const o=document.createElement('div');o.className='pask';o.innerHTML=`<div role="dialog"><h2>${escHtml(h)}</h2>${ps.map(p=>`<p>${escHtml(p)}</p>`).join('')}<button class="gold" data-k="no">${escHtml(no)}</button><button class="ghost" data-k="yes">${escHtml(yes)}</button></div>`;o.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;o.remove();if(b.dataset.k=='yes')f()});root.querySelectorAll('.pask').forEach(x=>x.remove());root.appendChild(o)}
+  function askBox(h,ps,no,yes,f){const o=document.createElement('div');o.className='pask';o.innerHTML=`<div role="dialog"><h2>${escHtml(h)}</h2>${ps.map(p=>`<p>${escHtml(p)}</p>`).join('')}<button class="gold" data-k="no">${escHtml(no)}</button><button class="ghost" data-k="yes">${escHtml(yes)}</button></div>`;o.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;o.remove();if(b.dataset.k=='yes')f()});root.querySelectorAll('.pask').forEach(x=>x.remove());root.appendChild(o);return o}
+  // the host changes a ruling: a small button at the top while there's anything to change, a list of what was said, and always a question first
+  function ruleBtn(){const l=P.v.rl,hd=root.querySelector('.nph .nphT');let b=root.querySelector('.nrlb');if(!l||!hd){if(b)b.remove();if(!l)root.querySelectorAll('.nrls').forEach(x=>x.remove());return}
+    if(!b){b=document.createElement('button');b.className='nrlb';b.dataset.a='rules';b.textContent='⚖️ Rulings';b.setAttribute('aria-label','Change a ruling');hd.insertBefore(b,hd.lastElementChild)}}
+  function ruleList(){const l=P.v.rl||[];root.querySelectorAll('.pask').forEach(x=>x.remove());const o=document.createElement('div');o.className='pask nrls';
+    o.innerHTML=`<div role="dialog"><h2>Change a ruling</h2><div class="nrll">${l.map((r,i)=>`<button data-r="${i}">${r.q?`<small>${escHtml(r.q)}</small>`:''}<b>${r.ok?'✓':r.ok===0?'✗':'💬'} “${escHtml(r.x)}”</b><small>${escHtml(r.n)}${r.ok?', counted':r.ok===0?', not counted':''}</small></button>`).join('')}</div><button class="ghost" data-k="no">Close</button></div>`;
+    o.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;o.remove();if(b.dataset.r!=null)ruleAsk(l[+b.dataset.r])});root.appendChild(o)}
+  function ruleAsk(r){if(!r.to)return void askBox(r.h,[r.p,'Everybody will see that you changed it.'],'Leave it',r.y||'Yes, change it',()=>send({type:'ruling',id:r.id})).classList.add('nrlk');
+    const o=document.createElement('div');o.className='pask nrls';o.innerHTML=`<div role="dialog"><h2>${escHtml(r.h)}</h2><div class="nrll">${r.to.map(([k,t],i)=>`<button data-r="${i}"><b>${escHtml(t)}</b></button>`).join('')}</div><button class="ghost" data-k="no">Never mind</button></div>`;
+    o.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;o.remove();const t=b.dataset.r!=null&&r.to[+b.dataset.r];if(t)askBox(`Count “${r.x}” and “${t[1]}” as the same?`,[r.p,'Everybody will see that you changed it.'],'Leave it','Yes, they match',()=>send({type:'ruling',id:r.id,pick:t[0]})).classList.add('nrlk')});root.appendChild(o)}
   const redo=t=>{const u=ui(),i=u.blocks.findIndex(b=>b.t==t),el=root.querySelector(`[data-b="${i}"]`);if(el)el.innerHTML=el.dataset.h=block(u.blocks[i],i)};
   // ---- a photo: made small here, on the phone, which also leaves behind where and when it was taken. It isn't sent until the TV asks for it ----
   function pickPic(){const f=P.file=document.createElement('input'),who=P.as||P.id,at=ui().blocks.find(b=>b.t=='photo').n;f.type='file';f.accept='image/*';f.style.display='none';document.body.appendChild(f);
@@ -15588,6 +15686,7 @@ function NetUIPhone(root,tr,id,getName,room,kind){
       P.vals={};root.querySelectorAll('input[data-in]').forEach(x=>{x.value='';x.focus()});return}
     const b=root.querySelector('[data-a="submit"]');P.sent={m,at:Date.now(),t0:Date.now(),label:b&&b.textContent};send(m);if(b){b.disabled=true;b.textContent='Sending…'}}
   root.addEventListener('click',e=>{if(P.dead)return;const b=e.target.closest('button');if(!b||b.disabled||b.classList.contains('now')&&e.detail)return;const a=b.dataset.a;
+    if(a=='rules')return ruleList();
     if(a=='uncover'){P.cover=null;P.vk='';P.key='';pickSeat();return}
     if(a=='kick'){if(confirm(`Take ${b.dataset.n} off the table?`))send({type:'kick',id:b.dataset.id});return}
     if(a=='kid'){D.set.netKid=!D.set.netKid;save(false);P.send({type:'ping',kid:D.set.netKid?1:0});b.classList.toggle('on',!!D.set.netKid);b.textContent=D.set.netKid?'🧒 Kid mode is on: more time, easier spelling':'🧒 I’m a kid';return toast(D.set.netKid?'Kid mode on: more time, and close spelling counts':'Kid mode off')}
@@ -16141,12 +16240,28 @@ function dtFlood(x,sx,sy,col){if(sx<0||sy<0||sx>=400||sy>=400)return;const W=400
     x.putImageData(img,0,0)} // paint bucket: fills the area of one color around the tap
 function dtNorm(s){ // so "The Dogs!" and "dog" match: lower case, no a/an/the, no plurals, letters and numbers only
   s=String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/['’‘`]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim(); // Reese’s is reeses, so it doesn't matter who types the apostrophe
-  return s.split(' ').filter(w=>w&&!['a','an','the','some'].includes(w)).map(w=>w.length>4&&w.endsWith('ies')?w.slice(0,-3)+'y':w.length>4&&/(s|x|z|ch|sh)es$/.test(w)?w.slice(0,-2):w.length>3&&w.endsWith('s')&&!w.endsWith('ss')?w.slice(0,-1):w).join(' ')}
+  return s.split(' ').filter(w=>w&&!['a','an','the','some'].includes(w)).map(w=>w.length>4&&/ies?$/.test(w)&&w!='marie'?w.replace(/ies?$/,'y'):w.length>4&&/(s|x|z|ch|sh)es$/.test(w)?w.slice(0,-2):w.length>3&&w.endsWith('s')&&!w.endsWith('ss')?w.slice(0,-1):w).join(' ')}
+/* numbers read the same however they're written: twenty-one is 21, nineteen eighty-four is 1984, first is 1st, World War II is world war 2, and 1,000 is a thousand */
+const DT_N={};'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ').forEach((w,i)=>DT_N[w]=i);'twenty thirty forty fifty sixty seventy eighty ninety'.split(' ').forEach((w,i)=>DT_N[w]=20+i*10);Object.assign(DT_N,{fourty:40,ninty:90,fourteen:14,fiveteen:15,fivteen:15,ninteen:19,eightteen:18,twelv:12,fourth:null});
+const DT_BIG={hundred:100,thousand:1e3,million:1e6,billion:1e9,trillion:1e12},DT_ORD={first:1,second:2,third:3,fourth:4,fifth:5,sixth:6,seventh:7,eighth:8,eigth:8,ninth:9,nineth:9,tenth:10,eleventh:11,twelfth:12,twelth:12,thirteenth:13,fourteenth:14,fifteenth:15,sixteenth:16,seventeenth:17,eighteenth:18,nineteenth:19,twentieth:20,thirtieth:30,fortieth:40,fiftieth:50,sixtieth:60,seventieth:70,eightieth:80,ninetieth:90,hundredth:100},DT_ROM={ii:2,iii:3,iv:4,vi:6,vii:7,viii:8,ix:9,xi:11,xii:12,xiii:13,xiv:14};
+const dtTh=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
+function dtNum(s){const w=String(s||'').toLowerCase().replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/&/g,' and ').replace(/['’‘`]/g,'').split(/[^\p{L}\p{N}.]+/u).flatMap(x=>/^\d+\.\d+$/.test(x)?[x]:x.split('.')).filter(Boolean),out=[],one=x=>DT_N[x]!=null?DT_N[x]:/^\d+(\.\d+)?$/.test(x||'')?+x:null;let i=0;
+  while(i<w.length){const st=i,digits=/^\d/.test(w[i]);let tot=0,cur=null,last=0,ord=0,a=0;if(/^an?$/.test(w[i])&&DT_BIG[w[i+1]]){i++;a=1}
+    for(;i<w.length;i++){const x=w[i],n=one(x),o=DT_ORD[x];if(x=='and'&&(last>=100)&&(one(w[i+1])!=null||DT_ORD[w[i+1]]))continue;
+      if(n!=null){if(cur==null||last>=100&&n<last)cur=(cur||0)+n,last=n||1;else if(last>=20&&last<100&&last%10==0&&n>0&&n<10&&!/^\d/.test(x))cur+=n,last=n;else if(!digits&&!tot&&cur>=10&&cur<100&&n>=10&&n<100&&!/^\d/.test(x))cur=cur*100+n,last=n;else break;continue} // twenty one; nineteen eighty (four)
+      if(/^(oh|o)$/.test(x)&&cur>=10&&cur<100&&!tot&&one(w[i+1])>0&&one(w[i+1])<10){cur=cur*100+one(w[++i]);last=1;continue} // nineteen oh five
+      if(DT_BIG[x]&&!(cur==null&&tot)){const b=DT_BIG[x];if(b==100)cur=(cur||1)*100;else{tot+=(cur||1)*b;cur=null}last=b;continue}
+      if(o&&(cur==null&&!tot||last>=100||last>=20&&last%10==0&&o<10)){cur=(cur||0)+o;ord=1;i++}break}
+    if(cur==null&&!last){if(a){out.push(w[st]);i=st+1;continue}const x=w[i++];out.push(DT_ROM[x]&&out.length?String(DT_ROM[x]):x);continue}
+    const n=tot+(cur||0);out.push(ord?dtTh(n):String(n))}
+  return out.join(' ').replace(/(\d) point (\d)/g,'$1.$2')}
+const dtDig=s=>(String(s).match(/\d+/g)||[]).join(' '); // the numbers in it: a number is right or it isn't, so spelling slips never apply to them
 function dtLev(a,b){if(Math.abs(a.length-b.length)>2)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]==b[j-1]?0:1));p=c}return p[b.length]}
 function dtKidNorm(s){ // how a word sounds, roughly: "modor sickle" and "motorcycle" both come out "motrsikl"
   return s.replace(/ /g,'').replace(/ph/g,'f').replace(/gh/g,'g').replace(/wh/g,'w').replace(/ck/g,'k').replace(/c(?=[eiy])/g,'s').replace(/c/g,'k').replace(/q/g,'k').replace(/x/g,'ks').replace(/z/g,'s')
     .replace(/d/g,'t').replace(/b/g,'p').replace(/g/g,'k').replace(/v/g,'f').replace(/y/g,'i').replace(/([^aeiou])h/g,'$1').replace(/(.)\1+/g,'$1').replace(/e$/,'').replace(/([^aeiou])[aeiou]+r/g,'$1r').replace(/[aeiou]+/g,m=>m[0])}
-function dtMatch(guess,target,syn,kid){const g=dtNorm(guess),t=dtNorm(target);if(!g||!t)return false;
+function dtMatch(guess,target,syn,kid){if(dtMatch1(guess,target,syn,kid))return true;const a=dtNum(guess),b=dtNum(target);return dtDig(a)+dtDig(b)!=dtDig(guess)+dtDig(target)&&dtMatch1(a,b,syn,kid)}
+function dtMatch1(guess,target,syn,kid){const g=dtNorm(guess),t=dtNorm(target);if(!g||!t||dtDig(g)!=dtDig(t))return false;
   if(kid){const a=dtKidNorm(g),b=dtKidNorm(t),L=b.length;const r=t.replace(/ /g,'').length;if(a==b||dtLev(a,b)<=(L<=3?0:L<=5?1:L<=8?2:3)||dtLev(g.replace(/ /g,''),t.replace(/ /g,''))<=(r<=4?0:r<=6?2:3)||(' '+g+' ').includes(' '+t+' '))return true} // kids: spelled the way it sounds, a couple of slips, or extra words around it
   if(g==t||g.replace(/ /g,'')==t.replace(/ /g,''))return true;
   const L=t.length;if(dtLev(g,t)<=(L<=4?0:L<=8?1:2))return true; // small typos
@@ -16434,13 +16549,17 @@ function NetMindTV(root,tr,carry){
   function next(){const G=T.G;G.r++;G.gain=null;
     if(G.r>=G.qs.length){T.phase='final';T.clockSet(0);tvSound('big');setTimeout(()=>tvConfetti(T.popL,200),250);return}
     T.phase='ask';G.ans=G.players.map(()=>null);T.clockSet(ANS);const r=G.r;T.later(()=>{if(T.G&&T.G.r==r&&T.phase=='ask')show()},ANS*1000+2500)}
-  function show(){const G=T.G;if(T.phase!='ask')return;T.phase='show';T.clockSet(0);
+  function show(){const G=T.G;if(T.phase!='ask')return;T.phase='show';T.clockSet(0);G.same=[];tally()}
+  function tally(){const G=T.G;if(G.gain)G.gain.forEach((v,j)=>G.score[j]-=v);
     const n=G.players.length,par=[...Array(n).keys()],f=x=>par[x]==x?x:(par[x]=f(par[x]));
-    for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)if(same(G.ans[a],G.ans[b]))par[f(a)]=f(b);
+    for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)if(same(G.ans[a],G.ans[b])||(G.same||[]).some(([x,y])=>x==a&&y==b||x==b&&y==a))par[f(a)]=f(b);
     const by={};G.ans.forEach((a,j)=>{if(!a)return;const r=f(j);(by[r]=by[r]||[]).push(j)});
     G.groups=Object.values(by).map(who=>{const c={};who.forEach(j=>{const w=G.ans[j].toLowerCase();c[w]=(c[w]||0)+1});return{word:Object.keys(c).sort((a,b)=>c[b]-c[a])[0],who}}).sort((a,b)=>b.who.length-a.who.length);
     G.gain=G.players.map(()=>0);G.groups.forEach(g=>{if(g.who.length>1)g.who.forEach(j=>G.gain[j]=g.who.length-1)});G.gain.forEach((v,j)=>G.score[j]+=v);
     const top=G.groups[0]?G.groups[0].who.length:0;top>1?tvSound('score',Math.min(25,top*5)):tvSound('pass')}
+  // two answers the host says are the same thing
+  T.rules=()=>{const G=T.G;return T.phase!='show'||!G||!G.groups||G.groups.length<2?[]:G.groups.map(g=>({id:G.r+'-'+g.who[0],x:g.word,n:g.who.map(j=>G.names[j]).join(', '),h:`“${g.word}” is the same as…`,p:'They’ll score as one answer.',to:G.groups.filter(o=>o!=g).map(o=>[o.who[0],o.word])}))};
+  T.rerule=(id,to)=>{const G=T.G,a=+String(id).split('-')[1],w=j=>escHtml(G.groups.find(g=>g.who.includes(j)).word),t=`The host says “${w(a)}” and “${w(to)}” are the same`;(G.same=G.same||[]).push([a,to]);tally();return t};
   T.view=id=>{const G=T.G,i=G?G.players.indexOf(id):-1,host=T.host==id;
     if(T.phase=='lobby')return{ui:T.lobbyUI(id)};if(i<0)return{ui:T.watchUI()};
     if(T.phase=='ask'){if(G.ans[i]!=null)return{ui:{key:'sent'+G.r,head:`Question ${G.r+1} of ${G.qs.length}`,blocks:[{t:'msg',h:'Sent!',p:'Watch the TV'}]}};
@@ -16546,18 +16665,22 @@ function NetShowTV(kind){return (root,tr,carry)=>{const E=GS[kind],T=netBase(roo
     if(T.phase=='lobby'&&host){if(m.type=='opt'&&['len','ans','era','cpu','mix'].includes(m.id)){T.o[m.id]=String(m.val);return}if(m.type=='mix'){seats();T.order=dtShuf(T.order);return}
       if(m.type=='start'){const {hum,cpu}=seats();if(!hum.length)return;const nm=gsMix(GS_NAMES),P=[...hum.map(id=>({n:T.cl[id].name,b:0,id})),...nm.slice(0,cpu).map(n=>({n,b:1}))];const own=mine();T.G=E.make(P,{len:T.o.len,ans:T.o.ans,era:T.o.era,mix:T.o.mix},own?[]:gsUsed(kind),own);if(!own){gsEgg(T.G);gsUse(kind,T.G.used);save(false)}else if(own.cx)own.cx.forEach(c=>c.q.forEach(r=>T.seen[r.q]=(T.seen[r.q]||0)+1));T.G.kid=hum.some(T.isKid)?1:0;T.phase='play';E.start(T.G,now);gsLong(T.G);return}}
     if(!G)return;
-    const p=G.P.findIndex(x=>x.id==m.from);if(m.type=='gs'&&m.a=='right'){if(host&&kind=='quiz'&&T.phase=='play'&&m.pn==G.pn&&E.can(G))E.flip(G,now);return}
+    const p=G.P.findIndex(x=>x.id==m.from);if(m.type=='gs'&&m.a=='right')return; // see T.rerule
     if(m.type=='gs'&&['unsay','fix','fixn','fixto','fixok'].includes(m.a)){if(host&&T.phase=='play'&&E.rows)gsBoss(G,m.a,m.x,now);return}
     if(m.type=='gs'&&m.a=='skip'){if(host&&kind=='quiz'&&T.phase=='play'&&m.pn==G.pn)E.skip(G,now);return}
-    if(m.type=='gs'&&m.a=='next'&&srcLk())return;if(m.type=='gs'&&p>=0&&T.phase=='play'&&(m.pn==null||m.pn==G.pn||m.a=='draft')){gsAct(G,p,m.a,gsCleanX(G,m.x),now);fin()}}; // a tap meant for a screen that's already gone doesn't count
+    if(m.type=='gs'&&m.a=='next'&&srcLk())return;if(m.type=='gs'&&p>=0&&T.phase=='play'&&(m.pn==null||m.pn==G.pn||m.a=='draft'||m.a=='typ')){gsAct(G,p,m.a,gsCleanX(G,m.x),now);fin()}}; // a tap meant for a screen that's already gone doesn't count
   // a finished list stays up a few seconds before anybody can go on from it
   const srcLk=()=>{const G=T.G;if(netPocketOn||!G||G.ph!='src')return false;if(T.srcR!==G.rd){T.srcR=G.rd;T.srcT=Date.now();setTimeout(()=>T.push(),NET_LOOK.ms+40)}return Date.now()-T.srcT<NET_LOOK.ms};
   const fin=()=>{if(T.G.ph=='over'&&T.phase=='play')T.phase='final'};
   T.iv=setInterval(()=>{if(T.dead||T.phase!='play'||!T.G)return;if(gsStep(T.G,Date.now())){fin();T.push()}},120);T.onPause=()=>clearInterval(T.iv);
   T.isBreak=()=>T.phase=='final'||T.G&&['won','end','show','intro'].includes(T.G.ph)&&false;
   T.view=id=>{const G=T.G,host=T.host==id;if(T.phase=='lobby'){const {hum,cpu}=seats();return{ui:T.lobbyUI(id,[{t:'opt',id:'len',label:'Length',val:T.o.len,opts:kind=='quiz'?[['short','One round'],['full','Two rounds']]:kind=='pairs'?[['short','2 puzzles'],['full','4 puzzles']]:kind=='charts'?[['short','4 lists'],['full','7 lists']]:[['short','3 rounds'],['full','5 rounds']]},...(kind=='quiz'?[{t:'opt',id:'ans',label:'Answers',val:T.o.ans,opts:[['type','Type them'],['pick','Four choices']]}]:[]),...(kind=='wheel'?[{t:'opt',id:'mix',label:'Letters',val:T.o.mix,opts:[['0','In place'],['1','Scrambled']]}]:[]),...(kind=='charts'?[{t:'opt',id:'era',label:'Lists',val:T.o.era,opts:OC_PICK}]:[]),{t:'opt',id:'cpu',label:'Computers',val:T.o.cpu,opts:[['0','None'],['1','1'],['2','2'],['3','3']]},...(kind=='survey'&&hum.length>1?[{t:'note',p:'Teams: '+[0,1].map(t=>hum.filter((_,i)=>i%2==t).map(x=>T.cl[x].name).join(', ')||'computers').join('  against  ')},{t:'btn',a:'mix',label:'🔀 Mix up the teams'}]:[]),...(cpu&&T.o.cpu=='0'?[{t:'note',p:`${cpu} computer player${cpu>1?'s':''} will fill in.`}]:[])])}}
-    const p=G.P.findIndex(x=>x.id==id);if(p<0&&!netPocketOn)return{ui:T.watchUI()};const v=gsView(G,p);v.P.forEach(x=>delete x.id);delete v.kid;if(host&&G.ph=='cats')v.sk=1;if(host&&kind=='quiz'&&E.can(G))v.jd=G.ok?2:1;if(host&&E.rows)gsBossV(v,G);if(srcLk())v.lkd=1;const ui={key:'gs'+T.tok,head:E.title,blocks:[{t:'gs',v,m:netPocketOn?'full':'pad',mine:gsMine(v)}]};
+    const p=G.P.findIndex(x=>x.id==id);if(p<0&&!netPocketOn)return{ui:T.watchUI()};const v=gsView(G,p);v.P.forEach(x=>delete x.id);delete v.kid;if(host&&G.ph=='cats')v.sk=1;if(host&&kind=='quiz'&&E.can(G)&&(G.rl||[]).length&&G.rl[0].p==(G.ph=='fshow'?G.ord[G.fi]:G.who))v.jd=G.ok?2:1;if(host&&E.rows)gsBossV(v,G);if(srcLk())v.lkd=1;const ui={key:'gs'+T.tok,head:E.title,blocks:[{t:'gs',v,m:netPocketOn?'full':'pad',mine:gsMine(v)}]};
     if(p<0)ui.blocks.push({t:'leave'});return{ui}};
+  if(E.rules&&E.rerule){const N=p=>T.G.P[p].n;
+    T.rules=()=>T.G?E.rules(T.G).map(e=>({id:e.id,x:e.x,q:e.q,n:N(e.p),ok:e.ok,h:e.ok?`Count “${e.x}” as wrong?`:`Count “${e.x}” as right?`,y:e.ok?'Yes, it was wrong':'Yes, it was right',
+      p:(e.a?`The answer is ${e.a}. `:'')+(e.from>=0?`${N(e.p)} wins it instead of ${N(e.from)}, for ${gsM(e.d)}.`:`${N(e.p)} ${e.d<0?'loses':'gets'} ${gsM(Math.abs(e.d))}.`)})):[];
+    T.rerule=id=>{const e=E.rules(T.G).find(e=>e.id==id);if(!e||E.rerule(T.G,id,Date.now())===false)return'';return`The host ${e.ok?'turned down':'counted'} <b>${escHtml(N(e.p))}</b>’s “${escHtml(e.x)}”`}}
   T.draw=()=>{const G=T.G;if(!netPocketOn&&!T.bgl)gsLights(T,kind);if(T.phase=='lobby'){T.mgs='';if(T.bgl)T.bgl.className='gsbg '+GS_LOOK[kind]+' open';T.last='';const {hum}=seats();T.paint(`<div class="ntitle"><b>${E.icon} ${E.title}</b><span>Room ${T.room}</span></div>`+T.banner()+T.lobbyHtml(kind=='survey'&&hum.length>1?`<p><b style="color:#ffd75e">Gold:</b> ${hum.filter((_,i)=>i%2==0).map(x=>escHtml(T.cl[x].name)).join(', ')} &nbsp; <b style="color:#8fd0ff">Blue:</b> ${hum.filter((_,i)=>i%2).map(x=>escHtml(T.cl[x].name)).join(', ')}</p>`:''));return}
     const v=gsView(G,-1);T.mgs=JSON.stringify(v);T.inn.dataset.gsroot='1';T.inn._now=()=>Date.now();T.paint(`<div class="gsroom">Room ${T.room}</div>`+T.banner()+gsHtml(v,'tv'));gsAfter(T.inn);if(!netPocketOn)gsShow(v,'tv',T.inn,'tv',{bed:.75,lights:T.bgl,chk:()=>!T.dead&&!document.hidden&&T.phase!='lobby'})};
   T.snap=()=>({phase:T.phase,G:T.G,o:T.o,order:T.order});
@@ -16567,7 +16690,7 @@ function NetShowTV(kind){return (root,tr,carry)=>{const E=GS[kind],T=netBase(roo
 function gsCleanX(G,x){if(!netClass())return x;const bad=t=>typeof t=='string'&&!classOK(t)&&!(G.k=='quiz'&&G.cell>=0&&GS.quiz.same(G,t,GS.quiz.clue(G).a));return Array.isArray(x)?x.map(t=>bad(t)?'':t):bad(x)?'…':x}
 /* is this screen waiting for the person holding it? (for phones shared by two people) */
 const gsMine=v=>v.me>=0&&(['pick'].includes(v.ph)&&v.ctl==v.me||['bet','ans','face','tsolve','bpick','bfix','bsolve'].includes(v.ph)&&v.who==v.me||['turn','letter','vowel','place','solve','choose','play','steal','one','two','offer'].includes(v.ph)&&v.cur==v.me||v.ph=='fm'&&v.fp[v.fi]==v.me||v.ph=='fbet'&&v.fp.includes(v.me)&&v.fb[v.me]==null||v.ph=='fans'&&v.fp.includes(v.me)&&v.fa[v.me]==null);
-[['quiz',1,'2 to 6 · or play the computer','Pick a clue, buzz in, and answer it. Watch out for the Big Bet!',['Whoever has the board picks a clue. Harder ones are worth more.','When the buzzer lights up, hit it on your phone and answer. Too early, and it locks for a moment.','Right answers win money and the next pick. Wrong ones cost you, and somebody else can try.','Everyone with money bets on the final question. The host can choose typed answers or four choices, and can overrule the game when it judges an answer wrong.']],
+[['quiz',1,'2 to 6 · or play the computer','Pick a clue, buzz in, and answer it. Watch out for the Big Bet!',['Whoever has the board picks a clue. Harder ones are worth more.','When the buzzer lights up, hit it on your phone and answer. Too early, and it locks for a moment.','Right answers win money and the next pick. Wrong ones cost you, and somebody else can try.','Everyone with money bets on the final question. The host can choose typed answers or four choices, and can change any ruling from the ⚖️ button on their phone.']],
  ['wheel',2,'2 to 6 · or play the computer','Spin the wheel, call letters, and solve the puzzle for the money.',['A toss-up decides who goes first. Buzz in when you can read it.','Spin and call a consonant to win money for each one. Vowels cost $250.','Miss a letter, go bankrupt or lose a turn, and the next player goes.','Solve it to keep your money. The leader plays for a $25,000 bonus.','For a harder game, pick Scrambled: letters fill each word in the order they’re called. Pay $250 to put one where it belongs, or land on a ⭐.']],
  ['survey',3,'2 to 10 · two teams','Two teams guess what most people would say.',['Two players face off at the buzzer. The better answer decides who plays.','The team takes turns naming answers. Three strikes, and the other team can steal the points.','Later rounds are worth more. The leaders play a speed round for 200 points.','Nobody was really surveyed. The points are according to Claude: its best guess at what most people would say. If it judges an answer wrong, the host can fix it at the end of the round.']],
  ['charts',4,'2 to 6 · or play the computer','Name things on top 8 lists. Go deep for big points, or bank them.',['Most lists come from real records: baby names, hit songs, emergency rooms, UFO sightings and more. A few are just according to Claude.','Number 1 is worth 10 points and number 8 is worth 80, so the odd answers pay best.','Two misses and you lose this list’s points. Bank them any time on your turn, or use your one hint. Everyone sees it, and that answer is worth half.','The host can pick lists from way back, from lately, or from around the world, and can fix an answer the game judged wrong once the whole list is showing.']],
@@ -16756,7 +16879,7 @@ function NetSketchTV(root,tr,carry){
       if(m.type=='answer'&&T.phase=='draw'&&G.mode=='typed'&&i!=G.dr&&!G.got.includes(i)){const g=String(m.vals&&m.vals.g||'').trim().slice(0,30);if(!g)return;
         if(dtMatch(g,G.word,null,T.isKid(m.from))){G.got.push(i);const pts=Math.max(1,4-G.got.length);G.score[i]+=pts;G.score[G.dr]++;G.feed.push({t:`✓ ${G.names[i]} got it!`,ok:1});tvSound('score',pts*5);
           if(G.players.every((p,j)=>j==G.dr||G.got.includes(j)||!alive(p)))T.later(endTurn,900)}
-        else{G.feed.push({t:`${G.names[i]}: ${g}`});tvSound('pass')}
+        else{T.guessed(G.t,i,g,G.word,Math.max(1,3-G.got.length));G.feed.push({t:`${G.names[i]}: ${g}`});tvSound('pass')}
         G.feed=G.feed.slice(-8);return}}
     else{
       if(m.type=='answer'&&T.phase=='pick'&&G.drawers[0]==i)return teamWord(+(m.vals&&m.vals.w)||0);
@@ -16765,6 +16888,7 @@ function NetSketchTV(root,tr,carry){
       if(m.type=='gotit'&&T.phase=='teams'&&G.lastBy!=null){const a=G.drawers[G.lastBy];if(G.trio){G.score[a]++;G.score[G.gs]++;G.gain=[[a,1],[G.gs,1]]}else G.tscore[G.lastBy]++;G.won=G.lastBy;tvSound('score',20);return teamReveal()}}
     if(m.type=='next'&&T.phase=='reveal')nextTurn();
   };
+  netGuesses(T,e=>{const G=T.G;G.score[e.j]+=e.pts;if(e.r==G.t&&T.phase=='reveal'){G.got.push(e.j);G.gain=[...(G.gain||[]),[e.j,e.pts]]}});T.guessOk=e=>e.r==T.G.t&&T.G.got.includes(e.j);
   function start(){const ids=T.players();if(ids.length<minFor())return;
     const mode=T.opts.mode,own=T.got(),G=T.G={mode,W:own&&own.map(x=>x.w),players:ids,names:ids.map(x=>T.cl[x].name),score:ids.map(()=>0),st:{},t:-1};
     if(mode=='teams'&&ids.length==3){G.trio=1;G.o=dtShuf([0,1,2]);G.tscore=[0,0];G.r=-1}
@@ -17042,8 +17166,9 @@ function NetPeekTV(root,tr,carry){
       if(ans.some(a=>dtMatch(g,a,null,T.isKid(m.from)))){G.got.push(i);const p=G.mode=='paint'?1:PTS[G.got.length-1]||1;G.gain[i]=p;G.score[i]+=p;tvSound('score',p*5);
         if(G.mode=='paint'&&G.got.length==1)lastCall();
         if(G.players.every((x,j)=>G.got.includes(j)||!alive(x)))T.later(endRound,800)}
-      else{G.miss[i]=(G.miss[i]||[]).concat(g).slice(-3);G.tries[i]=(G.tries[i]||0)+1;tvSound('pass');T.flash(`<b>${escHtml(G.names[i])}</b> ${escHtml(g)}? <i>✗</i>`)}}
+      else{T.guessed(G.r,i,g,ans[0],G.mode=='paint'?1:PTS[G.got.length]||1);G.miss[i]=(G.miss[i]||[]).concat(g).slice(-3);G.tries[i]=(G.tries[i]||0)+1;tvSound('pass');T.flash(`<b>${escHtml(G.names[i])}</b> ${escHtml(g)}? <i>✗</i>`)}}
     if(m.type=='next'&&T.phase=='show')next()};
+  netGuesses(T,e=>{const G=T.G;G.score[e.j]+=e.pts;if(e.r==G.r&&T.phase=='show'){G.got.push(e.j);G.gain[e.j]+=e.pts}});T.guessOk=e=>e.r==T.G.r&&T.G.got.includes(e.j);
   T.onLeft=()=>{const G=T.G;if(G&&T.phase=='peek'&&G.players.every((x,j)=>G.got.includes(j)||!alive(x)))T.later(endRound,800)};
   function next(){const G=T.G;G.r++;if(G.r>=G.pics.length){T.phase='final';T.clockSet(0);layout();tvSound('big');setTimeout(()=>tvConfetti(T.popL,200),250);return}
     G.got=[];G.gain=G.players.map(()=>0);G.miss={};G.tries={};T.phase='peek';tvSound('play');
@@ -17057,8 +17182,8 @@ function NetPeekTV(root,tr,carry){
   function fling(x,y){const G=T.G;if(!isFinite(x)||!isFinite(y))return;const j=()=>(Math.random()-.5)*.06;
     const s={x:Math.max(.04,Math.min(.96,x+j())),y:Math.max(.04,Math.min(.96,y+j())),seed:Math.floor(Math.random()*1e9),col:PEEK_COL[G.splats.length%PEEK_COL.length],by:G.shooter};
     G.splats.push(s);G.step='fly';T.clockSet(0);const r=G.r;
-    fly(s,()=>T.wrap(()=>{if(!T.G||T.G.r!=r||T.phase!='peek')return;G.step='look';T.clockSet(PEEK_SIZE.look);T.push();
-      T.later(()=>{if(T.G&&T.G.r==r&&T.phase=='peek'&&G.step=='look'){if(G.splats.length>=PEEK_SIZE.splats||G.got.length)endRound();else aim()}},PEEK_SIZE.look*1000+400)}))}
+    fly(s,()=>T.wrap(()=>{if(!T.G||T.G.r!=r||T.phase!='peek')return;G.step='look';const more=Math.min(8,Math.max(0,PEEK_PICS[G.pics[r]][1].split('|')[0].length-7)*.6),lk=Math.round(PEEK_SIZE.look+more);T.clockSet(lk);T.push(); // a longer name takes longer to type
+      T.later(()=>{if(T.G&&T.G.r==r&&T.phase=='peek'&&G.step=='look'){if(G.splats.length>=PEEK_SIZE.splats||G.got.length)endRound();else aim()}},(T.ck?T.ck.dur:lk*1000)+400)}))}
   // paint: once someone has it, everyone else gets until the end of this splat's guessing time (or a few seconds, if the next person was already aiming); then the picture shows
   function lastCall(){const G=T.G;if(G.step=='aim'){G.step='look';T.clockSet(5);const r=G.r;T.later(()=>{if(T.G&&T.G.r==r&&T.phase=='peek')endRound()},5400)}}
   function endRound(){const G=T.G;if(T.phase!='peek')return;T.phase='show';G.shown=N;G.step=null;T.clockSet(0);G.got.length?tvSound('ding'):tvSound('pass');

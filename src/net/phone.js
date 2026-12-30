@@ -19,6 +19,13 @@ function netPartyKit(T,min,blurb){ // lobby, scores and clock helpers shared by 
   T.clockHtml=()=>T.ck&&T.ck.end?`<div class="pclkw"><span class="dtclk">${Math.max(0,Math.ceil((T.ck.end-Date.now())/1000))}</span><div class="dttv"><i class="dttvf" style="width:${Math.max(0,100*(T.ck.end-Date.now())/T.ck.dur)}%"></i></div></div>`:'';
 }
 
+/* wrong guesses the host can count after all, once the answer is out. The closest ones come first. put(e) gives the points, e.pts of them */
+function netGuesses(T,put){const L=()=>T.G.wg=T.G.wg||[],at=()=>T.phase=='reveal'||T.phase=='show'||T.phase=='final',J=s=>dtNorm(s).replace(/ /g,'');
+  T.guessed=(r,j,x,a,pts)=>{const l=L();if(l.some(e=>e.r==r&&e.j==j&&J(e.x)==J(x)))return;l.push({id:r+'-'+j+'-'+l.length,r,j,x,a,pts});if(l.length>80)l.splice(0,l.length-80)};
+  const far=e=>{let p=[...Array(J(e.a).length+1).keys()];const a=J(e.x),b=J(e.a);for(let i=1;i<=a.length;i++){const c=[i];for(let k=1;k<=b.length;k++)c[k]=Math.min(p[k]+1,c[k-1]+1,p[k-1]+(a[i-1]==b[k-1]?0:1));p=c}return p[b.length]/Math.max(1,a.length,b.length)};
+  T.rules=()=>{const G=T.G;if(!G||!at()||!G.wg)return[];const r=Math.max(...G.wg.map(e=>e.r)),open=G.wg.filter(e=>!(G.wok||[]).includes(e.r+'-'+e.j)&&e.r>=r-1&&!T.guessOk(e));return open.sort((a,b)=>b.r-a.r||far(a)-far(b)).slice(0,8).map(e=>({id:e.id,q:'It was '+e.a,x:e.x,n:G.names[e.j],ok:0,h:`Count “${e.x}” as right?`,p:`It was ${e.a}. ${G.names[e.j]} gets ${e.pts} point${e.pts>1?'s':''}.`,y:'Yes, it was right'}))};
+  T.rerule=id=>{const G=T.G,e=G.wg.find(e=>e.id==id);(G.wok=G.wok||[]).push(e.r+'-'+e.j);put(e);return`The host counted <b>${escHtml(G.names[e.j])}</b>’s “${escHtml(e.x)}”`}}
+
 /* ----- the phone for every party game: it draws whatever screen the TV describes ----- */
 // update the TV picture in place: only what changed is touched, so nothing re-animates or flickers each second
 function netMorph(a,b){const isAr=n=>n.dataset&&n.dataset.ar,ja=[...a.childNodes].findIndex(isAr),jb=[...b.childNodes].findIndex(isAr);
@@ -60,12 +67,12 @@ function NetUIPhone(root,tr,id,getName,room,kind){
   function showCover(){root.innerHTML=`<div class="nph ncover"><p>📱 Pass the phone to</p><h1>${escHtml(P.cover)}</h1><button class="gold" data-a="uncover">I’m ${escHtml(P.cover)}. Show me!</button></div>`}
   const myName=()=>P.asName||getName();
   const ui=()=>P.v&&P.v.ui;
-  function update(){const u=ui();if(!u||P.cover)return;
+  function update(){const u=ui();if(!u||P.cover)return;const kp=P.v.rl&&root.querySelector('.pask.nrls,.pask.nrlk'); // the game can move on while the host is deciding
     if(u.key!=P.key){const t=isTurn(u),nw=t&&!P.wasTurn;P.wasTurn=t;if(u.buzz||nw)try{navigator.vibrate&&navigator.vibrate(nw?[120,80,120]:150)}catch(e){}const ae=document.activeElement,foc=ae&&root.contains(ae)&&ae.dataset&&ae.dataset.in;if(foc&&P.carry)P.carry[foc]=ae.value;P.key=u.key;P.vals=P.carry||{};P.carry=null;P.sent=null;P.wtry=0;root.querySelectorAll('.pask').forEach(x=>x.remove());if(u.calm&&P.soft==soft(u)){const n=root.querySelector('.nph');n.classList.toggle('myturn',t);const hd=n.querySelector('.nphT span:last-child');if(hd)hd.textContent=u.head||'';patch(u)}else full();if(nw&&!u.calm)turnBanner();
       if(foc){const x=root.querySelector(`input[data-in="${foc}"]`);if(x&&x.value){x.focus();try{x.setSelectionRange(x.value.length,x.value.length)}catch(e){}}}}
     else if(root.querySelectorAll('[data-b]').length!=u.blocks.length){const a=document.activeElement,f=a&&root.contains(a)&&a.dataset&&a.dataset.in,at=f&&a.selectionStart;full();if(f){const x=root.querySelector(`input[data-in="${f}"]`);if(x){x.focus();try{x.setSelectionRange(at,at)}catch(e){}}}}
     else patch(u);
-    root.querySelectorAll('.psl canvas').forEach(slingInit);const wk=u.blocks.find(b=>b.t=='whose');if(wk)whoseChk(wk)}
+    ruleBtn();if(kp&&!kp.isConnected)root.appendChild(kp);root.querySelectorAll('.psl canvas').forEach(slingInit);const wk=u.blocks.find(b=>b.t=='whose');if(wk)whoseChk(wk)}
   // a "calm" screen (Mao, Meow) goes from turn to turn without being drawn again: only what's different is touched, so nothing jumps or replays
   const soft=u=>u.blocks.map(b=>b.t).join()+!!u.timer;
   function patch(u){u.blocks.forEach((b,i)=>{const el=root.querySelector(`[data-b="${i}"]`);if(b.t=='gs')return gsMount(el,b);if(b.t=='ar')return arMount(el,b);if(!el||b.t=='canvas'||b.t=='text'||b.t=='range'||b.t=='name'||b.t=='whose'||(b.t=='sling'&&P.slDrag))return;const h=block(b,i);if(el.dataset.h!==h){el.dataset.h=h;if(u.calm){const t=document.createElement('div');t.innerHTML=h;netMorph(el,t)}else el.innerHTML=h}})}
@@ -81,7 +88,9 @@ function NetUIPhone(root,tr,id,getName,room,kind){
     root.querySelectorAll('input[data-in]').forEach(x=>x.addEventListener('input',()=>{P.vals[x.dataset.in]=x.value;const l=x.dataset.max&&root.querySelector(`[data-rv="${x.dataset.in}"]`);if(l)l.textContent=rangeTxt(+x.value,+x.dataset.max)}));
     if(typing){const n=root.querySelector('#nmIn');if(n){n.value=typing.v;n.focus();try{n.setSelectionRange(typing.s,typing.s)}catch(e){}}}}
   // a game show: the same screens as playing alone (src/games/shows/screens.js), with the clock kept by the TV
-  function gsMount(el,b){if(!el)return;el.dataset.gsroot='1';el._now=tvNow;gsBind(el,(a,x)=>{const c=ui().blocks.find(z=>z.t=='gs');send({type:'gs',a,x,pn:c&&c.v.pn})});gsPaint(el,b.v,b.m);gsShow(b.v,'ph',el,b.m,{vol:.7})}
+  function gsMount(el,b){if(!el)return;el.dataset.gsroot='1';el._now=tvNow;gsBind(el,(a,x)=>{if(a=='right'){const r=(P.v.rl||[])[0];return r&&ruleAsk(r)}
+    if(a=='unsay'||a=='fixto'){const v=ui().blocks.find(z=>z.t=='gs').v,s=t=>`“${t}”`,go=()=>send({type:'gs',a,x});if(a=='unsay')return askBox(`Take back ${s(v.uns?v.uns[1]:'that')}?`,['It will count as a miss, and the points come off.'],'Leave it','Yes, take it back',go);const r=(v.fxl||[]).find(r=>r[0]==x[0]),t=(v.fxa||[]).find(r=>r[0]==x[1]);if(r)return askBox(t?`Count ${s(r[2])} as ${s(t[1])}?`:`Count ${s(r[2])} as wrong?`,['The scores for this round will be added up again.'],'Leave it','Yes, change it',go)}
+    const c=ui().blocks.find(z=>z.t=='gs');send({type:'gs',a,x,pn:c&&c.v.pn})});gsPaint(el,b.v,b.m);gsShow(b.v,'ph',el,b.m,{vol:.7})}
   // golf and bowling: a moving picture that goes on by itself. It's kept when the rest of the screen is drawn again (src/party/arcade.js)
   function arMount(el,b){if(!el)return;const k=(P.as||P.id)+b.k+b.v.key;if(!P.ar||P.ar.key!=k)P.ar={key:k,el:Object.assign(document.createElement('div'),{className:'arbox ar-'+b.k})};if(P.ar.el.parentNode!=el){el.innerHTML='';el.appendChild(P.ar.el)}arFeed(P.ar.el,b.k,b.v,tvNow,m=>send(m))}
   function block(b,i){const v=P.v;
@@ -169,7 +178,16 @@ function NetUIPhone(root,tr,id,getName,room,kind){
     root.querySelectorAll('select[data-wn]').forEach(e=>{const n=(v[e.dataset.wn]||{}).n;e.classList.toggle('bad',n==null?!!P.wtry:use[n]>3);e.classList.toggle('none',n==null)});return{blank,over}}
   root.addEventListener('change',e=>{const d=e.target.dataset;if(P.dead||!d||d.wn==null&&d.wl==null)return;const bk=ui().blocks.find(x=>x.t=='whose'),v=P.vals[bk.id],r=d.wn??d.wl,x=v[r]=v[r]||{n:null,l:0};if(d.wn!=null)x.n=e.target.value===''?null:+e.target.value;else x.l=+e.target.value;send({type:'mpart',k:bk.k,v});whoseChk(bk)});
   // a question over the screen, with two answers. yes is the quieter one
-  function askBox(h,ps,no,yes,f){const o=document.createElement('div');o.className='pask';o.innerHTML=`<div role="dialog"><h2>${escHtml(h)}</h2>${ps.map(p=>`<p>${escHtml(p)}</p>`).join('')}<button class="gold" data-k="no">${escHtml(no)}</button><button class="ghost" data-k="yes">${escHtml(yes)}</button></div>`;o.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;o.remove();if(b.dataset.k=='yes')f()});root.querySelectorAll('.pask').forEach(x=>x.remove());root.appendChild(o)}
+  function askBox(h,ps,no,yes,f){const o=document.createElement('div');o.className='pask';o.innerHTML=`<div role="dialog"><h2>${escHtml(h)}</h2>${ps.map(p=>`<p>${escHtml(p)}</p>`).join('')}<button class="gold" data-k="no">${escHtml(no)}</button><button class="ghost" data-k="yes">${escHtml(yes)}</button></div>`;o.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;o.remove();if(b.dataset.k=='yes')f()});root.querySelectorAll('.pask').forEach(x=>x.remove());root.appendChild(o);return o}
+  // the host changes a ruling: a small button at the top while there's anything to change, a list of what was said, and always a question first
+  function ruleBtn(){const l=P.v.rl,hd=root.querySelector('.nph .nphT');let b=root.querySelector('.nrlb');if(!l||!hd){if(b)b.remove();if(!l)root.querySelectorAll('.nrls').forEach(x=>x.remove());return}
+    if(!b){b=document.createElement('button');b.className='nrlb';b.dataset.a='rules';b.textContent='⚖️ Rulings';b.setAttribute('aria-label','Change a ruling');hd.insertBefore(b,hd.lastElementChild)}}
+  function ruleList(){const l=P.v.rl||[];root.querySelectorAll('.pask').forEach(x=>x.remove());const o=document.createElement('div');o.className='pask nrls';
+    o.innerHTML=`<div role="dialog"><h2>Change a ruling</h2><div class="nrll">${l.map((r,i)=>`<button data-r="${i}">${r.q?`<small>${escHtml(r.q)}</small>`:''}<b>${r.ok?'✓':r.ok===0?'✗':'💬'} “${escHtml(r.x)}”</b><small>${escHtml(r.n)}${r.ok?', counted':r.ok===0?', not counted':''}</small></button>`).join('')}</div><button class="ghost" data-k="no">Close</button></div>`;
+    o.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;o.remove();if(b.dataset.r!=null)ruleAsk(l[+b.dataset.r])});root.appendChild(o)}
+  function ruleAsk(r){if(!r.to)return void askBox(r.h,[r.p,'Everybody will see that you changed it.'],'Leave it',r.y||'Yes, change it',()=>send({type:'ruling',id:r.id})).classList.add('nrlk');
+    const o=document.createElement('div');o.className='pask nrls';o.innerHTML=`<div role="dialog"><h2>${escHtml(r.h)}</h2><div class="nrll">${r.to.map(([k,t],i)=>`<button data-r="${i}"><b>${escHtml(t)}</b></button>`).join('')}</div><button class="ghost" data-k="no">Never mind</button></div>`;
+    o.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;o.remove();const t=b.dataset.r!=null&&r.to[+b.dataset.r];if(t)askBox(`Count “${r.x}” and “${t[1]}” as the same?`,[r.p,'Everybody will see that you changed it.'],'Leave it','Yes, they match',()=>send({type:'ruling',id:r.id,pick:t[0]})).classList.add('nrlk')});root.appendChild(o)}
   const redo=t=>{const u=ui(),i=u.blocks.findIndex(b=>b.t==t),el=root.querySelector(`[data-b="${i}"]`);if(el)el.innerHTML=el.dataset.h=block(u.blocks[i],i)};
   // ---- a photo: made small here, on the phone, which also leaves behind where and when it was taken. It isn't sent until the TV asks for it ----
   function pickPic(){const f=P.file=document.createElement('input'),who=P.as||P.id,at=ui().blocks.find(b=>b.t=='photo').n;f.type='file';f.accept='image/*';f.style.display='none';document.body.appendChild(f);
@@ -227,6 +245,7 @@ function NetUIPhone(root,tr,id,getName,room,kind){
       P.vals={};root.querySelectorAll('input[data-in]').forEach(x=>{x.value='';x.focus()});return}
     const b=root.querySelector('[data-a="submit"]');P.sent={m,at:Date.now(),t0:Date.now(),label:b&&b.textContent};send(m);if(b){b.disabled=true;b.textContent='Sending…'}}
   root.addEventListener('click',e=>{if(P.dead)return;const b=e.target.closest('button');if(!b||b.disabled||b.classList.contains('now')&&e.detail)return;const a=b.dataset.a;
+    if(a=='rules')return ruleList();
     if(a=='uncover'){P.cover=null;P.vk='';P.key='';pickSeat();return}
     if(a=='kick'){if(confirm(`Take ${b.dataset.n} off the table?`))send({type:'kick',id:b.dataset.id});return}
     if(a=='kid'){D.set.netKid=!D.set.netKid;save(false);P.send({type:'ping',kid:D.set.netKid?1:0});b.classList.toggle('on',!!D.set.netKid);b.textContent=D.set.netKid?'🧒 Kid mode is on: more time, easier spelling':'🧒 I’m a kid';return toast(D.set.netKid?'Kid mode on: more time, and close spelling counts':'Kid mode off')}

@@ -7,7 +7,7 @@ const twPic=n=>{if(TW_ART[n])return PEEK_S(TW_ART[n]);const p=PEEK_PICS.find(p=>
 const twCan=p=>typeof peekCan!='function'||twPics(p).every(n=>peekCan(twPic(n))); // only puzzles this screen can draw
 const twVal=l=>l.reduce((a,i)=>a+(i<0?1000:TW_PRIZE[i][2]),0);
 /* every word counts here: "tiger" isn't "eye of the tiger". A slip or two is fine */
-const twSame=(g,alts)=>{const near=(x,t)=>x==t||dtLev(x,t)<=(t.length>11?2:t.length>5?1:0),j=s=>dtNorm(s).replace(/ /g,''),raw=s=>s.toLowerCase().replace(/[^a-z0-9]/g,''),x=j(g);return !!x&&alts.some(a=>{if(near(x,j(a))||near(raw(g),raw(a)))return true;const w=gsWords(a),q=gsWords(g);return w.length>1&&w.join('').length>5&&w.join(' ')==q.join(' ')})};
+const twSame=(g,alts)=>{const near=(x,t)=>x==t||dtLev(x,t)<=(t.length>11?2:t.length>5?1:0),j=s=>dtNorm(s).replace(/ /g,''),raw=s=>s.toLowerCase().replace(/[^a-z0-9]/g,''),x=j(g),n=s=>j(dtNum(s));return !!x&&alts.some(a=>{if(dtDig(g)==dtDig(a)&&(near(x,j(a))||near(raw(g),raw(a)))||n(g)==n(a))return true;const w=gsWords(a),q=gsWords(g);return w.length>1&&w.join('').length>5&&w.join(' ')==q.join(' ')})};
 GS.pairs={title:'Double Take',icon:'🧩',min:3,max:6,SOLVE:2000,
   make(P,o,used=[]){const N=o.run?3:o.len=='full'?4:2,all=gsMix(twList.map((_,i)=>i)).filter(i=>twCan(twList[i])),f=all.filter(i=>!used.includes(i)),l=(f.length>=N?f:all).slice(0,N);
     // not two that are only letters, or two of the same kind of place, in one game when it can be helped
@@ -17,7 +17,7 @@ GS.pairs={title:'Double Take',icon:'🧩',min:3,max:6,SOLVE:2000,
   start(G,now){const pr=gsMix(TW_PRIZE.map((_,i)=>i)).slice(0,12);Object.assign(G,{b:gsMix([...pr,...pr,'W','W','W','W','T','T']),gone:Array(30).fill(0),sel:[],got:G.P.map(()=>[]),sn:{},t:0,x:0,pot:10000,who:-1,said:'',msg:'',all:0,lt:0,ok:null,win:0,cur:(G.st+G.rd)%G.P.length});gsEv(G,G.rd?'open':'intro');gsGo(G,'intro',3600,now)},
   left:G=>G.b.map((_,i)=>i).filter(i=>!G.gone[i]),
   one(G,now){G.sel=[];G.said='';G.msg='';if(this.left(G).length<2){G.gone=G.gone.map(()=>1);G.all=1;return this.ask(G,now)}gsGo(G,'one',G.run?30000:25000,now)},
-  ask(G,now){G.said='';gsGo(G,'solve',G.run?60000:35000,now)},
+  ask(G,now){G.said='';gsGo(G,'solve',(G.run?60000:35000)+gsMore(this.Z(G).a[0]),now)},
   next(G,now){G.cur=(G.cur+1)%G.P.length;if(G.all&&!G.run&&++G.lt>=G.P.length)return this.end(G,-1,now);this.one(G,now)},
   see(G,i){G.sn[i]=G.t},
   /* the second square is up: is it a pair? */
@@ -34,7 +34,10 @@ GS.pairs={title:'Double Take',icon:'🧩',min:3,max:6,SOLVE:2000,
     case 'offer':return this.one(G,now);case 'solve':return this.said(G,'',now);
     case 'heard':if(G.ok)return this.end(G,G.cur,now);if(G.run&&G.x>=3)return this.end(G,-1,now);return this.next(G,now);
     case 'won':G.rd++;if(G.rd<G.N)return this.start(G,now);G.rd--;gsEv(G,'over');return gsGo(G,'over',0,now)}},
-  said(G,x,now){G.said=gsTxt(x);G.ok=twSame(x,this.Z(G).a);if(!G.ok)G.x++;gsEv(G,G.ok?'in':'wrong');gsGo(G,'heard',G.ok?1100:2300,now)},
+  /* a guess that was turned down can be put right once the puzzle is showing */
+  rules(G){return G.ph!='won'||G.run?[]:(G.rl||[]).filter(e=>e.rd==G.rd&&e.p!=G.who).map(e=>({id:e.id,x:e.x,p:e.p,ok:0,q:'',a:this.Z(G).a[0],d:twVal(G.got[e.p])+this.SOLVE,from:G.who}))},
+  rerule(G,id,now){const e=this.rules(G).find(e=>e.id==id);if(!e)return false;if(G.who>=0)G.sc[G.who]-=G.win;this.end(G,e.p,now);return G.win},
+  said(G,x,now){G.said=gsTxt(x);G.ok=twSame(x,this.Z(G).a);if(!G.ok)G.x++;if(!G.ok&&!G.run&&!G.P[G.cur].b&&G.said){G.rn=(G.rn||0)+1;G.rl=[{id:G.rn,p:G.cur,x:G.said,rd:G.rd},...(G.rl||[]).filter(e=>e.rd==G.rd)].slice(0,8)}gsEv(G,G.ok?'in':'wrong');gsGo(G,'heard',G.ok?1100:2300,now)},
   act:{pick(G,p,x,now){if(!(G.ph=='one'||G.ph=='two')||p!=G.cur||!Number.isInteger(x)||x<0||x>29||G.gone[x]||G.sel.includes(x))return false;G.sel.push(x);if(G.ph=='two')return GS.pairs.pair(G,now);gsEv(G,'in');gsGo(G,'two',G.run?30000:25000,now)},
     solve(G,p,x,now){if(p!=G.cur||!(G.ph=='offer'||G.run&&G.ph=='one'))return false;gsEv(G,'in');GS.pairs.ask(G,now)},
     go(G,p,x,now){if(p!=G.cur||G.ph!='offer')return false;GS.pairs.one(G,now)},

@@ -11,12 +11,28 @@ function dtFlood(x,sx,sy,col){if(sx<0||sy<0||sx>=400||sy>=400)return;const W=400
     x.putImageData(img,0,0)} // paint bucket: fills the area of one color around the tap
 function dtNorm(s){ // so "The Dogs!" and "dog" match: lower case, no a/an/the, no plurals, letters and numbers only
   s=String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/['’‘`]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim(); // Reese’s is reeses, so it doesn't matter who types the apostrophe
-  return s.split(' ').filter(w=>w&&!['a','an','the','some'].includes(w)).map(w=>w.length>4&&w.endsWith('ies')?w.slice(0,-3)+'y':w.length>4&&/(s|x|z|ch|sh)es$/.test(w)?w.slice(0,-2):w.length>3&&w.endsWith('s')&&!w.endsWith('ss')?w.slice(0,-1):w).join(' ')}
+  return s.split(' ').filter(w=>w&&!['a','an','the','some'].includes(w)).map(w=>w.length>4&&/ies?$/.test(w)&&w!='marie'?w.replace(/ies?$/,'y'):w.length>4&&/(s|x|z|ch|sh)es$/.test(w)?w.slice(0,-2):w.length>3&&w.endsWith('s')&&!w.endsWith('ss')?w.slice(0,-1):w).join(' ')}
+/* numbers read the same however they're written: twenty-one is 21, nineteen eighty-four is 1984, first is 1st, World War II is world war 2, and 1,000 is a thousand */
+const DT_N={};'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ').forEach((w,i)=>DT_N[w]=i);'twenty thirty forty fifty sixty seventy eighty ninety'.split(' ').forEach((w,i)=>DT_N[w]=20+i*10);Object.assign(DT_N,{fourty:40,ninty:90,fourteen:14,fiveteen:15,fivteen:15,ninteen:19,eightteen:18,twelv:12,fourth:null});
+const DT_BIG={hundred:100,thousand:1e3,million:1e6,billion:1e9,trillion:1e12},DT_ORD={first:1,second:2,third:3,fourth:4,fifth:5,sixth:6,seventh:7,eighth:8,eigth:8,ninth:9,nineth:9,tenth:10,eleventh:11,twelfth:12,twelth:12,thirteenth:13,fourteenth:14,fifteenth:15,sixteenth:16,seventeenth:17,eighteenth:18,nineteenth:19,twentieth:20,thirtieth:30,fortieth:40,fiftieth:50,sixtieth:60,seventieth:70,eightieth:80,ninetieth:90,hundredth:100},DT_ROM={ii:2,iii:3,iv:4,vi:6,vii:7,viii:8,ix:9,xi:11,xii:12,xiii:13,xiv:14};
+const dtTh=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
+function dtNum(s){const w=String(s||'').toLowerCase().replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/&/g,' and ').replace(/['’‘`]/g,'').split(/[^\p{L}\p{N}.]+/u).flatMap(x=>/^\d+\.\d+$/.test(x)?[x]:x.split('.')).filter(Boolean),out=[],one=x=>DT_N[x]!=null?DT_N[x]:/^\d+(\.\d+)?$/.test(x||'')?+x:null;let i=0;
+  while(i<w.length){const st=i,digits=/^\d/.test(w[i]);let tot=0,cur=null,last=0,ord=0,a=0;if(/^an?$/.test(w[i])&&DT_BIG[w[i+1]]){i++;a=1}
+    for(;i<w.length;i++){const x=w[i],n=one(x),o=DT_ORD[x];if(x=='and'&&(last>=100)&&(one(w[i+1])!=null||DT_ORD[w[i+1]]))continue;
+      if(n!=null){if(cur==null||last>=100&&n<last)cur=(cur||0)+n,last=n||1;else if(last>=20&&last<100&&last%10==0&&n>0&&n<10&&!/^\d/.test(x))cur+=n,last=n;else if(!digits&&!tot&&cur>=10&&cur<100&&n>=10&&n<100&&!/^\d/.test(x))cur=cur*100+n,last=n;else break;continue} // twenty one; nineteen eighty (four)
+      if(/^(oh|o)$/.test(x)&&cur>=10&&cur<100&&!tot&&one(w[i+1])>0&&one(w[i+1])<10){cur=cur*100+one(w[++i]);last=1;continue} // nineteen oh five
+      if(DT_BIG[x]&&!(cur==null&&tot)){const b=DT_BIG[x];if(b==100)cur=(cur||1)*100;else{tot+=(cur||1)*b;cur=null}last=b;continue}
+      if(o&&(cur==null&&!tot||last>=100||last>=20&&last%10==0&&o<10)){cur=(cur||0)+o;ord=1;i++}break}
+    if(cur==null&&!last){if(a){out.push(w[st]);i=st+1;continue}const x=w[i++];out.push(DT_ROM[x]&&out.length?String(DT_ROM[x]):x);continue}
+    const n=tot+(cur||0);out.push(ord?dtTh(n):String(n))}
+  return out.join(' ').replace(/(\d) point (\d)/g,'$1.$2')}
+const dtDig=s=>(String(s).match(/\d+/g)||[]).join(' '); // the numbers in it: a number is right or it isn't, so spelling slips never apply to them
 function dtLev(a,b){if(Math.abs(a.length-b.length)>2)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]==b[j-1]?0:1));p=c}return p[b.length]}
 function dtKidNorm(s){ // how a word sounds, roughly: "modor sickle" and "motorcycle" both come out "motrsikl"
   return s.replace(/ /g,'').replace(/ph/g,'f').replace(/gh/g,'g').replace(/wh/g,'w').replace(/ck/g,'k').replace(/c(?=[eiy])/g,'s').replace(/c/g,'k').replace(/q/g,'k').replace(/x/g,'ks').replace(/z/g,'s')
     .replace(/d/g,'t').replace(/b/g,'p').replace(/g/g,'k').replace(/v/g,'f').replace(/y/g,'i').replace(/([^aeiou])h/g,'$1').replace(/(.)\1+/g,'$1').replace(/e$/,'').replace(/([^aeiou])[aeiou]+r/g,'$1r').replace(/[aeiou]+/g,m=>m[0])}
-function dtMatch(guess,target,syn,kid){const g=dtNorm(guess),t=dtNorm(target);if(!g||!t)return false;
+function dtMatch(guess,target,syn,kid){if(dtMatch1(guess,target,syn,kid))return true;const a=dtNum(guess),b=dtNum(target);return dtDig(a)+dtDig(b)!=dtDig(guess)+dtDig(target)&&dtMatch1(a,b,syn,kid)}
+function dtMatch1(guess,target,syn,kid){const g=dtNorm(guess),t=dtNorm(target);if(!g||!t||dtDig(g)!=dtDig(t))return false;
   if(kid){const a=dtKidNorm(g),b=dtKidNorm(t),L=b.length;const r=t.replace(/ /g,'').length;if(a==b||dtLev(a,b)<=(L<=3?0:L<=5?1:L<=8?2:3)||dtLev(g.replace(/ /g,''),t.replace(/ /g,''))<=(r<=4?0:r<=6?2:3)||(' '+g+' ').includes(' '+t+' '))return true} // kids: spelled the way it sounds, a couple of slips, or extra words around it
   if(g==t||g.replace(/ /g,'')==t.replace(/ /g,''))return true;
   const L=t.length;if(dtLev(g,t)<=(L<=4?0:L<=8?1:2))return true; // small typos

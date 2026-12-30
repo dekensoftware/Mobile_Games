@@ -16,13 +16,17 @@ function NetMindTV(root,tr,carry){
   function next(){const G=T.G;G.r++;G.gain=null;
     if(G.r>=G.qs.length){T.phase='final';T.clockSet(0);tvSound('big');setTimeout(()=>tvConfetti(T.popL,200),250);return}
     T.phase='ask';G.ans=G.players.map(()=>null);T.clockSet(ANS);const r=G.r;T.later(()=>{if(T.G&&T.G.r==r&&T.phase=='ask')show()},ANS*1000+2500)}
-  function show(){const G=T.G;if(T.phase!='ask')return;T.phase='show';T.clockSet(0);
+  function show(){const G=T.G;if(T.phase!='ask')return;T.phase='show';T.clockSet(0);G.same=[];tally()}
+  function tally(){const G=T.G;if(G.gain)G.gain.forEach((v,j)=>G.score[j]-=v);
     const n=G.players.length,par=[...Array(n).keys()],f=x=>par[x]==x?x:(par[x]=f(par[x]));
-    for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)if(same(G.ans[a],G.ans[b]))par[f(a)]=f(b);
+    for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)if(same(G.ans[a],G.ans[b])||(G.same||[]).some(([x,y])=>x==a&&y==b||x==b&&y==a))par[f(a)]=f(b);
     const by={};G.ans.forEach((a,j)=>{if(!a)return;const r=f(j);(by[r]=by[r]||[]).push(j)});
     G.groups=Object.values(by).map(who=>{const c={};who.forEach(j=>{const w=G.ans[j].toLowerCase();c[w]=(c[w]||0)+1});return{word:Object.keys(c).sort((a,b)=>c[b]-c[a])[0],who}}).sort((a,b)=>b.who.length-a.who.length);
     G.gain=G.players.map(()=>0);G.groups.forEach(g=>{if(g.who.length>1)g.who.forEach(j=>G.gain[j]=g.who.length-1)});G.gain.forEach((v,j)=>G.score[j]+=v);
     const top=G.groups[0]?G.groups[0].who.length:0;top>1?tvSound('score',Math.min(25,top*5)):tvSound('pass')}
+  // two answers the host says are the same thing
+  T.rules=()=>{const G=T.G;return T.phase!='show'||!G||!G.groups||G.groups.length<2?[]:G.groups.map(g=>({id:G.r+'-'+g.who[0],x:g.word,n:g.who.map(j=>G.names[j]).join(', '),h:`“${g.word}” is the same as…`,p:'They’ll score as one answer.',to:G.groups.filter(o=>o!=g).map(o=>[o.who[0],o.word])}))};
+  T.rerule=(id,to)=>{const G=T.G,a=+String(id).split('-')[1],w=j=>escHtml(G.groups.find(g=>g.who.includes(j)).word),t=`The host says “${w(a)}” and “${w(to)}” are the same`;(G.same=G.same||[]).push([a,to]);tally();return t};
   T.view=id=>{const G=T.G,i=G?G.players.indexOf(id):-1,host=T.host==id;
     if(T.phase=='lobby')return{ui:T.lobbyUI(id)};if(i<0)return{ui:T.watchUI()};
     if(T.phase=='ask'){if(G.ans[i]!=null)return{ui:{key:'sent'+G.r,head:`Question ${G.r+1} of ${G.qs.length}`,blocks:[{t:'msg',h:'Sent!',p:'Watch the TV'}]}};

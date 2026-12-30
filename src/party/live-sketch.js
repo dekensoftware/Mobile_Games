@@ -56,7 +56,7 @@ function NetSketchTV(root,tr,carry){
       if(m.type=='answer'&&T.phase=='draw'&&G.mode=='typed'&&i!=G.dr&&!G.got.includes(i)){const g=String(m.vals&&m.vals.g||'').trim().slice(0,30);if(!g)return;
         if(dtMatch(g,G.word,null,T.isKid(m.from))){G.got.push(i);const pts=Math.max(1,4-G.got.length);G.score[i]+=pts;G.score[G.dr]++;G.feed.push({t:`✓ ${G.names[i]} got it!`,ok:1});tvSound('score',pts*5);
           if(G.players.every((p,j)=>j==G.dr||G.got.includes(j)||!alive(p)))T.later(endTurn,900)}
-        else{G.feed.push({t:`${G.names[i]}: ${g}`});tvSound('pass')}
+        else{T.guessed(G.t,i,g,G.word,Math.max(1,3-G.got.length));G.feed.push({t:`${G.names[i]}: ${g}`});tvSound('pass')}
         G.feed=G.feed.slice(-8);return}}
     else{
       if(m.type=='answer'&&T.phase=='pick'&&G.drawers[0]==i)return teamWord(+(m.vals&&m.vals.w)||0);
@@ -65,6 +65,7 @@ function NetSketchTV(root,tr,carry){
       if(m.type=='gotit'&&T.phase=='teams'&&G.lastBy!=null){const a=G.drawers[G.lastBy];if(G.trio){G.score[a]++;G.score[G.gs]++;G.gain=[[a,1],[G.gs,1]]}else G.tscore[G.lastBy]++;G.won=G.lastBy;tvSound('score',20);return teamReveal()}}
     if(m.type=='next'&&T.phase=='reveal')nextTurn();
   };
+  netGuesses(T,e=>{const G=T.G;G.score[e.j]+=e.pts;if(e.r==G.t&&T.phase=='reveal'){G.got.push(e.j);G.gain=[...(G.gain||[]),[e.j,e.pts]]}});T.guessOk=e=>e.r==T.G.t&&T.G.got.includes(e.j);
   function start(){const ids=T.players();if(ids.length<minFor())return;
     const mode=T.opts.mode,own=T.got(),G=T.G={mode,W:own&&own.map(x=>x.w),players:ids,names:ids.map(x=>T.cl[x].name),score:ids.map(()=>0),st:{},t:-1};
     if(mode=='teams'&&ids.length==3){G.trio=1;G.o=dtShuf([0,1,2]);G.tscore=[0,0];G.r=-1}
