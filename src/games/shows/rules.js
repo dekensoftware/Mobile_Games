@@ -39,7 +39,7 @@ function gsStep(G,now){let did=false;const e=GS[G.k];
   if(G.end&&now>=G.end){e.time(G,now);did=true}
   G.P.forEach((p,i)=>{if(!p.b||G.ph=='over')return;const t=G.bt[i];if(t===0){const m=e.bot(G,i);G.bt[i]=m?{at:now+m[2],a:m[0],x:m[1]}:1}else if(t.at&&now>=t.at){const n=G.pn;G.bt[i]=1;gsAct(G,i,t.a,t.x,now);did=true;if(G.pn==n&&G.bt[i]===1&&e.more)G.bt[i]=0}});if(e.tick&&e.tick(G,now))did=true;return did}
 function gsAct(G,p,a,x,now){if(a=='typ')return p>=0&&p<G.P.length&&!!G.end&&gsTyping(G,p,now)!==false;const f=GS[G.k].act[a];if(!f||!(p>=0&&p<G.P.length))return false;return f(G,p,x,now)!==false}
-const gsView=(G,p)=>{const v=JSON.parse(JSON.stringify(G));v.me=p;for(const k of ['bt','rs','un','lg','pc','ff','fk','rl','ty','kn','no'])delete v[k];GS[G.k].hide(v,p,G);return v};
+const gsView=(G,p)=>{const v=JSON.parse(JSON.stringify(G));v.me=p;for(const k of ['bt','rs','un','lg','pc','ff','fk','rl','ty','kn','no','sk'])delete v[k];GS[G.k].hide(v,p,G);return v};
 const gsTxt=x=>String(x==null?'':x).trim().slice(0,70);
 /* ===== When the computer judged an answer wrong, the person in charge puts it right (Everybody Says and Off the Charts; Know It All has its own way, below) =====
    unsay: an answer that was close but not the same is taken back right away, and play goes on from there as a miss.
@@ -151,6 +151,7 @@ const llP=(G,i)=>(G.own||LL_DATA)[i],esQ=(G,i)=>(G.own||ES_DATA)[i];
 /* ---- reading a Lucky Letters board the way a person does: v is what's on the screen, got the letters called. Everyday words come from all the text in the four game shows.
    known: a saying in this category that fits. guess: the likeliest word for each blank, and odds that they're all right. p: how likely each letter is to be up there. f: how much is showing.
    When it's scrambled, a word only has to hold the letters showing, in any order, except the ones pinned in place */
+const LL_LV=[['0','Easy'],['1','Normal'],['2','Hard']];
 let LL_LEX=null,llMemo={};
 function llLex(){if(LL_LEX)return LL_LEX;const n=new Map(),add=(t,k)=>gsTxt2W(t).forEach(w=>n.set(w,(n.get(w)||0)+k));LL_DATA.forEach(x=>add(x[1],2));KA_CATS.forEach(c=>c.q.forEach(q=>{add(q.q,1);q.a.forEach(a=>add(a,1))}));ES_DATA.forEach(q=>{add(q.q,1);q.a.forEach(a=>a.t.forEach(t=>add(t,1)))});OC_DATA.forEach(q=>q.a.forEach(a=>a.t.forEach(t=>add(t,1))));
   LL_LEX={};n.forEach((c,w)=>(LL_LEX[w.length]=LL_LEX[w.length]||[]).push([w,Math.pow(c,.8)]));return LL_LEX}
@@ -161,22 +162,25 @@ function llFits(w,b,at,pins,got,toss){if(w.length!=b.length)return false;const n
   for(let i=0;i<w.length;i++){const c=b[i],x=w[i],L=x>='A'&&x<='Z';if(c!='_'&&!(c>='A'&&c<='Z')||!L){if(c!=x)return false;continue}
     if(!pins||pins[at+i]){if(c=='_'?!toss&&got.includes(x):c!=x)return false}else{have.push(x);if(c!='_')need.push(c)}}
   if(!pins)return true;for(const c of need){const i=have.indexOf(c);if(i<0)return false;have.splice(i,1)}return toss||!have.some(x=>got.includes(x))}
-function llRead(v,got,toss,all,no){const key=v.cat+v.t+got+(v.pins||'')+no;if(llMemo.key==key&&llMemo.all==all)return llMemo.r;const flat=s=>s.replace(/[^A-Z]/g,''),b=v.t,sq=(b.match(/[A-Z_]/g)||[]).length,f=(sq-(b.match(/_/g)||[]).length)/sq-(v.pins?.08:0),lex=llLex(),miss={},p={};let odds=1,guess=b;
-  const known=(all.find(x=>x[0]==v.cat&&!no.includes(flat(x[1]))&&x[1].split(' ').length==b.split(' ').length&&(()=>{let at=0;return x[1].length==b.length&&x[1].split(' ').every((w,i)=>{const z=b.split(' ')[i],ok=llFits(w,z,at,v.pins,got,toss);at+=z.length+1;return ok})})())||[])[1]||'';
-  for(const m of b.matchAll(/[A-Z_']+/g)){const w=m[0],at=m.index;if(!w.includes('_')&&(!v.pins||[...w].every((c,i)=>c=="'"||v.pins[at+i])))continue;const c=(lex[w.length]||[]).filter(([x])=>llFits(x,w,at,v.pins,got,toss)),sum=c.reduce((t,x)=>t+x[1],0);
+const llHash=(s,k)=>{let h=2166136261^k;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);h^=h>>>15;h=Math.imul(h,2246822519);h^=h>>>13;return(h>>>0)/4294967296};
+function llRead(v,got,toss,all,no,who,knows,recalls){const key=who+v.cat+v.t+got+(v.pins||'')+no;if(llMemo.all!=all)llMemo={all,m:new Map()};if(llMemo.m.has(key))return llMemo.m.get(key);if(llMemo.m.size>40)llMemo.m.clear();const flat=s=>s.replace(/[^A-Z]/g,''),b=v.t,sq=(b.match(/[A-Z_]/g)||[]).length,f=(sq-(b.match(/_/g)||[]).length)/sq-(v.pins?.08:0),lex=llLex(),miss={},p={};let odds=1,guess=b;
+  const known=(all.find(x=>x[1].length==b.length&&x[0]==v.cat&&(()=>{let at=0;const Z=b.split(' '),X=x[1].split(' ');return X.length==Z.length&&X.every((w,i)=>{const z=Z[i],ok=llFits(w,z,at,v.pins,got,toss);at+=z.length+1;return ok})})()&&!no.includes(flat(x[1]))&&knows(x[1]))||[])[1]||'';
+  for(const m of b.matchAll(/[A-Z_']+/g)){const w=m[0],at=m.index;if(!w.includes('_')&&(!v.pins||[...w].every((c,i)=>c=="'"||v.pins[at+i])))continue;const c=(lex[w.length]||[]).filter(([x,n])=>llFits(x,w,at,v.pins,got,toss)&&recalls(x,n)),sum=c.reduce((t,x)=>t+x[1],0);
     if(!sum){odds=0;const n=(w.match(/_/g)||[]).length;for(const l in LL_EN)miss[l]=(miss[l]??1)*Math.pow(1-LL_EN[l]/6,n);continue}
     const hid=new Map();let top=c[0];for(const x of c){if(x[1]>top[1])top=x;for(const l of new Set(x[0]))if(l!="'"&&!got.includes(l))hid.set(l,(hid.get(l)||0)+x[1])}
     hid.forEach((q,l)=>miss[l]=(miss[l]??1)*(1-q/sum));odds*=top[1]/sum;guess=guess.slice(0,at)+top[0]+guess.slice(at+w.length)}
-  for(const l in LL_EN)p[l]=1-(miss[l]??1);if(guess.includes('_')||no.includes(flat(guess))){guess='';odds=0}const r={f,known,guess,odds,p};llMemo={key,all,r};return r}
+  for(const l in LL_EN)p[l]=1-(miss[l]??1);if(guess.includes('_')||no.includes(flat(guess))){guess='';odds=0}const r={f,known,guess,odds,p};llMemo.m.set(key,r);return r}
 /* somebody who knows the answer calls a letter that's in it. Anybody else goes by what looks likely and by habit (T, N, S, R first), which is sometimes wrong */
-function llPick(set,k,got,R){const l=[...set].filter(c=>!got.includes(c));if(!l.length)return '';const sure=k?l.filter(c=>k.includes(c)):[];if(sure.length)return sure[gsRnd(sure.length)];
-  const w=l.map(c=>Math.pow(.02+(R.p[c]||0)*.75+(LL_EN[c]||0)*.25,4.5));let x=Math.random()*w.reduce((a,b)=>a+b,0);return l[w.findIndex(q=>(x-=q)<=0)]||l[0]}
+function llPick(set,k,got,R,care){const l=[...set].filter(c=>!got.includes(c));if(!l.length)return '';const sure=k?l.filter(c=>k.includes(c)):[];if(sure.length)return sure[gsRnd(sure.length)];
+  const w=l.map(c=>Math.pow(.02+(R.p[c]||0)*.75+(LL_EN[c]||0)*.25,care));let x=Math.random()*w.reduce((a,b)=>a+b,0);return l[w.findIndex(q=>(x-=q)<=0)]||l[0]}
 GS.wheel={title:'Lucky Letters',icon:'🎡',min:3,max:6,
   make(P,o,used=[],own=null){const LL_DATA_=own||LL_DATA,N=o.len=='full'&&!o.run?5:3,all=LL_DATA_.map((_,i)=>i),fr=all.filter(i=>!used.includes(i)),ix=own?all:gsMix(fr.length>N+2?fr:all),pz=[],cats=new Set();
     for(const i of ix){if(pz.length>=N+1)break;const c=LL_DATA_[i][0];if(cats.has(c)&&!own)continue;cats.add(c);pz.push(i)} // a different category each time; the first is the toss-up
     const bz=own?ix.filter(i=>!pz.includes(i)).sort((a,b)=>Math.abs(own[a][1].length-12)-Math.abs(own[b][1].length-12))[0]:gsMix(ix.filter(i=>!pz.includes(i)&&LL_DATA_[i][1].length<=16&&LL_DATA_[i][1].length>=8))[0];
-    return{k:'wheel',own,o,P,sc:P.map(()=>0),rm:P.map(()=>0),pz,bz,used:[...pz,bz],rd:o.run?1:0,N,cur:gsRnd(P.length),st:0,got:'',pin:'',mix:+o.mix?1:0,ang:0,sp:0,rot:0,out:[],msg:'',run:o.run?1:0,x:0}},
+    return{k:'wheel',own,o,P,sc:P.map(()=>0),rm:P.map(()=>0),pz,bz,used:[...pz,bz],rd:o.run?1:0,N,cur:gsRnd(P.length),st:0,got:'',pin:'',mix:+o.mix?1:0,sk:this.skills(P,o.lv),ang:0,sp:0,rot:0,out:[],msg:'',run:o.run?1:0,x:0}},
   mul:G=>G.run?G.rd:1,
+  /* how good each computer is, from 0 to 4: the level picked (Easy, Normal, Hard), then one is a bit hopeless, one average and one sharp. sd decides which sayings and words each of them happens to know this game */
+  skills(P,lv){const l=lv==null?1:+lv,m=gsMix([0,1,2]),b=P.map((p,i)=>i).filter(i=>P[i].b),r=b.length==1?[1]:b.length==2?gsMix([0,2]):b.map((_,k)=>m[k%3]);return{sd:gsRnd(1e6),s:P.map((_,i)=>l+(r[b.indexOf(i)]??1))}},
   ans:G=>llP(G,G.bon?G.bz:G.pz[G.rd])[1],flat:s=>s.replace(/[^A-Z]/g,''),
   start(G,now){gsEv(G,'intro');G.rev=[];gsGo(G,'intro',3000,now)},
   left(G,set){return [...new Set(this.flat(this.ans(G)))].filter(c=>set.includes(c)&&!G.got.includes(c))},
@@ -193,7 +197,7 @@ GS.wheel={title:'Lucky Letters',icon:'🎡',min:3,max:6,
   loose(G){const t=this.ans(G),p=this.mixed(G).pin;return[...G.got].filter(c=>[...t].some((x,i)=>x==c&&!p[i]))},
   toss(G,now){gsGo(G,'toss',850,now)},
   turn(G,now,p=G.cur){G.cur=p;if(!this.left(G,LL_ABC).length&&!(this.scr(G)&&this.loose(G).length))return this.won(G,p,now,true);gsGo(G,'turn',15000,now)},
-  pass(G,now,why){G.msg=why;if(G.run)G.x++;if(G.kn&&G.kn.rd==G.rd)G.kn.at=G.kn.at.map(x=>x-.012); // the longer it goes on, the more it comes to people
+  pass(G,now,why){G.msg=why;if(G.run)G.x++;if(G.kn&&G.kn.rd==G.rd){const a=this.left(G,LL_FREQ).length?1:6;G.kn.n+=a;G.kn.at=G.kn.at.map(x=>x-.01*a)} // the longer it goes on, the more it comes to people
     const n=(G.cur+1)%G.P.length;gsGo(G,'pass',1900,now);G.nx=n},
   /* wrong guesses at this puzzle. They can only be put right once it's showing, so the person in charge isn't told anything early. It takes the puzzle away from whoever got it */
   note(G,p,x){if(G.P[p].b||!gsTxt(x)||G.run||G.bon)return;G.rn=(G.rn||0)+1;G.rl=[{id:G.rn,p,x:gsTxt(x),rd:G.rd,rm:G.rm[p]},...(G.rl||[]).filter(e=>e.rd==G.rd)].slice(0,8)},
@@ -239,9 +243,10 @@ GS.wheel={title:'Lucky Letters',icon:'🎡',min:3,max:6,
       if(G.ph=='bsolve'&&p==G.who){if(!ok){gsEv(G,'wrong');G.bt[p]=0;return}G.all=1;G.bw=25000;G.sc[p]+=25000;gsEv(G,'solve');return gsGo(G,'bend',5600,now)}return false},
     back(G,p,x,now){if(G.ph!='solve'&&G.ph!='place'||p!=G.cur)return false;G.ph='turn';G.bt=G.P.map(()=>0)}},
   /* the computers play from the board alone. They get what a phone gets (hide), so there's no answer to peek at: see llRead */
-  bot(G,p){const v={};this.hide(v,p,G);if(!G.kn||G.kn.rd!=G.rd)G.kn={rd:G.rd,at:G.P.map(()=>(G.bon?.68+Math.random()*.6:G.rd?.62+Math.random()*.38:.55+Math.random()*.42)+(v.cat=='Before and After'?.06:0)+(G.mix?.06:0))};
-    const no=G.no||[],R=llRead(v,G.got,v.toss,G.own||LL_DATA,no),k=R.f>=G.kn.at[p]?R.known:'',sure=k||(R.odds>.6&&R.f>.55?R.guess:''),any=k||R.guess;
-    const pick=set=>llPick(set,k,G.got,R); // which letter to call
+  bot(G,p){const v={};this.hide(v,p,G);if(!G.kn||G.kn.rd!=G.rd)G.kn={rd:G.rd,n:0,at:G.P.map((_,i)=>[.89,.85,.78,.7,.61][G.sk.s[i]]+Math.random()*.2+(G.bon?.05:0)+(v.cat=='Before and After'?.06:0))};
+    const no=G.no||[],q=G.sk.s[p],more=G.kn.n*.012,h=(s,k)=>llHash(s,G.sk.sd+p*977+k),KN=[.12,.28,.5,.68,.88][q]+more,WD=[.3,.45,.62,.78,.95][q]+more; // the sayings it knows, and the words that come to mind: common ones nearly always
+    const R=llRead(v,G.got,v.toss,G.own||LL_DATA,no,p+'.'+G.kn.n+'.'+G.sk.sd,s=>h(s,1)<KN,(w,c)=>h(w,2)<WD*(.7+.3*c)),k=R.f>=G.kn.at[p]?R.known:'',sure=k||(R.odds>.6&&R.f>=Math.min(.92,G.kn.at[p]-.06)?R.guess:''),any=k||R.guess;
+    const pick=set=>llPick(set,k,G.got,R,[1.8,2.5,3.2,4,4.5][q]); // which letter to call
     if(G.ph=='toss')return!G.out.includes(p)&&sure?['buzz',0,250+gsRnd(550)]:null;
     if(G.ph=='tsolve')return p==G.who?['say',sure||any||'?',2200+gsRnd(1500)]:null;
     if(G.ph=='bpick'||G.ph=='bsolve'||G.ph=='bfix'){if(p!=G.who)return null;if(G.ph=='bpick')return['letter',pick(this.bmay(G)),900];if(G.ph=='bfix')return['letter',gsMix(v.lo)[0],1800];const x=k||(R.odds>.6?R.guess:'');return x?['say',x,4000+gsRnd(9000)]:null}
