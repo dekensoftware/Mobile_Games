@@ -1561,6 +1561,63 @@ body.nettv>header,body.nettv>main,body.nettv>footer,body.nettv>#today{display:no
 .nmcr{position:absolute;left:0;right:0;top:60px;text-align:center;font:800 34px/1 "Barlow Condensed",sans-serif;color:#ffd75e}.nmwall{position:absolute;left:24px;right:24px;top:102px;display:grid;grid-template-columns:repeat(13,1fr);gap:8px}.nmwall div{background:#ece5d6;color:#16181d;border-radius:9px;overflow:hidden;text-align:center}.nmwall b{display:block;font:700 18px/1.25 Barlow,sans-serif}
 .nmpl{position:absolute;left:24px;right:24px;bottom:58px;display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:12px}.nmpl>div{background:rgba(0,0,0,.3);border-radius:14px;border:3px solid transparent;padding:10px 16px}.nmpl .ok{border-color:#7fe08a}.nmpl p{margin:0;font:500 20px/1.3 Barlow,sans-serif}.nmpl span{font:700 27px/1.15 "Barlow Condensed",sans-serif}.nmpl .y{color:#ffd75e}.nmpl .n{color:#ffb0a6}.nmtv .dttv{display:none}.ntv.nmtv .pclkw{position:absolute;left:auto;right:24px;top:275px;bottom:auto;width:88px;margin:0;transform:scale(.72)}
 .nmend{position:absolute;inset:66px 24px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}.nmend h1{font:800 64px/1.2 "Barlow Condensed",sans-serif;margin:0;color:#ffd75e}.nmend .nmwho div{width:176px}.nmend .nmwho .hl{box-shadow:0 0 0 6px #ff5a4e}.nmend .nmwho b{font-size:26px}.nmend .nmwho small{font-size:20px}
+/* Price Check. .prcm is the show on either screen, .tv makes it big */
+.pph.pk-price,.ntv.prctv{background:radial-gradient(120% 90% at 50% 25%,#d8462a,#8a1538 45%,#3a0a3c)}#ct .nph.pk-price:not(.ctset){padding:4px 10px 10px}.nph.pk-price .pb:has(.prcm){flex:1;display:flex}.nph.pk-price .pb>.prcm{flex:1}
+.prcm{display:flex;flex-direction:column;gap:9px;color:#fff;text-align:center;font:500 16px/1.3 Barlow,sans-serif;min-width:0}.prcm h1{font:800 31px/1.05 "Barlow Condensed",sans-serif;margin:0;color:#ffd34d}.pph .prcm h1,.ntv .prcm h1{white-space:normal;overflow:visible;overflow-wrap:break-word}.prcm h1.lng{font-size:25px}.prctop:not(:has(.prcck)){padding:0 6px}.prcm p{margin:0}.prctop{position:relative;min-height:52px;display:flex;flex-direction:column;justify-content:center;padding:0 48px}.prcsub{font:600 16px/1.25 Barlow,sans-serif}.prcsub.y{color:#ffd34d}.prcst{display:flex;flex-direction:column;gap:9px;align-items:center;width:100%;min-width:0}.prcc{display:flex;flex-direction:column;gap:9px}.prcc:empty{display:none}.prcp{font:500 16px/1.3 Barlow,sans-serif}.prcbig{font:800 28px/1.1 "Barlow Condensed",sans-serif}.prcm em{font-style:normal;font-size:.86em;opacity:.9}
+.nph .prcm button{margin:0;touch-action:manipulation}.prcck{position:absolute;right:0;top:4px;width:44px;height:44px;border-radius:50%;background:conic-gradient(#ffd34d var(--p),rgba(0,0,0,.35) 0);display:grid;place-items:center}.prcck b{width:34px;height:34px;border-radius:50%;background:#3a0a3c;font:800 19px/34px "Barlow Condensed",sans-serif;color:#fff}.prcck.low{background:conic-gradient(#fff var(--p),#d8322f 0)}.prcck.low b{background:#d8322f}
+.prcs{display:grid;gap:8px;width:100%;max-width:460px;grid-template-columns:repeat(2,minmax(0,1fr))}.prcs.n1{grid-template-columns:minmax(0,250px);justify-content:center}.prcs.n6,.prcs.n9{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.prcs.ln{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.prci{position:relative;box-sizing:border-box;height:100%;background:#fffdf6;color:#16181d;border-radius:12px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;min-width:0}.prci i{font:normal 40px/1.1 sans-serif}.prci b{font:700 16px/1.15 Barlow,sans-serif;overflow-wrap:anywhere;max-width:100%}.n1 .prci i{font-size:60px}.n1 .prci b{font-size:19px}.n1.sm .prci i{font-size:36px}.n1.sm .prci b{font-size:17px}.n6 .prci i,.n9 .prci i,.ln .prci i{font-size:28px}.n6 .prci b,.n9 .prci b,.ln .prci b{font-size:13.500px}
+.prci strong{font:800 21px/1 "Barlow Condensed",sans-serif;background:#ffd34d;border-radius:6px;padding:3px 9px;animation:prcpop .45s cubic-bezier(.3,1.6,.5,1)}@keyframes prcpop{from{transform:scale(0)}}.prci.win{box-shadow:0 0 0 4px #ffd34d}.prci.in{background:#bfe6c8}.prci.new{box-shadow:0 0 0 3px #ffd34d}.nph .prcs button{min-height:0;height:auto;padding:0;background:none;border-radius:12px;white-space:normal;opacity:1}.nph .prcs button.on .prci{background:#dff3e4}.nph .prcs button:active .prci{background:#ffe9a8}
+.prci u{position:absolute;left:5px;top:5px;width:27px;height:27px;border-radius:50%;background:#1d7a4c;color:#fff;font:800 17px/27px Barlow,sans-serif;text-decoration:none}.ln .prci u{animation:prcpop .4s both cubic-bezier(.3,1.6,.5,1)}.ln .prci u.n{background:#c0271f}
+.prct2,.prc2{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;width:100%;max-width:460px;margin:0 auto}.prct2{grid-template-columns:none}.prc2{grid-template-columns:none}.prct2 span,.nph .prct2 button{background:#ffd34d;color:#16181d;border-radius:11px;font:800 26px/56px "Barlow Condensed",sans-serif;min-height:56px;padding:0}.prct2 .y{background:#7fe08a}.prct2 .n{background:#6d5560;color:#fff}.nph .prc2 button{min-width:0;padding:0 6px;overflow-wrap:anywhere;white-space:normal;line-height:1.1}
+.prctag{font:800 34px/1 "Barlow Condensed",sans-serif;background:#ffd34d;color:#16181d;border-radius:8px;padding:6px 16px}.prcchips{display:flex;gap:5px;justify-content:center;min-height:24px}.prcchips i{width:24px;height:24px;border-radius:50%;background:#ffd34d;box-shadow:inset 0 0 0 3px #c89210}.prcchips.p i{background:none;box-shadow:none;font:normal 22px/24px sans-serif}
+.prcpad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;width:100%;max-width:400px;margin:0 auto}.prcpv{grid-column:1/4;background:#fff;color:#16181d;border-radius:11px;font:800 32px/46px "Barlow Condensed",sans-serif;min-height:46px}.nph .prcpad button{min-height:46px;padding:0;font:700 23px/1 Barlow,sans-serif;background:rgba(255,255,255,.17);color:#fff;border-radius:11px}.nph .prcpad .gold{background:#ffd34d;color:#16181d}.nph .prcpad button.hit{background:#fff;color:#16181d}.prcpad small{display:none}
+.nph .prcstop{min-height:76px;font-size:30px}.prcnum{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.nph .prcnum button{min-height:52px;padding:0;font-size:24px;background:rgba(255,255,255,.17);color:#fff}
+.prcr{display:flex;flex-direction:column;gap:5px;width:100%;max-width:460px}.prcr div{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.3);border-radius:10px;padding:7px 12px;font:600 17px/1.2 Barlow,sans-serif}.prcr b{flex:1;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.prcr i{font:800 20px/1 "Barlow Condensed",sans-serif;color:#ffd34d}.prcr .win{box-shadow:inset 0 0 0 2px #ffd34d}
+.prcres{border-radius:12px;padding:9px 12px;background:rgba(0,0,0,.35);display:flex;flex-direction:column;gap:2px;width:100%;box-sizing:border-box;max-width:460px;animation:prcpop .4s ease-out}.prcres b{font:800 27px/1.1 "Barlow Condensed",sans-serif}.prcres.y{background:#ffd34d;color:#16181d}.prcres span{font:600 17px/1.25 Barlow,sans-serif}.prcres small{font:600 15px/1.25 Barlow,sans-serif}
+.prcin{display:flex;flex-direction:column;align-items:center;gap:9px;animation:prcup .5s ease-out}@keyframes prcup{from{transform:translateY(24px);opacity:0}}.prcin i{font:normal 78px/1.1 sans-serif}.prcin p{font:500 18px/1.35 Barlow,sans-serif;max-width:430px}.prcin strong{font:800 24px/1.1 "Barlow Condensed",sans-serif;color:#ffd34d}.prcin .prcup{font:800 25px/1.1 "Barlow Condensed",sans-serif}
+.prcvs{display:flex;gap:7px;justify-content:center;width:100%;max-width:460px}.prcvs span{flex:1;min-width:0;background:rgba(0,0,0,.3);border-radius:10px;padding:6px;font:700 17px/1.2 Barlow,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.prcvs .on{background:#ffd34d;color:#16181d}.prcvs b{font-size:1.2em;margin-left:5px;color:#ffd34d}
+/* the pegs, the mountain, the green */
+.prcdrop{width:min(100%,300px);display:block}.prcslots{display:grid;grid-template-columns:repeat(9,1fr);gap:2px;width:min(100%,300px)}.nph .prcslots button{min-height:46px;padding:0;font-size:17px;background:#ffd34d;color:#16181d;border-radius:7px}.prcdrop text{font-family:"Barlow Condensed",sans-serif;font-weight:800}.prcdrop .hit rect{stroke:#fff;stroke-width:2;animation:prcglow .4s 3.2s 4 alternate both}@keyframes prcglow{from{stroke-opacity:0}}
+.prcmtn,.prcgrn{width:100%;max-width:460px;display:block;border-radius:12px}.prcmtn{background:linear-gradient(#7fc4e8,#d6eef8)}.prcmtn text{font-family:Barlow,sans-serif;font-weight:700}.prcgoat .gb{animation:prchop .24s 0s infinite alternate;animation-play-state:running}@keyframes prchop{to{transform:translateY(-3px)}}.prcgoat.fall .gb{animation:prcfall 1.4s var(--w) ease-in forwards}@keyframes prcfall{to{transform:translate(26px,150px) rotate(420deg)}}
+.prcmt{position:relative;width:100%;max-width:460px;height:42px;background:linear-gradient(90deg,#c0271f,#e8a11b 30%,#e8a11b 70%,#c0271f);border-radius:9px;overflow:hidden}.prcmt>b{position:absolute;top:0;bottom:0;background:#3fbf5f}.prcmk{position:absolute;top:0;bottom:0;width:6px;margin-left:-3px;background:#fff;box-shadow:0 0 0 2px #16181d}
+.prcsl{display:flex;gap:58px;align-items:center;justify-content:center;width:100%}.prcsl .prcs{width:170px}.prclad{position:relative;height:270px;width:74px;margin:10px 0}.prclad em{position:absolute;right:calc(100% + 7px);transform:translateY(50%);font:700 15px/1 Barlow,sans-serif;opacity:1}.prclad s{position:absolute;left:-6px;right:-6px;height:4px;margin-bottom:-2px;background:#ffd34d;z-index:2;box-shadow:0 0 0 1.500px #16181d;animation:prcpop .5s}.prcmt.up{height:100%;background:linear-gradient(#2f6fd6,#123b7a);border-radius:8px}.prcmt.up .prcmk{left:0;width:100%;margin:0;top:auto;box-sizing:border-box;background:rgba(255,255,255,.3);border:4px solid #ffd34d;box-shadow:none;border-radius:6px}
+.prcpb{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;background:#123b7a;padding:9px;border-radius:12px;width:100%;max-width:430px;box-sizing:border-box}.prcpb>*{aspect-ratio:1;border-radius:50%;min-width:0}.prcpb i,.nph .prcpb .h{background:radial-gradient(#ffe9a8,#f0b429);min-height:0;padding:0;border-radius:50%;display:block;box-shadow:inset 0 0 0 2px #c89210}.prcpb span{background:#fff;color:#16181d;display:grid;place-items:center;font:800 14px/1 "Barlow Condensed",sans-serif}.prcpb .new{animation:prcpunch .5s .35s both;box-shadow:0 0 0 3px #ff7a66}@keyframes prcpunch{0%{transform:scale(1);background:#f0b429;color:transparent}35%{transform:scale(.4)}to{transform:scale(1.12)}}
+.prcdg{display:flex;gap:8px;align-items:center;font:800 46px/1 "Barlow Condensed",sans-serif}.prcdg span{width:54px;height:64px;line-height:64px;border-radius:9px;background:#fffdf6;color:#16181d}.prcdg .cur{background:#ffd34d}.prcbk{display:flex;gap:4px;justify-content:center}.prcbk i{font:800 16px/27px "Barlow Condensed",sans-serif;width:40px;background:#3f9d63;border-radius:4px;box-shadow:inset 0 0 0 2px #c9efcf}.prcbk .gone{opacity:.2;transform:translateY(12px) rotate(9deg);transition:all .7s}
+.prcbar{position:relative;width:100%;max-width:460px;height:36px;border-radius:9px;background:rgba(0,0,0,.4);overflow:hidden}.prcbar i{position:absolute;inset:0 auto 0 0;background:#e8a11b;transition:width .8s}.prcbar b{position:absolute;top:0;bottom:0;background:#3fbf5f}.prcbar em{position:absolute;inset:0;font:800 23px/36px "Barlow Condensed",sans-serif;opacity:1;text-shadow:0 1px 3px #000}.prcbar.bust i{background:#c0271f}
+.prcud{font:800 30px/1.1 "Barlow Condensed",sans-serif;background:rgba(0,0,0,.3);border-radius:11px;padding:7px 16px;min-width:190px}.prcud.up{background:#2f6fd6}.prcud.dn{background:#a83a8c}.prcud.ok{background:#ffd34d;color:#16181d}.prclog{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;font:700 15px/1.3 Barlow,sans-serif;min-height:22px}.prclog .up,.prclog .dn{background:rgba(0,0,0,.3);border-radius:7px;padding:1px 7px}
+.ar-prcputt{width:100%;max-width:calc(min(56vh,560px)*.7);height:min(56vh,560px);position:relative;border-radius:14px;overflow:hidden;touch-action:none}.p-result .ar-prcputt{height:min(38vh,380px);max-width:calc(min(38vh,380px)*.7)}.ar-prcputt .acw{position:absolute;inset:0}.ntv .tv .ar-prcputt{position:relative;left:auto;top:auto;border-radius:14px;height:410px;width:680px;max-width:none}.ntv .tv.p-result .ar-prcputt{height:300px;width:500px}
+/* the digit games (price-more.js) */
+.nph .prcdg button{width:58px;min-height:64px;padding:0;border-radius:9px;background:#ffd34d;color:#16181d;font:800 46px/64px "Barlow Condensed",sans-serif}.prcdg .y,.nph .prcdg .y{background:#7fe08a}.prcdg .n{background:#ff9d92}.prcdg .gone{animation:prcsq 1s .3s both}@keyframes prcsq{40%{transform:translateY(-22px);opacity:1}to{transform:translateY(60px) rotate(40deg);width:0;margin:0 -4px;opacity:0}}
+.prcxs{display:flex;gap:9px}.prcxs i{width:36px;height:36px;border-radius:8px;background:rgba(0,0,0,.35);color:rgba(255,255,255,.25);font:800 25px/36px Barlow,sans-serif}.prcxs .on{background:#d8322f;color:#fff;animation:prcpop .4s}.prctile{width:68px;height:68px;border-radius:50%;background:rgba(0,0,0,.3);font:800 44px/68px "Barlow Condensed",sans-serif}.prctile.d,.prctile.x{background:#fffdf6;color:#16181d;box-shadow:0 0 0 5px #ffd34d;animation:prcpop .45s}.prctile.x{background:#d8322f;color:#fff}
+.prcrow{display:flex;flex-direction:column;gap:9px;align-items:center;width:100%}.prci strong.dim{opacity:.45}.prci strong.n{background:#ff9d92}.prcpond{display:grid;grid-template-columns:repeat(5,48px);gap:5px;background:linear-gradient(#2f86c9,#1b5b96);padding:9px;border-radius:16px}.prcpond>*,.nph .prcpond button{width:48px;min-height:46px;height:46px;padding:0;border-radius:46% 54% 50% 50%/54% 48% 52% 46%;background:#8d98a5;color:#16181d;font:800 25px/46px "Barlow Condensed",sans-serif;opacity:1}.prcpond span{opacity:.62}.nph .prcpond .nx{background:#fffdf6;box-shadow:0 0 0 3px #ffd34d}.prcpond .nx{opacity:1;background:#fffdf6}.prcpond .at{opacity:1;background:#7fe08a}.prcpond .now{background:#ffd34d;box-shadow:0 0 0 3px #fff}.prcpond .bad{opacity:1;background:none}.prcpond .was{opacity:1;background:#cfe9d6}
+.prcoff{display:flex;gap:7px}.prcoff div{display:flex;flex-direction:column;gap:6px;align-items:center}.prcoff b{width:58px;height:66px;border-radius:10px;background:#fffdf6;color:#16181d;font:800 48px/66px "Barlow Condensed",sans-serif}.prcoff b.ch{background:#ffe9a8}.prcoff b.y{background:#7fe08a}.prcoff i,.nph .prcoff button{width:58px;min-height:46px;padding:0;border-radius:10px;font:normal 800 21px/46px Barlow,sans-serif;background:rgba(255,255,255,.17);color:#fff}.prcoff i{opacity:.3}.prcoff i.on{opacity:1}.prcoff i.on,.nph .prcoff .on{background:#ffd34d;color:#16181d}
+.prcdc{display:flex;gap:14px}.prcdc div{width:58px;height:58px}.prcdc em{display:block;font-size:34px!important;line-height:58px;opacity:.35!important}.prcdie{width:58px;height:58px;display:block}.prcdc .roll svg{animation:prcroll 1.4s cubic-bezier(.2,.7,.3,1) both}@keyframes prcroll{from{transform:translate(-190px,-30px) rotate(-900deg) scale(1.3)}70%{transform:translate(8px,0) rotate(20deg)}to{transform:none}}
+.prcroad{display:flex;flex-direction:column;gap:20px;width:100%;max-width:330px;position:relative}.prcroad:before{content:"";position:absolute;left:50%;top:10px;bottom:10px;width:64px;margin-left:-32px;background:repeating-linear-gradient(#ffd34d 0 13px,transparent 13px 26px) 50%/5px 100% no-repeat #3a3f47}.prcroad>div{position:relative}.prcroad .prci{flex-direction:row;gap:10px;padding:9px 12px;min-height:60px}.prcroad .prci i{font-size:32px}.prcroad .prci b{flex:1;font-size:16px}.prcroad .prci strong{font-size:26px}.prcroad .prci strong u{position:static;display:inline-block;background:#c0271f;border-radius:5px;width:auto;height:auto;padding:0 6px;font:inherit}.prcroad .far .prci{opacity:.72}.prcroad .nx .prci{box-shadow:0 0 0 3px #ffd34d}.nph .prc2.prclg button{font:800 38px/62px "Barlow Condensed",sans-serif;min-height:62px}
+.prcsk{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:100%;max-width:460px}.prcsk div{background:#b9803f;border-radius:5px 5px 11px 11px;padding:6px 2px;border-top:4px dashed #8a5a26;display:flex;flex-direction:column;gap:2px}.prcsk b{font:800 21px/1.1 "Barlow Condensed",sans-serif}.prcsk i{font:normal 29px/1.2 sans-serif}.prcsk em{font:700 15px/1.1 Barlow,sans-serif!important;opacity:1!important;color:#ffe9a8}.prcsk .cur{box-shadow:0 0 0 3px #ffd34d}.prcsk .y{background:#1d7a4c}.prcsk .n{background:#c0271f}.prci.no{background:#ffc9c2}.tags .prci strong{animation:none}.nph .prclev:not([disabled]){background:#d8322f;color:#fff}
+.prcsafe{width:150px;display:block}.prcsafe .dr{transform-origin:12px 44px;transition:transform 1s 1.1s}.prcsafe.open .dr{transform:scaleX(.12)}.prcsafe .dl{transform-origin:60px 44px}.prcsafe.try .dl{animation:prcdial 1.1s both}@keyframes prcdial{30%{transform:rotate(200deg)}60%{transform:rotate(-140deg)}to{transform:rotate(90deg)}}
+@media(max-height:700px){.prcpond{grid-template-columns:repeat(5,42px)}.prcpond>*,.nph .prcpond button{width:42px;min-height:41px;height:41px;line-height:41px}.prcrow .prci i{font-size:26px}.p-result .prcrow .prci i,.prcm.p-result:not(.tv) .n9 .prci i{display:none}.p-result .prcpond{grid-template-columns:repeat(5,34px);gap:4px;padding:7px}.p-result .prcpond>*{width:34px;height:33px;min-height:33px;font-size:20px;line-height:33px}.prcsafe{width:112px}.prcroad{gap:13px}.prctile{width:58px;height:58px;line-height:58px}}
+.tv .prcdg .cur{background:#ffd34d}.tv .prcxs{gap:16px}.tv .prcxs i{width:64px;height:64px;font-size:46px;line-height:64px}.tv .prctile{width:92px;height:92px;font-size:62px;line-height:92px}.tv.p-result.g-bag .prcs i{font-size:40px!important}.tv.g-bag .prcst{gap:10px}.tv.g-bag .prcdg span{width:88px;height:98px;line-height:98px;font-size:76px}.tv .prcrow{flex-direction:row;justify-content:center;gap:60px}.tv .prcrow .prcs.n2{grid-template-columns:330px;width:auto}.tv .prcrow .prci{min-height:0}.tv .prcrow .prci i{font-size:60px}.tv .prcrow .prci b{font-size:24px}.tv .prcpond{grid-template-columns:repeat(5,76px);gap:8px;padding:14px}.tv .prcpond>*{width:76px;height:70px;font-size:44px;line-height:70px}.tv.p-result .prcpond{grid-template-columns:repeat(5,60px);gap:5px;padding:9px}.tv.p-result .prcpond>*{width:60px;height:46px;font-size:32px;line-height:46px}.tv.p-result .prcrow .prci i{font-size:36px}
+.tv .prcoff{gap:26px}.tv .prcoff b{width:112px;height:110px;font-size:88px;line-height:110px}.tv .prcoff i{width:112px;min-height:50px;font-size:32px;line-height:50px}.tv .prcdc{gap:30px}.tv .prcdc div,.tv .prcdie{width:100px;height:100px}.tv .prcdc em{font-size:60px!important;line-height:100px}.tv.p-result .prcdc div,.tv.p-result .prcdie{width:64px;height:64px}.tv.p-result.g-sack .prcs i,.tv.p-result.g-path .prcrow .prci i{display:none}.tv.p-result.g-path .prctop,.tv.p-result.g-sack .prctop{min-height:70px}.tv.g-dice .prcdg span{width:88px;height:100px;line-height:100px;font-size:78px}.tv .prcroad{flex-direction:row;max-width:1100px;gap:40px;align-items:center}.tv .prcroad:before{left:0;right:0;top:50%;bottom:auto;width:auto;height:74px;margin:-37px 0 0;background:repeating-linear-gradient(90deg,#ffd34d 0 22px,transparent 22px 44px) 0 50%/100% 6px no-repeat #3a3f47}.tv .prcroad>div{flex:1}.tv .prcroad .prci{flex-direction:column;min-height:240px}.tv .prcroad .prci i{font-size:84px}.tv .prcroad .prci b{flex:none;font-size:25px}.tv .prcroad .prci strong{font-size:52px}
+.tv .prcsk{max-width:900px;gap:14px}.tv .prcsk b{font-size:40px}.tv .prcsk i{font-size:52px}.tv .prcsk em{font-size:24px!important}.tv.g-sack .n6 .prci{min-height:150px}.tv .prcsafe{width:240px}.tv.p-result .prcsafe{width:130px}.tv.g-safe .prcst{gap:8px}.tv.g-safe .prcdg span{width:80px;height:90px;line-height:90px;font-size:70px}.tv.g-swap .prci{min-height:230px}.tv.p-result .prcs.n4 .prci,.tv.p-result .prcs.n6 .prci{min-height:0}
+.prcfn{text-align:right;white-space:nowrap}
+/* the big wheel */
+.prcdrum{position:relative;width:190px;height:230px;overflow:hidden;border-radius:14px;box-shadow:0 0 0 6px #ffd34d,0 6px 16px rgba(0,0,0,.4);background:#16181d}.prcdrum>div{will-change:transform}.prcdrum b{display:block;height:46px;font:800 30px/46px "Barlow Condensed",sans-serif;background:#23262e;color:#fff;box-shadow:inset 0 -2px #ffd34d}.prcdrum .g{background:#1d7a4c}.prcdrum .d{background:#c0271f}.prcdrum:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.75),transparent 35%,transparent 65%,rgba(0,0,0,.75));pointer-events:none}.prcdrum>i{position:absolute;z-index:1;left:0;right:0;top:40%;height:20%;box-sizing:border-box;border:4px solid #ffd34d;border-left-width:14px;border-right-width:14px}
+.prcord{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.prcord span{background:rgba(0,0,0,.3);border-radius:9px;padding:4px 10px;font:600 16px/1.3 Barlow,sans-serif}.prcord .on{background:#ffd34d;color:#16181d}.prcs.cs0 .prci,.prcs.cs1 .prci{animation:prccur .7s both}.prcs.cs0 .prci:nth-child(2),.prcs.cs1 .prci:nth-child(2){animation-delay:.2s}.prcs.cs0 .prci:nth-child(3),.prcs.cs1 .prci:nth-child(3){animation-delay:.4s}.prcs.cs0 .prci:nth-child(4),.prcs.cs1 .prci:nth-child(4){animation-delay:.6s}@keyframes prccur{from{clip-path:inset(0 50%)}to{clip-path:inset(-9px)}}
+@media(max-height:700px){.prcm:has(.prcpad){gap:6px}.prcm:has(.prcpad) .n1 .prci i{font-size:34px}.prcm:has(.prcpad) .n1 .prci b{font-size:16px}.nph .prcpad button{min-height:41px}.prcpv{min-height:38px;line-height:38px;font-size:27px}.prcm:has(.prcpad) .prctop{min-height:44px}.prcm:has(.prcpad) h1{font-size:26px}.prcm:has(.prcpad) .prcs.n4 .prci i{font-size:26px}.prcm:has(.prcpad) .prcs.n4 .prci b{font-size:14px}.prcm.g-climb:has(.prcpad) .prcmtn{height:112px}.prcin i{font-size:58px}.prcdrop{width:min(100%,262px)}.prcslots{width:min(100%,262px)}.prcdrum{transform:scale(.9)}.prcm.p-result:not(.tv) .prcdrop{width:auto;height:222px}.prcm.p-result:not(.tv) .prclad{height:200px}}
+/* the TV: rays and light bulbs around the stage, everybody's money along the bottom */
+.prcray{position:absolute;inset:-200px;background:repeating-conic-gradient(from 0deg at 50% 45%,rgba(255,211,77,.1) 0 9deg,transparent 9deg 18deg)}.prcbulbs{position:absolute;inset:6px;border-radius:16px;border:9px dotted #ffd34d;filter:drop-shadow(0 0 5px #ffd34d);animation:prcbulb 1s steps(2) infinite;pointer-events:none}@keyframes prcbulb{50%{border-color:#fff3c4;opacity:.65}}.prctv .ntitle{z-index:3;left:32px;top:26px}
+.prcm.tv{position:absolute;left:44px;right:44px;top:26px;bottom:112px;gap:12px}.tv .prctop{padding:0 220px;min-height:92px}.prcm.tv h1{font-size:60px}.prcm.tv h1.lng{font-size:46px}.prcm.tv .prctop:not(:has(.prcck)){padding:0 220px}.tv .prcsub{font-size:27px}.tv .prcck{width:88px;height:88px}.tv .prcck b{width:70px;height:70px;font-size:42px;line-height:70px}.tv .prcst{flex:1;justify-content:center;gap:14px;min-height:0}.tv .prcp{font-size:26px}.tv .prcbig{font-size:52px}
+.tv .prcs{max-width:none;gap:16px}.tv .prcs.n1{grid-template-columns:400px}.tv .prcs.n1.sm{grid-template-columns:330px}.tv .prcs.n2{grid-template-columns:repeat(2,400px);justify-content:center}.tv .prcs.n4{grid-template-columns:repeat(4,1fr)}.tv .prcs.n6{grid-template-columns:repeat(6,1fr)}.tv .prcs.n9{grid-template-columns:repeat(9,1fr);gap:10px}.tv .prci{padding:14px 10px;min-height:190px}.tv .prci i,.tv .n1 .prci i{font-size:104px}.tv .prci b,.tv .n1 .prci b{font-size:27px}.tv .prci strong{font-size:40px;padding:5px 14px}.tv .n1.sm .prci{min-height:0}.tv .n1.sm .prci i{font-size:64px}.tv .n1.sm .prci b{font-size:24px}.tv .n6 .prci i,.tv .n9 .prci i{font-size:58px}.tv .n6 .prci b{font-size:22px}.tv .n9 .prci b{font-size:19px}.tv .n9 .prci strong{font-size:30px}.tv .ln{gap:12px}.tv .ln .prci{min-height:120px}.tv .ln .prci i{font-size:44px}.tv .ln .prci b{font-size:20px}.tv .prci u{width:40px;height:40px;font-size:25px;line-height:40px}
+.tv .prct2{max-width:620px;gap:18px}.tv .prct2 span{font-size:52px;line-height:80px}.tv .prctag{font-size:58px}.tv .prcchips{min-height:42px}.tv .prcchips i{width:40px;height:40px;font-size:36px;line-height:40px}
+.tv .prcr{max-width:1000px;display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.tv .prcr.over{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}.tv .prcr div{font-size:26px;padding:9px 18px}.tv .prcr i{font-size:32px}.tv .prcres{max-width:900px;padding:12px 24px}.tv .prcres b{font-size:50px}.tv .prcres span{font-size:27px}.tv .prcres small{font-size:23px}
+.tv .prcin{gap:16px}.tv .prcin i{font-size:170px}.tv .prcin p{font-size:33px;max-width:900px}.tv .prcin strong{font-size:44px}.tv .prcin .prcup{font-size:50px}.tv .prcvs{max-width:800px}.tv .prcvs span{font-size:30px}
+.tv .prcdrop{width:auto;height:400px}.tv .prcmtn{max-width:none;width:auto;height:330px}.tv .prcgrn{max-width:none;width:auto;height:270px}.tv .prcmt{max-width:800px;height:56px}.tv .prcmt.up{height:100%}.tv.p-result .prcmtn,.tv.p-result .prcgrn{height:230px}.tv.p-result .prcdrop{height:310px}.tv.g-climb .prcs.n1 .prci{flex-direction:row;gap:16px}.tv.g-climb .prcs.n1{grid-template-columns:560px}.tv.g-climb .prcs.n1 .prci i{font-size:48px}
+.tv .prcsl{gap:150px}.tv .prcsl .prcs{width:400px}.tv .prclad{height:380px;width:170px}.tv.p-result .prclad{height:260px}.tv .prclad em{font-size:26px}.tv .prcpb{max-width:none;width:auto;grid-template-columns:repeat(10,72px);gap:9px;padding:16px}.tv .prcpb span{font-size:26px}.tv.p-result .prcpb{grid-template-columns:repeat(10,54px)}
+.tv .prcdg{font-size:104px;gap:14px}.tv .prcdg span{width:112px;height:134px;line-height:134px}.tv.p-result .prcdg{font-size:70px}.tv.p-result .prcdg span{width:80px;height:92px;line-height:92px}.tv .prcbk{gap:10px}.tv .prcbk i{width:84px;font-size:32px;line-height:54px}.tv .prcbar{max-width:900px;height:60px}.tv .prcbar em{font-size:42px;line-height:60px}.tv .prcud{font-size:62px;padding:12px 36px;min-width:420px}.tv .prclog{font-size:26px;gap:10px;min-height:38px}
+.tv .prcdrum.huge{width:400px;height:360px}.tv .prcdrum.huge b{height:72px;font-size:58px;line-height:72px}.tv .prcord span{font-size:25px;padding:6px 16px}.prcall{display:flex;flex-wrap:wrap;gap:12px 18px;justify-content:center}.prcall .prcdrum{width:106px;height:150px;box-shadow:0 0 0 4px #ffd34d}.prcall .prcdrum b{height:30px;font-size:22px;line-height:30px}.prcall .prcdrum>i{border-width:3px;border-left-width:8px;border-right-width:8px}.prcall span{display:block;font:700 20px/1.3 Barlow,sans-serif;width:114px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.prcall .done span{color:#ffd34d}
+.prcpod{position:absolute;left:44px;right:44px;bottom:28px;display:flex;gap:10px;justify-content:center}.prcpod div{flex:0 1 190px;min-width:0;background:rgba(0,0,0,.45);border-radius:11px;padding:7px 12px;color:#fff;text-align:center;position:relative;border:3px solid transparent;box-sizing:border-box}.prcpod b{display:block;font:700 21px/1.15 Barlow,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.prcpod span{font:800 27px/1.1 "Barlow Condensed",sans-serif;color:#ffd34d}.prcpod i{position:absolute;right:-6px;top:-13px;background:#ffd34d;color:#16181d;border-radius:9px;padding:1px 9px;font:700 17px/1.4 Barlow,sans-serif}.prcpod .on{border-color:#ffd34d}.prcpod .cur{background:#ffd34d;color:#16181d}.prcpod .cur span{color:#16181d}.prcpod .gone{opacity:.45}.prcn{position:absolute;right:34px;bottom:118px;margin:0;font:500 18px/1 Barlow,sans-serif;color:rgba(255,255,255,.85)}
+@media(prefers-reduced-motion:reduce){.prcbulbs,.prcgoat:not(.fall) .gb,.prcin{animation:none}}
 </style>
 </head>
 <body>
@@ -6581,7 +6638,8 @@ addGame({
 const CT={u1:{id:'mao',t:'Mao',bl:'Match the color or the number and get rid of your cards. There are secret rules too, and all you’ll hear is what you did wrong.'},u2:{id:'meow',t:'Meow',bl:'Match the color or the number. Stack up draw 2s, swap hands, and jump in when you hold the very same card.'},u3:{id:'mahjong',t:'Mahjong',hi:1,bl:'The real game, Hong Kong style, against three computer players. Draw a tile, throw a tile, and be first to four sets and a pair.'},
   // these two bring their own choices (segs: where it's kept, what it says, the choices, and the game's own option)
   u4:{id:'mineflinger',t:'Mineflinger',hi:1,go:'Set sail',bl:'Sneak your boats from the harbor out to sea while you fling mines at the computer’s water. You can’t see its boats, and it can’t see yours.',segs:[['mfl','Computer',[['0','Easy'],['1','Medium'],['2','Hard']],'lv','1'],['mfw','Water',[['clear','Clear'],['murky','Murky']],'water','clear'],['mfp','Mines ping',[['always','Always'],['once','Once'],['off','Never']],'ping','once']],nt:'Murky water hides the mines unless a boat is close. A mine pings when a boat is right next to it.',st:G=>`Turn ${G.turn} · You ${G.score[0]} · Computer ${G.score[1]}`},
-  u6:{id:'notme',t:'Not Me!',hi:1,go:'Bring them in',bl:'You’re one of 25 suspects, and so is the computer. Spin for a word, ask about it, and catch the computer before it catches you.',segs:[['nml','Computer',[['0','Easy'],['1','Medium'],['2','Hard']],'lv','1'],['nmx','Cross out',[['0','By hand'],['1','For me']],'auto','0']],st:G=>`Round ${G.round}`}};let ctT=null,ctP=null,ctTm=null;
+  u6:{id:'notme',t:'Not Me!',hi:1,go:'Bring them in',bl:'You’re one of 25 suspects, and so is the computer. Spin for a word, ask about it, and catch the computer before it catches you.',segs:[['nml','Computer',[['0','Easy'],['1','Medium'],['2','Hard']],'lv','1'],['nmx','Cross out',[['0','By hand'],['1','For me']],'auto','0']],st:G=>`Round ${G.round}`},
+  u8:{id:'price',t:'Price Check',hi:1,go:'Come on up',bl:'Bid on real things at real prices, play for money on stage, and spin the big wheel.',segs:[['pcn','Players',[['1','1'],['2','2'],['3','3']],null,'2'],['pcl','Level',[['0','Easy'],['1','Normal'],['2','Hard']],'lv','1'],['pcr','Rounds',[['2','2'],['3','3'],['4','4'],['6','6']],'n','3']],st:G=>G.r<G.n?`Round ${G.r+1} of ${G.n}`:'The finish'}};let ctT=null,ctP=null,ctTm=null;
 const ctEl=()=>$('ct'),ctOpt=()=>Object.assign({n:3,r:'4',len:'one',lv:'0'},D.set.ct),ctCov=()=>document.hidden||[...document.querySelectorAll('.ov,.sheet,#pick,#today,#hktut')].some(x=>!x.hidden),ctMe=()=>String(D.set.netName||'').trim().slice(0,16)||'Player 1';
 function ctStop(){clearInterval(ctTm);const T=ctT,P=ctP;ctT=ctP=null;if(T){T.dead=1;T.tok++;T.onPause&&T.onPause();Object.values(T.botT).forEach(clearTimeout)}if(P&&P.stop)P.stop()}
 function ctBase(carry,kind,title){const names=carry.ctNames,cl={me:{name:names[0],last:0,kid:!!D.set.netKid}},box=document.createElement('div');names.slice(1).forEach((n,i)=>{cl['bot'+(i+1)]={name:n,bot:1,last:0}});let v=0,last=Date.now(),t0=last,sent='',sv=0;
@@ -6592,7 +6650,7 @@ function ctBase(carry,kind,title){const names=carry.ctNames,cl={me:{name:names[0
     if(T.phase!='lobby'){const was=S.st&&S.st.phase;S.st=JSON.parse(JSON.stringify(T.snap()));S.nm=names;touched=true;if(T.phase=='final'&&was!='final'&&T.G.score[0]==(CT[S.mode].hi?Math.max(1,...T.G.score):Math.min(...T.G.score)))D.wins[S.mode]=(D.wins[S.mode]||0)+1;if(T.phase=='final'&&was!='final'||Date.now()-sv>1500){sv=Date.now();save(false)}ui()}};
   ctTm=setInterval(()=>{const n=Date.now(),d=n-last;last=n;if(T.dead)return;if(ctEl().hidden||!S||S.ctk!=T.ctk)return ctStop();if(!ctCov()){v+=Math.min(400,d);if(++T.n%12==0)T.push()}ctP.off=T.now()-Date.now()},100);T.n=0;return T}
 function ctPlay(names,state,opts){ctStop();const g=CT[S.mode],el=ctEl();el.innerHTML='<div class="ctp"></div><div class="ctfx"></div>';ctFit();S.ctk=S.ctk||Date.now();const carry={solo:1,ctNames:names,state};
-  const T=ctT=({mao:NetMaoTV,meow:NetMeowTV,mahjong:NetMahjongTV,mineflinger:NetMineTV,notme:NetNotMeTV})[g.id](null,null,carry);T.ctk=S.ctk;const tr={send:m=>{if(!ctT||m.type=='hello'||m.type=='ping')return;if(m.type=='again')return newGame();if(m.type=='help'){D.set.hkHelp=+m.val;save(false)}T.tr.on(Object.assign(m,{from:'me'}))}};ctP=NetUIPhone(el.firstChild,tr,'me',ctMe,null,g.id);
+  const T=ctT=({mao:NetMaoTV,meow:NetMeowTV,mahjong:NetMahjongTV,mineflinger:NetMineTV,notme:NetNotMeTV,price:NetPriceTV})[g.id](null,null,carry);T.ctk=S.ctk;const tr={send:m=>{if(!ctT||m.type=='hello'||m.type=='ping')return;if(m.type=='again')return newGame();if(m.type=='help'){D.set.hkHelp=+m.val;save(false)}T.tr.on(Object.assign(m,{from:'me'}))}};ctP=NetUIPhone(el.firstChild,tr,'me',ctMe,null,g.id);
   if(!state){Object.assign(T.opts,opts);if(g.id=='mahjong')T.help.me=D.set.hkHelp??1;T.handle({from:'me',type:'start'})}T.push()}
 function ctSetup(){const g=CT[S.mode],o=ctOpt(),el=ctEl(),seg=(k,l,opts)=>`<div class="ctseg"><span>${l}</span>${opts.map(([v,t])=>`<button data-ct="${k}" data-v="${v}" class="${String(o[k])==String(v)?'on':''}">${t}</button>`).join('')}</div>`;
   el.innerHTML=`<div class="ctp"><div class="nph pph pk-${g.id} ctset${g.segs?' ctsg':''}"><div class="ctic">${gm().svg}</div><h1>${g.t}</h1><p>${g.bl}</p>${g.id=='mahjong'?seg('lv','Computers',HK_LV.map((n,i)=>[i,n]))+seg('len','How long',[['one','1 hand'],['east','1 round'],['full','4 rounds']]):g.segs?g.segs.map(([k,l,opts,,d])=>{o[k]??=d;return seg(k,l,opts)}).join(''):seg('n','Computer players',[[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5']])}${g.id=='meow'?seg('r','Rounds',[['1','1'],['4','4'],['8','8']]):''}<button class="gold" data-ct="go">${g.go||(g.id=='mahjong'?'Deal the tiles':'Deal the cards')}</button>${g.nt?`<p class="nnote">${g.nt}</p>`:''}<p class="nnote">You can also play with other people: Games → Game Night.</p></div></div>`;if(g.id=='mahjong'){hkDefs();hkFirst()}}
@@ -6604,6 +6662,7 @@ const ctGame={cat:'Against the computer',view:'ct',plainSave:true,noDaily:true,
   freshStart(){return true},ended(){return !!S.st&&S.st.phase=='final'},busy(){return !!S.st&&S.st.phase=='play'},begun(x){return !!x.st&&x.st.phase=='play'}};
 const MF_ICON='<svg viewBox="0 0 44 44"><rect x="2" y="2" width="40" height="40" rx="9" fill="#1a62ab"/><path d="M2 32q5-4 10 0t10 0 10 0 10 0v1q0 9-9 9H11q-9 0-9-9z" fill="#0a3a70"/><g transform="translate(23 19)"><path d="M-15 0h30M0-15v30M-10.500-10.500l21 21M10.500-10.500l-21 21" stroke="#16181d" stroke-width="3.600" stroke-linecap="round"/><circle r="10" fill="#16181d"/><circle cx="-3.500" cy="-3.500" r="2.400" fill="#dfe6ee"/></g><path d="M5 9h7M4 15h5" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/></svg>';
 const NM_ICON='<svg viewBox="0 0 44 44"><rect x="2" y="2" width="40" height="40" rx="9" fill="#e9e2d2"/><path d="M2 14h40M2 24h40M2 34h40" stroke="#b9ae97" stroke-width="1.300"/><path d="M9 42q0-10 13-11 13 1 13 11z" fill="#2f6fd6" stroke="#16181d" stroke-width="1.500"/><ellipse cx="22" cy="22" rx="8.500" ry="10" fill="#f3c9a5" stroke="#16181d" stroke-width="1.500"/><path d="M12 15q0-10 10-10t10 10z" fill="#d8322f" stroke="#16181d" stroke-width="1.500"/><path d="M21 13h16q1 3-2 3H21z" fill="#d8322f" stroke="#16181d" stroke-width="1.500"/><circle cx="18.500" cy="21.500" r="1.500"/><circle cx="25.500" cy="21.500" r="1.500"/><path d="M18.500 28q3.500-2 7 0" fill="none" stroke="#16181d" stroke-width="1.500"/></svg>';
+const PRC_ICON='<svg viewBox="0 0 44 44"><rect x="2" y="2" width="40" height="40" rx="9" fill="#1d7a4c"/><g transform="rotate(-18 22 22)"><path d="M7 22l8-10h20q3 0 3 3v14q0 3-3 3H15z" fill="#ffd34d" stroke="#16181d" stroke-width="1.700" stroke-linejoin="round"/><circle cx="14.500" cy="22" r="2.300" fill="#1d7a4c" stroke="#16181d" stroke-width="1.300"/><path d="M29.500 18.200q-1.300-1.700-3.700-1.500-3 .3-2.900 2.600.1 2 3.300 2.500 3.500.5 3.500 2.800-.1 2.300-3.300 2.500-2.600.1-4-1.700M26.200 14.700v14.600" fill="none" stroke="#16181d" stroke-width="2" stroke-linecap="round"/></g></svg>';
 const MAO_ICON='<svg viewBox="0 0 44 44"><rect x="2" y="2" width="40" height="40" rx="9" fill="#c8202b"/><path d="M9 20Q9 13 22 13Q35 13 35 20Q37 38 22 39Q7 38 9 20Z" fill="#f0a35a" stroke="#16181d" stroke-width="1.500"/><path d="M8 18Q6 27 10.500 30.500Q14 29 13.500 20Z" fill="#6f625a" stroke="#16181d" stroke-width="1.300"/><path d="M36 18Q38 27 33.500 30.500Q30 29 30.500 20Z" fill="#6f625a" stroke="#16181d" stroke-width="1.300"/><path d="M12.500 14Q13 6.500 22 6.500Q31 6.500 31.500 14Z" fill="#4b413c" stroke="#16181d" stroke-width="1.300"/><path d="M7.500 15L8 3.500L17.500 11.500ZM36.500 15L36 3.500L26.500 11.500Z" fill="#f0a35a" stroke="#16181d" stroke-width="1.500" stroke-linejoin="round"/><path d="M9.600 11L9.900 6.700L13.500 10ZM34.400 11L34.100 6.700L30.500 10Z" fill="#f2a7a0"/><rect x="7.500" y="10.500" width="29" height="10" rx="5" fill="#8a7b71" stroke="#16181d" stroke-width="1.300"/><path d="M22 10.300L23.500 14H27.500L24.400 16.300L25.500 20L22 17.800L18.500 20L19.600 16.300L16.500 14H20.500Z" fill="#ff3b30" stroke="#ffd34d" stroke-width=".900"/><path d="M16 23.200L20 24.600M28 23.200L24 24.600" stroke="#16181d" stroke-width="1.500" stroke-linecap="round"/><circle cx="18" cy="27" r="1.900" fill="#16181d"/><circle cx="26" cy="27" r="1.900" fill="#16181d"/><path d="M20.500 30.500H23.500L22 32Z" fill="#c9505b"/><path d="M18.500 34.300Q20.500 35 22 33.200Q23.500 35 25.500 34.300M10.500 31.500L17 32M11.500 35.500L17 34M33.500 31.500L27 32M32.500 35.500L27 34" stroke="#16181d" stroke-width="1.100" fill="none" stroke-linecap="round"/></svg>',MEOW_ICON='<svg viewBox="0 0 44 44"><rect x="2" y="2" width="40" height="40" rx="9" fill="#3f7fd0"/><path d="M7 20L8 6L17 12Q22 10.500 27 12L36 6L37 20Q39 38 22 39Q5 38 7 20Z" fill="#fff4e0" stroke="#16181d" stroke-width="1.600"/><path d="M10 10L15 13.200L10 16.500ZM34 10L29 13.200L34 16.500Z" fill="#f2a7a0"/><path d="M22 11.500V16M18.700 12V15M25.300 12V15" stroke="#e39a4d" stroke-width="1.900" stroke-linecap="round"/><path d="M12.500 21.500Q15.200 17.800 18 21.500M26 21.500Q28.800 17.800 31.500 21.500" stroke="#16181d" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M20 23.500H24L22 25.600Z" fill="#e0716c"/><path d="M16.500 27.500Q22 25.800 27.500 27.500Q27.500 36 22 36Q16.500 36 16.500 27.500Z" fill="#a8252f" stroke="#16181d" stroke-width="1.400"/><path d="M18.300 33.300Q22 30 25.700 33.300Q24.300 36 22 36Q19.700 36 18.300 33.300Z" fill="#ff8d8d"/><path d="M18.300 27.300L19.400 29.600L20.500 27ZM23.500 27L24.600 29.600L25.700 27.300Z" fill="#fff"/><path d="M4.500 24.500L12.500 26M4.500 30L12.500 29M39.500 24.500L31.500 26M39.500 30L31.500 29" stroke="#16181d" stroke-width="1.100" stroke-linecap="round"/></svg>';
 addGame(Object.assign({id:'maosolo',name:'Mao',modes:{u1:['Mao','Secret rules']},svg:MAO_ICON,
   help:()=>({t:'Mao',goal:'Get rid of your cards. There are secret rules, and nobody will tell you what they are, only what you did wrong.',
@@ -6626,8 +6685,12 @@ addGame(Object.assign({id:'notmesolo',name:'Not Me!',modes:{u6:['Not Me!','Polic
   help:()=>({t:'Not Me!',goal:'You and the computer are both hiding in the same police lineup. Work out who it is before it works out who you are.',
     rules:['Each round, spin. You get a word (striped, dotted, plain, big, small, long or short) or three colors.','Attach it to something: “striped tie?” or “red, blue or green hat?”','You hear “That’s me” or “Not me!”. Somebody with no tie at all always says “Not me!” about ties.','Cross out everybody it can’t be: tap them, or have it done for you.','When you think you know, accuse somebody instead of spinning. A wrong guess costs you the round.','You both play every round. If you both catch each other in the same one, it’s a tie.'],
     ui:['The gold one is you.','Tap somebody again to bring them back.','The lineup is new every game.','Up to six people can play at Game Night, each after the next one.']})},ctGame));
+addGame(Object.assign({id:'pricesolo',name:'Price Check',modes:{u8:['Price Check','Real things, real prices']},svg:PRC_ICON,
+  help:()=>({t:'Price Check',goal:'Win the most money. Bid well, play on stage, and spin your way into the bonus round.',
+    rules:['<b>Bid.</b> Type a price. The closest without going over gets $500, or $1,500 for getting it to the dollar, and plays the stage game. If everybody is over, the closest one plays.','<b>Play.</b> There are 21 stage games, and each one tells you how it works. Some are for the closest two or three.','Not on stage? Say whether they’ll win. Being right is worth $250.','<b>Spin.</b> After the last round everybody spins the big wheel, once or twice. Closest to $1.00 without going over is best, and exactly $1.00 is $1,000.','<b>The bonus round.</b> The two highest spins each price a whole cart. The higher one can pass the first cart to the other player. Each has a car in it. Closest without going over wins $15,000, and within $250 wins both carts, $30,000.'],
+    ui:['Dollars are enough. Prices are rounded to the nearest one.','The prices are regular ones from 2026, so today’s may be a little different.','When you play alone there’s only a clock in the games that are about time.','To play with other people, open Games and then Game Night.']})},ctGame));
 $('ct').addEventListener('click',e=>{const b=e.target.closest('[data-ct]');if(!b)return;const k=b.dataset.ct;if(k!='go'){D.set.ct=Object.assign(ctOpt(),{[k]:k=='n'?+b.dataset.v:b.dataset.v});touched=true;save(false);return ctSetup()}
-  const o=ctOpt(),mj=S.mode=='u3',sg=CT[S.mode].segs;ctPlay([ctMe(),...(sg?['The computer']:shuffle(NET_BOTS.slice()).slice(0,mj?3:o.n))],null,sg?Object.fromEntries(sg.map(([k,,,to,d])=>[to,String(o[k]??d)])):mj?{len:o.len,lv:String(o.lv)}:S.mode=='u2'?{rounds:o.r}:{})});
+  const o=ctOpt(),mj=S.mode=='u3',sg=CT[S.mode].segs;ctPlay([ctMe(),...(sg&&!sg.some(x=>x[0]=='pcn')?['The computer']:shuffle(NET_BOTS.slice()).slice(0,mj?3:sg?+(o.pcn??2):o.n))],null,sg?Object.fromEntries(sg.filter(x=>x[3]).map(([k,,,to,d])=>[to,String(o[k]??d)])):mj?{len:o.len,lv:String(o.lv)}:S.mode=='u2'?{rounds:o.r}:{})});
 addEventListener('resize',ctFit);
 /* ---------- The tutorial for four-player mahjong. It's offered the first time somebody plays, and it's in Settings after that (and in the lobby at Game Night).
    A step: h (heading), x (text), r (rows of [label, tiles, group them?]), and maybe a question:
@@ -9068,7 +9131,7 @@ function gfEvents(dt){const G=S.G;for(const [k] of gfFx(G)){if(k=='rest'){ui();s
 function gfOver(){const t=gfSum(),o=(D.golf=D.golf||{})[S.mode]||{};S.phase='over';S.over=true;stopTimer();S.rec=o.b==null||t<o.b;D.golf[S.mode]={b:S.rec?t:o.b,a:(o.a||0)+S.card.filter(n=>n==1).length};D.played=D.played||{};D.played[S.mode]=(D.played[S.mode]||0)+1;touched=true;acBox();ui();save()}
 const gfCard=()=>{const H=gfHoles(),row=(a,b)=>`<div class="gfc">${H.slice(a,b).map((h,k)=>{const n=S.card[a+k],p=GF[h].par;return `<span class="${n==null?'e':n<p?'u':n>p?'o':''}"><small>${a+k+1}</small>${n==null?'·':n}</span>`}).join('')}</div>`;return row(0,9)+(H.length>9?row(9,18):'')};
 /* the parts of a hole that never move */
-function gfPaint(h,v,g){const key=[GF.indexOf(h),g.W,g.H,g.dpr].join();if(gfPic&&gfPic.key==key)return gfPic;const c0=document.createElement('canvas');c0.width=Math.round(g.W*g.dpr);c0.height=Math.round(g.H*g.dpr);c0.key=key;const c=c0.getContext('2d');c.lineJoin=c.lineCap='round';c.fillStyle='#2c5e34';c.fillRect(0,0,c0.width,c0.height);gfTo(c,v,g.dpr);
+function gfPaint(h,v,g){const key=[h.n,g.W,g.H,g.dpr].join();if(gfPic&&gfPic.key==key)return gfPic;const c0=document.createElement('canvas');c0.width=Math.round(g.W*g.dpr);c0.height=Math.round(g.H*g.dpr);c0.key=key;const c=c0.getContext('2d');c.lineJoin=c.lineCap='round';c.fillStyle='#2c5e34';c.fillRect(0,0,c0.width,c0.height);gfTo(c,v,g.dpr);
   const R=prng(GF.indexOf(h)*977+5),poly=l=>{c.beginPath();l.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath()},oval=(o,k=0)=>{c.beginPath();c.ellipse(o[0],o[1],o[2]+k,o[3]+k,0,0,7)};
   for(let i=0;i<150;i++){const x=R()*40-10,y=R()*44-7;if(gfIn(h.out,x,y))continue;c.fillStyle=['#36713f','#264f2c','#3d7a45'][i%3];c.beginPath();c.arc(x,y,.12+R()*.4,0,7);c.fill();if(i%9==0){c.fillStyle=['#ffd75e','#ff9db0','#fff'][i%27/9|0];for(let k=0;k<5;k++){c.beginPath();c.arc(x+Math.cos(k*1.257)*.2,y+Math.sin(k*1.257)*.2,.13,0,7);c.fill()}}}
   poly(h.out);c.save();c.translate(.18,.32);c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=1.1;c.stroke();c.restore();c.strokeStyle='#7a4a24';c.lineWidth=1.05;c.stroke();c.save();poly(h.out);c.clip();c.fillStyle='#4fae55';c.fillRect(0,0,20,30);c.fillStyle='#5abb60';for(let y=0;y<30;y+=4)c.fillRect(0,y,20,2);
@@ -9272,7 +9335,7 @@ function spSub(G,d,fire,rnd){G.t+=d;if(G.hurt>0){G.hurt-=d;if(G.hurt<=0){G.bombs
   G.cool-=d;const max=G.plus?G.up.rapid?6:3:1;if(fire&&G.cool<=0&&G.intro<=.4&&G.shots.length+(G.up.twin?1:0)<=max-(G.up.twin?0:1)+(G.up.twin?1:0)){const y=SP_Y-4;if(G.up.twin)G.shots.push({x:G.x-2.6,y},{x:G.x+2.6,y});else G.shots.push({x:G.x,y});if(G.up.big)G.shots.forEach(s=>{if(s.y==y)s.big=1});G.cool=G.plus?G.up.rapid?.13:.3:.14;G.ev.push(['shoot'])}
   if(G.vs){if(G.inq&&G.inq.length&&G.intro<=0&&!G.done&&G.al.length&&!(G.gap>0)){G.gap=.7;spArrive(G,rnd)}G.gap=Math.max(0,(G.gap||0)-d);if(G.fx)for(const k in G.fx)if((G.fx[k]-=d)<=0)delete G.fx[k];if(G.foes&&G.foes.length)spFoes(G,d,rnd);if(G.hurt>0||G.lives<=0)return;
     if(G.rush&&G.intro<=0&&(G.rt=(G.rt??9)-d)<=0){G.rt=9;spHit(G,'drop')}}
-  const live=G.al;if(live.length&&G.intro<=0){G.mt-=d;if(G.mt<=0){const q=live.length/G.n0;G.mt=(.045+.62*q*q*.55+.3*q)*Math.max(.55,1.06-G.wave*.05)*(G.fx&&G.fx.hurry?.42:1)*(G.rush?.7:1);let lo=99,hi=0,low=0;for(const a of live){const [x,y]=spAt(G,a);lo=Math.min(lo,x);hi=Math.max(hi,x);low=Math.max(low,y)}
+  const live=G.al;if(live.length&&G.intro<=0){G.mt-=d;if(G.mt<=0){const q=live.length/G.n0;G.mt=(.1+.45*q*q+.4*q)*Math.max(.7,1.05-G.wave*.035)*(G.fx&&G.fx.hurry?.42:1)*(G.rush?.7:1);let lo=99,hi=0,low=0;for(const a of live){const [x,y]=spAt(G,a);lo=Math.min(lo,x);hi=Math.max(hi,x);low=Math.max(low,y)}
       if(G.dir>0&&hi+2>95||G.dir<0&&lo-2<5){G.dir*=-1;G.oy+=3.6;if(low+3.6>98)for(const s of G.sh)s.m=s.m.map((r,j)=>s.y+j*SP_SH<low+7?r.map(()=>0):r);if(low+3.6>SP_Y-5){G.lives=0;G.ev.push(['landed']);return}}else G.ox+=2*G.dir;G.beat++;G.ev.push(['march',G.beat%4])}}
   if(G.intro<=0){const max=Math.min(9,2+Math.floor(G.wave/2)+(G.boss?2:0))+(G.fx&&G.fx.rain?4:0);G.bt=(G.bt??1)-d;if(G.bt<=0&&G.bombs.length<max){G.bt=(.35+rnd()*1.1)*Math.max(.5,1.1-G.wave*.05)*(G.fx&&G.fx.rain?.4:1);if(live.length){const near=rnd()<.35,cols=[...new Set(live.map(a=>a.c))],c=near?cols.reduce((b,c)=>Math.abs(G.ox+c*(G.dx||SP_DX)-G.x)<Math.abs(G.ox+b*(G.dx||SP_DX)-G.x)?c:b):cols[Math.floor(rnd()*cols.length)],a=live.filter(a=>a.c==c).reduce((b,a)=>a.r>b.r?a:b),[x,y]=spAt(G,a);const rf=G.retro||'';G.bombs.push({x,y:y+3,z:rf.includes('z')?1:0,v:(36+Math.min(26,G.wave*2.4)+rnd()*8)*(rf.includes('f')?1.5:1),k:Math.floor(rnd()*3),t:0})}if(G.boss)for(const q of [-9,9])G.bombs.push({x:G.boss.x+q,y:G.boss.y+8,v:40+G.wave,vx:q*.9,k:1,t:0})}}
   if(!G.ufo&&!G.boss&&G.intro<=0&&(G.ufoIn-=d)<=0){const l=rnd()<.5;G.ufo={x:l?-8:108,v:l?19:-19};G.ufoIn=17+rnd()*12;G.ev.push(['ufo'])}if(G.ufo){G.ufo.x+=G.ufo.v*d;if(G.ufo.x<-9||G.ufo.x>109)G.ufo=null}
@@ -14243,8 +14306,8 @@ function gsCount(el){el.querySelectorAll('[data-m]').forEach(b=>{const n=+b.data
 /* ---------- The game shows on your own, for the money or against the computer. S.clk is the show's own clock, which stops whenever you look at something else ---------- */
 const GS_NAMES=['Dot','Walt','Pearl','Gus','Mabel','Earl','Opal','Hank','Fern','Otis'],GS_KIND={c:'quiz',o:'wheel',y:'survey',x:'charts'},gsKind=m=>m=='x2'?'pairs':GS_KIND[m[0]];let gsT=0;
 const OC_PICK=[['all','All'],['old','Way back'],['new','Lately'],['world','World'],['google','Google']];const gsOpt=()=>D.gsO=Object.assign({play:'money',len:'short',ans:'type',era:'all',mix:'0',lv:'1'},D.gsO),gsUsed=k=>(D.gsU=D.gsU||{})[k]||[];
-/* A surprise: the next game of Know It All on each phone or TV has one certain category on the first board, whoever starts it, and after that it’s like any other. To retire it, delete this function and the two calls to it */
-function gsEgg(G){if(G.k!='quiz'||G.cx||D.gsEgg2)return;const q=KA_CATS.findIndex(c=>c.n.startsWith('Queens,')),r=G.R.findIndex(x=>x.cats.includes(q));if(q<0)return;D.gsEgg2=1;if(r==0)return;const was=G.R[0].cats[0];G.R[0].cats[0]=q;if(r>0)G.R[r].cats[G.R[r].cats.indexOf(q)]=was;else G.used=G.used.map(x=>x==was?q:x)}
+/* A surprise for Scott: whenever somebody in a game of Know It All is called exactly Scott! (with a house's marker in front is fine), the queens are on the first board. To retire it, delete this function, the two calls to it and its test in tests/import.js */
+function gsEgg(G){if(G.k!='quiz'||G.cx||!G.P.some(p=>!p.b&&/^([^A-Za-z]+ )?Scott!$/.test(p.n.trim())))return;const q=KA_CATS.findIndex(c=>c.n.startsWith('Queens,')),r=G.R.findIndex(x=>x.cats.includes(q));if(q<0||r==0)return;const was=G.R[0].cats[0];G.R[0].cats[0]=q;if(r>0)G.R[r].cats[G.R[r].cats.indexOf(q)]=was;else G.used=G.used.map(x=>x==was?q:x)}
 function gsUse(k,l){const max={quiz:250,wheel:1900,survey:300,charts:300,pairs:110}[k];D.gsU=D.gsU||{};D.gsU[k]=[...gsUsed(k).filter(x=>!l.includes(x)),...l].slice(-max)} // so questions don't come around again too soon
 function gsNew(mode){const k=gsKind(mode),n=gsMix(GS_NAMES);return{mode,phase:'ready',clk:1000,k,names:n.slice(0,3)}}
 /* your own questions, alone: the whole board with no clock and no strikes, then the ones you missed */
@@ -15271,7 +15334,7 @@ let netQuietT=0;function netQuiet(P){clearInterval(netQuietT);let shown=Date.now
   if(P.dead||!P.root.isConnected||q<7000||Date.now()-shown<4000){if(e)e.remove();if(!P.root.isConnected)clearInterval(netQuietT);return}
   if(!e){e=document.createElement('div');e.id='netOff';e.setAttribute('role','status');document.body.appendChild(e)}const t=q>40000?'Can’t reach the table. Your spot is saved, and this keeps trying.':'Reconnecting… your spot is saved.';if(e.textContent!=t)e.textContent=t},1000)}
 function netPhoneBase(P,kind,onView){ // what every phone shares: talking to the TV, keeping time with it, changing games with it
-  P.off=0;P.got={};P.heard=Date.now();netQuiet(P);P.send=m=>P.tr.send(Object.assign({from:P.as||P.id,to:'tv',name:P.asName||P.getName()},P.room?{room:P.room}:{},m));
+  P.off=0;P.got={};P.heard=Date.now();if(P.id=='me')clearInterval(netQuietT);else netQuiet(P);P.send=m=>P.tr.send(Object.assign({from:P.as||P.id,to:'tv',name:P.asName||P.getName()},P.room?{room:P.room}:{},m));
   // the end of a game: count down on the button, and tell the table somebody's still reading
   let stir=0;const st=()=>{if(P.dead)return;if(P.v&&P.v.till&&Date.now()-stir>2500){stir=Date.now();P.send({type:'stir'})}};for(const e of ['pointerdown','scroll','touchmove'])P.root.addEventListener(e,st,{capture:true,passive:true});
   const cnt=setInterval(()=>{if(P.dead)return clearInterval(cnt);const t=P.v&&P.v.till;if(!t||P.v.ui&&!P.v.ui.fin)return;const b=P.root.querySelector('.nph [data-a="endgame"]'),n=Math.max(0,Math.ceil((t-Date.now()-P.off)/1000)),s=n>15?'All games':`All games (${n})`;if(b&&b.textContent!=s)b.textContent=s},300);
@@ -15518,7 +15581,7 @@ function NetUIPhone(root,tr,id,getName,room,kind){
   netPhoneBase(P,kind,m=>{if(m.type=='live'){if(!m.for||m.for==(P.as||P.id))live(m);return}if(m.type=='view'&&!m.for){if(m.sp&&P.seats().length<2)return netCardsShow(P,m.sp);if(netCards.on)netCardsHide()}const who=m.for||P.id,s=JSON.stringify(m);if(P.views[who]&&P.views[who].s==s)return;P.views[who]={s,m};pickSeat()});
   // with several people on one phone: show whoever has something to do. Switching people shows a "pass the phone" screen first
   const NOACT=['goback','next','leave','endgame','again','start','addbot','rmbot','bonk','noway'];
-  const rank=v=>{const u=v&&v.ui;if(!u)return 0;if(u.blocks.some(b=>(b.t=='gs'||b.t=='ar')&&b.mine))return 2;if(u.buzz||u.blocks.some(b=>['text','pick','submit','range','sling','tag','sendpic'].includes(b.t)||(b.t=='grid'&&(b.ok||[]).length)||(b.t=='canvas'&&!b.lock)))return 2;return u.blocks.some(b=>b.t=='btn'&&!NOACT.includes(b.a)&&!b.off)?1:0};
+  const rank=v=>{const u=v&&v.ui;if(!u)return 0;if(u.blocks.some(b=>(b.t=='gs'||b.t=='ar')&&b.mine||b.t=='prc'&&b.v.go))return 2;if(u.buzz||u.blocks.some(b=>['text','pick','submit','range','sling','tag','sendpic'].includes(b.t)||(b.t=='grid'&&(b.ok||[]).length)||(b.t=='canvas'&&!b.lock)))return 2;return u.blocks.some(b=>b.t=='btn'&&!NOACT.includes(b.a)&&!b.off)?1:0};
   function pickSeat(){const ss=P.seats().filter(x=>P.views[x.id]);if(!ss.length)return;const cur=ss.find(x=>x.id==(P.as||P.id))||ss[0];
     let best=cur,br=rank(P.views[cur.id].m);if(br<2)for(const x of ss){const r=rank(P.views[x.id].m);if(r>br){best=x;br=r}}
     const changed=best.id!=(P.as||P.id);P.as=best.id==P.id?null:best.id;P.asName=best.id==P.id?null:best.name;
@@ -15548,14 +15611,14 @@ function NetUIPhone(root,tr,id,getName,room,kind){
     ruleBtn();if(kp&&!kp.isConnected)root.appendChild(kp);root.querySelectorAll('.psl canvas').forEach(slingInit);const wk=u.blocks.find(b=>b.t=='whose');if(wk)whoseChk(wk)}
   // a "calm" screen (Mao, Meow) goes from turn to turn without being drawn again: only what's different is touched, so nothing jumps or replays
   const soft=u=>u.blocks.map(b=>b.t).join()+!!u.timer;
-  function patch(u){u.blocks.forEach((b,i)=>{const el=root.querySelector(`[data-b="${i}"]`);if(b.t=='gs')return gsMount(el,b);if(b.t=='ar')return arMount(el,b);if(!el||b.t=='canvas'||b.t=='text'||b.t=='range'||b.t=='name'||b.t=='whose'||(b.t=='sling'&&P.slDrag))return;const h=block(b,i);if(el.dataset.h!==h){el.dataset.h=h;if(u.calm){const t=document.createElement('div');t.innerHTML=h;netMorph(el,t)}else el.innerHTML=h}})}
+  function patch(u){u.blocks.forEach((b,i)=>{const el=root.querySelector(`[data-b="${i}"]`);if(b.t=='gs')return gsMount(el,b);if(b.t=='ar')return arMount(el,b);if(b.t=='prc')return el&&prcMount(el,b,tvNow,m=>send(m));if(!el||b.t=='canvas'||b.t=='text'||b.t=='range'||b.t=='name'||b.t=='whose'||(b.t=='sling'&&P.slDrag))return;const h=block(b,i);if(el.dataset.h!==h){el.dataset.h=h;if(u.calm){const t=document.createElement('div');t.innerHTML=h;netMorph(el,t)}else el.innerHTML=h}})}
   function full(){const u=ui(),old=root.firstElementChild,at=(u.calm&&P.soft||P.drawn==u.key)&&old?old.scrollTop:0;P.drawn=u.key;P.soft=u.calm?soft(u):null;const inp=root.querySelector('#nmIn'),typing=inp&&document.activeElement===inp?{v:inp.value,s:inp.selectionStart}:null;
     let h=`<div class="nphT"><span>● ${escHtml(myName())}${P.v.host?' · host':''}</span><span>${escHtml(u.head||'')}</span></div>`;
     if(u.timer)h+=`<div class="dttime"><i class="dtfill"></i><b class="dtsec"></b></div>`;
     const one=(b,i)=>`<div class="pb pb-${b.t}" data-b="${i}">${block(b,i)}</div>`,k=u.fin?u.blocks.length-2:u.blocks.length;
     h+=u.blocks.slice(0,k).map(one).join('')+(u.fin?`<div class="pfin">${u.blocks.slice(k).map((b,i)=>one(b,i+k)).join('')}</div>`:'');
     root.innerHTML=`<div class="nph pph pk-${kind}${isTurn(u)?' myturn':''}">${h}</div>`;
-    if(at)root.firstElementChild.scrollTop=at;root.querySelectorAll('[data-b]').forEach(el=>{el.dataset.h=el.innerHTML});u.blocks.forEach((b,i)=>{const el=root.querySelector(`[data-b="${i}"]`);if(b.t=='gs')gsMount(el,b);if(b.t=='ar')arMount(el,b)});
+    if(at)root.firstElementChild.scrollTop=at;root.querySelectorAll('[data-b]').forEach(el=>{el.dataset.h=el.innerHTML});u.blocks.forEach((b,i)=>{const el=root.querySelector(`[data-b="${i}"]`);if(b.t=='gs')gsMount(el,b);if(b.t=='ar')arMount(el,b);if(b.t=='prc')prcMount(el,b,tvNow,m=>send(m))});
     const w=root.querySelector('.pcvw');if(w)w.appendChild(picture(u.blocks.find(b=>b.t=='canvas')));
     root.querySelectorAll('.psl canvas').forEach(slingInit);
     root.querySelectorAll('input[data-in]').forEach(x=>x.addEventListener('input',()=>{P.vals[x.dataset.in]=x.value;const l=x.dataset.max&&root.querySelector(`[data-rv="${x.dataset.in}"]`);if(l)l.textContent=rangeTxt(+x.value,+x.dataset.max)}));
@@ -15587,7 +15650,7 @@ function NetUIPhone(root,tr,id,getName,room,kind){
         return `<div class="${side?'pcside':''}"><div class="pcvw" style="width:${sz}px;height:${sz}px"></div><div class="pctool">${b.ink?`<div class="pink"><i style="width:100%"></i></div>`:''}
           <div class="dtpal">${DTPAL.map(c=>`<button data-col="${c}" aria-label="Color" style="background:${c}" class="${c==P.col?'on':''}"></button>`).join('')}</div>
           <div class="dttools pt5">${DTSZ.map((s,j)=>`<button data-sz="${j}" aria-label="Brush size" class="${!P.fill&&P.sz==j?'on':''}"><i style="width:${4+j*6}px;height:${4+j*6}px;background:${P.col}"></i></button>`).join('')}<button data-a="fill" class="${P.fill?'on':''}" aria-label="Fill">🪣</button><button data-a="undo" aria-label="Undo">↶</button><button data-a="clear" aria-label="Clear">🗑</button></div></div></div>`}
-      case 'ar':return '';
+      case 'ar':case 'prc':return ''; // drawn by arMount and prcMount
       case 'leave':return `<button class="nleave" data-a="leave">Leave the table</button>`;
       case 'lineup':return nmGrid(b); // Not Me! (src/party/not-me.js)
       case 'html':return `<div class="phtml">${b.h}</div>`; // drawn by the TV page itself
@@ -15748,7 +15811,7 @@ function NetUIPhone(root,tr,id,getName,room,kind){
     if(a=='endgame'&&!ui().fin&&!confirm('End this game for everyone and go back to the game list?'))return;
     if(a)send({type:a,val:b.dataset.val,...(b.dataset.n!=null?{n:+b.dataset.n}:{})});
   });
-  P.ro=new ResizeObserver(()=>{const u=ui();if(u&&u.blocks.some(b=>b.t=='gs'))return P.cover||patch(u);if(u&&!u.blocks.some(b=>b.t=='canvas'||b.t=='text'||b.t=='sling'||b.t=='photo'||b.t=='whose'||b.t=='sets'))full()});P.ro.observe(root);
+  P.ro=new ResizeObserver(()=>{const u=ui();if(u&&u.blocks.some(b=>b.t=='gs'))return P.cover||patch(u);if(u&&!u.blocks.some(b=>b.t=='canvas'||b.t=='text'||b.t=='prc'||b.t=='sling'||b.t=='photo'||b.t=='whose'||b.t=='sets'))full()});P.ro.observe(root);
   P.halt=()=>{P.dead=true;clearInterval(P.ping);clearInterval(P.tick);clearInterval(P.fl);clearInterval(P.coolT);P.pho=null;P.ro.disconnect()};
   P.stop=()=>{P.halt();P.tr.close&&P.tr.close()};
   root.innerHTML='<div class="nph pph"><p class="nwait">Finding the TV table…</p></div>';return P;
@@ -19616,6 +19679,647 @@ function NetNotMeTV(root,tr,carry){
 addPartyGame({id:'notme',name:'Not Me!',icon:NM_ICON,min:1,players:'1 to 6 · computers can join',blurb:'A police lineup, new every time. Spin for a word, ask about it, and catch your suspect first.',
   how:['There are 25 suspects, and each player is secretly one of them. You’re after the next player at the table.','Every round, spin. You get a word like “striped” or “small”, or three colors. Attach it to something, like a hat or a tie.','You hear “That’s me” or “Not me!”, and cross out everybody it can’t be.','Think you know? Accuse somebody instead of spinning. A wrong guess costs you the round.','Everybody plays at the same time. The first to catch their suspect wins.'],
   tv:()=>NetNotMeTV,phone:()=>netUIPhone('notme'),wall:'Party games',phonesOnly:true});
+/* ---------- Price Check: real things and what they cost, before any sale. Name | picture | price.
+   Most are what Amazon charged in December 2026. Amazon doesn't let programs read its pages, so these came from shopping articles that print its prices: Tom's Guide, Yahoo Shopping, Fox News deals, 9to5Toys, TrackPin, Eye on the Price, Masters of Gifts, Giftsicle, BuzzFeed, Mashed, inkl.
+   Groceries are Walmart's (momanditoday.com). Cars are the starting price of a 2027 model without the delivery charge (nextcarreview.com, trimatlas.com). A few others are the maker's own price, or Costco's.
+   To bring them up to date, change the numbers here and PRC_WHEN ---------- */
+const PRC_WHEN='2026';
+const PRC_DATA=`Apple AirPods Pro 3|🎧|249
+Apple AirTag, one|📍|29
+Apple MacBook Air laptop, 13-inch|💻|1299
+Apple 20-watt phone charger|🔌|19
+Apple wired EarPods|🎧|19
+Bose QuietComfort headphones|🎧|359
+Bose SoundLink Flex speaker|🔊|159
+Amazon Fire TV Stick HD|📺|39
+Amazon Fire TV Cube|📺|199
+Amazon Echo Dot Max speaker|🔊|120
+Kindle Paperwhite Signature bundle|📖|249
+Sonos Beam soundbar|🔊|499
+75-inch TCL 4K TV|📺|2999
+Tile trackers, pack of 4|📍|79
+Blink video doorbell|🚪|79
+Portable phone charger|🔋|32
+Fujifilm Instax Mini 12 camera|📸|106
+Ring solar path light|💡|34
+Outdoor string lights|💡|47
+KitchenAid Artisan stand mixer|🥣|499
+Crock-Pot, 7 quarts|🍲|59
+Ninja air fryer, 4 in 1|🍟|129
+Ninja Blast portable blender|🥤|69
+Ninja BlendPro blender and processor|🥤|199.99
+Keurig K-Express coffee maker|☕|109
+Nespresso Vertuo Pop+ coffee machine|☕|179
+De’Longhi espresso machine with a frother|☕|349.95
+Ninja iced coffee maker|🥤|129.99
+Countertop ice maker|🧊|109.98
+Nonstick pots and pans, 16 pieces|🍳|99.99
+Gotham Steel cookware, 20 pieces|🍳|399.95
+Cuisinart cast iron Dutch oven|🍲|129.95
+Wüsthof knife set with a block, 18 pieces|🔪|904
+Henckels paring knives, set of 2|🔪|39.99
+Dyson V9 cordless vacuum|🧹|599.99
+Dyson V10 cordless vacuum|🧹|479.99
+Shark Navigator upright vacuum|🧹|279.99
+Roomba robot vacuum and mop|🤖|320
+Shark air purifier|💨|179.99
+Queen memory foam mattress topper|🛏️|129.99
+Clothes storage bins, pack of 6|📦|29.99
+Linen curtains, 2 panels|🏠|70.99
+Kids’ comforter set|🛏️|35.99
+Gaming chair with a footrest|🪑|169.99
+Three-shelf side table|🪑|41
+Stanley Quencher tumbler, 40 ounces|🥤|45
+Ugg throw blanket|🧣|108
+Bathroom rug|🛁|15
+Women’s fuzzy house slippers|🥿|36
+Men’s Hanes hooded sweatshirt|🧥|27
+Men’s Levi’s 505 jeans|👖|75
+Men’s Columbia fleece jacket|🧥|65
+Women’s Carhartt waterproof jacket|🧥|99
+Men’s North Face puffer jacket|🧥|220
+Asics Gel-Nimbus running shoes|👟|165
+Women’s Skechers running shoes|👟|85
+Touchscreen gloves|🧤|10
+Solo Stove Bonfire fire pit|🔥|349
+BowFlex adjustable dumbbells, a pair|🏋️|399
+DeWalt scroll saw, 20 inches|🛠️|551.17
+DeWalt electric sander|🔨|74
+DeWalt jobsite table saw|🛠️|429
+Bissell CleanView upright vacuum|🧹|99.99
+Yodeling pickle|🥒|13.99
+Big Mouth Billy Bass singing fish|🐟|52.99
+Pet Rock|🗿|29.99
+Horse head squirrel feeder|🐿️|21.03
+Unicorn head squirrel feeder|🦄|23.43
+Rubber horse head mask|🐴|25.98
+Nicolas Cage sequin pillow cover|🛋️|13.99
+Tiny rubber chickens, pack of 12|🐔|8.93
+Screaming goat figure and book|🐐|7.96
+Magic 8 Ball|🎱|9.99
+Empty prank gift boxes, set of 4|🎁|32
+Fake lottery tickets, pack of 8|🎟️|10.99
+Tiny hands for your fingertips, pack of 10|🖐️|9.99
+Inflatable T. rex costume for adults|🦖|29.99
+Emotional support stuffed chicks|🐥|16.99
+Punching bag for your desk|🥊|25.99
+Mini claw machine|🕹️|26.99
+Duck night light, lying flat|🦆|16.99
+Megaphone|📢|12.99
+“World’s Okayest Employee” mug|☕|12.98
+Blanket that looks like a tortilla|🌯|13.99
+Five-pound gummy bear|🐻|32.99
+Boxers with a fast food print|🩳|12.99
+Toilet golf|⛳|15.99
+Sheep that holds toilet paper|🐑|12.99
+Car clip for dipping sauce, pack of 2|🍟|9.99
+Bandages that look like bacon|🥓|9.99
+Toilet bowl night lights, pack of 2|🚽|13.78
+Snoop Dogg’s cookbook|📕|15.17
+Throw Throw Burrito game|🌯|19.99
+Pie Face game|🥧|19.88
+UNO Show ’Em No Mercy|🃏|9.58
+Bluetooth karaoke microphone|🎤|21.99
+Dog toy shaped like a wine bottle|🐶|11.45
+Hot dog finger gloves|🌭|9.95
+Dwight Schrute bobblehead|👓|20.99
+Poo-Pourri toilet spray|🚽|9.99
+Wall-mounted toilet timer|⏳|16.99
+Emergency underpants in a can|🩲|11.99
+World’s smallest violin, on a keychain|🎻|6.99
+Fanny pack shaped like a dad’s belly|🎒|8.99
+Dundie Award trophy|🏆|20.95
+Exploding Kittens card game|🐱|16.99
+Telestrations, 8 players|✏️|31.99
+Bananagrams|🍌|13.99
+“How to Tell If Your Cat Is Plotting to Kill You” book|🐈|9.99
+“The Great Book of Dad Jokes”|📘|18.95
+Bob Ross mug that changes with heat|🎨|19.95
+Mug with a donut hole|🍩|16.98
+Wine glass that holds a whole bottle|🍷|26.99
+Homer Simpson Chia Pet|🌱|17.99
+Bigfoot garden statue|🦶|21.99
+Magnet Pyramid fidget toy|🧲|19.79
+LeapFrog 100 Words Book|📗|20.97
+Taco Cat Goat Cheese Pizza card game|🌮|9.97
+Foam airplanes|✈️|7.95
+Left Center Right dice game|🎲|8.97
+Shashibo magnetic puzzle cube|🧊|16.49
+Kanoodle puzzle game|🧩|9.99
+Flip 7 card game|🃏|6.92
+Slinky|🌀|3.59
+Amazon Fire kids’ tablet|📱|129.99
+Coca-Cola lip balm|💄|5.69
+Phone case shaped like a frying pan|🍳|20.99
+Screaming goat keychain|🐐|13.29
+Squishy chicken that lays an egg|🥚|4.99
+Coin purse shaped like butter|🧈|12.99
+Banana peel doorstop|🍌|11.45
+Goose mittens|🦢|7.88
+Tiny pigeon messenger for your desk|🐦|4.74
+Opossum finger puppets, set of 3|🐭|8.53
+Glow-in-the-dark gummy bear nail stickers|💅|6.99
+Wind-up cat on a robot vacuum|🐈|10.18
+Cowboy hats for your straw, pack of 4|🤠|5.99
+Edible bubbles|🧼|16.99
+Vampire garlic crusher|🧛|19.95
+Emergency googly eyes, tin of 150|👀|8.95
+Candle that smells like tennis balls|🎾|42
+Paring knives, set of 8|🔪|4.99
+Mini egg frying pan|🍳|6.98
+Flexible cutting boards, set of 3|🥕|6.99
+Metal dish cloths|🧽|2.12
+Can strainer|🥫|2.88
+Chicken shredder|🍗|5.99
+Kitchen funnels, set of 4|🧪|1.55
+Magnetic measuring spoons|🥄|8.49
+Silicone spatulas, set of 5|🍰|6.99
+Glass oil sprayer|🍶|7.49
+Kitchen scissors, pack of 3|✂️|6.60
+Microwave splatter cover|🍝|12.99
+Meat thermometer|🌡️|9.99
+Pineapple corer|🍍|7.99
+Avocado keeper|🥑|7.99
+Taco cheese grater|🌮|6.95
+Apple AirPods Max headphones|🎧|549
+Apple AirPods 5|🎧|129
+Apple Watch Series 12|⌚|399
+Apple iPad Air, 13-inch|📱|949
+Apple MacBook Neo laptop|💻|699
+Beats 360 wireless headphones|🎧|350
+Amazon Alexa Tablet 11|📱|320
+Amazon Echo Studio speaker|🔊|220
+Insignia TV, 50-inch|📺|300
+Refurbished Dell desktop computer|🖥️|249.99
+HP Stream laptop, 14-inch|💻|235
+Withings ScanWatch Nova|⌚|599.95
+Skylight digital family calendar|📅|299
+4K dash cam|🚗|179.99
+Therabody mini massager|💆|220
+Folding massage table|💆|139.99
+Walking pad treadmill|🚶|400
+Philips Sonicare 9500 electric toothbrush|🪥|279.99
+Shark PowerPro cordless vacuum|🧹|310
+Shark air purifier, the bigger one|💨|250
+Ninja Flip air fryer toaster oven|🍞|250
+Ninja Crispi glass air fryer|🍟|179
+3-in-1 juicer|🍊|200
+Rubbermaid food containers, 44 pieces|🥡|130
+Car jump starter|🔋|120
+Craftsman brad nailer|🔨|159
+Vevor thickness planer|🛠️|319.90
+JBL concert speaker, just one|🔊|549
+Lego Art Spider-Man set|🧱|349.99
+Patio furniture set, 4 pieces|🌴|139.99
+Big and tall camping cot|⛺|156.99
+Women’s North Face fleece jacket|🧥|110
+Men’s Columbia rain jacket|🧥|125
+11 pounds of vitamin B1 powder|💊|310.97
+Google Pixel phone|📱|863.39
+HexClad pots and pans set|🍳|999
+Hoka running shoes|👟|175
+DeWalt miter saw|🪚|649
+Special pillow for side sleepers|🛏️|189
+Jumbo rectangle trampoline|🤸|1679.99
+Hisense art TV, 75-inch|📺|2500
+Chicken breast, 1 pound|🍗|4.64
+Ground beef, 1 pound|🥩|5.75
+Bacon, 12 ounces|🥓|3.97
+Pork chops, 1 pound|🍖|4.58
+Frozen chicken tenders, 2 pounds|🍗|11.47
+Eggs, a dozen|🥚|3.47
+Whole milk, a gallon|🥛|3.38
+Butter, 4 sticks|🧈|3.96
+Greek yogurt, the big tub|🥣|4.97
+Apples, 3-pound bag|🍎|3.84
+Strawberries, 1 pound|🍓|3.47
+White rice, 5 pounds|🍚|4.47
+Sugar, 4 pounds|🍬|3.18
+Olive oil, 17 ounces|🫒|4.97
+Ground coffee, 12 ounces|☕|5.97
+Paper towels, 6 rolls|🧻|9.46
+Toilet paper, 12 mega rolls|🧻|9.98
+Trash bags, 40|🗑️|7.44
+Laundry detergent, 50 ounces|🧺|5.97
+Paper plates, 50|🍽️|4.87
+Honda Civic sedan|🚗|24995
+Toyota Camry|🚗|29700
+Subaru Forester|🚙|29995
+Honda Civic hatchback|🚗|28195
+Subaru Outback|🚙|32995
+Nissan Frontier pickup|🛻|32490
+Chevy Colorado pickup|🛻|33500
+Nissan Rogue Hybrid|🚙|35490
+Jeep Wrangler|🚙|36635
+Kia Telluride|🚙|39190
+GMC Canyon pickup|🛻|39900
+Chevy Silverado pickup|🛻|41395
+Volkswagen Atlas|🚙|41610
+Honda Prelude|🚗|42400
+Dodge Durango with a HEMI|🚙|43675
+Honda Passport|🚙|45195
+Honda Civic Type R|🏎️|48695
+Jeep Grand Wagoneer|🚙|64800
+BMW X5|🚙|69800
+Chevy Corvette|🏎️|71000
+Big and tall office chair|🪑|314.52`.split('\n').map(l=>{const [n,e,p]=l.split('|');return[n,e,+p]});
+/* ===== Price Check: the rules and the computer players, with no screens in it =====
+   A round: everybody bids on one thing (bid, bidshow), and the closest without going over goes up on stage. Some stage games take the closest two or three. Everybody else says who they think will win (intro), then it's played (play, result).
+   After G.n rounds everybody spins the big wheel (wheel, wheelshow), and the two highest play the bonus round for a cart each (case, caseshow). The most money wins.
+   G.score is everybody's money. G.S is the stage game: g which one (PRC_G), who's up there, cur whose turn, st ask or anim (until: when the moving picture is done). Prices are played to the nearest dollar.
+   G.tok changes whenever there's something new to answer. G.cue is the latest thing to hear: [number, name, detail] ---------- */
+const PRC_LEN=[['2','2'],['3','3'],['4','4'],['6','6']],PRC_LV=[['0','Easy'],['1','Normal'],['2','Hard']],PRC_T={bid:30,intro:12,turn:30,spin:15,cart:50,show:14},PRC_WH=[100,5,90,25,70,45,10,65,30,85,40,95,50,75,20,80,35,60,15,55];
+const prcR=i=>Math.max(1,Math.round(PRC_DATA[i][2])),prcUSD=v=>'$'+(v%1?v.toFixed(2):Math.round(v).toLocaleString('en-US')),prcC=v=>'$'+(v/100).toFixed(2),prcRnd=n=>Math.floor(Math.random()*n),prcMix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=prcRnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a},prcTot=w=>w.reduce((a,b)=>a+b,0);
+function prcNew(names,ids,now,o={}){const G={names,ids,bots:names.map((_,i)=>(o.bots||[])[i]?1:0),score:names.map(()=>0),n:+o.n||3,lv:o.lv??1,kid:o.kid?1:0,free:o.free?1:0,r:0,used:[],old:o.used||[],seen:o.seen||[],gs:[],deck:[],last:[],away:names.map(()=>0),tok:0,cue:[0,''],ph:'',end:0,dur:0,at:now};prcCue(G,'theme');prcBidUp(G,now);return G}
+const prcCue=(G,k,x)=>{G.cue=[G.cue[0]+1,k,x]};
+const prcEnd=(G,s,now,always)=>{const ms=s*1000*(G.kid?1.5:1);G.dur=ms;G.end=G.free&&!always?0:now+ms;G.at=now;G.tok++};
+/* n things between two prices that haven't come up. ok: something more they have to be */
+function prcPick(G,n,lo,hi,ok){const all=prcMix(PRC_DATA.map((_,i)=>i).filter(i=>prcR(i)>=lo&&prcR(i)<=hi)),un=all.filter(i=>!G.used.includes(i)),fr=un.filter(i=>!G.old.includes(i)),pool=fr.length>n+6?fr:un.length>n+2?un:all;let l=null;for(let t=0;t<500&&!l;t++){const p=prcMix(pool).slice(0,n);if(!ok||ok(p))l=p}l=l||pool.slice(0,n);G.used.push(...l.filter(i=>!G.used.includes(i)));return l}
+const prcApart=k=>l=>{const s=l.map(prcR).sort((a,b)=>a-b);return s.every((v,i)=>!i||v>=s[i-1]*k&&v>s[i-1])};
+/* what somebody typed as a price: 12, $12.99, 1,200 or twelve */
+function prcRead(s){const t=String(s??'').replace(/[$,\s]/g,'');if(/^\d*\.?\d+$|^\d+\.$/.test(t))return Math.min(99999,Math.round(+t));const n=dtNum(String(s||'').replace(/dollars?|bucks?/gi,' ')).replace(/[$,\s]/g,'');return/^\d+(\.\d+)?$/.test(n)?Math.min(99999,Math.round(+n)):null}
+
+/* ---- the bid ---- */
+function prcBidUp(G,now){G.S=null;G.ph='bid';G.it=prcPick(G,1,3,700)[0];G.ans=G.names.map(()=>null);
+  // whoever was just on stage sits one out, as long as three are left to bid
+  G.sit=G.names.length-G.last.length>=3?G.last.slice():[];prcEnd(G,PRC_T.bid,now)}
+function prcBidOver(G,now){const p=prcR(G.it),l=G.ans.map((a,i)=>a!=null?i:-1).filter(i=>i>=0);G.rank=l.sort((a,b)=>(G.ans[a]>p)-(G.ans[b]>p)||Math.abs(p-G.ans[a])-Math.abs(p-G.ans[b])||(G.first||[]).indexOf(a)-(G.first||[]).indexOf(b));
+  if(!l.length){G.rank=G.names.map((_,i)=>i).filter(i=>!G.sit.includes(i)&&!G.away[i]);if(!G.rank.length)G.rank=[0]}else{const w=G.rank[0];G.bidWin=G.ans[w]==p?1500:500;G.score[w]+=G.bidWin}G.none=l.length?0:1;
+  const g=prcGame(G);G.gs.push(g);G.S={g,who:G.rank.slice(0,PRC_G[g].np[1])};if(G.S.who.length<PRC_G[g].np[0])G.S.who=[...G.S.who,...prcMix(G.names.map((_,i)=>i).filter(i=>!G.S.who.includes(i)))].slice(0,PRC_G[g].np[0]);
+  G.ph='bidshow';prcCue(G,'up',l.length&&G.ans[G.rank[0]]==p?1:0);prcEnd(G,PRC_T.show,now)}
+/* which stage game: every one before any comes back, the ones not played lately first, and about one in three is for two or three players */
+function prcGame(G){if(!G.deck.length){const K=Object.keys(PRC_G),old=l=>l.sort((a,b)=>G.seen.indexOf(b)-G.seen.indexOf(a)),one=old(prcMix(K.filter(k=>PRC_G[k].np[1]==1))),duo=old(prcMix(K.filter(k=>PRC_G[k].np[1]>1))),l=[];let next=1+prcRnd(2);while(one.length||duo.length){if(duo.length&&(l.length==next||!one.length)){l.push(duo.pop());next+=3}else l.push(one.pop())}G.deck=l}return G.deck.shift()}
+function prcIntro(G,now){const S=G.S;G.ph='intro';S.ready=[];S.say=G.names.map(()=>null);S.cur=S.who[0];S.st='intro';S.win={};S.k=0;PRC_G[S.g].make(G,S);prcCue(G,'intro',S.g);prcEnd(G,PRC_T.intro,now)}
+
+/* ---- the stage. ask: waiting for somebody (S.cur, or anybody up there when it's null). anim: something is moving, and then PRC_G[g].after says what's next ---- */
+const prcAsk=(G,now,s=PRC_T.turn,always)=>{G.S.st='ask';prcEnd(G,s,now,always)},prcAnim=(G,ms,now)=>{G.S.st='anim';G.S.until=now+ms;G.end=0;G.tok++};
+function prcDone(G,now,win,msg){const S=G.S;S.win=win;S.msg=msg;for(const p in win)G.score[p]+=win[p];const ok=p=>(win[p]||0)>0&&win[p]>=(S.g=='drop'?1000:PRC_G[S.g].min||0);S.good=S.who.length>1?S.who.filter(ok):ok(S.who[0])?[S.who[0]]:[];
+  S.tip=[];S.say.forEach((x,i)=>{if(x!=null&&(S.who.length>1?S.good.includes(+x):(S.good.length>0)==(x=='1'))){S.tip.push(i);G.score[i]+=250}});G.last=S.who.slice();G.ph='result';prcCue(G,S.good.length?'win':'lose',Math.max(0,...Object.values(win)));prcEnd(G,PRC_T.show,now)}
+const PRC_SLOT=[100,500,1000,0,10000,0,1000,500,100],PRC_HOLES=[10000,5000,5000,2500,2500,2500,2500,...Array(8).fill(1000),...Array(10).fill(500),...Array(8).fill(250),...Array(7).fill(100)];
+const prcNum=x=>x==null||x===''?null:prcRead(x),prcFake=p=>{const f=Math.random()<.5?1.35+Math.random()*.45:.52+Math.random()*.2;return Math.max(1,Math.round(p*f)==p?p+3:Math.round(p*f))},prcTurn=S=>{S.cur=S.who[(S.who.indexOf(S.cur)+1)%S.who.length]};
+/* the greens for One Good Putt are Mini Golf holes (src/games/arcade/golf-rules.js), and the ball rolls by the same rules. A better line-up tees off closer. prcRoll plays a putt out: where the ball is every 1/20 of a second, when it hits something, and whether it goes in */
+const PRC_TEE=[24.5,22,18.5,13.5,10],PRC_GREEN=[{mill:[[10,15.4,2.9,2,1]]},{bump:[[8.3,14.6,.8],[12.6,12.2,.8],[6,17.6,.8]]},{slide:[[10,15.7,3.6,1.3,3.8,3.6]]},{hill:[[4,14.6,12,2.6,0,11]],sand:[[5.6,9.3,1.6,2.3],[14.4,9.3,1.6,2.3]]},{sand:[[10,14.6,2.2,.8]],bump:[[6.2,18,1],[13.8,18,1]]}];
+function prcGreen(k,ok){const id='prc'+k+'_'+ok;if(!GF[id])GF[id]=Object.assign({n:'Price Check '+id,par:3,cup:[10,6],out:gfBox(4,3,16,27)},PRC_GREEN[k],{tee:[10,PRC_TEE[ok]]});return id}
+const prcHoleOf=id=>{const [k,ok]=id.slice(3).split('_');return prcGreen(+k,+ok)};
+function prcRoll(id,a,f,t){const B={};gfHole(B,prcHoleOf(id));B.t=t;gfHit(B,a,f);B.ev=[];const path=[[B.x,B.y]],hits=[];let n=0;while(B.st=='roll'&&n<900){gfStep(B,1/80);n++;for(const e of B.ev.splice(0))if(e[0]=='bounce'&&hits.length<9)hits.push(+(n/80).toFixed(2));if(n%4==0||B.st!='roll')path.push([+B.x.toFixed(2),+B.y.toFixed(2)])}return{path,hits,in:B.st=='in'?1:0,sec:+(n/80).toFixed(2)}}
+/* a computer finds a putt that would go in, and then its hands shake */
+function prcAim(id,lv,t=2.6){const h=GF[prcHoleOf(id)],b=Math.atan2(h.cup[1]-h.tee[1],h.cup[0]-h.tee[0]);let g=[b,.6];for(let i=0;i<70;i++){const a=b+(i<8?0:(Math.random()-.5)*(i<40?.5:1.6)),f=i<8?.35+i*.07:.3+Math.random()*.55;if(prcRoll(id,a,f,t).in){g=[a,f];break}}const z=()=>Math.random()+Math.random()-1,k=[.12,.08,.05][lv];return[+(g[0]+z()*k).toFixed(4),+Math.max(.08,Math.min(1,g[1]*(1+z()*k*1.4))).toFixed(3),+t.toFixed(2)]}
+const PRC_G={
+  drop:{n:'Chip Drop',ic:'🟡',np:[1,1],top:'$10,000 a chip',how:'Pick the right price to earn chips. Then drop them through the pegs.',
+    make(G,S){S.q=prcPick(G,4,5,110).map(i=>{const p=prcR(i),f=prcFake(p);return{i,l:[p,f].sort((a,b)=>a-b)}});S.chips=1;S.won=[];S.dn=0},go(G,S,now){prcAsk(G,now)},
+    act(G,S,p,x,now){if(S.k<4){if(x!=='0'&&x!=='1')return false;const q=S.q[S.k];S.pk=+x;S.ok=q.l[+x]==prcR(q.i)?1:0;S.chips+=S.ok;prcCue(G,S.ok?'ding':'buzz');prcAnim(G,2000,now);return true}
+      const s=+x;if(!(s>=0&&s<9))return false;let c=s*2;const l=[c];for(let i=0;i<12;i++){c+=c==0?1:c==16?-1:Math.random()<.5?1:-1;l.push(c)}S.path=l;S.dn++;S.chips--;S.won.push(PRC_SLOT[c/2]);prcCue(G,'drop',PRC_SLOT[c/2]);prcAnim(G,4300,now);return true},
+    after(G,S,now){if(S.k<4){S.k++;S.pk=null;return prcAsk(G,now)}if(S.chips>0)return prcAsk(G,now);const t=prcTot(S.won);prcDone(G,now,{[S.cur]:t},`${S.won.length} chip${S.won.length>1?'s':''}: ${prcUSD(t)}`)},
+    bot(G,S,p){if(S.k<4){const q=S.q[S.k],f=prcFeel(G,p,q.i);return[Math.abs(Math.log(f/q.l[0]))<Math.abs(Math.log(f/q.l[1]))?'0':'1']}return[String(2+prcRnd(5))]}},
+  climb:{n:'Billy the Climber',ic:'🐐',np:[1,1],top:'$7,500',how:'Price three things. Billy climbs a step for every dollar you’re off. 25 steps, and then it’s a cliff.',
+    make(G,S){S.q=prcPick(G,3,7,48);S.pos=0;S.seen=[]},go(G,S,now){prcAsk(G,now)},num:1,
+    act(G,S,p,x,now){const v=prcNum(x);if(v==null)return false;const real=prcR(S.q[S.k]),d=Math.abs(v-real),n=Math.min(d,26-S.pos);S.from=S.pos;S.pos=Math.min(26,S.pos+d);S.seen.push([v,real]);S.sec=n*.24;prcCue(G,d?'climb':'exact',[n,S.pos>25?1:0]);prcAnim(G,S.sec*1000+(S.pos>25?2300:1500),now);return true},
+    after(G,S,now){if(S.pos>25)return prcDone(G,now,{},'Billy went over the cliff');if(++S.k>2)return prcDone(G,now,{[S.cur]:7500},S.pos==25?'Right on the edge!':`Billy stopped at ${S.pos}`);prcAsk(G,now)},
+    bot(G,S,p){return[String(prcNice(prcFeel(G,p,S.q[S.k])))]}},
+  putt:{n:'One Good Putt',ic:'⛳',np:[1,1],top:'$6,000',how:'Line up four things from cheapest to priciest. The more you get right in a row, the closer you putt from. Then sink it in one.',
+    make(G,S){S.q=prcPick(G,4,3,90,prcApart(1.25));S.ord=[0,1,2,3].sort((a,b)=>prcR(S.q[a])-prcR(S.q[b]));S.l=[];S.ok=null;S.try=0;S.gr=prcRnd(PRC_GREEN.length)},go(G,S,now){prcAsk(G,now,40)},
+    act(G,S,p,x,now){if(S.ok==null){const j=+x;if(!(j>=0&&j<4))return false;const at=S.l.indexOf(j);if(at>=0){S.l.splice(at);G.tok++;return true}S.l.push(j);if(S.l.length==3)S.l.push([0,1,2,3].find(n=>!S.l.includes(n)));if(S.l.length<4){prcCue(G,'tap');G.tok++;return true}
+        S.ok=0;while(S.ok<4&&S.l[S.ok]==S.ord[S.ok])S.ok++;S.h=prcGreen(S.gr,S.ok);S.rev=1;prcCue(G,'count',S.ok);prcAnim(G,1500+S.ok*600+1500,now);return true}
+      const [a,f,t]=String(x).split(',').map(Number),T=(now-S.t0)/1000;if(!(Math.abs(a)<7)||!(f>0&&f<=1))return false;const u=t>=0&&Math.abs(t-T)<2.5?t:T;S.try++;S.hit=[a,f,u];const r=prcRoll(S.h,a,f,u);S.path=r.path;S.in=r.in;prcCue(G,'putt',[r.in,r.sec,r.hits]);prcAnim(G,r.sec*1000+1900,now);return true},
+    after(G,S,now){if(!S.try||S.ok==4&&S.try==1&&!S.in){S.hit=S.path=null;S.bp=null;prcAsk(G,now,25);S.t0=now;return}prcDone(G,now,S.in?{[S.cur]:6000}:{},S.in?'In the hole!':'Just missed')},
+    bot(G,S,p,now){if(S.ok==null){const o=[0,1,2,3].sort((a,b)=>prcFeel(G,p,S.q[a])-prcFeel(G,p,S.q[b]));return[String(o[S.l.length]),1100]}if(!S.bp)S.bp=prcAim(S.h,G.lv,Math.max(0,(now-S.t0)/1000)+2.6);return[S.bp.join(','),2600]}},
+  clock:{n:'Higher, Lower!',ic:'⏱️',np:[1,1],top:'$8,000',how:'Name the exact price, to the dollar. You’ll hear “higher” or “lower”. Two things, 45 seconds.',
+    make(G,S){S.q=prcPick(G,2,12,130);S.log=[]},go(G,S,now){S.lo=0;S.hi=0;prcAsk(G,now,45,1)},num:1,
+    act(G,S,p,x,now){const v=prcNum(x);if(v==null)return false;const r=prcR(S.q[S.k]);S.log.push([v,v==r?0:v<r?1:-1]);if(v==r){prcCue(G,'exact');S.log=[];if(++S.k>1)prcAnim(G,900,now);else G.tok++}else{prcCue(G,v<r?'higher':'lower');G.tok++}return true},
+    after(G,S,now){prcDone(G,now,{[S.cur]:8000},'Both of them, in time!')},late(G,S,now){prcDone(G,now,S.k?{[S.cur]:2000}:{},S.k?`Got one. The other was ${prcUSD(prcR(S.q[1]))}`:`Time! It was ${prcUSD(prcR(S.q[0]))}`)},
+    bot(G,S,p){const a=S.log.filter(z=>z[1]>0).map(z=>z[0]),b=S.log.filter(z=>z[1]<0).map(z=>z[0]),lo=a.length?Math.max(...a)+1:1,hi=b.length?Math.min(...b)-1:0,f=Math.round(prcFeel(G,p,S.q[S.k]));return[String(!S.log.length?f:hi?Math.floor((lo+hi)/2):Math.max(lo,Math.round(lo*1.35))),[2600,2100,1600][G.lv]]}},
+  slide:{n:'Price Window',ic:'🪜',np:[1,1],top:'$5,000',how:'A window slides up the prices. Stop it when you think the real price is inside.',
+    make(G,S){const i=S.i=prcPick(G,1,20,450)[0],p=prcR(i),sp=Math.max(20,Math.round(p*(1.1+Math.random()*.7)));S.lo=Math.max(1,Math.round(p-sp*(.2+Math.random()*.65)));S.hi=S.lo+sp;S.w=Math.max(5,Math.round(sp*[.27,.24,.21][G.lv]))},go(G,S,now){prcAsk(G,now,13,1);G.dur=13000;G.end=now+13000;S.t0=now+1000},
+    at:(S,v)=>Math.round(S.lo+v/100*(S.hi-S.lo-S.w)),
+    act(G,S,p,x,now){const v=+x;if(!(v>=0&&v<=100))return false;S.v=v;const a=this.at(S,v),r=prcR(S.i);S.in=r>=a&&r<=a+S.w?1:0;prcCue(G,'stop',S.in);prcAnim(G,2600,now);return true},
+    after(G,S,now){prcDone(G,now,S.in?{[S.cur]:5000}:{},`The price is ${prcUSD(prcR(S.i))}`)},late(G,S,now){this.act(G,S,S.cur,'100',now)},
+    bot(G,S,p,now){const f=prcFeel(G,p,S.i),v=Math.max(3,Math.min(96,(f-S.w/2-S.lo)/(S.hi-S.lo-S.w)*100));return[String(v),Math.max(300,S.t0+v*120-now)]}},
+  punch:{n:'Punch It',ic:'👊',np:[1,1],top:'$10,000',how:'Is the real price higher or lower than the tag? Every right answer is a punch at the board. Keep what you find, or give it back and punch again.',
+    make(G,S){S.q=prcPick(G,4,5,120).map(i=>({i,t:prcFake(prcR(i))}));S.left=0;S.b=prcMix(PRC_HOLES);S.open=[]},go(G,S,now){prcAsk(G,now)},
+    act(G,S,p,x,now){if(S.k<4){if(x!=='1'&&x!=='0')return false;const q=S.q[S.k];S.pk=+x;S.ok=(prcR(q.i)>q.t)==(x==='1')?1:0;S.left+=S.ok;prcCue(G,S.ok?'ding':'buzz');prcAnim(G,2000,now);return true}
+      if(S.has!=null){if(x==='keep'){prcDone(G,now,{[S.cur]:S.has},`Kept ${prcUSD(S.has)}`);return true}if(x==='go'){S.has=null;prcCue(G,'tap');prcAsk(G,now);return true}return false}
+      const h=+x;if(!(h>=0&&h<40)||S.open.includes(h))return false;S.open.push(h);S.left--;prcCue(G,'punch',S.b[h]);prcAnim(G,2000,now);return true},
+    after(G,S,now){if(S.k<4){S.k++;S.pk=null;if(S.k<4||S.left)return prcAsk(G,now);return prcDone(G,now,{},'No punches this time')}S.has=S.b[S.open[S.open.length-1]];if(!S.left)return prcDone(G,now,{[S.cur]:S.has},`${prcUSD(S.has)} behind the last one`);prcAsk(G,now)},
+    bot(G,S,p){if(S.k<4)return[prcFeel(G,p,S.q[S.k].i)>S.q[S.k].t?'1':'0'];if(S.has!=null)return[S.has>=1000||S.has>=500&&S.left==1?'keep':'go'];let h;do h=prcRnd(40);while(S.open.includes(h));return[String(h)]}},
+  seven:{n:'Seven Bucks',ic:'💵',np:[1,1],top:'$5,000 and up',how:'You have $7. Guess the price one number at a time. Every number you’re off by costs a dollar. Have one left at the end and you win.',
+    make(G,S){S.i=prcPick(G,1,110,999)[0];S.d=[...String(prcR(S.i))].map(Number);S.bk=7;S.k=1;S.g=S.g;S.gs=[null]},go(G,S,now){prcAsk(G,now)},
+    act(G,S,p,x,now){const d=+x;if(!/^\d$/.test(x))return false;const off=Math.abs(d-S.d[S.k]);S.gs[S.k]=d;S.off=off;S.bk=Math.max(0,S.bk-off);prcCue(G,off==0?'exact':S.bk<1?'buzz':'pay',off);prcAnim(G,2300,now);return true},
+    after(G,S,now){S.k++;if(S.bk<1){S.k=3;return prcDone(G,now,{},`It’s ${prcUSD(prcR(S.i))}, and the money’s gone`)}if(S.k<S.d.length)return prcAsk(G,now);const w=5000+(S.bk-1)*250;prcDone(G,now,{[S.cur]:w},`${prcUSD(S.bk)} left over`)},
+    bot(G,S,p){const f=String(Math.round(Math.max(100,Math.min(999,prcFeel(G,p,S.i))))),near=+f[0]==S.d[0];return[near?f[S.k]:S.k==1?'5':String(4+prcRnd(3))]}},
+  cart:{n:'Fill the Cart',ic:'🛒',np:[1,1],top:'$6,000',how:'Put things in the cart until the total lands between the two numbers. Go over and you lose.',
+    make(G,S){S.q=prcPick(G,6,3,55,prcApart(1.08));const c=prcMix(S.q).slice(0,3).map(prcR),t=prcTot(c),w=Math.max(7,Math.round(t*[.2,.16,.12][G.lv]));S.lo=t-prcRnd(w+1);S.hi=S.lo+w;S.in=[];S.sum=0},go(G,S,now){prcAsk(G,now)},
+    act(G,S,p,x,now){const j=+x;if(!(j>=0&&j<6)||S.in.includes(j))return false;S.in.push(j);S.sum+=prcR(S.q[j]);prcCue(G,S.sum>S.hi?'buzz':S.sum>=S.lo?'exact':'pay',1);prcAnim(G,1900,now);return true},
+    after(G,S,now){if(S.sum>S.hi)return prcDone(G,now,{},`${prcUSD(S.sum)} is too much`);if(S.sum>=S.lo)return prcDone(G,now,{[S.cur]:6000},`${prcUSD(S.sum)} is right in there`);prcAsk(G,now)},
+    bot(G,S,p){const l=S.q.map((i,j)=>[prcFeel(G,p,i),j]).filter(z=>!S.in.includes(z[1])),mid=(S.lo+S.hi)/2-S.sum;const one=l.filter(z=>Math.abs(z[0]-mid)<(S.hi-S.lo)*.6);if(one.length)return[String(one[0][1])];const low=l.filter(z=>z[0]<mid*.75).sort((a,b)=>b[0]-a[0]);return[String((low[0]||l.sort((a,b)=>a[0]-b[0])[0])[1])]}},
+  war:{n:'Price War',ic:'⚔️',np:[2,2],top:'$5,000',how:'Two players take turns at one price. After every guess it’s “higher” or “lower”. The first to name it, to the dollar, wins.',
+    make(G,S){S.i=prcPick(G,1,25,320)[0];S.lo=0;S.hi=0;S.log=[]},go(G,S,now){prcAsk(G,now,20)},num:1,
+    act(G,S,p,x,now){const v=prcNum(x);if(v==null)return false;const r=prcR(S.i),w=v==r?0:v<r?1:-1;S.log.push([v,w,p]);if(w>0)S.lo=Math.max(S.lo,v);if(w<0)S.hi=S.hi?Math.min(S.hi,v):v;prcCue(G,w?w>0?'higher':'lower':'exact');prcAnim(G,w?1300:1600,now);return true},
+    after(G,S,now){const l=S.log[S.log.length-1];if(!l[1])return prcDone(G,now,{[S.cur]:5000},`${prcUSD(l[0])}, right on the dollar`);prcTurn(S);prcAsk(G,now,20)},
+    bot(G,S,p){const f=Math.round(prcFeel(G,p,S.i)),lo=S.lo+1,hi=S.hi?S.hi-1:0;let v=f;if(hi){v=f>=lo&&f<=hi&&S.log.length<3?f:Math.floor((lo+hi)/2)+(hi-lo>6?prcRnd(3)-1:0);v=Math.max(lo,Math.min(hi,v))}else if(v<lo)v=Math.round(lo*1.4)+1;return[String(Math.max(1,v))]}},
+  tip:{n:'The Last Straw',ic:'🐪',np:[2,3],top:'$3,000 each',how:'Take turns putting something in one cart. Whoever pushes it over the limit is out, and the others win.',
+    make(G,S){S.q=prcPick(G,9,3,48,prcApart(1.02));S.max=Math.round(prcTot(S.q.map(prcR))*(.45+Math.random()*.15)/5)*5;S.in=[];S.sum=0;S.by=[]},go(G,S,now){prcAsk(G,now,20)},
+    act(G,S,p,x,now){const j=+x;if(!(j>=0&&j<9)||S.in.includes(j))return false;S.in.push(j);S.by.push(p);S.sum+=prcR(S.q[j]);prcCue(G,S.sum>S.max?'snap':'pay',1);prcAnim(G,S.sum>S.max?2500:1500,now);return true},
+    after(G,S,now){if(S.sum>S.max){const w={};S.who.filter(p=>p!=S.cur).forEach(p=>w[p]=3000);return prcDone(G,now,w,`${prcUSD(S.sum)}. ${G.names[S.cur]} pushed it over`)}prcTurn(S);prcAsk(G,now,20)},
+    bot(G,S,p){return[String(S.q.map((i,j)=>[prcFeel(G,p,i),j]).filter(z=>!S.in.includes(z[1])).sort((a,b)=>a[0]-b[0])[0][1])]}},
+  race:{n:'Quick Pick',ic:'⚡',np:[2,3],top:'$5,000',how:'Which one costs more? First right tap gets the point, and a wrong one locks you out. First to three wins.',
+    make(G,S){S.pts={};S.who.forEach(p=>S.pts[p]=0);this.nx(G,S)},nx(G,S){S.q=prcPick(G,2,3,1300,l=>prcApart(1.3)(l)&&!prcApart(6)(l));S.a=prcR(S.q[0])>prcR(S.q[1])?0:1;S.bad=[];S.got=null;S.rev=0;S.cur=null},go(G,S,now){prcAsk(G,now,12,1);S.t0=now},
+    act(G,S,p,x,now){if(x!=='0'&&x!=='1'||S.bad.includes(p)||now-S.t0<500)return false;if(+x==S.a){S.pts[p]++;S.got=p;S.rev=1;prcCue(G,'ding');prcAnim(G,2300,now)}else{S.bad.push(p);prcCue(G,'buzz');if(S.who.every(q=>S.bad.includes(q))){S.rev=1;prcAnim(G,2300,now)}else G.tok++}return true},
+    after(G,S,now){const w=S.who.find(p=>S.pts[p]>=3);if(w!=null)return prcDone(G,now,{[w]:5000},S.who.map(p=>`${G.names[p]} ${S.pts[p]}`).join(', '));if(++S.k>11){const m=Math.max(...Object.values(S.pts)),l=S.who.filter(p=>S.pts[p]==m),o={};l.forEach(p=>o[p]=Math.round(5000/l.length));return prcDone(G,now,m?o:{},'Out of questions')}this.nx(G,S);prcAsk(G,now,12,1);S.t0=now},
+    late(G,S,now){S.rev=1;prcCue(G,'buzz');prcAnim(G,1800,now)},
+    bot(G,S,p){return S.bad.includes(p)?null:[prcFeel(G,p,S.q[0])>prcFeel(G,p,S.q[1])?'0':'1',[3400,2500,1700][G.lv]+prcRnd(2600)]}}};
+
+/* ---- the big wheel: one at a time, least money first, or all at once when there are more than six. One or two spins, closest to a dollar without going over. A tie for a place in the bonus round gets one more spin each ---- */
+function prcWheel(G,now){G.ph='wheel';G.S=null;const o=G.names.map((_,i)=>i).sort((a,b)=>G.score[a]-G.score[b]);G.W={o,at:0,all:o.length>6?1:0,w:G.names.map(()=>({s:[],until:0,done:0}))};prcCue(G,'wheelup');prcEnd(G,PRC_T.spin+(G.W.all?20:4),now)}
+const prcMay=(G,i)=>{const W=G.W,w=W.w[i];return!!w&&!w.done&&!w.until&&(W.all||W.o[W.at]==i)};
+function prcSpin(G,i,x,now){if(!prcMay(G,i))return false;const w=G.W.w[i];if(x==='stay'){if(!w.s.length)return false;w.done=now;prcCue(G,'tap');G.tok++;return true}if(x!=='spin')return false;w.s.push(PRC_WH[prcRnd(20)]);w.until=now+4600;prcCue(G,'wheel',[i,w.s[w.s.length-1]]);G.tok++;if(!G.W.all)G.end=0;return true}
+function prcWheelStep(G,now){const W=G.W;let c=false;W.w.forEach((w,i)=>{if(w.until&&now>=w.until){w.until=0;c=true;const t=prcTot(w.s);if(w.s.length>1||t>=100){w.done=now;prcCue(G,t==100?'dollar':t>100?'aww':'ding');if(t==100)G.score[i]+=1000}else if(!W.all){prcCue(G,'tap');prcEnd(G,PRC_T.spin,now)}G.tok++}});
+  if(!W.all){const i=W.o[W.at],w=W.w[i];if(w&&w.done&&now-w.done>1500){W.at++;c=true;if(W.at<W.o.length)prcEnd(G,PRC_T.spin+3,now)}}
+  if(W.w.every(w=>w.done&&now-w.done>1500)){prcFinal(G,now);return true}return c}
+function prcFinal(G,now){const W=G.W,T=W.w.map(w=>prcTot(w.s)),val=i=>T[i]<=100?T[i]:-T[i];W.x={};let o=G.names.map((_,i)=>i).sort((a,b)=>val(b)-val(a));
+  // somebody has to spin again when a tie is for first or second
+  const cut=[...new Set([o[0],o[1]].filter(i=>i!=null).map(val))].map(v=>o.filter(i=>val(i)==v)).filter(l=>l.length>1);for(const l of cut){const v=prcMix(PRC_WH);l.forEach((i,k)=>W.x[i]=v[k%20])}o.sort((a,b)=>val(b)-val(a)||(W.x[b]||0)-(W.x[a]||0));G.fin=o.slice(0,2);G.ph='wheelshow';prcCue(G,'final');prcEnd(G,PRC_T.show,now)}
+
+/* ---- the bonus round: two carts. The higher spinner sees the first and bids on it or passes it over; the other one takes what's left. Each has a car in it. Closest to their own cart without going over wins $15,000. Within $250 wins both carts, $30,000 ---- */
+function prcCase(G,now){const set=()=>{const l=[...prcPick(G,1,2e4,8e4),...prcPick(G,3,40,3000,prcApart(1.05))];return{it:l,sum:prcTot(l.map(prcR))}};G.ph='case';G.C={sets:[set(),set()],s:0,who:G.fin,cur:0,own:[null,null],bid:[null,null],pass:0,rev:0,st:'ask'};prcCue(G,'case');prcEnd(G,PRC_T.cart,now)}
+function prcCaseAct(G,i,a,x,now){const C=G.C,c=C.who.indexOf(i);if(C.st!='ask'||c!=C.cur)return false;if(a=='x'&&x==='pass'){if(C.s||C.pass||C.cur)return false;C.pass=1;C.cur=1;prcCue(G,'tap');prcEnd(G,PRC_T.cart,now);return true}
+  const v=a=='num'?prcNum(x):null;if(v==null)return false;C.own[c]=C.s;C.bid[c]=Math.max(1,v);if(C.s){C.st='anim';C.until=now+1200;G.ph='caseshow';G.end=0;G.tok++;prcCue(G,'roll');return true}C.s=1;C.cur=1-c;prcCue(G,'case');prcEnd(G,PRC_T.cart,now);return true}
+function prcCaseStep(G,now){const C=G.C;if(C.st!='anim'||now<C.until)return false;if(C.rev<2){C.rev++;prcCue(G,C.rev==1?'roll':'ding');C.until=now+3800;G.tok++;return true}
+  const d=[0,1].map(k=>C.sets[C.own[k]].sum-C.bid[k]),ok=[0,1].filter(k=>d[k]>=0).sort((a,b)=>d[a]-d[b]);C.st='done';C.d=d;C.win=ok.length?ok[0]:null;if(C.win!=null){C.both=d[C.win]<=250?1:0;C.amt=C.both?30000:15000;G.score[C.who[C.win]]+=C.amt}prcCue(G,C.win!=null?'jackpot':'lose');prcEnd(G,PRC_T.show+4,now);return true}
+
+/* ---- everything anybody can do: num is a typed price, x is a tap ---- */
+function prcAct(G,i,a,x,now){x=x==null?x:String(x);
+  if(a=='next'){if(now-G.at<900)return false;if(G.ph=='bidshow')prcIntro(G,now);else if(G.ph=='result'){if(++G.r>=G.n)prcWheel(G,now);else{prcBidUp(G,now);prcCue(G,'bid')}}else if(G.ph=='wheelshow')prcCase(G,now);else if(G.ph=='caseshow'&&G.C.st=='done'){G.ph='over';G.end=0;prcCue(G,'over')}else return false;return true}
+  if(i<0)return false;
+  if(G.ph=='bid'){if(a!='num'||G.ans[i]!=null||G.sit.includes(i))return false;const v=prcNum(x);if(v==null)return false;G.ans[i]=Math.max(1,v);(G.first=G.first||[]).push(i);prcCue(G,'in');G.hold=now;return true}
+  if(G.ph=='intro'&&a=='x'){const S=G.S;if(S.who.includes(i)){if(x!=='ready'||S.ready.includes(i))return false;S.ready.push(i);return true}if(S.say[i]!=null||!(S.who.length>1?S.who.includes(+x):x==='0'||x==='1'))return false;S.say[i]=x;return true}
+  if(G.ph=='play'){const S=G.S,g=PRC_G[S.g];if(S.st!='ask'||!(S.cur==null?S.who.includes(i):S.cur==i)||(a!='x'&&a!='num'))return false;return g.act(G,S,i,x,now)}
+  if(G.ph=='wheel'&&a=='x')return prcSpin(G,i,x,now);if(G.ph=='case')return prcCaseAct(G,i,a,x,now);return false}
+function prcStep(G,now){const late=G.end&&now>=G.end+700;
+  if(G.ph=='bid'){if(late||G.ans.every((a,i)=>a!=null||G.away[i]||G.sit.includes(i))&&now-(G.hold||0)>700){G.hold=0;prcBidOver(G,now);G.first=[];return true}return false}
+  if(['bidshow','result','wheelshow'].includes(G.ph)||G.ph=='caseshow'&&G.C.st=='done')return late?prcAct(G,-1,'next',null,now+1000):false;
+  if(G.ph=='intro'){const S=G.S;if(late||S.who.every(p=>S.ready.includes(p)||G.away[p]||G.bots[p])&&S.say.every((s,i)=>s!=null||S.who.includes(i)||G.away[i]||G.free&&!G.bots[i]&&0)&&now-G.at>2500){G.ph='play';S.k=PRC_G[S.g].num||S.k?S.k:0;prcCue(G,'play',S.g);PRC_G[S.g].go(G,S,now);return true}return false}
+  if(G.ph=='play'){const S=G.S,g=PRC_G[S.g];if(S.st=='anim'){if(now>=S.until){g.after(G,S,now);return true}return false}if(late||S.st=='ask'&&S.cur!=null&&G.away[S.cur]&&now-G.at>4000){if(g.late&&late)g.late(G,S,now);else{const b=g.bot(G,S,S.cur??S.who[0],now);if(!b||!g.act(G,S,S.cur??S.who[0],b[0],now))prcEnd(G,5,now)}return true}return false}
+  if(G.ph=='wheel'){const W=G.W;let c=false;W.w.forEach((w,i)=>{if(prcMay(G,i)&&(late||G.away[i]&&now-G.at>3000)){prcSpin(G,i,w.s.length&&(late||prcTot(w.s)>50)?'stay':'spin',now);c=true}});if(late&&W.all)G.end=now+9000;return prcWheelStep(G,now)||c}
+  if(G.ph=='case'){const i=G.C.who[G.C.cur];if(late||G.away[i]&&now-G.at>4000){const b=prcBot(G,i,now,1);return prcCaseAct(G,i,b[0],String(b[1]),now)}return false}
+  if(G.ph=='caseshow')return prcCaseStep(G,now);return false}
+
+/* a computer has a feel for what things cost, better on Hard. It's the same feel for the same thing all game */
+function prcFeel(G,i,n){G.feel=G.feel||{};const k=i+'.'+n;if(G.feel[k]==null){let z=0;for(let j=0;j<6;j++)z+=Math.random();G.feel[k]=Math.round(PRC_DATA[n][2]*Math.exp((z-3)/.71*[.6,.38,.2][G.lv])*100)/100}return G.feel[k]}
+const prcNice=v=>v<20?Math.max(1,Math.round(v)):v<100?Math.round(v/5)*5-(Math.random()<.4?1:0):v<2000?Math.round(v/10)*10-(Math.random()<.4?1:0):Math.round(v/250)*250;
+/* what a computer does next: [num or x, the value, how long it thinks] */
+function prcBot(G,i,now,force){const w=2300+Math.random()*4000;
+  if(G.ph=='bid')return G.ans[i]!=null||G.sit.includes(i)?null:['num',prcNice(prcFeel(G,i,G.it)*.88),w];
+  if(G.ph=='intro'){const S=G.S;if(S.who.includes(i))return S.ready.includes(i)?null:['x','ready',900];return S.say[i]!=null?null:['x',S.who.length>1?String(S.who[prcRnd(S.who.length)]):Math.random()<.6?'1':'0',900+Math.random()*1500]}
+  if(G.ph=='play'){const S=G.S;if(S.st!='ask'||!(S.cur==null?S.who.includes(i):S.cur==i))return null;const b=PRC_G[S.g].bot(G,S,i,now);return b&&['x',b[0],b[1]??2200+Math.random()*2200]}
+  if(G.ph=='wheel'){if(!prcMay(G,i))return null;const s=G.W.w[i].s;return['x',!s.length||s[0]<=[45,55,60][G.lv]?'spin':'stay',1400+Math.random()*900]}
+  if(G.ph=='case'){const C=G.C;if(C.who[C.cur]!=i||C.st!='ask')return null;const t=prcTot(C.sets[C.s].it.map(n=>prcFeel(G,i,n)));if(!C.s&&!C.cur&&!C.pass&&!force&&(i*7+G.used.length)%5<2)return['x','pass',4500];return['num',prcNice(t*.9),5000+Math.random()*2500]}
+  return null}
+/* ===== Price Check: the TV and the phones. The rules, the stage games and the computers are in price-rules.js, the things and prices in price-data.js, and playing alone is the same table (src/games/cat-tables.js) =====
+   prcView(G,i) is what player i's screen may know (-1 is the TV), prcHtml draws it for either, and prcTick keeps what moves on its own going: clocks, meters and the typed price. prcSay is the band ---------- */
+function prcView(G,i){const I=(n,p)=>[PRC_DATA[n][0],PRC_DATA[n][1],p?prcR(n):null],v={ph:G.ph,r:G.r,n:G.n,nm:G.names,mon:G.score,me:i,tok:G.tok,cue:G.cue,end:G.end,dur:G.dur,aw:G.away.some(Boolean)?G.away:0,go:0},S=G.S;
+  if(G.ph=='bid'){v.it=I(G.it);v.in=G.ans.map(a=>a!=null?1:0);v.sit=G.sit;if(i>=0){v.a=G.ans[i];v.go=G.ans[i]==null&&!G.sit.includes(i)?'num':0}}
+  if(G.ph=='bidshow'){v.it=I(G.it,1);v.ans=G.ans;v.rank=G.rank;v.who=S.who;v.g=S.g;v.none=G.none;v.win=G.bidWin}
+  if(S&&['intro','play','result'].includes(G.ph)){v.g=S.g;v.who=S.who;v.cur=S.cur;v.st=S.st;v.k=S.k;const mine=G.ph=='play'&&S.st=='ask'&&(S.cur==null?S.who.includes(i):S.cur==i);v.go=mine?PRC_G[S.g].num?'num':'x':0;
+    if(G.ph=='intro'){v.say=i>=0?S.say[i]:null;v.rdy=S.ready.includes(i);v.votes=S.say.map(x=>x!=null?1:0);v.go=S.who.includes(i)?!v.rdy:v.say==null}
+    if(G.ph=='result'){v.msg=S.msg;v.win=S.win;v.good=S.good;v.tip=S.tip}
+    const rv=G.ph=='result',an=S.st=='anim';if(G.ph!='intro')v.s=PRC_SEE[S.g]?PRC_SEE[S.g](S,I,rv):{drop:()=>({q:S.k<4?[I(S.q[S.k].i,an),S.q[S.k].l,S.pk,an?S.ok:null]:null,chips:S.chips,won:an&&S.k>3?S.won.slice(0,-1):S.won,path:S.k>3?S.path:null,dn:S.dn,last:S.won[S.won.length-1]}),
+      climb:()=>({q:S.q.map((n,j)=>I(n,j<S.k||j==S.k&&an||rv)),seen:S.seen,pos:S.pos,sec:S.sec||0,from:S.from}),
+      putt:()=>({q:S.q.map((n,j)=>I(n,S.rev)),l:S.l,ord:S.rev?S.ord:null,ok:S.ok,h:S.h,hit:S.hit,path:S.path,in:S.in,t0:S.t0,try:S.try,an}),
+      clock:()=>({q:S.q.map((n,j)=>I(n,j<S.k||rv)),log:S.log.slice(-7)}),
+      slide:()=>({q:I(S.i,an||rv),lo:S.lo,hi:S.hi,w:S.w,v:S.v,t0:S.t0,in:an||rv?S.in:null}),
+      punch:()=>({q:S.k<4?[I(S.q[S.k].i,an),S.q[S.k].t,S.pk,an?S.ok:null]:null,left:S.left,open:S.open.map((h,j)=>[h,S.b[h]]),has:S.has}),
+      seven:()=>({q:I(S.i,rv),d:S.d.map((d,j)=>j<S.k||j==S.k&&an||rv?d:null),gs:S.gs,bk:S.bk,off:S.off,an}),
+      cart:()=>({q:S.q.map((n,j)=>I(n,S.in.includes(j)||rv)),in:S.in,sum:S.sum,lo:S.lo,hi:S.hi}),
+      war:()=>({q:I(S.i,rv||S.log.length&&!S.log[S.log.length-1][1]),lo:S.lo,hi:S.hi,log:S.log.slice(-5)}),
+      tip:()=>({q:S.q.map((n,j)=>I(n,S.in.includes(j)||rv)),in:S.in,by:S.by,sum:S.sum,max:S.max}),
+      race:()=>({q:S.q.map(n=>I(n,S.rev||rv)),a:S.rev?S.a:null,pts:S.pts,bad:S.bad,got:S.got})}[S.g]();
+    if(v.go&&S.g=='race'&&S.bad.includes(i))v.go=0}
+  if(G.ph=='wheel'||G.ph=='wheelshow'){const W=G.W;v.cur=G.ph=='wheel'&&!W.all?W.o[Math.min(W.at,W.o.length-1)]:null;v.all=W.all;v.o=W.o;v.w=W.w.map(w=>[w.s,w.until?1:0,w.done?1:0]);v.go=G.ph=='wheel'&&prcMay(G,i)?'x':0;v.x=W.x;v.fin=G.ph=='wheelshow'?G.fin:null}
+  if(G.ph=='case'||G.ph=='caseshow'){const C=G.C;v.who=C.who;v.own=C.own;v.bid=C.bid;v.s=C.s;v.pass=C.pass;v.cur=C.st=='ask'?C.who[C.cur]:null;v.rev=C.rev;v.sets=C.sets.map((s,j)=>{const k=C.own.indexOf(j),sh=G.ph=='caseshow'&&C.rev>k;return j>C.s?null:{it:s.it.map(n=>I(n,sh)),sum:sh?s.sum:null}});v.go=v.cur===i?'num':0;v.done=C.st=='done';if(v.done){v.win=C.win;v.both=C.both;v.amt=C.amt;v.d=C.d}}
+  if(G.ph=='over'){v.fin=G.fin;v.win=G.C.win!=null?G.C.who[G.C.win]:null}
+  return v}
+
+/* ---- pieces ---- */
+const prcM=v=>'$'+Math.round(v).toLocaleString('en-US'),prcN=(v,p)=>p==v.me?'You':escHtml(v.nm[p]),prcItem=(q,x='',c='')=>`<div class="prci ${c}"><i>${q[1]}</i><b>${escHtml(q[0])}</b>${q[2]!=null?`<strong>${prcM(q[2])}</strong>`:''}${x}</div>`,prcB=(x,h,c='',off)=>`<button data-a="x" data-val="${x}" class="${c}"${off?' disabled':''}>${h}</button>`;
+const prcPad=(l='That’s my price')=>`<div class="prcpad"><div class="prcpv">$<span></span></div>${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-pk="${n}">${n}</button>`).join('')}<button data-pk="del" aria-label="Erase">⌫</button><button data-pk="0">0</button><button data-pk="ok" class="gold">OK</button><small>${l}</small></div>`;
+const prcMeter=(v,o)=>`<div class="prcmt${o.up?' up':''}" data-t0="${o.t0||0}" data-per="${o.per}" ${o.stop!=null?`data-stop="${o.stop}"`:''} data-kind="${o.kind}">${o.in}<i class="prcmk"${o.mk||''}></i></div>`;
+const prcDuel=v=>`<div class="prcvs">${v.who.map(p=>`<span class="${v.cur==p?'on':''}">${prcN(v,p)}${v.s&&v.s.pts?` <b>${v.s.pts[p]}</b>`:''}</span>`).join('')}</div>`;
+
+/* ---- the stage games: o is only what's on the stage, c is what the player up there gets to press ---- */
+const PRC_UI={
+  drop(v,s){if(s.q){const [q,l,pk,ok]=s.q;return{o:`<div class="prcs n1">${prcItem(q)}</div><div class="prct2">${l.map((p,j)=>v.go?prcB(j,prcM(p)):`<span class="${pk==j?ok?'y':'n':ok===0?'y':''}">${prcM(p)}</span>`).join('')}</div><p class="prcp">${ok==null?`Which price is right? Thing ${v.k+1} of 4`:ok?'Right! One more chip.':'No chip for that one.'}</p><p class="prcchips">${'<i></i>'.repeat(s.chips)}</p>`}}
+    const X=c=>10+c*10,pg=[];for(let r=0;r<12;r++)for(let c=r%2?0:1;c<17;c+=2)pg.push(`<circle cx="${X(c)}" cy="${26+r*13}" r="1.900"/>`);const end=v.ph=='result',pa=s.path&&(v.st=='anim'||end)?s.path:null;let kf='';
+    if(pa){const P=[[X(pa[0]),4]];pa.slice(1).forEach((c,r)=>{P.push([X((pa[r]+c)/2),20+r*13]);P.push([X(c),28+r*13])});P.push([X(pa[12]),188]);const n=P.length-1;kf=`<style>@keyframes prcd${s.dn}{${P.map(([x,y],j)=>`${(j/n*86).toFixed(1)}%{transform:translate(${x}px,${y}px)}`).join('')}90%{transform:translate(${P[n][0]}px,184px)}94%,100%{transform:translate(${P[n][0]}px,188px)}}</style>`}
+    return{o:`${v.go?`<div class="prcslots">${PRC_SLOT.map((_,j)=>prcB(j,'▼')).join('')}</div>`:''}${kf}<svg class="prcdrop" viewBox="0 0 180 214"><rect x="1" y="0" width="178" height="213" rx="7" fill="#123b7a"/><g fill="#ffe9a8">${pg.join('')}</g>${PRC_SLOT.map((m,j)=>`<g class="${pa&&pa[12]/2==j?'hit':''}"><rect x="${j*20+1}" y="180" width="18" height="32" rx="3" fill="${['#2f8f57','#2f6fd6','#c86b1f','#7a1c1c','#ffd34d','#7a1c1c','#c86b1f','#2f6fd6','#2f8f57'][j]}"/><text x="${j*20+10}" y="205" text-anchor="middle" font-size="${m>9999?6.2:7.5}" fill="${j==4?'#16181d':'#fff'}">${m>999?m/1000+'K':m}</text></g>`).join('')}${pa?`<g class="prcchip" style="${end?`transform:translate(${X(pa[12])}px,188px)`:`animation:prcd${s.dn} 3.4s linear both`}"><circle r="7" fill="#ffd34d" stroke="#8a5a00" stroke-width="1.500"/><text y="3" text-anchor="middle" font-size="8" fill="#8a5a00">$</text></g>`:''}</svg><p class="prcp">${v.go?'Pick where to drop it. ':''}${s.chips} chip${s.chips==1?'':'s'} left${s.won.length?` · ${prcM(prcTot(s.won))} so far`:''}</p>`}},
+  climb(v,s){const x=n=>22+n*9.4,y=n=>150-n*4.4,at=s.pos>25?25.6:s.pos,f=s.pos>25,q=s.q[Math.min(2,v.k)],l=s.seen[s.seen.length-1];
+    return{o:`<svg class="prcmtn" viewBox="0 0 300 172"><path d="M0 172V158L22 154L${x(25)+7} ${y(25)+4}L${x(25)+9} 172z" fill="#8a6b4d"/><path d="M0 158L22 154L${x(25)+7} ${y(25)+4}l-14 12L30 164z" fill="#5fae5a"/>${[5,10,15,20,25].map(n=>`<text x="${x(n)}" y="${y(n)+19}" text-anchor="middle" font-size="9" fill="#fff">${n}</text>`).join('')}<path d="M${x(25)+9} 172q4-5 10 0t10 0 10 0V172z" fill="#7fc4e8"/><g class="prcgoat${f&&v.ph!='result'?' fall':''}" style="${f&&v.ph=='result'?'display:none;':''}transform:translate(${x(at)}px,${y(at)}px);transition:transform ${s.sec}s linear;--w:${s.sec}s"><g class="gb"><path d="M-12-6q0-9 9-9h8q3-8 10-7l2 5-4 6q-1 5-5 5v6h-3v-5h-9v5h-3v-5q-5 0-5-1z" fill="#fff" stroke="#16181d" stroke-width="1.300"/><path d="M9-22q-6-3-8-8M12-22q0-5-3-9" fill="none" stroke="#8a5a00" stroke-width="2"/><circle cx="12" cy="-18" r="1.200"/><path d="M5-15l9 3" stroke="#d8322f" stroke-width="3"/><rect x="-10" y="-20" width="9" height="8" rx="2" fill="#d8322f" stroke="#16181d"/></g></g></svg>${v.ph=='result'?'':`<div class="prcs n1 sm">${prcItem(q)}</div>`}<p class="prcp">${v.st=='anim'&&l?`${prcN(v,v.cur)} said ${prcM(l[0])}: ${l[0]==l[1]?'exactly right!':Math.abs(l[0]-l[1])+' steps'}`:`Thing ${Math.min(3,v.k+1)} of 3 · Billy is on step ${Math.min(25,s.pos)}`}</p>`}},
+  putt(v,s){if(s.ok==null)return{o:`<p class="prcp">Cheapest first.</p><div class="prcs n4">${s.q.map((q,j)=>{const a=s.l.indexOf(j),x=a>=0?`<u>${a+1}</u>`:'';return v.go?prcB(j,prcItem(q,x),a>=0?'on':''):prcItem(q,x)}).join('')}</div>`};
+    if(!s.try&&s.an)return{o:`<div class="prcs n4 ln">${s.l.map((j,k)=>prcItem(s.q[j],`<u class="${s.l[k]==s.ord[k]&&k<s.ok?'y':'n'}" style="animation-delay:${k*.6}s">${k<s.ok?'✓':'✕'}</u>`)).join('')}</div><p class="prcbig">${s.ok?`${s.ok} in a row`:'None in a row'}</p><p class="prcp">${['A very long putt!','A long putt','A medium putt','A short putt','The shortest putt, and two tries at it'][s.ok]}</p>`};
+    const done=v.ph=='result',hit=s.hit&&(s.an||done);return{o:`${arHtml('prcputt',{k:'prcputt',tv:1,h:s.h,t0:s.t0,try:s.try,hit:hit?s.hit:null,path:hit?s.path:null,in:hit?s.in:0,go:v.go?1:0,end:done?1:0})}<p class="prcp">${hit?s.an||done?done?s.in?'It’s in!':'So close!':'&nbsp;':'':v.go?`Pull back anywhere and let go.${s.try?' Last try!':''}`:s.try?'One more try, for getting all four':'Here comes the putt…'}</p>`}},
+  clock(v,s){const q=s.q[Math.min(1,v.k)],l=s.log[s.log.length-1];return{o:`<div class="prcs n1 sm">${prcItem(q)}</div><div class="prcud ${l?l[1]>0?'up':'dn':''}" data-n="${v.tok}">${l?l[1]>0?'▲ Higher':'▼ Lower':v.k?'Got it! Next one.':'What does it cost?'}</div><p class="prclog">${s.log.map(z=>`<span class="${z[1]>0?'up':'dn'}">${z[1]>0?'▲':'▼'} ${prcM(z[0])}</span>`).join('')||'&nbsp;'}</p>`}},
+  slide(v,s){const sp=s.hi-s.lo,pc=x=>(x-s.lo)/sp*100,p=s.q[2];return{o:`<div class="prcsl"><div class="prcs n1 sm">${prcItem(s.q)}</div><div class="prclad">${[0,.25,.5,.75,1].map(f=>`<em style="bottom:${f*100}%">${prcM(s.lo+f*sp)}</em>`).join('')}${p!=null?`<s style="bottom:${pc(p)}%"></s>`:''}${prcMeter(v,{up:1,kind:'once',t0:s.t0,per:12000,stop:s.v,in:'',mk:` style="height:${s.w/sp*100}%" data-h="${s.w/sp*100}"`})}</div></div><p class="prcp">${s.in==null?`The window covers ${prcM(s.w)}`:s.in?'It’s in the window!':'Outside the window'}</p>`,c:v.go?'<button class="gold prcstop" data-pk="stop">Stop!</button>':''}},
+  punch(v,s){if(s.q){const [q,t,pk,ok]=s.q;return{o:`<div class="prcs n1">${prcItem(q)}</div><p class="prctag">${prcM(t)}</p><div class="prct2">${[['1','▲ Higher'],['0','▼ Lower']].map(([x,h])=>v.go?prcB(x,h):`<span class="${pk==x?ok?'y':'n':ok===0?'y':''}">${h}</span>`).join('')}</div><p class="prcp">${ok==null?`Is it really higher or lower? Thing ${v.k+1} of 4`:ok?'Right! You earned a punch.':'No punch for that one.'}</p><p class="prcchips p">${'<i>👊</i>'.repeat(s.left)}</p>`}}
+    const o=Object.fromEntries(s.open),n=s.open.length?s.open[s.open.length-1][0]:-1;return{o:`<div class="prcpb">${Array.from({length:40},(_,h)=>h in o?`<span class="${h==n?'new':''}">${prcM(o[h]).replace(',000','K')}</span>`:v.go&&s.has==null?prcB(h,'','h'):'<i></i>').join('')}</div><p class="prcp">${s.has!=null?`${prcM(s.has)}! ${v.ph=='play'?`Keep it, or give it back and punch again? ${s.left} left`:''}`:v.st=='ask'?`Pick a hole. ${s.left} punch${s.left==1?'':'es'} left`:n>=0?prcM(o[n])+'!':''}</p>`,c:v.go&&s.has!=null?`<div class="prc2">${prcB('keep',`Keep ${prcM(s.has)}`,'gold')}${prcB('go','Punch again')}</div>`:''}},
+  seven(v,s){return{o:`<div class="prcs n1 sm">${prcItem([s.q[0],s.q[1],null])}</div><div class="prcdg"><b>$</b>${s.d.map((d,j)=>`<span class="${d==null?j==v.k?'cur':'':''}">${d??'?'}</span>`).join('')}</div><div class="prcbk">${Array.from({length:7},(_,j)=>`<i class="${j<s.bk?'':'gone'}">$1</i>`).join('')}</div><p class="prcp">${s.an&&v.ph=='play'?`${prcN(v,v.cur)} said ${s.gs[v.k]}. ${s.off?`Off by ${s.off}, so that’s ${prcM(s.off)}.`:'Free!'}`:v.ph=='play'?'The first number is a gift. What’s the next one?':''}</p>`,c:v.go?`<div class="prcnum">${[0,1,2,3,4,5,6,7,8,9].map(n=>prcB(n,n)).join('')}</div>`:''}},
+  cart(v,s){return{o:`<p class="prcbig">${prcM(s.lo)} to ${prcM(s.hi)}</p><div class="prcbar"><b style="left:${s.lo/s.hi/1.25*100}%;width:${(s.hi-s.lo)/s.hi/1.25*100}%"></b><i style="width:${Math.min(100,s.sum/s.hi/1.25*100)}%"></i><em>${prcM(s.sum)}</em></div><div class="prcs n6">${s.q.map((q,j)=>v.go&&!s.in.includes(j)?prcB(j,prcItem(q)):prcItem(q,'',s.in.includes(j)?'in':'')).join('')}</div>`}},
+  war(v,s){const l=s.log[s.log.length-1];if(v.ph=='result')return{o:`<div class="prcs n1 sm">${prcItem(s.q)}</div>`};return{o:`${prcDuel(v)}<div class="prcs n1 sm">${prcItem(s.q)}</div><div class="prcud ${l?l[1]>0?'up':l[1]?'dn':'ok':''}" data-n="${s.log.length}">${l?`${prcM(l[0])}: ${l[1]>0?'▲ Higher':l[1]?'▼ Lower':'That’s it!'}`:'What does it cost?'}</div><p class="prclog">${s.lo||s.hi?`<span>${s.lo?'More than '+prcM(s.lo):''}${s.lo&&s.hi?', ':''}${s.hi?(s.lo?'less':'Less')+' than '+prcM(s.hi):''}</span>`:'&nbsp;'}</p>`}},
+  tip(v,s){const f=Math.min(1,s.sum/s.max);return{o:`${v.ph=='result'?'':prcDuel(v)}<div class="prcbar tip${s.sum>s.max?' bust':''}"><i style="width:${f*100}%"></i><em>${prcM(s.sum)} of ${prcM(s.max)}</em></div><div class="prcs n9">${s.q.map((q,j)=>v.go&&!s.in.includes(j)?prcB(j,prcItem(q)):prcItem(q,'',s.in.includes(j)?'in'+(s.in[s.in.length-1]==j?' new':''):'')).join('')}</div>`}},
+  race(v,s){return{o:`${v.ph=='result'?'':prcDuel(v)+'<p class="prcbig">Which costs more?</p>'}<div class="prcs n2">${s.q.map((q,j)=>v.go?`<button class="now" data-a="x" data-val="${j}">${prcItem(q)}</button>`:prcItem(q,'',s.a==j?'win':'')).join('')}</div><p class="prcp">${s.got!=null?`${prcN(v,s.got)} got it!`:s.a!=null?'Nobody got that one.':s.bad.length?`${s.bad.map(p=>prcN(v,p)).join(', ')} missed`:'&nbsp;'}</p>`}}};
+
+/* the big wheel: a drum that rolls past the pointer. Every spin goes further round the same long strip, so it always rolls the same way */
+function prcDrum(w,big){const s=w[0],n=s.length,at=n?40*n+PRC_WH.indexOf(s[n-1]):12,R=[];for(let i=0;i<106;i++)R.push(`<b class="${PRC_WH[i%20]==100?'d':PRC_WH[i%20]==5||PRC_WH[i%20]==15?'g':''}">${prcC(PRC_WH[i%20])}</b>`);return`<div class="prcdrum${big?' huge':''}"><div style="transform:translateY(${-(at-2)/106*100}%);transition:transform ${n?4.4:0}s cubic-bezier(.12,.6,.1,1)">${R.join('')}</div><i></i></div>`}
+function prcSpins(v,i){const [s,sp]=v.w[i];return!s.length?'':sp?s.length>1?prcC(s[0])+' + …':'…':(s.length>1?`${prcC(s[0])} + ${prcC(s[1])} = `:'')+prcC(prcTot(s))+(prcTot(s)>100?' <em>over</em>':'')}
+
+/* ---- a whole screen ---- */
+function prcHtml(v,tv){let o='',c='',t='',sub='';const you=v.me>=0,on=p=>v.who&&v.who.includes(p),next=(l='Next')=>you?`<button class="gold prcnx" data-a="next">${l}</button>`:'',N=p=>prcN(v,p),and=l=>l.length>2?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l.join(' and ');
+  if(v.ph=='bid'){t='What’s your bid?';sub='Closest without going over goes up on stage.';o=`<div class="prcs n1">${prcItem(v.it)}</div>`;c=v.go?prcPad('Whole dollars'):you?`<p class="prcp">${v.sit.includes(v.me)?'You were just on stage, so you sit this one out.':`You bid <b>${prcM(v.a)}</b>. Waiting for ${(l=>l.length>3?l.length+' more':and(l))(v.nm.map((n,j)=>j).filter(j=>!v.in[j]&&!v.sit.includes(j)&&!(v.aw&&v.aw[j])).map(N))||'the price'}…`}</p>`:''}
+  if(v.ph=='bidshow'){t=v.none?'Nobody bid!':`${and(v.who.map(N))}, come on up!`;const p=v.it[2],l=v.rank;o=`<div class="prcs n1 sm">${prcItem(v.it)}</div>${v.none?'':`<div class="prcr">${l.slice(0,8).map((i,k)=>`<div class="${v.who.includes(i)?'win':''}"><b>${N(i)}</b><span>${prcM(v.ans[i])}${v.ans[i]>p?' <em>over</em>':v.ans[i]==p?' <em>exactly!</em>':''}</span><i>${k?'':'+'+prcM(v.win)}</i></div>`).join('')}</div>`}`;c=next('On to the stage')}
+  if(['intro','play','result'].includes(v.ph)){const g=PRC_G[v.g],duo=v.who.length>1;t=g.n;
+    if(v.ph=='intro'){o=`<div class="prcin"><i>${g.ic}</i><p>${g.how}</p><strong>For ${g.top}</strong><p class="prcup">${duo?and(v.who.map(N)):(v.who[0]==v.me?'You’re':N(v.who[0])+' is')+' playing'}</p></div>`;if(you)c=on(v.me)?v.rdy?'<p class="prcp">Here we go…</p>':prcB('ready','I’m ready!','gold'):v.say!=null?`<p class="prcp">You say ${duo?escHtml(v.nm[+v.say]):v.say=='1'?'yes':'no'}. If you’re right, that’s $250.</p>`:`<p class="prcp">${duo?'Who’ll win?':`Will ${N(v.who[0])} win?`} Get it right for $250.</p><div class="prc2">${duo?v.who.map(p=>prcB(p,N(p))).join(''):prcB(1,'👍 Yes')+prcB(0,'👎 No')}</div>`}
+    else{const u=PRC_UI[v.g](v,v.s);o=u.o;c=u.c||(v.go=='num'?prcPad(v.g=='war'?'Your guess':'Your price'):'');if(v.ph=='play')sub=v.cur!=null?v.cur==v.me?'Your turn!':`${N(v.cur)}’s turn`:duo?and(v.who.map(N)):'';
+      if(v.ph=='result'){const G_=v.good.length,w=v.good.map(p=>`${N(p)} ${p==v.me?'win':'wins'} ${prcM(v.win[p])}`);o=`<div class="prcres ${G_?'y':'n'}"><b>${G_?and(w)+'!':Object.keys(v.win).length?`${N(v.who[0])} ${v.who[0]==v.me?'take':'takes'} ${prcM(v.win[v.who[0]])}`:'So close!'}</b><span>${escHtml(v.msg)}</span>${v.tip.length?`<small>${and(v.tip.map(N))} called it: $250${v.tip.length>1?' each':''}</small>`:''}</div>`+o;c=next(v.r+1<v.n?'Next round':'On to the big wheel')}}}
+  if(v.ph=='wheel'){t='The big wheel';sub=v.cur!=null?`${v.cur==v.me?'Your':N(v.cur)+'’s'} spin. Closest to $1.00 without going over.`:'Everybody spins! Closest to $1.00 without going over.';
+    const mine=you&&v.w[v.me],show=v.all?tv?null:v.me:v.cur;o=show!=null&&show>=0?`${prcDrum(v.w[show],tv)}<p class="prcbig">${prcSpins(v,show)||'&nbsp;'}</p>`:'';if(v.all&&tv)o=`<div class="prcall">${v.nm.map((n,i)=>`<div class="${v.w[i][2]?'done':''}">${prcDrum(v.w[i])}<span>${escHtml(n)}</span></div>`).join('')}</div>`;
+    else if(!v.all)o+=`<div class="prcord">${v.o.map(i=>`<span class="${i==v.cur?'on':v.w[i][2]?'done':''}">${N(i)}${v.w[i][2]?' <b>'+(prcTot(v.w[i][0])>100?'over':prcC(prcTot(v.w[i][0])))+'</b>':''}</span>`).join('')}</div>`;
+    if(v.go)c=mine[0].length?`<div class="prc2">${prcB('stay',`Stay on ${prcC(mine[0][0])}`,mine[0][0]>50?'gold':'')}${prcB('spin','Spin again',mine[0][0]>50?'':'gold')}</div>`:prcB('spin','Spin the wheel!','gold')}
+  if(v.ph=='wheelshow'){const T=i=>prcTot(v.w[i][0]),l=v.nm.map((_,i)=>i).sort((a,b)=>v.fin.includes(b)-v.fin.includes(a)||v.fin.indexOf(a)-v.fin.indexOf(b)||(T(a)>100)-(T(b)>100)||T(b)-T(a));t=`${and(v.fin.map(N))} ${v.fin.length>1?'are':'is'} in the bonus round!`;o=`<div class="prcr">${l.map(i=>`<div class="${v.fin.includes(i)?'win':''}"><b>${N(i)}</b><span>${prcC(T(i))}${T(i)>100?' <em>over</em>':''}${v.x&&v.x[i]!=null?` <em>tie-breaker ${prcC(v.x[i])}</em>`:''}</span><i>${T(i)==100?'+$1,000':''}</i></div>`).join('')}</div>`;c=next('To the bonus round')}
+  if(v.ph=='case'||v.ph=='caseshow'){t='The bonus round';const k=v.ph=='case'?v.s:v.rev>1?1:0,j=v.ph=='case'?v.s:v.own[Math.min(1,Math.max(0,v.rev-1))],set=v.sets[j],own=v.ph=='caseshow'?Math.min(1,Math.max(0,v.rev-1)):0;
+    if(v.ph=='case'){sub=`${v.cur==v.me?'Your':N(v.cur)+'’s'} turn. One price for the whole cart, closest without going over.`;c=v.go?prcPad('For everything')+(!v.s&&!v.pass?prcB('pass','Pass it to '+escHtml(v.nm[v.who[1]])):''):''}
+    else sub=v.done?'':`${N(v.who[own])} bid ${prcM(v.bid[own])}`;
+    const row=v.ph=='caseshow'&&v.done?`<div class="prcres ${v.win!=null?'y':'n'}"><b>${v.win!=null?`${N(v.who[v.win])} ${v.who[v.win]==v.me?'win':'wins'} ${prcM(v.amt)}!`:'Both went over!'}</b>${v.both?'<span>Within $250, so both carts!</span>':''}</div><div class="prcr">${[0,1].map(q=>`<div class="${v.win==q?'win':''}"><b>${N(v.who[q])}</b><span class="prcfn">bid ${prcM(v.bid[q])}<br>cart ${prcM(v.sets[v.own[q]].sum)}</span><i>${v.d[q]<0?'over':'off '+prcM(v.d[q])}</i></div>`).join('')}</div>`:'';
+    o=row||`<div class="prcs n4 cs${v.ph=='case'?j:'r'+own}">${set.it.map(q=>prcItem(q)).join('')}</div>${set.sum!=null?`<p class="prcbig">${prcM(set.sum)}</p>`:''}`;if(v.done)c=next('Final scores')}
+  if(v.ph=='over'){const l=v.nm.map((_,i)=>i).sort((a,b)=>v.mon[b]-v.mon[a]),top=l.filter(i=>v.mon[i]==v.mon[l[0]]);t=`🏆 ${top.length>1?and(top.map(N))+' tie!':top[0]==v.me?'You win!':N(top[0])+' wins!'}`;o=`<div class="prcr over">${l.map(i=>`<div class="${top.includes(i)?'win':''}"><b>${N(i)}</b><span>${i==v.win?'<em>bonus round</em>':''}</span><i>${prcM(v.mon[i])}</i></div>`).join('')}</div>`+(tv?`<p class="nsmall">${netAgain()}</p>`:'')}
+  const clk=v.end&&!['bidshow','result','wheelshow','caseshow'].includes(v.ph)?`<div class="prcck" data-end="${v.end}" data-dur="${v.dur}"><b></b></div>`:'';
+  const el=v.ph=='play'||v.ph=='wheel'?'section':'div'; // a different kind of box, so nothing that was moving is left over on the next screen
+  return`<${el} class="prcm${tv?' tv':''} p-${v.ph}${v.g&&v.s?' g-'+v.g:''}"><div class="prctop"><h1${t.replace(/<[^>]*>/g,'').length>22?' class="lng"':''}>${t}</h1>${clk}${sub?`<p class="prcsub${v.go&&v.cur==v.me?' y':''}">${sub}</p>`:''}</div><div class="prcst">${o}</div><div class="prcc">${c}</div></${el}>`}
+
+/* the green: Mini Golf's own pictures and its own pull-back putt, run by the Game Night kit (src/party/arcade.js). The table says where the ball went, so every screen shows the same putt */
+AR_KIND.prcputt={ptr:gfPtr,draw:(c,g,t)=>gfDraw(c,g,t),
+  feed(I,v){const id=prcHoleOf(v.h);if(I.hole!=id){I.hole=id;Object.assign(S,{mode:'f1',phase:'play',card:[],hold:0,balls:[],col:null,tags:0});gfHole(S.G,id);I.k=0}if(!v.go)gfAim=null;S.noMe=false;
+    S.net=(a,p)=>{if(!I.v.go||I.k>I.v.try)return;const G=S.G,t=G.t;I.k=I.v.try+1;setTimeout(()=>I.send({type:'x',val:[a.toFixed(4),Math.max(.04,p).toFixed(3),t.toFixed(3)].join()}));/* not from in here, where the golf picture's own game is standing in for the app's */this.roll(I,Object.assign({t},prcRoll(I.v.h,+a.toFixed(4),+Math.max(.04,p).toFixed(3),+t.toFixed(3))))};
+    if(v.hit&&I.shot!=v.try){if(I.k==v.try&&I.r){I.shot=v.try;I.r.path=v.path;I.r.in=v.in}else{I.k=v.try;this.roll(I,{t:v.hit[2],path:v.path,in:v.in});if(v.end)I.r.at=99}I.shot=v.try}
+    if(!v.hit&&I.shot==v.try&&!v.end&&I.r){I.r=null;const G=S.G,h=GF[id];Object.assign(G,{x:h.tee[0],y:h.tee[1],st:'rest'});S.hold=0}},
+  roll(I,r){I.r=Object.assign(r,{at:0});S.G.st='roll';gfAim=null},
+  step(I,dt){const G=S.G,r=I.r;if(!r){G.t=Math.max(0,(I.now()-(I.v.t0||I.now()))/1000);return}r.at+=dt;const P=r.path,q=r.at*20,n=Math.min(P.length-1,Math.floor(q)),m=Math.min(P.length-1,n+1),f=Math.min(1,q-n);G.t=r.t+r.at;G.x=P[n][0]+(P[m][0]-P[n][0])*f;G.y=P[n][1]+(P[m][1]-P[n][1])*f;if(I.v.go&&q>P.length+70){I.r=null;I.k=I.v.try;const h=GF[I.hole];Object.assign(G,{x:h.tee[0],y:h.tee[1],st:'rest'});return} // the table never got it: try again
+    if(q>=P.length-1&&G.st=='roll'){G.st=r.in?'in':'rest';G.n=I.v.try||1;if(r.in){S.hold=1;if(r.at<50)acPop('party',G.x,G.y,1.6,{big:1})}}},
+  bar:()=>''};
+/* clocks, meters, and the price being typed. el._now is the table's clock */
+function prcTick(el,v,now,send){el._v=v;el._now=now;el._send=send;if(el._tok!=v.tok){el._tok=v.tok;el._buf='';el._sent=0}
+  if(send&&!el._bound){el._bound=1;const key=k=>{const V=el._v;if(!V||V.go!='num'||el._sent)return;if(k=='ok'){if(!el._buf)return;el._sent=1;el._send({type:'num',val:el._buf});setTimeout(()=>{el._sent=0},1500);return}if(k=='del')el._buf=el._buf.slice(0,-1);else if(el._buf.length<5)el._buf=(el._buf+k).replace(/^0+/,'');paint()};
+    el.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-pk]');if(!b)return;e.preventDefault();b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),110);if(b.dataset.pk=='stop'){const m=el.querySelector('.prcmt');if(m&&el._v.go&&!el._sent){el._sent=1;setTimeout(()=>{el._sent=0},1500);el._send({type:'x',val:prcAt(m,el._now()).toFixed(1)})}}else key(b.dataset.pk)});
+    el.addEventListener('click',e=>{if(e.target.closest('[data-pk]')){e.stopPropagation();if(!e.detail){const k=e.target.closest('[data-pk]').dataset.pk;if(k!='stop')key(k)}}});
+    const kd=e=>{if(!el.isConnected)return document.removeEventListener('keydown',kd);if(e.target.closest&&e.target.closest('input,textarea')||!el.querySelector('.prcpad')||!el.offsetWidth)return;if(/^\d$/.test(e.key))key(e.key);else if(e.key=='Backspace')key('del');else if(e.key=='Enter'){e.preventDefault();key('ok')}};document.addEventListener('keydown',kd)}
+  const paint=()=>{const s=el.querySelector('.prcpv span');if(s&&s.textContent!=el._buf)s.textContent=el._buf};el._paint=paint;
+  const run=()=>{if(!el.isConnected){clearInterval(el._iv);el._iv=0;return}const t=el._now(),V=el._v;el._paint();el.querySelectorAll('.prcck').forEach(c=>{const l=Math.max(0,c.dataset.end-t),n=Math.ceil(l/1000);c.firstChild.textContent=n;c.style.setProperty('--p',Math.min(100,100*l/c.dataset.dur)+'%');c.classList.toggle('low',n<=5)});
+    if(el._send&&V.go=='num'&&V.end&&V.end-t<250&&el._buf&&!el._sent){el._sent=1;el._send({type:'num',val:el._buf})}
+    el.querySelectorAll('.prcmt').forEach(m=>{const a=prcAt(m,t),k=m.querySelector('.prcmk');if(m.dataset.kind=='once')k.style.bottom=a/100*(100-k.dataset.h)+'%';else k.style.left=a+'%'})};
+  el.querySelectorAll('.arbox[data-ar]').forEach(e=>arFeed(e,e.dataset.ar,JSON.parse(e.dataset.v),now,m=>el._send&&el._send(m)));run();if(!el._iv)el._iv=setInterval(run,40)}
+const prcAt=(m,t)=>{if(m.dataset.stop!=null)return+m.dataset.stop;const u=Math.max(0,(t-m.dataset.t0)/m.dataset.per);if(m.dataset.kind=='once')return Math.min(100,u*100);return 0};
+
+/* ---- the band ---- */
+GS_TUNE.price={b:152,t:[[0,[72,76],.35],[.5,[72,76],.35],[1,[74,77],.35],[1.5,[76,79],.85],[2.5,[72,76],.35],[3,[69,72],.85],[4,[71,74],.35],[4.5,[72,76],.35],[5,[74,77],.35],[5.5,[79,83],.85],[6.5,[77,81],.35],[7,[76,79],.35],[7.5,[74,77],.35],[8,[60,72,76,79,84],2.4]],w:[36,43,41,45,43,38,43,43]};
+function prcSay(v,vol){const [,k,x]=v.cue;gsPlaySound((Z,t)=>{switch(k){
+  case 'theme':return gsTheme(Z,t,'price');case 'bid':Z.whoosh(t,1);Z.bell(t+.2,880,.1,.5);return;case 'in':Z.tone(t,1050,.07,'sine',.12);Z.tone(t+.05,1400,.07,'sine',.08);return;case 'tap':Z.pluck(t,72,.13);return;
+  case 'up':[[0,[60,64,67]],[.15,[64,67,72]],[.3,[67,72,76]],[.55,[65,69,74]],[.7,[67,71,76]],[.85,[72,76,79]]].forEach(([d,m],i)=>Z.brass(t+d,m,i%3==2?.22:.12,.085));Z.brass(t+1.15,[72,76,79,84],1,.09);Z.kick(t,.4);Z.kick(t+.55,.4);Z.crash(t+1.15,.18);Z.clap(t+.2,3,.6);Z.crowd(t+.4,'woo',.1);if(x)Z.coins(t+1.2,18,.06);return;
+  case 'intro':Z.whoosh(t,1,.2,.6);Z.roll(t,.8,.12);gsFan(Z,t+.75);Z.clap(t+.9,1.8,.35);return;case 'play':[0,.16,.32].forEach((d,i)=>Z.held(t+d,i<2?660:1320,i<2?.09:.28,'square',.07));return;
+  case 'ding':Z.bell(t,988,.2,.35);Z.bell(t+.11,1319,.22,1);Z.clap(t+.15,1.3,.32);return;case 'exact':[0,.09,.18,.27].forEach((d,i)=>Z.bell(t+d,[1047,1319,1568,2093][i],.2,.7));Z.clap(t+.2,1.8,.45);Z.crowd(t+.3,'woo',.08);return;
+  case 'buzz':gsBuzzer(Z,t,.14,.6);Z.crowd(t+.4,'aww',.08);return;case 'aww':Z.crowd(t,'aww',.14);return;
+  case 'higher':Z.pluck(t,67,.16);Z.pluck(t+.09,74,.16);return;case 'lower':Z.pluck(t,67,.16);Z.pluck(t+.09,60,.16);return;
+  case 'pay':for(let i=0;i<Math.max(1,Math.min(7,x||1));i++)Z.coins(t+i*.16,3,.09);return;case 'snap':Z.nz(t,.12,1400,.6,{q:.7});Z.tone(t+.05,300,.9,'sawtooth',.1,60);Z.crash(t+.3,.25);Z.kick(t+.35,.7);Z.crowd(t+.4,'aww',.12);return;
+  case 'climb':{const [n,f]=x,q=[67,71,74,71,72,76,79,76];for(let i=0;i<n;i++){const a=t+i*.24;Z.pluck(a,q[i%8],.15,.2);Z.tone(a,gsHz(i%2?48:43),.12,'triangle',.2);Z.nz(a+.12,.03,900,.18,{q:5})}const e=t+n*.24;if(f){Z.tone(e,1200,1.3,'sine',.16,120);Z.nz(e+1.3,.5,500,.7,{ty:'lowpass'});Z.kick(e+1.3,.8);Z.crowd(e+.3,'aww',.14)}else{Z.bell(e,1319,.18);Z.clap(e,1.2,.3)}return}
+  case 'count':for(let i=0;i<=Math.min(3,x);i++){if(i<x)Z.bell(t+i*.6+.2,[784,988,1175,1568][i],.2,.6);else gsBuzzer(Z,t+i*.6+.2,.1,.4)}if(x==4)gsFan(Z,t+2.6);return;
+  case 'dice':for(let i=0;i<9;i++){const a=t+i*.12+i*i*.008;Z.nz(a,.03,1800+Math.random()*900,.35,{q:4});Z.tone(a,260+Math.random()*120,.04,'triangle',.16)}return;case 'splash':Z.nz(t,.5,700,.7,{ty:'lowpass'});Z.tone(t,500,.35,'sine',.16,120);Z.crowd(t+.35,'ooh',.1);return;
+  case 'putt':{const [n,q,l]=x;Z.nz(t,.05,2400,.5,{q:4});Z.tone(t,700,.05,'triangle',.2);l.forEach(d=>{Z.tone(t+d,420,.05,'triangle',.16,260);Z.nz(t+d,.03,1500,.2,{q:3})});if(q>1)Z.crowd(t+.4,'ooh',.09);if(n){Z.tone(t+q,220,.16,'sine',.35,110);Z.nz(t+q+.05,.2,700,.4,{ty:'lowpass'});Z.crowd(t+q+.15,'woo',.13);Z.clap(t+q+.15,2,.5)}else Z.crowd(t+q+.05,'aww',.13);return}
+  case 'drop':for(let i=0;i<12;i++){const a=t+.16+i*.232+Math.random()*.03;Z.tone(a,1500+Math.random()*900,.07,'triangle',.16);Z.nz(a,.02,3500,.25,{q:6})}Z.crowd(t+1.3,'ooh',.08);if(x>=5000){gsFan(Z,t+3.1,1);Z.coins(t+3.2,24,.06);Z.crowd(t+3.2,'woo',.13);Z.clap(t+3.1,3,.7)}else if(x){Z.bell(t+3.1,1175,.2);Z.coins(t+3.2,x>=1000?12:5,.06);Z.clap(t+3.2,1.2,.35)}else{gsBuzzer(Z,t+3.1,.12,.5);Z.crowd(t+3.3,'aww',.12)}return;
+  case 'stop':Z.nz(t,.06,900,.5,{q:2});Z.roll(t+.1,1,.12);if(x){Z.bell(t+1.1,1319,.22);Z.crowd(t+1.1,'woo',.1)}else gsBuzzer(Z,t+1.1,.13,.6);return;
+  case 'punch':Z.nz(t,.16,500,.9,{ty:'lowpass'});Z.kick(t,.8);Z.nz(t+.05,.3,3000,.25);Z.coins(t+.5,x>=2500?22:x>=1000?12:5,.07);if(x>=2500){gsFan(Z,t+.6);Z.crowd(t+.7,'woo',.12)}return;
+  case 'win':gsFan(Z,t,1);Z.coins(t+.4,18,.05);Z.clap(t+.2,4,.7);Z.crowd(t+1.1,'woo',.12);return;case 'lose':[[0,233,.32],[.38,220,.32],[.76,208,.32],[1.14,185,1.2]].forEach(([d,f,l])=>{Z.held(t+d,f,l,'sawtooth',.07,f*.94);Z.held(t+d,f/2,l,'triangle',.12,f*.47)});Z.crowd(t+.9,'aww',.12);return;
+  case 'wheelup':Z.roll(t,1.2,.16);gsFan(Z,t+1.1,1);Z.clap(t+1.2,2.6,.5);return;
+  case 'wheel':{let a=0,g=.045;for(let i=0;a<4.25&&i<60;i++){Z.tone(t+a,1900,.04,'square',.05);Z.nz(t+a,.02,3200,.2,{q:5});a+=g;g*=1.085}Z.crowd(t+.2,'ooh',.05);return}
+  case 'dollar':gsFan(Z,t,1);Z.bell(t,2093,.25,1.5);Z.coins(t+.3,30,.07);Z.clap(t+.1,4,.8);Z.crowd(t+.2,'woo',.15);Z.crowd(t+1,'woo',.1);return;
+  case 'final':gsFan(Z,t,1);Z.clap(t+.3,3.4,.6);return;case 'case':Z.whoosh(t,1,.25,.7);[48,55,60,64,67,72].forEach((m,i)=>Z.bell(t+.3+i*.08,gsHz(m+12),.13,1.2));Z.clap(t+.8,2.2,.4);Z.crowd(t+.7,'ooh',.1);return;case 'roll':Z.roll(t,2,.3);Z.crash(t+2,.2);return;
+  case 'jackpot':gsTheme(Z,t,'price');Z.coins(t+.2,30,.07);Z.crowd(t+.2,'woo',.15);Z.crowd(t+1.4,'woo',.12);return;case 'over':gsFan(Z,t,1);Z.clap(t+.2,4.1,.75);Z.crowd(t+1.1,'woo',.12);return}},vol)}
+const prcBed=v=>v.ph=='bid'?'think':v.ph=='case'?'tense':v.ph=='play'&&v.st=='ask'?v.g=='clock'?'rush':v.g=='slide'||v.g=='putt'&&v.s.ok!=null||v.g=='tip'||v.g=='war'?'tense':'think':'';
+/* a sound for each new thing, on whichever screen is making the noise. A screen that just opened stays quiet about what it missed */
+function prcHear(el,v,vol){const n=v.cue[0];if(el._cue!=n){if(el._cue!=null&&n>el._cue||n==1)prcSay(v,vol);el._cue=n;if(!gsCalm()){if(['win','jackpot','dollar'].includes(v.cue[1]))el._conf&&el._conf(v.cue[1]=='win'?110:220)}}gsBedSet(prcBed(v),vol*.5,()=>el.isConnected&&!!el.offsetWidth&&!document.hidden&&prcBed(el._v)!='')}
+/* on a phone (src/net/phone.js, the block called prc) */
+function prcMount(el,b,now,send){const h=prcHtml(b.v,0);if(el._h!=h){el._h=h;const t=document.createElement('div');t.innerHTML=h;const s=el.querySelector('.prcm'),n=t.firstChild;if(s&&s.className==n.className)netMorph(el,t);else{el.innerHTML=h}}prcTick(el,b.v,now,send);if(b.snd)prcHear(el,b.v,b.snd)}
+
+function NetPriceTV(root,tr,carry){
+  const T=netBase(root,tr,carry,'price','Price Check','pty prctv');Object.assign(T,{G:null,morph:true,maxP:8});T.opts={n:'3',lv:'1'};
+  netPartyKit(T,1,'Bid on real things at real prices. The closest goes up on stage to play for money. Then everybody spins the big wheel, and the two highest play the bonus round.');
+  const now=()=>T.now?T.now():Date.now();T.isBreak=()=>T.phase=='final'||!!T.G&&['bidshow','result','wheelshow'].includes(T.G.ph);
+  T.handle=m=>{const host=m.from==T.host,G=T.G;if(m.type=='opt'&&host&&T.phase=='lobby'){const l={n:PRC_LEN,lv:PRC_LV}[m.id];if(l&&l.some(x=>x[0]==m.val))T.opts[m.id]=m.val;return}
+    if(m.type=='start'&&host&&T.phase=='lobby')return start();if(!G||T.phase!='play')return;const i=G.ids.indexOf(m.from);if(['x','num'].includes(m.type)&&i>=0||m.type=='next'&&(i>=0||host))prcAct(G,i,m.type,m.val,now());after()};
+  function start(){let ids=T.players().slice(0,8);if(!ids.length)return;while(ids.length<2){let n=1;while(T.cl['bot'+n])n++;const bn=NET_BOTS.find(x=>!Object.values(T.cl).some(c=>c.name==x))||'🤖 Bot';T.cl['bot'+n]={name:bn,bot:1,last:0};ids.push('bot'+n)}
+    T.G=prcNew(ids.map(x=>T.cl[x].name),ids,now(),{n:T.opts.n,lv:+T.opts.lv,bots:ids.map(T.isBot),kid:ids.some(T.isKid),free:T.solo,used:D.prcU||[],seen:D.prcS||[]});T.phase='play';after()}
+  T.iv=setInterval(()=>{const G=T.G;if(T.dead||T.phase!='play'||!G)return;G.away=G.ids.map(x=>T.alive(x)?0:1);if(prcStep(G,now())){after();T.push()}},100);T.onPause=()=>{clearInterval(T.iv);gsBedStop()};
+  function after(){const G=T.G;if(!G||T.phase!='play'||G.ph!='over')return;T.phase='final';D.prcU=[...(D.prcU||[]).filter(i=>!G.used.includes(i)),...G.used].slice(-110);D.prcS=[...(D.prcS||[]).filter(g=>!G.gs.includes(g)),...G.gs].slice(-15);save(false);setTimeout(()=>tvConfetti(T.popL,180),250)}
+  // ---- the phones: everything is on them, so the game works without a TV. Then they make the noise too ----
+  T.view=id=>{const G=T.G,i=G?G.ids.indexOf(id):-1;
+    if(T.phase=='lobby')return{ui:Object.assign(T.lobbyUI(id,[{t:'opt',id:'n',label:'Rounds',opts:PRC_LEN,val:T.opts.n},{t:'opt',id:'lv',label:'Computers',opts:PRC_LV,val:T.opts.lv}]),{key:'lobby'+T.opts.n+T.opts.lv})};
+    if(i<0)return{ui:Object.assign(T.watchUI(),{key:'w'})};const v=prcView(G,i),head=prcM(G.score[i]);
+    return{ui:{key:'prc'+G.r+G.ph+(v.go?G.tok:''),calm:1,head,turn:v.go&&G.ph!='bid'&&G.ph!='intro'?1:0,buzz:G.ph=='bid'&&v.go?1:0,blocks:[{t:'prc',v,snd:T.solo?1:netPocketOn?.7:0},...(T.phase=='final'?T.finalUI(i,G.score).blocks.filter(b=>b.t=='btn'):[])]}}};
+  // ---- the TV ----
+  T.draw=()=>{const G=T.G;let h=`<div class="ntitle"><b>Price Check</b><span>${G&&T.phase=='play'?`${G.r<G.n&&!['wheel','wheelshow','case','caseshow'].includes(G.ph)?`Round ${G.r+1} of ${G.n}`:'The finish'} · `:''}Room ${T.room}</span></div>`+T.banner();if(T.phase=='lobby'){T.paint(h+T.lobbyHtml());return gsBedStop()}
+    const v=prcView(G,-1),on=v.who||[];T.paint(h+'<div class="prcray"></div><div class="prcbulbs"></div>'+prcHtml(v,1)+(G.ph=='over'?'':`<div class="prcpod">${G.names.map((x,j)=>`<div class="${v.cur===j?'cur':on.includes(j)||v.fin&&v.fin.includes(j)?'on':''}${G.away[j]?' gone':''}"><b>${escHtml(x)}</b><span>${prcM(G.score[j])}</span>${G.ph=='bid'?`<i>${v.sit.includes(j)?'sits out':v.in[j]?'✓':'…'}</i>`:G.ph=='intro'&&v.votes[j]?'<i>✓</i>':''}</div>`).join('')}</div>`)+(G.ph=='bidshow'||G.ph=='bid'?`<p class="prcn">Regular prices, ${PRC_WHEN}</p>`:''));
+    const e=T.inn;e._conf=n=>tvConfetti(T.popL,n);prcTick(e,v,now);if(!T.solo&&!netPocketOn)prcHear(e,v,1)};
+  T.bot=id=>{const G=T.G;if(!G||T.phase!='play')return null;const i=G.ids.indexOf(id),b=i<0?null:prcBot(G,i,now());return b&&{type:b[0],val:b[1],wait:b[2]}};
+  T.snap=()=>({phase:T.phase,opts:T.opts,G:Object.assign({},T.G,{was:now()})});const st=carry&&carry.state;if(st&&st.G&&st.G.cue){T.phase=st.phase;T.opts=st.opts||T.opts;const G=T.G=st.G,t=now(),d=t-(G.was||t);G.at+=d;if(G.end)G.end=t+G.dur;const S=G.S;if(S){if(S.until)S.until+=d;if(S.t0)S.t0+=d;if(S.g=='slide'&&S.st=='ask'){S.t0=t+1000;G.end=t+13000}}if(G.W)G.W.w.forEach(w=>{if(w.until)w.until+=d;if(w.done)w.done+=d});if(G.C&&G.C.until)G.C.until+=d}
+  T.push(true);return T}
+addPartyGame({id:'price',name:'Price Check',icon:PRC_ICON,min:1,players:'2 to 8 · computers can join',blurb:'Bid on real things at real prices, play for money on stage, spin the big wheel, and win the bonus round.',
+  how:['<b>Bid.</b> Everybody types a price for one thing. The closest without going over gets $500 ($1,500 for getting it to the dollar) and goes up on stage.','<b>Play.</b> There are 21 stage games: drop chips through the pegs, help Billy up the mountain, sink a putt, punch the board, crack the safe and more. Some are for the closest two or three.','<b>Everybody else</b> says who’ll win. Being right is worth $250.','<b>Spin.</b> After the last round everybody spins the big wheel, once or twice. Closest to $1.00 without going over, and exactly $1.00 is $1,000.','<b>The bonus round.</b> The two highest spins each price a whole cart, with a car in it. Closest without going over wins $15,000, and within $250 wins $30,000.','The most money at the end wins. The prices are regular ones from '+PRC_WHEN+', so today’s may be a little different.'],
+  tv:()=>NetPriceTV,phone:()=>netUIPhone('price'),wall:'Party games',phonesOnly:true});
+/* ===== Price Check: ten more stage games. Each has its rules in PRC_G (what they have to have is in price-rules.js), what the screens may know in PRC_SEE, and its picture in PRC_UI (price.js) =====
+   Most are about the digits of a three-digit price. top: the prize. min: less than this isn't winning ---------- */
+const prcDig=n=>String(prcR(n)).split('').map(Number),prcDiff=n=>new Set(prcDig(n)).size==3,prcNear=(l,f,v=x=>x)=>l.slice().sort((a,b)=>Math.abs(Math.log(Math.max(1,v(a))/f))-Math.abs(Math.log(Math.max(1,v(b))/f)))[0],prcPerm=l=>l.length<2?[l]:l.flatMap((x,i)=>prcPerm([...l.slice(0,i),...l.slice(i+1)]).map(r=>[x,...r]));
+Object.assign(PRC_G,{
+  bag:{n:'Strike Zone',ic:'🎱',np:[1,1],top:'$12,000',how:'The three numbers in the price are in a bag with three strikes. Draw one and say where it goes. Fill in the price before you draw all the strikes.',
+    make(G,S){S.i=prcPick(G,1,100,999,l=>prcDiff(l[0]))[0];S.p=prcDig(S.i);S.on=[null,null,null];S.bag=[...S.p,'x','x','x'];S.x=0;S.tl=null;S.no=[];S.ms=null},go(G,S,now){prcAsk(G,now)},
+    act(G,S,p,x,now){if(S.tl==null){if(x!=='draw')return false;S.tl=S.bag.splice(prcRnd(S.bag.length),1)[0];if(S.tl=='x'){S.x++;prcCue(G,'buzz');prcAnim(G,2000,now)}else{prcCue(G,'in');prcAsk(G,now)}return true}
+      const j=+x;if(!(j>=0&&j<3)||S.on[j]!=null)return false;if(S.p[j]==S.tl){S.on[j]=S.tl;prcCue(G,'ding')}else{S.bag.push(S.tl);S.no.push(S.tl+'.'+j);S.ms=j;prcCue(G,'buzz')}prcAnim(G,1900,now);return true},
+    after(G,S,now){S.tl=S.ms=null;if(S.x>2)return prcDone(G,now,{},`Three strikes! It was ${prcUSD(prcR(S.i))}`);if(S.on.every(d=>d!=null))return prcDone(G,now,{[S.cur]:12000},`${prcUSD(prcR(S.i))}, with ${S.x==1?'one strike':S.x?'two strikes':'no strikes'}`);prcAsk(G,now)},
+    bot(G,S,p){if(S.tl==null)return['draw',1300];const l=prcPerm(S.p).filter(o=>o.every((d,j)=>(S.on[j]==null||S.on[j]==d)&&!S.no.includes(d+'.'+j))),o=prcNear(l,prcFeel(G,p,S.i),o=>+o.join(''));return[String(o.indexOf(S.tl))]}},
+  path:{n:'Stepping Stones',ic:'🪨',np:[1,1],top:'$8,000',how:'Cross the pond by stepping on the numbers in two prices, in order. Each step goes up, down or sideways. Two slips are fine. Three and you’re in the pond.',
+    make(G,S){const a=prcPick(G,1,100,999)[0],b=prcPick(G,1,10,99)[0],D=[...prcDig(a),...prcDig(b)],nb=c=>[c-5,c+5,c%5?c-1:-1,c%5<4?c+1:-1].filter(x=>x>=0&&x<25);S.q=[a,b];S.D=D;S.at=[12];S.bad=[];S.ms=null;S.nb=null;
+      for(let t=0;t<4000;t++){const w=[12];while(w.length<5){const l=nb(w[w.length-1]).filter(c=>!w.includes(c)&&!nb(c).some(n=>n!=w[w.length-1]&&w.includes(n)));/* never beside an earlier stone, or a slip there could block the way */if(!l.length)break;w.push(l[prcRnd(l.length)])}if(w.length<5)continue;const g=Array.from({length:25},()=>prcRnd(10));w.forEach((c,k)=>g[c]=D[k]);for(let k=0;k<4;k++)for(const c of nb(w[k]))if(!w.includes(c)&&g[c]==D[k+1])g[c]=(g[c]+1+prcRnd(8))%10;
+        if([0,1,2,3].every(k=>nb(w[k]).filter(c=>!w.slice(0,k).includes(c)&&g[c]==D[k+1]).length==1)){S.w=w;S.b=g;break}}},go(G,S,now){prcAsk(G,now)},
+    can:(S,c)=>{const a=S.at[S.at.length-1];return c>=0&&c<25&&!S.at.includes(c)&&!S.bad.includes(c)&&(Math.abs(a-c)==5||Math.abs(a-c)==1&&(a/5|0)==(c/5|0))},
+    act(G,S,p,x,now){const c=+x;if(x===''||!this.can(S,c))return false;if(S.b[c]==S.D[S.at.length]){S.at.push(c);prcCue(G,'ding');prcAnim(G,S.at.length==5?1600:700,now)}else{S.bad.push(c);prcCue(G,'splash');prcAnim(G,2000,now)}return true},
+    after(G,S,now){if(S.bad.length>2)return prcDone(G,now,{},`Splash! They were ${prcUSD(prcR(S.q[0]))} and ${prcUSD(prcR(S.q[1]))}`);if(S.at.length>4)return prcDone(G,now,{[S.cur]:8000},S.bad.length?`Across, with ${S.bad.length>1?'two wet feet':'one wet foot'}`:'Across, and dry!');prcAsk(G,now)},
+    bot(G,S,p){const k=S.at.length,a=k<3,f=prcFeel(G,p,S.q[a?0:1]),pre=S.D.slice(a?0:3,k).join(''),L=a?3:2,l=Array.from({length:25},(_,c)=>c).filter(c=>this.can(S,c)),v=c=>+(pre+S.b[c]).padEnd(L,'5');return[String(prcNear(l,Math.max(L>2?100:10,Math.min(L>2?999:99,f)),v)),2000]}},
+  off:{n:'One Off',ic:'🔑',np:[1,1],top:'$12,000',how:'It’s a car! But every number in the price is wrong by exactly one. Move each one up or down. You get two tries, and you’ll hear how many were right.',
+    make(G,S){S.i=prcPick(G,1,2e4,99999)[0];S.p=prcDig(S.i);S.sh=S.p.map((d,j)=>{const l=[d-1,d+1].filter(x=>x>=(j?0:1)&&x<10);return l[prcRnd(l.length)]});S.ch=S.p.map(()=>0);S.tr=0;S.n=null;S.log=[]},go(G,S,now){prcAsk(G,now)},
+    can:(S,j,v)=>{const n=S.sh[j]+v;return n>=(j?0:1)&&n<10},
+    act(G,S,p,x,now){if(x==='go'){if(!S.ch.every(c=>c))return false;S.tr++;S.n=S.p.filter((d,j)=>d==S.sh[j]+S.ch[j]).length;S.log.push([S.ch.slice(),S.n]);prcCue(G,'count',S.n==5?4:Math.min(3,S.n));prcAnim(G,S.n==5?3600:1500+Math.min(3,S.n)*600,now);return true}const v=x[0]=='u'?1:x[0]=='d'?-1:0,j=+x.slice(1);if(!v||!(j>=0&&j<5)||!this.can(S,j,v))return false;S.ch[j]=v;prcCue(G,'tap');G.tok++;return true},
+    after(G,S,now){if(S.n==5)return prcDone(G,now,{[S.cur]:12000},`${prcUSD(prcR(S.i))}, on try ${S.tr}`);if(S.tr>1)return prcDone(G,now,{},`It was ${prcUSD(prcR(S.i))}`);prcAsk(G,now)},
+    bot(G,S,p){const all=[];for(let m=0;m<32;m++){const c=[0,1,2,3,4].map(j=>m>>j&1?1:-1);if(c.every((v,j)=>this.can(S,j,v))&&S.log.every(([o,n])=>o.filter((v,j)=>v==c[j]).length==n))all.push(c)}const c=prcNear(all,prcFeel(G,p,S.i),c=>+c.map((v,j)=>v+S.sh[j]).join('')),j=c.findIndex((v,j)=>v!=S.ch[j]);return j<0?['go',1500]:[(c[j]>0?'u':'d')+j,1100]}},
+  dice:{n:'Roll the Price',ic:'🎲',np:[1,1],top:'$9,000',how:'Roll a die for each number in the price. If it isn’t a match, is the real number higher or lower than the roll? Get all three.',
+    make(G,S){S.i=prcPick(G,1,100,999)[0];S.p=prcDig(S.i);S.r=[];S.ok=null;S.pk=null},go(G,S,now){prcAsk(G,now)},
+    act(G,S,p,x,now){const k=S.k;if(S.r[k]==null){if(x!=='roll')return false;S.r[k]=1+prcRnd(6);S.mv=1;prcCue(G,'dice');prcAnim(G,1900,now);return true}if(x!=='0'&&x!=='1')return false;S.pk=+x;S.ok=(S.p[k]>S.r[k])==(x==='1')?1:0;S.mv=0;prcCue(G,S.ok?'ding':'buzz');prcAnim(G,1900,now);return true},
+    after(G,S,now){const k=S.k;if(S.mv){S.mv=0;if(S.r[k]==S.p[k]){S.ok=1;S.pk=2;prcCue(G,'exact');return prcAnim(G,1900,now)}return prcAsk(G,now)}if(!S.ok)return prcDone(G,now,{},`It was ${prcUSD(prcR(S.i))}`);S.ok=S.pk=null;if(++S.k>2)return prcDone(G,now,{[S.cur]:9000},`${prcUSD(prcR(S.i))}, all three!`);prcAsk(G,now)},
+    bot(G,S,p){const k=S.k,r=S.r[k];if(r==null)return['roll',1200];if(r==6&&0)return['1'];const pre=S.p.slice(0,k).join(''),f=Math.max(100,Math.min(999,prcFeel(G,p,S.i)));return[f>=+(pre+r).padEnd(3,'5')?'1':'0']}},
+  road:{n:'The Long Road',ic:'🛣️',np:[1,1],top:'$10,000',min:10000,how:'Three stops, each one worth more. The missing first number of the next price is somewhere in the price you just got. $2,000 for the first, $10,000 for the last.',
+    make(G,S){let l=null;for(let t=0;t<3000&&!l;t++){const [b,c]=prcPick2(100,999,2),a=prcPick2(10,99,1)[0],B=prcDig(b),A=prcDig(a);if(prcR(c)>prcR(b)*1.15&&prcDiff(b)&&A[0]!=A[1]&&A.includes(B[0])&&B.includes(prcDig(c)[0]))l=[a,b,c]}S.q=l;G.used.push(...l);S.ok=S.pk=null},go(G,S,now){prcAsk(G,now)},
+    act(G,S,p,x,now){const o=prcDig(S.q[S.k]).filter(d=>d),d=+x;if(x===''||!o.includes(d))return false;S.pk=d;S.ok=d==prcDig(S.q[S.k+1])[0]?1:0;prcCue(G,S.ok?'ding':'buzz');prcAnim(G,2300,now);return true},
+    after(G,S,now){const r=prcUSD(prcR(S.q[S.k+1]));if(!S.ok){const w=S.k?{[S.cur]:2000}:{};S.k=3;return prcDone(G,now,w,`It was ${r}`)}S.ok=S.pk=null;if(++S.k>1){S.k=3;return prcDone(G,now,{[S.cur]:10000},'All the way to the end!')}prcAsk(G,now)},
+    bot(G,S,p){const n=S.q[S.k+1],rest=prcDig(n).slice(1).join('');return[String(prcNear(prcDig(S.q[S.k]).filter(d=>d),prcFeel(G,p,n),d=>+(d+rest)))]}},
+  sack:{n:'Bag It',ic:'🛍️',np:[1,1],top:'$16,000',min:1000,how:'Put something in each of the five bags to match its price. Then open them one at a time. The money doubles with each match, but one miss takes it all. Stop whenever you like.',
+    make(G,S){S.q=prcPick(G,6,4,95,prcApart(1.28));S.tg=prcMix(S.q).slice(0,5).map(prcR).sort((a,b)=>a-b);S.l=[];S.op=0;S.m=0;S.ok=null},go(G,S,now){prcAsk(G,now,50)},
+    act(G,S,p,x,now){if(S.l.length<5){const j=+x;if(x===''||!(j>=0&&j<6))return false;const at=S.l.indexOf(j);if(at>=0){S.l.splice(at);G.tok++;return true}S.l.push(j);prcCue(G,'tap');if(S.l.length<5)G.tok++;else prcAsk(G,now);return true}
+      if(x==='back'&&!S.op){S.l=[];prcAsk(G,now,50);return true}if(x==='stay'&&S.op){prcDone(G,now,{[S.cur]:S.m},`Stopped after ${S.op}`);S.k=9;return true}if(x!=='go')return false;S.ok=prcR(S.q[S.l[S.op]])==S.tg[S.op]?1:0;S.op++;S.m=S.ok?500*2**S.op:0;prcCue(G,'stop',S.ok);prcAnim(G,2700,now);return true},
+    after(G,S,now){if(!S.ok){S.k=9;return prcDone(G,now,{},`The ${prcUSD(S.tg[S.op-1])} bag was wrong`)}if(S.op>4){S.k=9;return prcDone(G,now,{[S.cur]:16000},'All five bags!')}prcAsk(G,now)},
+    bot(G,S,p){if(S.l.length<5){const t=S.tg[S.l.length];return[String(prcNear([0,1,2,3,4,5].filter(j=>!S.l.includes(j)),t,j=>prcFeel(G,p,S.q[j]))),1200]}return[!S.op||S.m<[2000,4000,4000][G.lv]||Math.random()<.35?'go':'stay',2200]}},
+  under:{n:'Times Ten',ic:'💰',np:[1,1],top:'$10,000',min:1000,how:'Four of these six cost less than the target. Each one you find adds a zero to your dollar. Pick a wrong one and it’s all gone.',
+    make(G,S){S.q=prcPick(G,6,4,120,l=>{const s=l.map(prcR).sort((a,b)=>a-b);return prcApart(1.04)(l)&&s[4]>=s[3]*1.18&&s[4]-s[3]>2});const s=S.q.map(prcR).sort((a,b)=>a-b);S.t=Math.round((s[3]+s[4])/2);S.in=[];S.m=1;S.ok=null},go(G,S,now){prcAsk(G,now)},
+    act(G,S,p,x,now){if(x==='stay'&&S.in.length==3){prcDone(G,now,{[S.cur]:1000},'Took the money');return true}const j=+x;if(x===''||!(j>=0&&j<6)||S.in.includes(j))return false;S.in.push(j);S.ok=prcR(S.q[j])<S.t?1:0;S.m=S.ok?S.m*10:0;prcCue(G,S.ok?'pay':'buzz',S.in.length);prcAnim(G,1900,now);return true},
+    after(G,S,now){if(!S.ok)return prcDone(G,now,{},`${prcUSD(prcR(S.q[S.in[S.in.length-1]]))} is over the target`);if(S.in.length>3)return prcDone(G,now,{[S.cur]:10000},'All four!');prcAsk(G,now)},
+    bot(G,S,p){const l=[0,1,2,3,4,5].filter(j=>!S.in.includes(j)).sort((a,b)=>prcFeel(G,p,S.q[a])-prcFeel(G,p,S.q[b]));return[S.in.length==3&&prcFeel(G,p,S.q[l[0]])>S.t*.9?'stay':String(l[0])]}},
+  swap:{n:'Tag Swap',ic:'🏷️',np:[1,1],top:'$8,000',how:'The price tags are on the wrong things. Tap two to trade their tags, then pull the lever to see how many are right. 45 seconds.',
+    make(G,S){S.q=prcPick(G,4,5,700,l=>prcApart(1.22)(l)&&!prcApart(4)(l));const r=S.q.map(prcR);S.tg=prcMix(r);while(S.tg.filter((t,j)=>t==r[j]).length>1)S.tg=prcMix(r);S.sel=null;S.n=null;S.log=[]},go(G,S,now){prcAsk(G,now,45,1)},
+    act(G,S,p,x,now){const r=S.q.map(prcR);if(x==='pull'){if(S.n!=null)return false;S.sel=null;S.n=S.tg.filter((t,j)=>t==r[j]).length;S.log.push([S.tg.slice(),S.n]);if(S.n==4){prcCue(G,'exact');prcAnim(G,1600,now)}else{prcCue(G,'count',S.n);G.tok++}return true}
+      const j=+x;if(x===''||!(j>=0&&j<4))return false;if(S.sel==null)S.sel=j;else{if(S.sel!=j){[S.tg[S.sel],S.tg[j]]=[S.tg[j],S.tg[S.sel]];S.n=null}S.sel=null}prcCue(G,'tap');G.tok++;return true},
+    after(G,S,now){prcDone(G,now,{[S.cur]:8000},`All four, on pull ${S.log.length}`)},late(G,S,now){prcDone(G,now,{},'Time’s up!')},
+    bot(G,S,p){const c=prcPerm(S.tg).filter(o=>S.log.every(([l,n])=>l.filter((t,j)=>t==o[j]).length==n)),sc=o=>o.reduce((a,t,j)=>a+Math.abs(Math.log(t/prcFeel(G,p,S.q[j]))),0),o=c.sort((a,b)=>sc(a)-sc(b))[0],w=[2100,1700,1300][G.lv];if(S.n==null&&o.every((t,j)=>t==S.tg[j]))return['pull',w];const j=o.findIndex((t,j)=>t!=S.tg[j]);return[String(S.sel==null?j:S.sel==j?S.tg.indexOf(o[j]):S.sel),w]}},
+  squash:{n:'Squash It',ic:'🗜️',np:[1,1],top:'$5,000',how:'One number too many got into this price. Take out the one that doesn’t belong, and the rest squash together.',
+    make(G,S){S.i=prcPick(G,1,100,999)[0];const p=prcDig(S.i);for(;;){const j=1+prcRnd(3),d=prcRnd(10),l=[...p.slice(0,j),d,...p.slice(j)],o=[1,2,3].map(k=>+l.filter((_,z)=>z!=k).join(''));if(new Set(o).size==3){S.d=l;break}}S.x=null},go(G,S,now){prcAsk(G,now)},
+    act(G,S,p,x,now){const k=+x;if(!(k>0&&k<4))return false;S.x=k;S.ok=+S.d.filter((_,z)=>z!=k).join('')==prcR(S.i)?1:0;prcCue(G,'stop',S.ok);prcAnim(G,2800,now);return true},
+    after(G,S,now){prcDone(G,now,S.ok?{[S.cur]:5000}:{},`It’s ${prcUSD(prcR(S.i))}`)},
+    bot(G,S,p){return[String(prcNear([1,2,3],prcFeel(G,p,S.i),k=>+S.d.filter((_,z)=>z!=k).join('')))]}},
+  safe:{n:'Crack the Safe',ic:'🔐',np:[1,1],top:'$6,000',how:'The price opens the safe. Here are its three numbers, but not in order. You get two tries at the dial.',
+    make(G,S){S.i=prcPick(G,1,100,999,l=>prcDiff(l[0]))[0];S.p=prcDig(S.i);S.d=prcMix(S.p);S.l=[];S.log=[];S.ok=null},go(G,S,now){prcAsk(G,now)},
+    act(G,S,p,x,now){const j=+x;if(x===''||!(j>=0&&j<3))return false;const at=S.l.indexOf(j);if(at>=0){S.l.splice(at);G.tok++;return true}if(!S.l.length&&!S.d[j])return false;S.l.push(j);if(S.l.length==2){const r=[0,1,2].find(z=>!S.l.includes(z));S.l.push(r)}if(S.l.length<3){prcCue(G,'tap');G.tok++;return true}const g=S.l.map(z=>S.d[z]);S.ok=g.join('')==S.p.join('')?1:0;S.log.push(g);prcCue(G,'stop',S.ok);prcAnim(G,2800,now);return true},
+    after(G,S,now){if(S.ok)return prcDone(G,now,{[S.cur]:6000},S.log.length>1?'Click! On the second try':'Click! On the first try');if(S.log.length>1)return prcDone(G,now,{},`The safe stays shut. It was ${prcUSD(prcR(S.i))}`);S.l=[];S.ok=null;prcAsk(G,now)},
+    bot(G,S,p){const o=prcNear(prcPerm(S.d).filter(o=>o[0]&&!S.log.some(g=>g.join()==o.join())),prcFeel(G,p,S.i),o=>+o.join(''));return[String(S.d.indexOf(o[S.l.length])),1300]}}});
+/* some things in a price range, without marking them used */
+function prcPick2(lo,hi,n){return prcMix(PRC_DATA.map((_,i)=>i).filter(i=>prcR(i)>=lo&&prcR(i)<=hi)).slice(0,n)}
+
+/* what the screens may know: I is a thing (with its price if the second part is true), end is after it's over */
+const PRC_SEE={
+  bag:(S,I,end)=>({q:I(S.i,end),on:end?S.p:S.on,x:S.x,left:S.bag.filter(t=>t!='x').length,tl:S.tl,ms:S.ms}),
+  path:(S,I,end)=>({q:S.q.map((n,j)=>[...I(n,0).slice(0,2),end?prcR(n):null]),b:S.b,at:S.at,bad:S.bad,D:S.D.map((d,j)=>end||j<S.at.length?d:null),w:end?S.w:null}),
+  off:(S,I,end)=>({q:I(S.i,end),sh:S.sh,ch:S.ch,tr:S.tr,n:S.n,p:end?S.p:null}),
+  dice:(S,I,end)=>({q:I(S.i,end),r:S.r,mv:S.mv,ok:S.ok,pk:S.pk,p:S.p.map((d,j)=>end||j<S.k||j==S.k&&S.ok!=null?d:null)}),
+  road:(S,I,end)=>({q:S.q.map((n,j)=>I(n,end||j<=S.k||j==S.k+1&&S.ok!=null)),rest:S.q.map(n=>prcDig(n).slice(1).join('')),o:S.k<2?prcDig(S.q[S.k]).filter(d=>d):[],pk:S.pk,ok:S.ok}),
+  sack:(S,I,end)=>({q:S.q.map((n,j)=>I(n,end||S.l.indexOf(j)>=0&&S.l.indexOf(j)<S.op)),tg:S.tg,l:S.l,op:S.op,m:S.m,ok:S.ok}),
+  under:(S,I,end)=>({q:S.q.map((n,j)=>I(n,end||S.in.includes(j))),t:S.t,in:S.in,m:S.m,ok:S.ok}),
+  swap:(S,I,end)=>({q:S.q.map(n=>I(n,end)),tg:S.tg,sel:S.sel,n:S.n,pulls:S.log.length}),
+  squash:(S,I,end)=>({q:I(S.i,end),d:S.d,x:S.x,ok:S.x!=null?S.ok:null}),
+  safe:(S,I,end)=>({q:I(S.i,end),d:S.d,l:S.l,log:S.log,ok:S.ok})};
+
+/* a row of number boxes. each: [what's in it, class, what tapping it sends] */
+const prcBox=(l,go,pre='<b>$</b>')=>`<div class="prcdg">${pre}${l.map(([t,c,x])=>go&&x!=null?prcB(x,t,c||''):`<span class="${c||''}">${t}</span>`).join('')}</div>`,prcOne=q=>`<div class="prcs n1 sm">${prcItem(q)}</div>`,prcDie=n=>`<svg class="prcdie" viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" rx="8" fill="#fffdf6" stroke="#16181d" stroke-width="1.500"/>${[[],[4],[2,6],[2,4,6],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]][n].map(k=>`<circle cx="${10+k%3*10}" cy="${10+(k/3|0)*10}" r="3.400" fill="#c0271f"/>`).join('')}</svg>`;
+Object.assign(PRC_UI,{
+  bag:(v,s)=>{const dig=s.tl!=null&&s.tl!='x',end=v.ph=='result';return{o:`${prcOne(s.q)}${prcBox(s.on.map((d,j)=>[d??(s.ms===j?s.tl:'?'),d!=null?'y':s.ms===j?'n':dig&&v.st=='ask'?'cur':'',d==null&&dig?j:null]),v.go)}<div class="prcxs">${[0,1,2].map(j=>`<i class="${j<s.x?'on':''}">✕</i>`).join('')}</div>${end?'':`<div class="prctile ${s.tl=='x'?'x':dig?'d':''}" data-n="${v.tok}">${s.tl==null?'🎒':s.tl=='x'?'✕':s.tl}</div><p class="prcp">${s.tl=='x'?'Strike!':s.ms!=null?'Not there. It goes back in the bag.':v.st=='anim'?'That’s right!':dig?'Where does it go?':`In the bag: ${s.left} number${s.left==1?'':'s'} and ${3-s.x} strike${s.x==2?'':'s'}`}</p>`}`,c:v.go&&!dig?prcB('draw','Draw one','gold'):''}},
+  path:(v,s)=>{const last=s.at[s.at.length-1],nx=c=>v.st=='ask'&&!s.at.includes(c)&&!s.bad.includes(c)&&(Math.abs(last-c)==5||Math.abs(last-c)==1&&(last/5|0)==(c/5|0)),dg=(a,b)=>'$'+s.D.slice(a,b).map(d=>d??'?').join('');return{o:`<div class="prcrow"><div class="prcs n2">${s.q.map((q,j)=>prcItem([q[0],q[1],null],`<strong class="${(s.at.length<3)==!j&&v.ph=='play'?'':'dim'}">${j?dg(3,5):dg(0,3)}</strong>`)).join('')}</div><div class="prcpond">${s.b.map((d,c)=>{const k=s.at.indexOf(c),cl=k>=0?c==last?'at now':'at':s.bad.includes(c)?'bad':s.w&&s.w.includes(c)?'was':nx(c)?'nx':'';return v.go&&nx(c)?prcB(c,d,cl):`<span class="${cl}">${s.bad.includes(c)?'💦':d}</span>`}).join('')}</div></div>${v.ph=='result'?'':`<p class="prcp">${v.st=='anim'&&s.bad.includes(s.bad[s.bad.length-1])&&s.at.length<5&&v.cue[1]=='splash'?s.bad.length>2?'Splash!':s.bad.length>1?'Careful! No more slips.':'Oops! One more slip is all right.':s.at.length<3?'The first price':'Now the second price'}</p>`}`}},
+  off:(v,s)=>{const now=j=>s.p?s.p[j]:s.ch[j]?s.sh[j]+s.ch[j]:s.sh[j];return{o:`${prcOne(s.q)}<div class="prcoff">${[0,1,2,3,4].map(j=>`<div>${v.ph=='result'?'':v.go&&s.sh[j]<9?prcB('u'+j,'▲',s.ch[j]>0?'on':''):`<i class="${s.ch[j]>0?'on':''}">▲</i>`}<b class="${s.p?'y':s.ch[j]?'ch':''}">${now(j)}</b>${v.ph=='result'?'':v.go&&s.sh[j]>(j?0:1)?prcB('d'+j,'▼',s.ch[j]<0?'on':''):`<i class="${s.ch[j]<0?'on':''}">▼</i>`}</div>`).join('')}</div>${v.ph=='result'?'':`<p class="prcp">${v.st=='anim'?`Right numbers: <b>${s.n}</b>`:s.tr?`${s.n==0?'None':s.n} ${s.n==1?'was':'were'} right. Last try!`:`It said ${prcM(+s.sh.join(''))}. Every number is off by one.`}</p>`}`,c:v.go?prcB('go',s.tr?'Final answer':'How many are right?','gold',!s.ch.every(c=>c)):''}},
+  dice:(v,s)=>{const k=Math.min(2,v.k),r=s.r[k];return{o:`${prcOne(s.q)}${v.ph=='result'?'':prcBox([0,1,2].map(j=>[s.p[j]??'?',s.p[j]!=null&&v.ph=='play'?j==v.k&&!s.ok?'n':'y':j==v.k?'cur':'']),0)}<div class="prcdc">${[0,1,2].map(j=>`<div class="${j==k&&s.mv?'roll':''}" data-n="${s.r[j]||0}">${s.r[j]?prcDie(s.r[j]):'<em>🎲</em>'}</div>`).join('')}</div>${v.ph=='result'?'':`<p class="prcp">${s.mv?'&nbsp;':s.ok!=null?s.pk==2?'A match!':s.ok?'Right!':'No!':r?`You rolled ${r}. Is the real number higher or lower?`.replace('You',v.cur==v.me?'You':prcN(v,v.cur)):`Roll for number ${k+1} of 3`}</p>`}`,c:v.go?r?`<div class="prc2">${prcB(1,'▲ Higher','gold')}${prcB(0,'▼ Lower','gold')}</div>`:prcB('roll','Roll the die','gold'):''}},
+  road:(v,s)=>({o:`<div class="prcroad">${s.q.map((q,j)=>`<div class="${j<=v.k?'':j==v.k+1?'nx':'far'}">${prcItem([q[0],q[1],null],q[2]!=null?`<strong class="${j==v.k+1&&s.ok===0?'n':''}">${prcM(q[2])}</strong>`:j==v.k+1?`<strong>$<u>${s.pk??'?'}</u>${s.rest[j]}</strong>`:'')}</div>`).join('')}</div>${v.ph=='result'?'':`<p class="prcp">${s.ok!=null?s.ok?'That’s it! Down the road…':`Not a ${s.pk}.`:`What does the ${v.k?'third':'second'} price start with?`}</p>`}`,c:v.go?`<div class="prc2 prclg">${s.o.map(d=>prcB(d,d,'gold')).join('')}</div>`:''}),
+  sack:(v,s)=>{const full=s.l.length>4,end=v.ph=='result';return{o:`<div class="prcsk">${s.tg.map((t,k)=>{const j=s.l[k],op=k<s.op,ok=op&&s.q[j]&&s.q[j][2]==t;return`<div class="${op?ok?'y':'n':!full&&k==s.l.length?'cur':''}"><b>${prcM(t)}</b><i>${j!=null?s.q[j][1]:'🛍️'}</i><em>${'$'+[1,2,4,8,16][k]+'K'}</em></div>`}).join('')}</div>${full?'':`<div class="prcs n6">${s.q.map((q,j)=>{const a=s.l.indexOf(j),x=a>=0?`<u>${a+1}</u>`:'';return v.go?prcB(j,prcItem(q,x),a>=0?'on':''):prcItem(q,x)}).join('')}</div>`}${full&&s.op?`<div class="prcs n1 sm">${prcItem(s.q[s.l[s.op-1]])}</div>`:''}${end?'':`<p class="prc${full?'big':'p'}">${full?s.op?v.st=='anim'?s.ok?'It’s a match!':'Oh no!':`${prcM(s.m)} so far`:'All packed!':`What costs ${prcM(s.tg[s.l.length])}?`}</p>`}`,c:v.go&&full?s.op?`<div class="prc2">${prcB('go',`Open the ${prcM(s.tg[s.op])} bag`)}${prcB('stay',`Keep ${prcM(s.m)}`,'gold')}</div>`:prcB('go','Open the first bag','gold')+prcB('back','Pack them again'):''}},
+  under:(v,s)=>({o:`<div class="prcvs"><span>Under <b>${prcM(s.t)}</b></span><span>Money <b>${prcM(s.m)}</b></span></div><div class="prcs n6">${s.q.map((q,j)=>v.go&&!s.in.includes(j)?prcB(j,prcItem(q)):prcItem(q,'',s.in.includes(j)?q[2]<s.t?'in':'no':'')).join('')}</div>`,c:v.go&&s.in.length==3?prcB('stay','Stop here and keep $1,000','gold'):''}),
+  swap:(v,s)=>({o:`<div class="prcs n4 tags">${s.q.map((q,j)=>{const ok=q[2]!=null?q[2]==s.tg[j]?'in':'no':'',h=prcItem([q[0],q[1],null],`<strong>${prcM(q[2]??s.tg[j])}</strong>`,ok||(s.sel==j?'new':''));return v.go?prcB(j,h):h}).join('')}</div>${v.ph=='result'?'':`<p class="prcp">${s.n!=null?`<b>${s.n||'None'}</b> ${s.n==1?'is':'are'} right`:s.sel!=null?'And trade with…':'Tap two to trade their tags'}</p>`}`,c:v.go?prcB('pull','Pull the lever','gold prclev',s.n!=null):''}),
+  squash:(v,s)=>({o:`${prcOne(s.q)}${prcBox(s.d.map((d,j)=>[d,s.x===j?'gone':s.x!=null?s.ok?'y':'n':v.go&&j?'cur':'',j||null]).filter((z,j)=>v.ph!='result'||s.x!==j),v.go)}${v.ph=='result'?'':`<p class="prcp">${s.x!=null?`${prcM(+s.d.filter((_,j)=>j!=s.x).join(''))}…`:v.go?'Tap the number that doesn’t belong. It isn’t the first one.':'Which number doesn’t belong?'}</p>`}`}),
+  safe:(v,s)=>{const an=v.st=='anim'&&v.ph=='play';return{o:`${prcOne(s.q)}<svg class="prcsafe${s.ok?' open':''}${an?' try':''}" viewBox="0 0 120 92"><rect x="4" y="4" width="112" height="80" rx="8" fill="#4b525d"/><rect x="14" y="84" width="16" height="7" fill="#33383f"/><rect x="90" y="84" width="16" height="7" fill="#33383f"/><rect x="12" y="12" width="96" height="64" rx="4" fill="#1d1f24"/><text x="60" y="56" text-anchor="middle" font-size="34">💰</text><g class="dr"><rect x="12" y="12" width="96" height="64" rx="4" fill="#7b8593" stroke="#2b2f36" stroke-width="2"/><g class="dl"><circle cx="60" cy="44" r="20" fill="#2b2f36" stroke="#ffd34d" stroke-width="3"/><path d="M60 28v14M46 44h6M68 44h6M60 54v6" stroke="#fff" stroke-width="3"/></g></g></svg>${prcBox([0,1,2].map(j=>v.ph=='result'?[String(s.q[2])[j],'y']:s.l[j]!=null?[s.d[s.l[j]],an?s.ok?'y':'n':'',s.l[j]]:['?',s.l.length==j?'cur':'']),v.go)}${v.ph=='result'?'':`<p class="prcp">${s.log.length&&!an?`Not $${s.log[0].join('')}. Last try!`:an?'&nbsp;':'What’s the price?'}</p>`}`,c:v.go?`<div class="prc2 prclg">${s.d.map((d,j)=>prcB(j,d,'gold',s.l.includes(j)||!s.l.length&&!d)).join('')}</div>`:''}}});
 /* a picture of each game on the TV: files next to the page on the web, tucked inside it on the Pi (build.py fills this in from src/img/tv) */
 const NET_SHOT={"blank":"img/tv/blank.jpg","bs":"img/tv/bs.jpg","canasta":"img/tv/canasta.jpg","cave":"img/tv/cave.jpg","charts":"img/tv/charts.jpg","critter":"img/tv/critter.jpg","dom":"img/tv/dom.jpg","draw":"img/tv/draw.jpg","euchre":"img/tv/euchre.jpg","flush":"img/tv/flush.jpg","gin":"img/tv/gin.jpg","hearts":"img/tv/hearts.jpg","kaboom":"img/tv/kaboom.jpg","likely":"img/tv/likely.jpg","mao":"img/tv/mao.jpg","meow":"img/tv/meow.jpg","mind":"img/tv/mind.jpg","mineflinger":"img/tv/mineflinger.jpg","notme":"img/tv/notme.jpg","ohell":"img/tv/ohell.jpg","pairs":"img/tv/pairs.jpg","peek":"img/tv/peek.jpg","photo":"img/tv/photo.jpg","pitch":"img/tv/pitch.jpg","poker":"img/tv/poker.jpg","quiz":"img/tv/quiz.jpg","rummy":"img/tv/rummy.jpg","said":"img/tv/said.jpg","sarge":"img/tv/sarge.jpg","sketch":"img/tv/sketch.jpg","spades":"img/tv/spades.jpg","study":"img/tv/study.jpg","survey":"img/tv/survey.jpg","tri":"img/tv/tri.jpg","truths":"img/tv/truths.jpg","wheel":"img/tv/wheel.jpg"};
 /* ===== The game list: everyone browses on their phone, the TV shows them all; the host picks one ===== */

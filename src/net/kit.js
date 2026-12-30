@@ -194,7 +194,7 @@ let netQuietT=0;function netQuiet(P){clearInterval(netQuietT);let shown=Date.now
   if(P.dead||!P.root.isConnected||q<7000||Date.now()-shown<4000){if(e)e.remove();if(!P.root.isConnected)clearInterval(netQuietT);return}
   if(!e){e=document.createElement('div');e.id='netOff';e.setAttribute('role','status');document.body.appendChild(e)}const t=q>40000?'Can’t reach the table. Your spot is saved, and this keeps trying.':'Reconnecting… your spot is saved.';if(e.textContent!=t)e.textContent=t},1000)}
 function netPhoneBase(P,kind,onView){ // what every phone shares: talking to the TV, keeping time with it, changing games with it
-  P.off=0;P.got={};P.heard=Date.now();netQuiet(P);P.send=m=>P.tr.send(Object.assign({from:P.as||P.id,to:'tv',name:P.asName||P.getName()},P.room?{room:P.room}:{},m));
+  P.off=0;P.got={};P.heard=Date.now();if(P.id=='me')clearInterval(netQuietT);else netQuiet(P);P.send=m=>P.tr.send(Object.assign({from:P.as||P.id,to:'tv',name:P.asName||P.getName()},P.room?{room:P.room}:{},m));
   // the end of a game: count down on the button, and tell the table somebody's still reading
   let stir=0;const st=()=>{if(P.dead)return;if(P.v&&P.v.till&&Date.now()-stir>2500){stir=Date.now();P.send({type:'stir'})}};for(const e of ['pointerdown','scroll','touchmove'])P.root.addEventListener(e,st,{capture:true,passive:true});
   const cnt=setInterval(()=>{if(P.dead)return clearInterval(cnt);const t=P.v&&P.v.till;if(!t||P.v.ui&&!P.v.ui.fin)return;const b=P.root.querySelector('.nph [data-a="endgame"]'),n=Math.max(0,Math.ceil((t-Date.now()-P.off)/1000)),s=n>15?'All games':`All games (${n})`;if(b&&b.textContent!=s)b.textContent=s},300);
