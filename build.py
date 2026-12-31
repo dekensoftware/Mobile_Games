@@ -30,7 +30,7 @@ ORDER = {
              net/qr net/transport net/kit net/houses net/phone net/phones-only
              party/arcade party/golf party/bowl party/space party/dominoes party/doodle-telephone-data party/doodle-telephone party/great-minds-data party/great-minds party/import party/shows party/study party/most-likely-data party/most-likely party/live-sketch party/picture-reveal-data party/picture-reveal party/kaboom
              party/caveman-data party/caveman party/fill-the-blank-data party/fill-the-blank party/family-data party/family party/whose-lie party/critter-pass party/tripoli party/flush-rush
-             party/trick-games party/bullshit party/card-table party/rummy party/canasta party/sergeant-major party/euchre party/pitch party/gin party/tripoli-phones party/poker party/cat-cards party/mao-rules party/mao party/meow-rules party/meow party/mahjong-rules party/mahjong party/mineflinger-rules party/mineflinger party/not-me-rules party/not-me party/price-data party/price-rules party/price party/price-more party/pictures
+             party/trick-games party/bullshit party/card-table party/rummy party/canasta party/sergeant-major party/euchre party/pitch party/gin party/tripoli-phones party/poker party/cat-cards party/mao-rules party/mao party/meow-rules party/meow party/mahjong-rules party/mahjong party/mineflinger-rules party/mineflinger party/not-me-rules party/not-me party/price-data party/price-photos party/price-rules party/price party/price-more party/pictures
              net/menu net/page'''.split(),
 }
 WEB_HEAD = '''<title>Games</title>
@@ -66,8 +66,9 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()[:10]
 
 
-def pictures():
-    d = os.path.join(SRC, 'img', 'tv')
+def pictures(which='tv'):
+    # tv: the games on the TV's menu. price: the things in Price Check
+    d = os.path.join(SRC, 'img', which)
     return {f[:-4]: read(os.path.join(d, f), 'rb') for f in sorted(os.listdir(d)) if f.endswith('.jpg')}
 
 
@@ -83,7 +84,7 @@ def check():
         sys.exit('Names that clash, so nothing was built:\n  ' + '\n  '.join(bad))
 
 
-def page(shots, earlier=''):
+def page(shots, price, earlier=''):
     used = {os.path.normpath(os.path.join(SRC, ('css/' if k == 'css' else '') + n + '.' + k)) for k in ORDER for n in ORDER[k]}
     have = {os.path.join(d, f) for d, _, fs in os.walk(SRC) for f in fs if f.endswith(('.js', '.css'))}
     if have - used:
@@ -91,24 +92,25 @@ def page(shots, earlier=''):
     check()
     css = ''.join(read(os.path.join(SRC, 'css', n + '.css')) for n in ORDER['css'])
     js = ''.join(read(os.path.join(SRC, n + '.js')) for n in ORDER['js'])
-    js = js.replace('@@SHOTS@@', json.dumps(shots, separators=(',', ':'))).replace('@@EARLIER@@', earlier)
+    js = js.replace('@@SHOTS@@', json.dumps(shots, separators=(',', ':'))).replace('@@PRCPICS@@', json.dumps(price, separators=(',', ':'))).replace('@@EARLIER@@', earlier)
     return read(os.path.join(SRC, 'page.html')).replace('@@CSS@@', css).replace('@@JS@@', js)
 
 
 def web():
     # pictures and the word list carry their fingerprint, so an update only downloads the ones that changed
-    assets, shots = {}, {}
-    out = os.path.join(WEB, 'img', 'tv')
-    shutil.rmtree(out, ignore_errors=True)
-    os.makedirs(out)
-    for name, data in pictures().items():
-        with open(os.path.join(out, name + '.jpg'), 'wb') as f:
-            f.write(data)
-        assets[f'img/tv/{name}.jpg'] = digest(data)
-        shots[name] = f'img/tv/{name}.jpg'
+    assets, shots, price = {}, {}, {}
+    for which, urls in ('tv', shots), ('price', price):
+        out = os.path.join(WEB, 'img', which)
+        shutil.rmtree(out, ignore_errors=True)
+        os.makedirs(out)
+        for name, data in pictures(which).items():
+            with open(os.path.join(out, name + '.jpg'), 'wb') as f:
+                f.write(data)
+            assets[f'img/{which}/{name}.jpg'] = digest(data)
+            urls[name] = f'img/{which}/{name}.jpg'
     shutil.copy(os.path.join(SRC, 'words.txt'), os.path.join(WEB, 'words.txt'))
     assets['words.txt'] = digest(read(os.path.join(SRC, 'words.txt'), 'rb'))
-    html = page(shots)
+    html = page(shots, price)
     assert html.count('<title>Solitaire</title>') == 1
     html = html.replace('<title>Solitaire</title>', WEB_HEAD, 1)
     write(os.path.join(WEB, 'index.html'), html)
@@ -123,8 +125,8 @@ def pi(folder):
     mine = os.path.join(SRC, 'private', 'earlier-freecell.txt')
     earlier = read(mine).strip() if os.path.exists(mine) else ''
     assert re.fullmatch(r'[\d, -]*', earlier)
-    shots = {k: 'data:image/jpeg;base64,' + base64.b64encode(v).decode() for k, v in pictures().items()}
-    html = page(shots, earlier)
+    shots, price = ({k: 'data:image/jpeg;base64,' + base64.b64encode(v).decode() for k, v in pictures(w).items()} for w in ('tv', 'price'))
+    html = page(shots, price, earlier)
     write(os.path.join(folder, 'index.html'), html)
     shutil.copy(os.path.join(SRC, 'words.txt'), os.path.join(folder, 'words.txt'))
     print(f'Pi copy: {len(html.encode()) / 1e6:.2f} MB, one file, in {folder}')

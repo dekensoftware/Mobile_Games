@@ -24,7 +24,7 @@ function prcView(G,i){const I=(n,p)=>[PRC_DATA[n][0],PRC_DATA[n][1],p?prcR(n):nu
   return v}
 
 /* ---- pieces ---- */
-const prcM=v=>'$'+Math.round(v).toLocaleString('en-US'),prcN=(v,p)=>p==v.me?'You':escHtml(v.nm[p]),prcItem=(q,x='',c='')=>`<div class="prci ${c}"${q[3]?` data-d="${escHtml(q[3])}"`:''}><i>${q[1]}</i><b>${escHtml(q[0])}</b>${q[3]?`<small>${escHtml(q[3])}</small>`:''}${q[2]!=null?`<strong>${prcM(q[2])}</strong>`:''}${x}</div>`,prcB=(x,h,c='',off)=>`<button data-a="x" data-val="${x}" class="${c}"${off?' disabled':''}>${h}</button>`;
+const prcM=v=>'$'+Math.round(v).toLocaleString('en-US'),prcN=(v,p)=>p==v.me?'You':escHtml(v.nm[p]),prcItem=(q,x='',c='')=>`<div class="prci ${c}"${q[3]?` data-d="${escHtml(q[3])}"`:''}><i>${prcPic(q)}</i><b>${escHtml(q[0])}</b>${q[3]?`<small>${escHtml(q[3])}</small>`:''}${q[2]!=null?`<strong>${prcM(q[2])}</strong>`:''}${x}</div>`,prcB=(x,h,c='',off)=>`<button data-a="x" data-val="${x}" class="${c}"${off?' disabled':''}>${h}</button>`;
 const prcPad=(l='That’s my price')=>`<div class="prcpad"><div class="prcpv">$<span></span></div>${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-pk="${n}">${n}</button>`).join('')}<button data-pk="del" aria-label="Erase">⌫</button><button data-pk="0">0</button><button data-pk="ok" class="gold">OK</button><small>${l}</small></div>`;
 const prcMeter=(v,o)=>`<div class="prcmt${o.up?' up':''}" data-t0="${o.t0||0}" data-per="${o.per}" ${o.stop!=null?`data-stop="${o.stop}"`:''} data-kind="${o.kind}">${o.in}<i class="prcmk"${o.mk||''}></i></div>`;
 const prcDuel=v=>`<div class="prcvs">${v.who.map(p=>`<span class="${v.cur==p?'on':''}">${prcN(v,p)}${v.s&&v.s.pts?` <b>${v.s.pts[p]}</b>`:''}</span>`).join('')}</div>`;
