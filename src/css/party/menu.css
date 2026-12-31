@@ -17,7 +17,7 @@
 .mnspL{position:absolute;left:22px;bottom:14px;background:#ffd75e;color:#16181d;border-radius:12px;padding:3px 12px;font-size:17px;font-weight:700}
 .mnwall{position:absolute;left:364px;right:24px;top:392px;bottom:52px;display:flex;flex-direction:column;justify-content:space-between}
 .mnrow h4{margin:0 0 4px;font:700 19px/1.1 "Barlow Condensed",sans-serif;opacity:.75;text-transform:uppercase;letter-spacing:.5px}
-.mnrow>div{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px}
+.mnrow .mnt{padding-left:1px;padding-right:1px}.mnrow .mnt b{font-size:13px;letter-spacing:-.2px}.mnrow>div{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}.mnrow:first-child>div{grid-template-columns:repeat(11,minmax(0,1fr))}
 .mnt{position:relative;height:52px;background:rgba(0,0,0,.25);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:2px solid transparent;transition:transform .3s}
 .mnt .mnic{width:24px;height:24px;font-size:20px}.mnt .mnic svg{width:23px;height:23px}.mnt b{font-size:13px;line-height:.98;text-align:center;font-weight:600;padding:0 3px}
 .mnt.on{border-color:#ffd75e;box-shadow:0 0 16px rgba(255,215,94,.45);transform:scale(1.08)}.mnt.few{opacity:.45}

@@ -1123,7 +1123,7 @@ body.nettv>header,body.nettv>main,body.nettv>footer,body.nettv>#today{display:no
 .mnspL{position:absolute;left:22px;bottom:14px;background:#ffd75e;color:#16181d;border-radius:12px;padding:3px 12px;font-size:17px;font-weight:700}
 .mnwall{position:absolute;left:364px;right:24px;top:392px;bottom:52px;display:flex;flex-direction:column;justify-content:space-between}
 .mnrow h4{margin:0 0 4px;font:700 19px/1.1 "Barlow Condensed",sans-serif;opacity:.75;text-transform:uppercase;letter-spacing:.5px}
-.mnrow>div{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px}
+.mnrow .mnt{padding-left:1px;padding-right:1px}.mnrow .mnt b{font-size:13px;letter-spacing:-.2px}.mnrow>div{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}.mnrow:first-child>div{grid-template-columns:repeat(11,minmax(0,1fr))}
 .mnt{position:relative;height:52px;background:rgba(0,0,0,.25);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:2px solid transparent;transition:transform .3s}
 .mnt .mnic{width:24px;height:24px;font-size:20px}.mnt .mnic svg{width:23px;height:23px}.mnt b{font-size:13px;line-height:.98;text-align:center;font-weight:600;padding:0 3px}
 .mnt.on{border-color:#ffd75e;box-shadow:0 0 16px rgba(255,215,94,.45);transform:scale(1.08)}.mnt.few{opacity:.45}
@@ -1601,6 +1601,12 @@ body.nettv>header,body.nettv>main,body.nettv>footer,body.nettv>#today{display:no
 .tv .prcoff{gap:26px}.tv .prcoff b{width:112px;height:110px;font-size:88px;line-height:110px}.tv .prcoff i{width:112px;min-height:50px;font-size:32px;line-height:50px}.tv .prcdc{gap:30px}.tv .prcdc div,.tv .prcdie{width:100px;height:100px}.tv .prcdc em{font-size:60px!important;line-height:100px}.tv.p-result .prcdc div,.tv.p-result .prcdie{width:64px;height:64px}.tv.p-result.g-sack .prcs i,.tv.p-result.g-path .prcrow .prci i{display:none}.tv.p-result.g-path .prctop,.tv.p-result.g-sack .prctop{min-height:70px}.tv.g-dice .prcdg span{width:88px;height:100px;line-height:100px;font-size:78px}.tv .prcroad{flex-direction:row;max-width:1100px;gap:40px;align-items:center}.tv .prcroad:before{left:0;right:0;top:50%;bottom:auto;width:auto;height:74px;margin:-37px 0 0;background:repeating-linear-gradient(90deg,#ffd34d 0 22px,transparent 22px 44px) 0 50%/100% 6px no-repeat #3a3f47}.tv .prcroad>div{flex:1}.tv .prcroad .prci{flex-direction:column;min-height:240px}.tv .prcroad .prci i{font-size:84px}.tv .prcroad .prci b{flex:none;font-size:25px}.tv .prcroad .prci strong{font-size:52px}
 .tv .prcsk{max-width:900px;gap:14px}.tv .prcsk b{font-size:40px}.tv .prcsk i{font-size:52px}.tv .prcsk em{font-size:24px!important}.tv.g-sack .n6 .prci{min-height:150px}.tv .prcsafe{width:240px}.tv.p-result .prcsafe{width:130px}.tv.g-safe .prcst{gap:8px}.tv.g-safe .prcdg span{width:80px;height:90px;line-height:90px;font-size:70px}.tv.g-swap .prci{min-height:230px}.tv.p-result .prcs.n4 .prci,.tv.p-result .prcs.n6 .prci{min-height:0}
 .prcfn{text-align:right;white-space:nowrap}
+/* what a thing is, in a few words. Too small to read in the games with six or nine things: hold one there instead */
+.prci small{font:500 13px/1.2 Barlow,sans-serif;color:#4b525d;max-width:100%}.prcs.n1 .prci small{font-size:14.500px}.nph .prcs.n1{grid-template-columns:minmax(0,310px)}.n6 .prci small,.n9 .prci small,.ln .prci small,.prcroad .prci small{display:none}.nph .prci{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.prczm{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.62)}.prczm div{background:#fffdf6;color:#16181d;border-radius:16px;padding:20px 22px;max-width:330px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center}.prczm i{font:normal 78px/1.1 sans-serif}.prczm b{font:700 21px/1.15 Barlow,sans-serif}.prczm p{margin:0;font:500 17px/1.3 Barlow,sans-serif}
+.prchd{margin:0;font:500 14px/1.2 Barlow,sans-serif;opacity:.75}.prcs.n1.sm .prci{display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;align-items:center;column-gap:12px;row-gap:2px;text-align:left;padding:7px 12px}.prcs.n1.sm .prci i{grid-row:1/span 3}.prcs.n1.sm .prci>*:not(i):not(u){grid-column:2;justify-self:start}
+.prcm.tv .prci small{font-size:21px}.prcm.tv .prcs.n1 .prci small{font-size:23px}.prcm.tv .prcs.n1{grid-template-columns:560px}.prcm.tv .prcs.n1.sm{grid-template-columns:620px}.prcm.tv .prcs.n1.sm .prci{column-gap:24px;padding:12px 24px}.prcm.tv .prcs.n1:not(.bid) .prci{display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;align-items:center;column-gap:24px;row-gap:2px;text-align:left;padding:12px 24px;min-height:0}.prcm.tv .prcs.n1:not(.bid) .prci i{grid-row:1/span 3;font-size:64px}.prcm.tv .prcs.n1:not(.bid) .prci>*:not(i):not(u){grid-column:2;justify-self:start}.prcm.tv .prcs.n1.bid{grid-template-columns:760px}.prcm.tv .prcs.n1.bid .prci small{font-size:30px}.prcm.tv .prcs.n1.bid .prci b{font-size:36px}.prcm.tv .n6 .prci small,.prcm.tv .n9 .prci small,.prcm.tv .ln .prci small,.prcm.tv .prcroad .prci small{display:none}.prcm.tv .prcsl .prcs.n1.sm{grid-template-columns:480px}
+@media(max-height:700px){.nph .n4 .prci small{display:none}.nph .prcs.n1.sm .prci small{font-size:13px}.nph .n1.sm .prci{padding:5px 8px;gap:2px}.nph .n1.sm .prci i{font-size:28px}}
 /* the big wheel */
 .prcdrum{position:relative;width:190px;height:230px;overflow:hidden;border-radius:14px;box-shadow:0 0 0 6px #ffd34d,0 6px 16px rgba(0,0,0,.4);background:#16181d}.prcdrum>div{will-change:transform}.prcdrum b{display:block;height:46px;font:800 30px/46px "Barlow Condensed",sans-serif;background:#23262e;color:#fff;box-shadow:inset 0 -2px #ffd34d}.prcdrum .g{background:#1d7a4c}.prcdrum .d{background:#c0271f}.prcdrum:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.75),transparent 35%,transparent 65%,rgba(0,0,0,.75));pointer-events:none}.prcdrum>i{position:absolute;z-index:1;left:0;right:0;top:40%;height:20%;box-sizing:border-box;border:4px solid #ffd34d;border-left-width:14px;border-right-width:14px}
 .prcord{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.prcord span{background:rgba(0,0,0,.3);border-radius:9px;padding:4px 10px;font:600 16px/1.3 Barlow,sans-serif}.prcord .on{background:#ffd34d;color:#16181d}.prcs.cs0 .prci,.prcs.cs1 .prci{animation:prccur .7s both}.prcs.cs0 .prci:nth-child(2),.prcs.cs1 .prci:nth-child(2){animation-delay:.2s}.prcs.cs0 .prci:nth-child(3),.prcs.cs1 .prci:nth-child(3){animation-delay:.4s}.prcs.cs0 .prci:nth-child(4),.prcs.cs1 .prci:nth-child(4){animation-delay:.6s}@keyframes prccur{from{clip-path:inset(0 50%)}to{clip-path:inset(-9px)}}
@@ -19677,250 +19683,250 @@ function NetNotMeTV(root,tr,carry){
 addPartyGame({id:'notme',name:'Not Me!',icon:NM_ICON,min:1,players:'1 to 6 · computers can join',blurb:'A police lineup, new every time. Spin for a word, ask about it, and catch your suspect first.',
   how:['There are 25 suspects, and each player is secretly one of them. You’re after the next player at the table.','Every round, spin. You get a word like “striped” or “small”, or three colors. Attach it to something, like a hat or a tie.','You hear “That’s me” or “Not me!”, and cross out everybody it can’t be.','Think you know? Accuse somebody instead of spinning. A wrong guess costs you the round.','Everybody plays at the same time. The first to catch their suspect wins.'],
   tv:()=>NetNotMeTV,phone:()=>netUIPhone('notme'),wall:'Party games',phonesOnly:true});
-/* ---------- Price Check: real things and what they cost, before any sale. Name | picture | price.
+/* ---------- Price Check: real things and what they cost, before any sale. Name | picture | price | a few words that help with the price (general ones, not the store's own).
    Most are what Amazon charged in December 2026. Amazon doesn't let programs read its pages, so these came from shopping articles that print its prices: Tom's Guide, Yahoo Shopping, Fox News deals, 9to5Toys, TrackPin, Eye on the Price, Masters of Gifts, Giftsicle, BuzzFeed, Mashed, inkl.
    Groceries are Walmart's (momanditoday.com). Cars are the starting price of a 2027 model without the delivery charge (nextcarreview.com, trimatlas.com). A few others are the maker's own price, or Costco's.
    To bring them up to date, change the numbers here and PRC_WHEN ---------- */
 const PRC_WHEN='2026';
-const PRC_DATA=`Apple AirPods Pro 3|🎧|249
-Apple AirTag, one|📍|29
-Apple MacBook Air laptop, 13-inch|💻|1299
-Apple 20-watt phone charger|🔌|19
-Apple wired EarPods|🎧|19
-Bose QuietComfort headphones|🎧|359
-Bose SoundLink Flex speaker|🔊|159
-Amazon Fire TV Stick HD|📺|39
-Amazon Fire TV Cube|📺|199
-Amazon Echo Dot Max speaker|🔊|120
-Kindle Paperwhite Signature bundle|📖|249
-Sonos Beam soundbar|🔊|499
-75-inch TCL 4K TV|📺|2999
-Tile trackers, pack of 4|📍|79
-Blink video doorbell|🚪|79
-Portable phone charger|🔋|32
-Fujifilm Instax Mini 12 camera|📸|106
-Ring solar path light|💡|34
-Outdoor string lights|💡|47
-KitchenAid Artisan stand mixer|🥣|499
-Crock-Pot, 7 quarts|🍲|59
-Ninja air fryer, 4 in 1|🍟|129
-Ninja Blast portable blender|🥤|69
-Ninja BlendPro blender and processor|🥤|199.99
-Keurig K-Express coffee maker|☕|109
-Nespresso Vertuo Pop+ coffee machine|☕|179
-De’Longhi espresso machine with a frother|☕|349.95
-Ninja iced coffee maker|🥤|129.99
-Countertop ice maker|🧊|109.98
-Nonstick pots and pans, 16 pieces|🍳|99.99
-Gotham Steel cookware, 20 pieces|🍳|399.95
-Cuisinart cast iron Dutch oven|🍲|129.95
-Wüsthof knife set with a block, 18 pieces|🔪|904
-Henckels paring knives, set of 2|🔪|39.99
-Dyson V9 cordless vacuum|🧹|599.99
-Dyson V10 cordless vacuum|🧹|479.99
-Shark Navigator upright vacuum|🧹|279.99
-Roomba robot vacuum and mop|🤖|320
-Shark air purifier|💨|179.99
-Queen memory foam mattress topper|🛏️|129.99
-Clothes storage bins, pack of 6|📦|29.99
-Linen curtains, 2 panels|🏠|70.99
-Kids’ comforter set|🛏️|35.99
-Gaming chair with a footrest|🪑|169.99
-Three-shelf side table|🪑|41
-Stanley Quencher tumbler, 40 ounces|🥤|45
-Ugg throw blanket|🧣|108
-Bathroom rug|🛁|15
-Women’s fuzzy house slippers|🥿|36
-Men’s Hanes hooded sweatshirt|🧥|27
-Men’s Levi’s 505 jeans|👖|75
-Men’s Columbia fleece jacket|🧥|65
-Women’s Carhartt waterproof jacket|🧥|99
-Men’s North Face puffer jacket|🧥|220
-Asics Gel-Nimbus running shoes|👟|165
-Women’s Skechers running shoes|👟|85
-Touchscreen gloves|🧤|10
-Solo Stove Bonfire fire pit|🔥|349
-BowFlex adjustable dumbbells, a pair|🏋️|399
-DeWalt scroll saw, 20 inches|🛠️|551.17
-DeWalt electric sander|🔨|74
-DeWalt jobsite table saw|🛠️|429
-Bissell CleanView upright vacuum|🧹|99.99
-Yodeling pickle|🥒|13.99
-Big Mouth Billy Bass singing fish|🐟|52.99
-Pet Rock|🗿|29.99
-Horse head squirrel feeder|🐿️|21.03
-Unicorn head squirrel feeder|🦄|23.43
-Rubber horse head mask|🐴|25.98
-Nicolas Cage sequin pillow cover|🛋️|13.99
-Tiny rubber chickens, pack of 12|🐔|8.93
-Screaming goat figure and book|🐐|7.96
-Magic 8 Ball|🎱|9.99
-Empty prank gift boxes, set of 4|🎁|32
-Fake lottery tickets, pack of 8|🎟️|10.99
-Tiny hands for your fingertips, pack of 10|🖐️|9.99
-Inflatable T. rex costume for adults|🦖|29.99
-Emotional support stuffed chicks|🐥|16.99
-Punching bag for your desk|🥊|25.99
-Mini claw machine|🕹️|26.99
-Duck night light, lying flat|🦆|16.99
-Megaphone|📢|12.99
-“World’s Okayest Employee” mug|☕|12.98
-Blanket that looks like a tortilla|🌯|13.99
-Five-pound gummy bear|🐻|32.99
-Boxers with a fast food print|🩳|12.99
-Toilet golf|⛳|15.99
-Sheep that holds toilet paper|🐑|12.99
-Car clip for dipping sauce, pack of 2|🍟|9.99
-Bandages that look like bacon|🥓|9.99
-Toilet bowl night lights, pack of 2|🚽|13.78
-Snoop Dogg’s cookbook|📕|15.17
-Throw Throw Burrito game|🌯|19.99
-Pie Face game|🥧|19.88
-UNO Show ’Em No Mercy|🃏|9.58
-Bluetooth karaoke microphone|🎤|21.99
-Dog toy shaped like a wine bottle|🐶|11.45
-Hot dog finger gloves|🌭|9.95
-Dwight Schrute bobblehead|👓|20.99
-Poo-Pourri toilet spray|🚽|9.99
-Wall-mounted toilet timer|⏳|16.99
-Emergency underpants in a can|🩲|11.99
-World’s smallest violin, on a keychain|🎻|6.99
-Fanny pack shaped like a dad’s belly|🎒|8.99
-Dundie Award trophy|🏆|20.95
-Exploding Kittens card game|🐱|16.99
-Telestrations, 8 players|✏️|31.99
-Bananagrams|🍌|13.99
-“How to Tell If Your Cat Is Plotting to Kill You” book|🐈|9.99
-“The Great Book of Dad Jokes”|📘|18.95
-Bob Ross mug that changes with heat|🎨|19.95
-Mug with a donut hole|🍩|16.98
-Wine glass that holds a whole bottle|🍷|26.99
-Homer Simpson Chia Pet|🌱|17.99
-Bigfoot garden statue|🦶|21.99
-Magnet Pyramid fidget toy|🧲|19.79
-LeapFrog 100 Words Book|📗|20.97
-Taco Cat Goat Cheese Pizza card game|🌮|9.97
-Foam airplanes|✈️|7.95
-Left Center Right dice game|🎲|8.97
-Shashibo magnetic puzzle cube|🧊|16.49
-Kanoodle puzzle game|🧩|9.99
-Flip 7 card game|🃏|6.92
-Slinky|🌀|3.59
-Amazon Fire kids’ tablet|📱|129.99
-Coca-Cola lip balm|💄|5.69
-Phone case shaped like a frying pan|🍳|20.99
-Screaming goat keychain|🐐|13.29
-Squishy chicken that lays an egg|🥚|4.99
-Coin purse shaped like butter|🧈|12.99
-Banana peel doorstop|🍌|11.45
-Goose mittens|🦢|7.88
-Tiny pigeon messenger for your desk|🐦|4.74
-Opossum finger puppets, set of 3|🐭|8.53
-Glow-in-the-dark gummy bear nail stickers|💅|6.99
-Wind-up cat on a robot vacuum|🐈|10.18
-Cowboy hats for your straw, pack of 4|🤠|5.99
-Edible bubbles|🧼|16.99
-Vampire garlic crusher|🧛|19.95
-Emergency googly eyes, tin of 150|👀|8.95
-Candle that smells like tennis balls|🎾|42
-Paring knives, set of 8|🔪|4.99
-Mini egg frying pan|🍳|6.98
-Flexible cutting boards, set of 3|🥕|6.99
-Metal dish cloths|🧽|2.12
-Can strainer|🥫|2.88
-Chicken shredder|🍗|5.99
-Kitchen funnels, set of 4|🧪|1.55
-Magnetic measuring spoons|🥄|8.49
-Silicone spatulas, set of 5|🍰|6.99
-Glass oil sprayer|🍶|7.49
-Kitchen scissors, pack of 3|✂️|6.60
-Microwave splatter cover|🍝|12.99
-Meat thermometer|🌡️|9.99
-Pineapple corer|🍍|7.99
-Avocado keeper|🥑|7.99
-Taco cheese grater|🌮|6.95
-Apple AirPods Max headphones|🎧|549
-Apple AirPods 5|🎧|129
-Apple Watch Series 12|⌚|399
-Apple iPad Air, 13-inch|📱|949
-Apple MacBook Neo laptop|💻|699
-Beats 360 wireless headphones|🎧|350
-Amazon Alexa Tablet 11|📱|320
-Amazon Echo Studio speaker|🔊|220
-Insignia TV, 50-inch|📺|300
-Refurbished Dell desktop computer|🖥️|249.99
-HP Stream laptop, 14-inch|💻|235
-Withings ScanWatch Nova|⌚|599.95
-Skylight digital family calendar|📅|299
-4K dash cam|🚗|179.99
-Therabody mini massager|💆|220
-Folding massage table|💆|139.99
-Walking pad treadmill|🚶|400
-Philips Sonicare 9500 electric toothbrush|🪥|279.99
-Shark PowerPro cordless vacuum|🧹|310
-Shark air purifier, the bigger one|💨|250
-Ninja Flip air fryer toaster oven|🍞|250
-Ninja Crispi glass air fryer|🍟|179
-3-in-1 juicer|🍊|200
-Rubbermaid food containers, 44 pieces|🥡|130
-Car jump starter|🔋|120
-Craftsman brad nailer|🔨|159
-Vevor thickness planer|🛠️|319.90
-JBL concert speaker, just one|🔊|549
-Lego Art Spider-Man set|🧱|349.99
-Patio furniture set, 4 pieces|🌴|139.99
-Big and tall camping cot|⛺|156.99
-Women’s North Face fleece jacket|🧥|110
-Men’s Columbia rain jacket|🧥|125
-11 pounds of vitamin B1 powder|💊|310.97
-Google Pixel phone|📱|863.39
-HexClad pots and pans set|🍳|999
-Hoka running shoes|👟|175
-DeWalt miter saw|🪚|649
-Special pillow for side sleepers|🛏️|189
-Jumbo rectangle trampoline|🤸|1679.99
-Hisense art TV, 75-inch|📺|2500
-Chicken breast, 1 pound|🍗|4.64
-Ground beef, 1 pound|🥩|5.75
-Bacon, 12 ounces|🥓|3.97
-Pork chops, 1 pound|🍖|4.58
-Frozen chicken tenders, 2 pounds|🍗|11.47
-Eggs, a dozen|🥚|3.47
-Whole milk, a gallon|🥛|3.38
-Butter, 4 sticks|🧈|3.96
-Greek yogurt, the big tub|🥣|4.97
-Apples, 3-pound bag|🍎|3.84
-Strawberries, 1 pound|🍓|3.47
-White rice, 5 pounds|🍚|4.47
-Sugar, 4 pounds|🍬|3.18
-Olive oil, 17 ounces|🫒|4.97
-Ground coffee, 12 ounces|☕|5.97
-Paper towels, 6 rolls|🧻|9.46
-Toilet paper, 12 mega rolls|🧻|9.98
-Trash bags, 40|🗑️|7.44
-Laundry detergent, 50 ounces|🧺|5.97
-Paper plates, 50|🍽️|4.87
-Honda Civic sedan|🚗|24995
-Toyota Camry|🚗|29700
-Subaru Forester|🚙|29995
-Honda Civic hatchback|🚗|28195
-Subaru Outback|🚙|32995
-Nissan Frontier pickup|🛻|32490
-Chevy Colorado pickup|🛻|33500
-Nissan Rogue Hybrid|🚙|35490
-Jeep Wrangler|🚙|36635
-Kia Telluride|🚙|39190
-GMC Canyon pickup|🛻|39900
-Chevy Silverado pickup|🛻|41395
-Volkswagen Atlas|🚙|41610
-Honda Prelude|🚗|42400
-Dodge Durango with a HEMI|🚙|43675
-Honda Passport|🚙|45195
-Honda Civic Type R|🏎️|48695
-Jeep Grand Wagoneer|🚙|64800
-BMW X5|🚙|69800
-Chevy Corvette|🏎️|71000
-Big and tall office chair|🪑|314.52`.split('\n').map(l=>{const [n,e,p]=l.split('|');return[n,e,+p]});
+const PRC_DATA=`Apple AirPods Pro 3|🎧|249|Noise-canceling earbuds that also track your heart rate
+Apple AirTag, one|📍|29|Coin-sized tracker for your keys, found with your phone
+Apple MacBook Air laptop, 13-inch|💻|1299|Thin aluminum laptop with no fan
+Apple 20-watt phone charger|🔌|19|Just the small white wall plug, no cord
+Apple wired EarPods|🎧|19|Plain white earbuds with a cord
+Bose QuietComfort headphones|🎧|359|Over-the-ear, wireless, noise-canceling
+Bose SoundLink Flex speaker|🔊|159|Waterproof Bluetooth speaker you can hold in one hand
+Amazon Fire TV Stick HD|📺|39|Plugs into the TV for streaming, with a remote
+Amazon Fire TV Cube|📺|199|The top streaming box, works by voice
+Amazon Echo Dot Max speaker|🔊|120|Small round Alexa speaker with bigger sound
+Kindle Paperwhite Signature bundle|📖|249|The nicer e-reader, with a cover and a charging dock
+Sonos Beam soundbar|🔊|499|The smaller soundbar, about two feet wide
+75-inch TCL 4K TV|📺|2999|Over six feet corner to corner, smart TV
+Tile trackers, pack of 4|📍|79|Little tags for keys, a wallet and bags
+Blink video doorbell|🚪|79|Shows who’s at the door on your phone, runs on batteries
+Portable phone charger|🔋|32|Pocket battery, good for a couple of charges
+Fujifilm Instax Mini 12 camera|📸|106|Prints a tiny photo on the spot. Film is extra
+Ring solar path light|💡|34|One motion-sensing yard light on a stake
+Outdoor string lights|💡|47|Weatherproof bulbs to hang over a patio
+KitchenAid Artisan stand mixer|🥣|499|5-quart steel bowl and metal body, with 3 beaters
+Crock-Pot, 7 quarts|🍲|59|Basic slow cooker, feeds a big family
+Ninja air fryer, 4 in 1|🍟|129|4-quart basket. Fries, roasts, reheats and dries
+Ninja Blast portable blender|🥤|69|Single-cup blender you charge and carry
+Ninja BlendPro blender and processor|🥤|199.99|Full-size blender that also chops
+Keurig K-Express coffee maker|☕|109|Slim, one cup at a time from pods
+Nespresso Vertuo Pop+ coffee machine|☕|179|Small and colorful, makes coffee and espresso from pods
+De’Longhi espresso machine with a frother|☕|349.95|Uses ground coffee, with a steam wand for milk
+Ninja iced coffee maker|🥤|129.99|Brews coffee hot or over ice
+Countertop ice maker|🧊|109.98|Makes small ice cubes in minutes, no plumbing
+Nonstick pots and pans, 16 pieces|🍳|99.99|Pots, pans, lids and utensils
+Gotham Steel cookware, 20 pieces|🍳|399.95|Copper-colored nonstick pots, pans and bakeware
+Cuisinart cast iron Dutch oven|🍲|129.95|Heavy enameled pot with a lid
+Wüsthof knife set with a block, 18 pieces|🔪|904|German steel knives, scissors and a wood block
+Henckels paring knives, set of 2|🔪|39.99|Two short knives for peeling and trimming
+Dyson V9 cordless vacuum|🧹|599.99|Older stick vacuum that turns into a hand vacuum
+Dyson V10 cordless vacuum|🧹|479.99|Stick vacuum, up to an hour on a charge
+Shark Navigator upright vacuum|🧹|279.99|Plug-in upright with a canister that lifts off
+Roomba robot vacuum and mop|🤖|320|Vacuums and mops floors by itself
+Shark air purifier|💨|179.99|HEPA filter, for one good-sized room
+Queen memory foam mattress topper|🛏️|129.99|A few inches of foam to go over a mattress
+Clothes storage bins, pack of 6|📦|29.99|Folding fabric bins with zippers and handles
+Linen curtains, 2 panels|🏠|70.99|A pair of light, see-through panels for one window
+Kids’ comforter set|🛏️|35.99|Printed bedding for a kid’s bed
+Gaming chair with a footrest|🪑|169.99|Racing style, leans way back
+Three-shelf side table|🪑|41|Narrow little table that fits by a sofa
+Stanley Quencher tumbler, 40 ounces|🥤|45|Steel cup with a handle and a straw
+Ugg throw blanket|🧣|108|Very soft plush, sized for a couch
+Bathroom rug|🛁|15|Soft, washable, doesn’t slip
+Women’s fuzzy house slippers|🥿|36|Soft and warm, for around the house
+Men’s Hanes hooded sweatshirt|🧥|27|Plain pullover, cotton blend
+Men’s Levi’s 505 jeans|👖|75|Regular fit, straight leg
+Men’s Columbia fleece jacket|🧥|65|Full zip, midweight
+Women’s Carhartt waterproof jacket|🧥|99|Heavy-duty work coat
+Men’s North Face puffer jacket|🧥|220|Warm, quilted, stuffed with insulation
+Asics Gel-Nimbus running shoes|👟|165|The well-cushioned top of their running line
+Women’s Skechers running shoes|👟|85|Light and cushioned, for every day
+Touchscreen gloves|🧤|10|Knit winter gloves that work on a phone
+Solo Stove Bonfire fire pit|🔥|349|Steel, 19 inches across, hardly any smoke
+BowFlex adjustable dumbbells, a pair|🏋️|399|Turn a dial to change the weight, up to about 50 pounds each
+DeWalt scroll saw, 20 inches|🛠️|551.17|Bench saw for curvy, detailed cuts
+DeWalt electric sander|🔨|74|Hand-held, for smoothing wood
+DeWalt jobsite table saw|🛠️|429|10-inch blade, made to carry around
+Bissell CleanView upright vacuum|🧹|99.99|Basic bagless vacuum with a cord
+Yodeling pickle|🥒|13.99|Plastic pickle. Push the button and it yodels
+Big Mouth Billy Bass singing fish|🐟|52.99|Rubber fish on a plaque that turns its head and sings
+Pet Rock|🗿|29.99|A rock in a cardboard carrier, with a manual
+Horse head squirrel feeder|🐿️|21.03|Hangs outside. The squirrel looks like it’s wearing it
+Unicorn head squirrel feeder|🦄|23.43|Same idea, with a horn
+Rubber horse head mask|🐴|25.98|Full-head latex mask with a mane
+Nicolas Cage sequin pillow cover|🛋️|13.99|Rub the sequins and his face appears. No pillow
+Tiny rubber chickens, pack of 12|🐔|8.93|Each one stretches and fits on a finger
+Screaming goat figure and book|🐐|7.96|Palm-sized goat that screams, and a mini book
+Magic 8 Ball|🎱|9.99|Ask, shake, and read the answer
+Empty prank gift boxes, set of 4|🎁|32|Boxes for silly products that don’t exist
+Fake lottery tickets, pack of 8|🎟️|10.99|Every scratch-off looks like a big winner
+Tiny hands for your fingertips, pack of 10|🖐️|9.99|Little rubber hands
+Inflatable T. rex costume for adults|🦖|29.99|Battery fan keeps it blown up
+Emotional support stuffed chicks|🐥|16.99|Little plush chicks
+Punching bag for your desk|🥊|25.99|Small bag on a spring
+Mini claw machine|🕹️|26.99|Tabletop arcade game to fill with little prizes
+Duck night light, lying flat|🦆|16.99|Soft little duck that looks worn out
+Megaphone|📢|12.99|Hand-held and battery powered
+“World’s Okayest Employee” mug|☕|12.98|11-ounce ceramic coffee mug
+Blanket that looks like a tortilla|🌯|13.99|Round, soft, big enough to wrap up in
+Five-pound gummy bear|🐻|32.99|One giant gummy bear, not five pounds of little ones
+Boxers with a fast food print|🩳|12.99|One pair
+Toilet golf|⛳|15.99|Little putting green, putter, balls and a cup
+Sheep that holds toilet paper|🐑|12.99|The rolls are its wool
+Car clip for dipping sauce, pack of 2|🍟|9.99|Clips to a vent and holds a sauce cup
+Bandages that look like bacon|🥓|9.99|Real bandages in strips of bacon
+Toilet bowl night lights, pack of 2|🚽|13.78|They light up when you walk in
+Snoop Dogg’s cookbook|📕|15.17|Hardcover, called From Crook to Cook
+Throw Throw Burrito game|🌯|19.99|Card game with two squishy burritos to throw
+Pie Face game|🥧|19.88|Turn the handle until it hits you with whipped cream
+UNO Show ’Em No Mercy|🃏|9.58|The mean version, with Draw 10 cards
+Bluetooth karaoke microphone|🎤|21.99|Wireless, with a speaker built in
+Dog toy shaped like a wine bottle|🐶|11.45|Squeaky vinyl bottle with a joke label
+Hot dog finger gloves|🌭|9.95|A pair of gloves with hot dogs for fingers
+Dwight Schrute bobblehead|👓|20.99|From The Office
+Poo-Pourri toilet spray|🚽|9.99|Small bottle. Spray before you go
+Wall-mounted toilet timer|⏳|16.99|A few minutes, and then your time is up
+Emergency underpants in a can|🩲|11.99|One stretchy pair packed in a tin
+World’s smallest violin, on a keychain|🎻|6.99|Push the button and it plays a sad song
+Fanny pack shaped like a dad’s belly|🎒|8.99|Hairy printed stomach with a zipper pocket
+Dundie Award trophy|🏆|20.95|Copy of the one from The Office
+Exploding Kittens card game|🐱|16.99|The original game, 2 to 5 players
+Telestrations, 8 players|✏️|31.99|Draw-and-guess party game with 8 sketchbooks
+Bananagrams|🍌|13.99|144 letter tiles in a banana pouch
+“How to Tell If Your Cat Is Plotting to Kill You” book|🐈|9.99|Paperback of cat cartoons
+“The Great Book of Dad Jokes”|📘|18.95|Paperback with hundreds of jokes
+Bob Ross mug that changes with heat|🎨|19.95|Pour in something hot and the painting shows up
+Mug with a donut hole|🍩|16.98|Ceramic mug with a place to keep a donut
+Wine glass that holds a whole bottle|🍷|26.99|One very large stemmed glass
+Homer Simpson Chia Pet|🌱|17.99|Clay head, seeds included. Grow him some hair
+Bigfoot garden statue|🦶|21.99|For the yard, mid-stride
+Magnet Pyramid fidget toy|🧲|19.79|Tiny magnetic pieces to stack and shape
+LeapFrog 100 Words Book|📗|20.97|Touch the pictures and it says the words
+Taco Cat Goat Cheese Pizza card game|🌮|9.97|Fast slap-the-pile game in a small box
+Foam airplanes|✈️|7.95|Light gliders to throw by hand
+Left Center Right dice game|🎲|8.97|3 dice and 24 chips in a tube
+Shashibo magnetic puzzle cube|🧊|16.49|Folds into over 70 shapes, held by magnets
+Kanoodle puzzle game|🧩|9.99|Pocket-sized, 12 pieces and 200 puzzles
+Flip 7 card game|🃏|6.92|Press-your-luck party game, one deck
+Slinky|🌀|3.59|The original metal one
+Amazon Fire kids’ tablet|📱|129.99|Comes in a thick bumper case
+Coca-Cola lip balm|💄|5.69|Tastes like soda
+Phone case shaped like a frying pan|🍳|20.99|Silicone, with an egg and a handle
+Screaming goat keychain|🐐|13.29|Squeeze it and it screams
+Squishy chicken that lays an egg|🥚|4.99|Squeeze it and the egg pops out
+Coin purse shaped like butter|🧈|12.99|Little pouch that looks like a stick of butter
+Banana peel doorstop|🍌|11.45|Rubber peel that wedges under a door
+Goose mittens|🦢|7.88|Knit pair, each hand is a goose
+Tiny pigeon messenger for your desk|🐦|4.74|Small bird figure that holds a note
+Opossum finger puppets, set of 3|🐭|8.53|Rubber opossums for your fingertips
+Glow-in-the-dark gummy bear nail stickers|💅|6.99|Stick-on bears for your nails
+Wind-up cat on a robot vacuum|🐈|10.18|Little plastic toy that rolls around
+Cowboy hats for your straw, pack of 4|🤠|5.99|Tiny silicone hats that cap a straw
+Edible bubbles|🧼|16.99|Flavored bubbles you can catch and eat
+Vampire garlic crusher|🧛|19.95|Little Dracula that grinds garlic when you twist
+Emergency googly eyes, tin of 150|👀|8.95|Stick-on eyes in different sizes
+Candle that smells like tennis balls|🎾|42|For somebody who loves a freshly opened can
+Paring knives, set of 8|🔪|4.99|Small, sharp and colorful
+Mini egg frying pan|🍳|6.98|Nonstick, fits exactly one egg
+Flexible cutting boards, set of 3|🥕|6.99|Thin plastic mats that bend to pour
+Metal dish cloths|🧽|2.12|Woven wire cloths for scrubbing
+Can strainer|🥫|2.88|Snaps on an open can to drain it
+Chicken shredder|🍗|5.99|Two round pieces with spikes. Twist to shred
+Kitchen funnels, set of 4|🧪|1.55|Plastic, nested from small to large
+Magnetic measuring spoons|🥄|8.49|Double-ended steel spoons that stack together
+Silicone spatulas, set of 5|🍰|6.99|Heatproof, different sizes
+Glass oil sprayer|🍶|7.49|Refillable bottle that mists cooking oil
+Kitchen scissors, pack of 3|✂️|6.60|Heavy-duty, with colored handles
+Microwave splatter cover|🍝|12.99|Vented plastic dome that goes over a plate
+Meat thermometer|🌡️|9.99|Digital, folds up, reads in seconds
+Pineapple corer|🍍|7.99|Steel twist tool that cuts one long spiral
+Avocado keeper|🥑|7.99|Holds the other half so it doesn’t turn brown
+Taco cheese grater|🌮|6.95|A small grater shaped like a taco
+Apple AirPods Max headphones|🎧|549|Over-the-ear, with aluminum cups
+Apple AirPods 5|🎧|129|The regular earbuds, not the Pro ones
+Apple Watch Series 12|⌚|399|Aluminum, with a sport band
+Apple iPad Air, 13-inch|📱|949|The larger size. Pencil and keyboard are extra
+Apple MacBook Neo laptop|💻|699|The lower-cost MacBook
+Beats 360 wireless headphones|🎧|350|Over-the-ear, noise-canceling
+Amazon Alexa Tablet 11|📱|320|11-inch screen, for shows and reading
+Amazon Echo Studio speaker|🔊|220|Their biggest-sounding Alexa speaker
+Insignia TV, 50-inch|📺|300|Best Buy’s store brand, 4K smart TV
+Refurbished Dell desktop computer|🖥️|249.99|Used office computer, cleaned up and tested
+HP Stream laptop, 14-inch|💻|235|Basic laptop for schoolwork and email
+Withings ScanWatch Nova|⌚|599.95|Looks like a dive watch, tracks your health
+Skylight digital family calendar|📅|299|Touchscreen for the wall or counter, shows everybody’s schedule
+4K dash cam|🚗|179.99|Records the road ahead from your windshield
+Therabody mini massager|💆|220|Palm-sized massage gun
+Folding massage table|💆|139.99|Padded and portable, like a therapist’s
+Walking pad treadmill|🚶|400|Flat, slides under a desk, walking speeds
+Philips Sonicare 9500 electric toothbrush|🪥|279.99|Near the top of their line
+Shark PowerPro cordless vacuum|🧹|310|Stick vacuum that turns into a hand vacuum
+Shark air purifier, the bigger one|💨|250|HEPA filter, for a big open room
+Ninja Flip air fryer toaster oven|🍞|250|Sits on the counter and flips up out of the way
+Ninja Crispi glass air fryer|🍟|179|Cook, serve and store in the same glass dishes
+3-in-1 juicer|🍊|200|Electric, for more than just oranges
+Rubbermaid food containers, 44 pieces|🥡|130|That counts the lids
+Car jump starter|🔋|120|Battery pack with clamps, so you don’t need another car
+Craftsman brad nailer|🔨|159|For trim and light wood
+Vevor thickness planer|🛠️|319.90|Bench machine that shaves boards to an even thickness
+JBL concert speaker, just one|🔊|549|Big powered speaker for a band or a DJ
+Lego Art Spider-Man set|🧱|349.99|Big wall display for grown-ups to build
+Patio furniture set, 4 pieces|🌴|139.99|Seats and a small table for the porch
+Big and tall camping cot|⛺|156.99|Folds up, extra wide and extra strong
+Women’s North Face fleece jacket|🧥|110|Full zip, soft and light
+Men’s Columbia rain jacket|🧥|125|Waterproof shell with a hood
+11 pounds of vitamin B1 powder|💊|310.97|Enough for several lifetimes
+Google Pixel phone|📱|863.39|Bought outright, no carrier plan
+HexClad pots and pans set|🍳|999|The steel ones with the honeycomb pattern
+Hoka running shoes|👟|175|Thick, soft soles
+DeWalt miter saw|🪚|649|The big kind, for framing and trim
+Special pillow for side sleepers|🛏️|189|Shaped to hold your neck up
+Jumbo rectangle trampoline|🤸|1679.99|For the backyard, big enough for several kids
+Hisense art TV, 75-inch|📺|2500|Hangs flat and shows paintings when it’s off
+Chicken breast, 1 pound|🍗|4.64|Boneless and skinless
+Ground beef, 1 pound|🥩|5.75|Regular ground beef
+Bacon, 12 ounces|🥓|3.97|One regular package
+Pork chops, 1 pound|🍖|4.58|A few chops, by the pound
+Frozen chicken tenders, 2 pounds|🍗|11.47|Breaded and ready to bake
+Eggs, a dozen|🥚|3.47|Large
+Whole milk, a gallon|🥛|3.38|One plastic jug
+Butter, 4 sticks|🧈|3.96|One pound, in a box
+Greek yogurt, the big tub|🥣|4.97|Plain, 32 ounces
+Apples, 3-pound bag|🍎|3.84|About 8 apples
+Strawberries, 1 pound|🍓|3.47|One plastic box
+White rice, 5 pounds|🍚|4.47|One bag, long grain
+Sugar, 4 pounds|🍬|3.18|One bag, granulated
+Olive oil, 17 ounces|🫒|4.97|One bottle, extra virgin
+Ground coffee, 12 ounces|☕|5.97|One bag or can
+Paper towels, 6 rolls|🧻|9.46|One wrapped package
+Toilet paper, 12 mega rolls|🧻|9.98|One big package
+Trash bags, 40|🗑️|7.44|Tall kitchen size, with drawstrings
+Laundry detergent, 50 ounces|🧺|5.97|One jug of liquid
+Paper plates, 50|🍽️|4.87|One package of dinner plates
+Honda Civic sedan|🚗|24995|The basic one. Four doors, seats 5
+Toyota Camry|🚗|29700|The basic one. A hybrid, seats 5
+Subaru Forester|🚙|29995|The basic one. All-wheel drive, seats 5
+Honda Civic hatchback|🚗|28195|The basic one. Rear hatch, seats 5
+Subaru Outback|🚙|32995|The basic one. All-wheel drive, seats 5
+Nissan Frontier pickup|🛻|32490|The basic one. A midsize truck
+Chevy Colorado pickup|🛻|33500|The basic one. A midsize truck
+Nissan Rogue Hybrid|🚙|35490|The basic one. A hybrid SUV
+Jeep Wrangler|🚙|36635|The basic one. Two doors, four-wheel drive
+Kia Telluride|🚙|39190|The basic one. Three rows
+GMC Canyon pickup|🛻|39900|The basic one. A nicer midsize truck
+Chevy Silverado pickup|🛻|41395|The basic one. A full-size truck
+Volkswagen Atlas|🚙|41610|The basic one. Three rows
+Honda Prelude|🚗|42400|A hybrid two-door sports coupe
+Dodge Durango with a HEMI|🚙|43675|Three rows and a V8 engine
+Honda Passport|🚙|45195|The basic one. V6, two rows
+Honda Civic Type R|🏎️|48695|The race-ready Civic, with a stick shift and a big wing
+Jeep Grand Wagoneer|🚙|64800|The basic one of their biggest, fanciest SUV
+BMW X5|🚙|69800|The basic one. A luxury SUV with two rows
+Chevy Corvette|🏎️|71000|The basic one. Two seats, with a V8 behind them
+Big and tall office chair|🪑|314.52|Extra wide and extra strong`.split('\n').map(l=>{const [n,e,p,d]=l.split('|');return[n,e,+p,d]});
 /* ===== Price Check: the rules and the computer players, with no screens in it =====
    A round: everybody bids on one thing (bid, bidshow), and the closest without going over goes up on stage. Some stage games take the closest two or three. Everybody else says who they think will win (intro), then it's played (play, result).
    After G.n rounds everybody spins the big wheel (wheel, wheelshow), and the two highest play the bonus round for a cart each (case, caseshow). The most money wins.
@@ -20074,7 +20080,7 @@ function prcBot(G,i,now,force){const w=2300+Math.random()*4000;
   return null}
 /* ===== Price Check: the TV and the phones. The rules, the stage games and the computers are in price-rules.js, the things and prices in price-data.js, and playing alone is the same table (src/games/cat-tables.js) =====
    prcView(G,i) is what player i's screen may know (-1 is the TV), prcHtml draws it for either, and prcTick keeps what moves on its own going: clocks, meters and the typed price. prcSay is the band ---------- */
-function prcView(G,i){const I=(n,p)=>[PRC_DATA[n][0],PRC_DATA[n][1],p?prcR(n):null],v={ph:G.ph,r:G.r,n:G.n,nm:G.names,mon:G.score,me:i,tok:G.tok,cue:G.cue,end:G.end,dur:G.dur,aw:G.away.some(Boolean)?G.away:0,go:0},S=G.S;
+function prcView(G,i){const I=(n,p)=>[PRC_DATA[n][0],PRC_DATA[n][1],p?prcR(n):null,PRC_DATA[n][3]],v={ph:G.ph,r:G.r,n:G.n,nm:G.names,mon:G.score,me:i,tok:G.tok,cue:G.cue,end:G.end,dur:G.dur,aw:G.away.some(Boolean)?G.away:0,go:0},S=G.S;
   if(G.ph=='bid'){v.it=I(G.it);v.in=G.ans.map(a=>a!=null?1:0);v.sit=G.sit;if(i>=0){v.a=G.ans[i];v.go=G.ans[i]==null&&!G.sit.includes(i)?'num':0}}
   if(G.ph=='bidshow'){v.it=I(G.it,1);v.ans=G.ans;v.rank=G.rank;v.who=S.who;v.g=S.g;v.none=G.none;v.win=G.bidWin}
   if(S&&['intro','play','result'].includes(G.ph)){v.g=S.g;v.who=S.who;v.cur=S.cur;v.st=S.st;v.k=S.k;const mine=G.ph=='play'&&S.st=='ask'&&(S.cur==null?S.who.includes(i):S.cur==i);v.go=mine?PRC_G[S.g].num?'num':'x':0;
@@ -20098,7 +20104,7 @@ function prcView(G,i){const I=(n,p)=>[PRC_DATA[n][0],PRC_DATA[n][1],p?prcR(n):nu
   return v}
 
 /* ---- pieces ---- */
-const prcM=v=>'$'+Math.round(v).toLocaleString('en-US'),prcN=(v,p)=>p==v.me?'You':escHtml(v.nm[p]),prcItem=(q,x='',c='')=>`<div class="prci ${c}"><i>${q[1]}</i><b>${escHtml(q[0])}</b>${q[2]!=null?`<strong>${prcM(q[2])}</strong>`:''}${x}</div>`,prcB=(x,h,c='',off)=>`<button data-a="x" data-val="${x}" class="${c}"${off?' disabled':''}>${h}</button>`;
+const prcM=v=>'$'+Math.round(v).toLocaleString('en-US'),prcN=(v,p)=>p==v.me?'You':escHtml(v.nm[p]),prcItem=(q,x='',c='')=>`<div class="prci ${c}"${q[3]?` data-d="${escHtml(q[3])}"`:''}><i>${q[1]}</i><b>${escHtml(q[0])}</b>${q[3]?`<small>${escHtml(q[3])}</small>`:''}${q[2]!=null?`<strong>${prcM(q[2])}</strong>`:''}${x}</div>`,prcB=(x,h,c='',off)=>`<button data-a="x" data-val="${x}" class="${c}"${off?' disabled':''}>${h}</button>`;
 const prcPad=(l='That’s my price')=>`<div class="prcpad"><div class="prcpv">$<span></span></div>${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-pk="${n}">${n}</button>`).join('')}<button data-pk="del" aria-label="Erase">⌫</button><button data-pk="0">0</button><button data-pk="ok" class="gold">OK</button><small>${l}</small></div>`;
 const prcMeter=(v,o)=>`<div class="prcmt${o.up?' up':''}" data-t0="${o.t0||0}" data-per="${o.per}" ${o.stop!=null?`data-stop="${o.stop}"`:''} data-kind="${o.kind}">${o.in}<i class="prcmk"${o.mk||''}></i></div>`;
 const prcDuel=v=>`<div class="prcvs">${v.who.map(p=>`<span class="${v.cur==p?'on':''}">${prcN(v,p)}${v.s&&v.s.pts?` <b>${v.s.pts[p]}</b>`:''}</span>`).join('')}</div>`;
@@ -20118,7 +20124,7 @@ const PRC_UI={
   slide(v,s){const sp=s.hi-s.lo,pc=x=>(x-s.lo)/sp*100,p=s.q[2];return{o:`<div class="prcsl"><div class="prcs n1 sm">${prcItem(s.q)}</div><div class="prclad">${[0,.25,.5,.75,1].map(f=>`<em style="bottom:${f*100}%">${prcM(s.lo+f*sp)}</em>`).join('')}${p!=null?`<s style="bottom:${pc(p)}%"></s>`:''}${prcMeter(v,{up:1,kind:'once',t0:s.t0,per:12000,stop:s.v,in:'',mk:` style="height:${s.w/sp*100}%" data-h="${s.w/sp*100}"`})}</div></div><p class="prcp">${s.in==null?`The window covers ${prcM(s.w)}`:s.in?'It’s in the window!':'Outside the window'}</p>`,c:v.go?'<button class="gold prcstop" data-pk="stop">Stop!</button>':''}},
   punch(v,s){if(s.q){const [q,t,pk,ok]=s.q;return{o:`<div class="prcs n1">${prcItem(q)}</div><p class="prctag">${prcM(t)}</p><div class="prct2">${[['1','▲ Higher'],['0','▼ Lower']].map(([x,h])=>v.go?prcB(x,h):`<span class="${pk==x?ok?'y':'n':ok===0?'y':''}">${h}</span>`).join('')}</div><p class="prcp">${ok==null?`Is it really higher or lower? Thing ${v.k+1} of 4`:ok?'Right! You earned a punch.':'No punch for that one.'}</p><p class="prcchips p">${'<i>👊</i>'.repeat(s.left)}</p>`}}
     const o=Object.fromEntries(s.open),n=s.open.length?s.open[s.open.length-1][0]:-1;return{o:`<div class="prcpb">${Array.from({length:40},(_,h)=>h in o?`<span class="${h==n?'new':''}">${prcM(o[h]).replace(',000','K')}</span>`:v.go&&s.has==null?prcB(h,'','h'):'<i></i>').join('')}</div><p class="prcp">${s.has!=null?`${prcM(s.has)}! ${v.ph=='play'?`Keep it, or give it back and punch again? ${s.left} left`:''}`:v.st=='ask'?`Pick a hole. ${s.left} punch${s.left==1?'':'es'} left`:n>=0?prcM(o[n])+'!':''}</p>`,c:v.go&&s.has!=null?`<div class="prc2">${prcB('keep',`Keep ${prcM(s.has)}`,'gold')}${prcB('go','Punch again')}</div>`:''}},
-  seven(v,s){return{o:`<div class="prcs n1 sm">${prcItem([s.q[0],s.q[1],null])}</div><div class="prcdg"><b>$</b>${s.d.map((d,j)=>`<span class="${d==null?j==v.k?'cur':'':''}">${d??'?'}</span>`).join('')}</div><div class="prcbk">${Array.from({length:7},(_,j)=>`<i class="${j<s.bk?'':'gone'}">$1</i>`).join('')}</div><p class="prcp">${s.an&&v.ph=='play'?`${prcN(v,v.cur)} said ${s.gs[v.k]}. ${s.off?`Off by ${s.off}, so that’s ${prcM(s.off)}.`:'Free!'}`:v.ph=='play'?'The first number is a gift. What’s the next one?':''}</p>`,c:v.go?`<div class="prcnum">${[0,1,2,3,4,5,6,7,8,9].map(n=>prcB(n,n)).join('')}</div>`:''}},
+  seven(v,s){return{o:`<div class="prcs n1 sm">${prcItem([s.q[0],s.q[1],null,s.q[3]])}</div><div class="prcdg"><b>$</b>${s.d.map((d,j)=>`<span class="${d==null?j==v.k?'cur':'':''}">${d??'?'}</span>`).join('')}</div><div class="prcbk">${Array.from({length:7},(_,j)=>`<i class="${j<s.bk?'':'gone'}">$1</i>`).join('')}</div><p class="prcp">${s.an&&v.ph=='play'?`${prcN(v,v.cur)} said ${s.gs[v.k]}. ${s.off?`Off by ${s.off}, so that’s ${prcM(s.off)}.`:'Free!'}`:v.ph=='play'?'The first number is a gift. What’s the next one?':''}</p>`,c:v.go?`<div class="prcnum">${[0,1,2,3,4,5,6,7,8,9].map(n=>prcB(n,n)).join('')}</div>`:''}},
   cart(v,s){return{o:`<p class="prcbig">${prcM(s.lo)} to ${prcM(s.hi)}</p><div class="prcbar"><b style="left:${s.lo/s.hi/1.25*100}%;width:${(s.hi-s.lo)/s.hi/1.25*100}%"></b><i style="width:${Math.min(100,s.sum/s.hi/1.25*100)}%"></i><em>${prcM(s.sum)}</em></div><div class="prcs n6">${s.q.map((q,j)=>v.go&&!s.in.includes(j)?prcB(j,prcItem(q)):prcItem(q,'',s.in.includes(j)?'in':'')).join('')}</div>`}},
   war(v,s){const l=s.log[s.log.length-1];if(v.ph=='result')return{o:`<div class="prcs n1 sm">${prcItem(s.q)}</div>`};return{o:`${prcDuel(v)}<div class="prcs n1 sm">${prcItem(s.q)}</div><div class="prcud ${l?l[1]>0?'up':l[1]?'dn':'ok':''}" data-n="${s.log.length}">${l?`${prcM(l[0])}: ${l[1]>0?'▲ Higher':l[1]?'▼ Lower':'That’s it!'}`:'What does it cost?'}</div><p class="prclog">${s.lo||s.hi?`<span>${s.lo?'More than '+prcM(s.lo):''}${s.lo&&s.hi?', ':''}${s.hi?(s.lo?'less':'Less')+' than '+prcM(s.hi):''}</span>`:'&nbsp;'}</p>`}},
   tip(v,s){const f=Math.min(1,s.sum/s.max);return{o:`${v.ph=='result'?'':prcDuel(v)}<div class="prcbar tip${s.sum>s.max?' bust':''}"><i style="width:${f*100}%"></i><em>${prcM(s.sum)} of ${prcM(s.max)}</em></div><div class="prcs n9">${s.q.map((q,j)=>v.go&&!s.in.includes(j)?prcB(j,prcItem(q)):prcItem(q,'',s.in.includes(j)?'in'+(s.in[s.in.length-1]==j?' new':''):'')).join('')}</div>`}},
@@ -20130,7 +20136,7 @@ function prcSpins(v,i){const [s,sp]=v.w[i];return!s.length?'':sp?s.length>1?prcC
 
 /* ---- a whole screen ---- */
 function prcHtml(v,tv){let o='',c='',t='',sub='';const you=v.me>=0,on=p=>v.who&&v.who.includes(p),next=(l='Next')=>you?`<button class="gold prcnx" data-a="next">${l}</button>`:'',N=p=>prcN(v,p),and=l=>l.length>2?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l.join(' and ');
-  if(v.ph=='bid'){t='What’s your bid?';sub='Closest without going over goes up on stage.';o=`<div class="prcs n1">${prcItem(v.it)}</div>`;c=v.go?prcPad('Whole dollars'):you?`<p class="prcp">${v.sit.includes(v.me)?'You were just on stage, so you sit this one out.':`You bid <b>${prcM(v.a)}</b>. Waiting for ${(l=>l.length>3?l.length+' more':and(l))(v.nm.map((n,j)=>j).filter(j=>!v.in[j]&&!v.sit.includes(j)&&!(v.aw&&v.aw[j])).map(N))||'the price'}…`}</p>`:''}
+  if(v.ph=='bid'){t='What’s your bid?';sub='Closest without going over goes up on stage.';o=`<div class="prcs n1 bid">${prcItem(v.it)}</div>`;c=v.go?prcPad('Whole dollars'):you?`<p class="prcp">${v.sit.includes(v.me)?'You were just on stage, so you sit this one out.':`You bid <b>${prcM(v.a)}</b>. Waiting for ${(l=>l.length>3?l.length+' more':and(l))(v.nm.map((n,j)=>j).filter(j=>!v.in[j]&&!v.sit.includes(j)&&!(v.aw&&v.aw[j])).map(N))||'the price'}…`}</p>`:''}
   if(v.ph=='bidshow'){t=v.none?'Nobody bid!':`${and(v.who.map(N))}, come on up!`;const p=v.it[2],l=v.rank;o=`<div class="prcs n1 sm">${prcItem(v.it)}</div>${v.none?'':`<div class="prcr">${l.slice(0,8).map((i,k)=>`<div class="${v.who.includes(i)?'win':''}"><b>${N(i)}</b><span>${prcM(v.ans[i])}${v.ans[i]>p?' <em>over</em>':v.ans[i]==p?' <em>exactly!</em>':''}</span><i>${k?'':'+'+prcM(v.win)}</i></div>`).join('')}</div>`}`;c=next('On to the stage')}
   if(['intro','play','result'].includes(v.ph)){const g=PRC_G[v.g],duo=v.who.length>1;t=g.n;
     if(v.ph=='intro'){o=`<div class="prcin"><i>${g.ic}</i><p>${g.how}</p><strong>For ${g.top}</strong><p class="prcup">${duo?and(v.who.map(N)):(v.who[0]==v.me?'You’re':N(v.who[0])+' is')+' playing'}</p></div>`;if(you)c=on(v.me)?v.rdy?'<p class="prcp">Here we go…</p>':prcB('ready','I’m ready!','gold'):v.say!=null?`<p class="prcp">You say ${duo?escHtml(v.nm[+v.say]):v.say=='1'?'yes':'no'}. If you’re right, that’s $250.</p>`:`<p class="prcp">${duo?'Who’ll win?':`Will ${N(v.who[0])} win?`} Get it right for $250.</p><div class="prc2">${duo?v.who.map(p=>prcB(p,N(p))).join(''):prcB(1,'👍 Yes')+prcB(0,'👎 No')}</div>`}
@@ -20149,7 +20155,7 @@ function prcHtml(v,tv){let o='',c='',t='',sub='';const you=v.me>=0,on=p=>v.who&&
   if(v.ph=='over'){const l=v.nm.map((_,i)=>i).sort((a,b)=>v.mon[b]-v.mon[a]),top=l.filter(i=>v.mon[i]==v.mon[l[0]]);t=`🏆 ${top.length>1?and(top.map(N))+' tie!':top[0]==v.me?'You win!':N(top[0])+' wins!'}`;o=`<div class="prcr over">${l.map(i=>`<div class="${top.includes(i)?'win':''}"><b>${N(i)}</b><span>${i==v.win?'<em>bonus round</em>':''}</span><i>${prcM(v.mon[i])}</i></div>`).join('')}</div>`+(tv?`<p class="nsmall">${netAgain()}</p>`:'')}
   const clk=v.end&&!['bidshow','result','wheelshow','caseshow'].includes(v.ph)?`<div class="prcck" data-end="${v.end}" data-dur="${v.dur}"><b></b></div>`:'';
   const el=v.ph=='play'||v.ph=='wheel'?'section':'div'; // a different kind of box, so nothing that was moving is left over on the next screen
-  return`<${el} class="prcm${tv?' tv':''} p-${v.ph}${v.g&&v.s?' g-'+v.g:''}"><div class="prctop"><h1${t.replace(/<[^>]*>/g,'').length>22?' class="lng"':''}>${t}</h1>${clk}${sub?`<p class="prcsub${v.go&&v.cur==v.me?' y':''}">${sub}</p>`:''}</div><div class="prcst">${o}</div><div class="prcc">${c}</div></${el}>`}
+  return`<${el} class="prcm${tv?' tv':''} p-${v.ph}${v.g&&v.s?' g-'+v.g:''}"><div class="prctop"><h1${t.replace(/<[^>]*>/g,'').length>22?' class="lng"':''}>${t}</h1>${clk}${sub?`<p class="prcsub${v.go&&v.cur==v.me?' y':''}">${sub}</p>`:''}</div><div class="prcst">${o}${!tv&&v.ph=='play'&&/prcs n[69]"/.test(o)?'<p class="prchd">Hold one to read about it</p>':''}</div><div class="prcc">${c}</div></${el}>`}
 
 /* the green: Mini Golf's own pictures and its own pull-back putt, run by the Game Night kit (src/party/arcade.js). The table says where the ball went, so every screen shows the same putt */
 AR_KIND.prcputt={ptr:gfPtr,draw:(c,g,t)=>gfDraw(c,g,t),
@@ -20201,7 +20207,12 @@ const prcBed=v=>v.ph=='bid'?'think':v.ph=='case'?'tense':v.ph=='play'&&v.st=='as
 /* a sound for each new thing, on whichever screen is making the noise. A screen that just opened stays quiet about what it missed */
 function prcHear(el,v,vol){const n=v.cue[0];if(el._cue!=n){if(el._cue!=null&&n>el._cue||n==1)prcSay(v,vol);el._cue=n;if(!gsCalm()){if(['win','jackpot','dollar'].includes(v.cue[1]))el._conf&&el._conf(v.cue[1]=='win'?110:220)}}gsBedSet(prcBed(v),vol*.5,()=>el.isConnected&&!!el.offsetWidth&&!document.hidden&&prcBed(el._v)!='')}
 /* on a phone (src/net/phone.js, the block called prc) */
-function prcMount(el,b,now,send){const h=prcHtml(b.v,0);if(el._h!=h){el._h=h;const t=document.createElement('div');t.innerHTML=h;const s=el.querySelector('.prcm'),n=t.firstChild;if(s&&s.className==n.className)netMorph(el,t);else{el.innerHTML=h}}prcTick(el,b.v,now,send);if(b.snd)prcHear(el,b.v,b.snd)}
+/* hold a finger on a thing to read about it: in the games with six or nine of them there's no room for the words */
+function prcHold(el){let t=0,x=0,y=0,held=0;const shut=()=>document.querySelectorAll('.prczm').forEach(z=>z.remove()),off=()=>{clearTimeout(t);t=0};
+  el.addEventListener('pointerdown',e=>{held=0;off();shut();const c=e.target.closest('.prci[data-d]');if(!c)return;x=e.clientX;y=e.clientY;t=setTimeout(()=>{held=1;const z=document.createElement('div');z.className='prczm';z.innerHTML=`<div><i>${c.querySelector('i').innerHTML}</i><b>${c.querySelector('b').innerHTML}</b><p>${escHtml(c.dataset.d)}</p></div>`;z.onclick=shut;document.body.appendChild(z)},420)});
+  el.addEventListener('pointermove',e=>{if(t&&Math.hypot(e.clientX-x,e.clientY-y)>12)off()});['pointerup','pointercancel'].forEach(k=>el.addEventListener(k,off));
+  el.addEventListener('click',e=>{if(held){held=0;e.stopPropagation();e.preventDefault()}},true);el.addEventListener('contextmenu',e=>{if(e.target.closest('.prci'))e.preventDefault()})}
+function prcMount(el,b,now,send){if(!el._hold){el._hold=1;prcHold(el)}const h=prcHtml(b.v,0);if(el._h!=h){el._h=h;const t=document.createElement('div');t.innerHTML=h;const s=el.querySelector('.prcm'),n=t.firstChild;if(s&&s.className==n.className)netMorph(el,t);else{el.innerHTML=h}}prcTick(el,b.v,now,send);if(b.snd)prcHear(el,b.v,b.snd)}
 
 function NetPriceTV(root,tr,carry){
   const T=netBase(root,tr,carry,'price','Price Check','pty prctv');Object.assign(T,{G:null,morph:true,maxP:8});T.opts={n:'3',lv:'1'};
@@ -20315,7 +20326,7 @@ Object.assign(PRC_UI,{
   road:(v,s)=>({o:`<div class="prcroad">${s.q.map((q,j)=>`<div class="${j<=v.k?'':j==v.k+1?'nx':'far'}">${prcItem([q[0],q[1],null],q[2]!=null?`<strong class="${j==v.k+1&&s.ok===0?'n':''}">${prcM(q[2])}</strong>`:j==v.k+1?`<strong>$<u>${s.pk??'?'}</u>${s.rest[j]}</strong>`:'')}</div>`).join('')}</div>${v.ph=='result'?'':`<p class="prcp">${s.ok!=null?s.ok?'That’s it! Down the road…':`Not a ${s.pk}.`:`What does the ${v.k?'third':'second'} price start with?`}</p>`}`,c:v.go?`<div class="prc2 prclg">${s.o.map(d=>prcB(d,d,'gold')).join('')}</div>`:''}),
   sack:(v,s)=>{const full=s.l.length>4,end=v.ph=='result';return{o:`<div class="prcsk">${s.tg.map((t,k)=>{const j=s.l[k],op=k<s.op,ok=op&&s.q[j]&&s.q[j][2]==t;return`<div class="${op?ok?'y':'n':!full&&k==s.l.length?'cur':''}"><b>${prcM(t)}</b><i>${j!=null?s.q[j][1]:'🛍️'}</i><em>${'$'+[1,2,4,8,16][k]+'K'}</em></div>`}).join('')}</div>${full?'':`<div class="prcs n6">${s.q.map((q,j)=>{const a=s.l.indexOf(j),x=a>=0?`<u>${a+1}</u>`:'';return v.go?prcB(j,prcItem(q,x),a>=0?'on':''):prcItem(q,x)}).join('')}</div>`}${full&&s.op?`<div class="prcs n1 sm">${prcItem(s.q[s.l[s.op-1]])}</div>`:''}${end?'':`<p class="prc${full?'big':'p'}">${full?s.op?v.st=='anim'?s.ok?'It’s a match!':'Oh no!':`${prcM(s.m)} so far`:'All packed!':`What costs ${prcM(s.tg[s.l.length])}?`}</p>`}`,c:v.go&&full?s.op?`<div class="prc2">${prcB('go',`Open the ${prcM(s.tg[s.op])} bag`)}${prcB('stay',`Keep ${prcM(s.m)}`,'gold')}</div>`:prcB('go','Open the first bag','gold')+prcB('back','Pack them again'):''}},
   under:(v,s)=>({o:`<div class="prcvs"><span>Under <b>${prcM(s.t)}</b></span><span>Money <b>${prcM(s.m)}</b></span></div><div class="prcs n6">${s.q.map((q,j)=>v.go&&!s.in.includes(j)?prcB(j,prcItem(q)):prcItem(q,'',s.in.includes(j)?q[2]<s.t?'in':'no':'')).join('')}</div>`,c:v.go&&s.in.length==3?prcB('stay','Stop here and keep $1,000','gold'):''}),
-  swap:(v,s)=>({o:`<div class="prcs n4 tags">${s.q.map((q,j)=>{const ok=q[2]!=null?q[2]==s.tg[j]?'in':'no':'',h=prcItem([q[0],q[1],null],`<strong>${prcM(q[2]??s.tg[j])}</strong>`,ok||(s.sel==j?'new':''));return v.go?prcB(j,h):h}).join('')}</div>${v.ph=='result'?'':`<p class="prcp">${s.n!=null?`<b>${s.n||'None'}</b> ${s.n==1?'is':'are'} right`:s.sel!=null?'And trade with…':'Tap two to trade their tags'}</p>`}`,c:v.go?prcB('pull','Pull the lever','gold prclev',s.n!=null):''}),
+  swap:(v,s)=>({o:`<div class="prcs n4 tags">${s.q.map((q,j)=>{const ok=q[2]!=null?q[2]==s.tg[j]?'in':'no':'',h=prcItem([q[0],q[1],null,q[3]],`<strong>${prcM(q[2]??s.tg[j])}</strong>`,ok||(s.sel==j?'new':''));return v.go?prcB(j,h):h}).join('')}</div>${v.ph=='result'?'':`<p class="prcp">${s.n!=null?`<b>${s.n||'None'}</b> ${s.n==1?'is':'are'} right`:s.sel!=null?'And trade with…':'Tap two to trade their tags'}</p>`}`,c:v.go?prcB('pull','Pull the lever','gold prclev',s.n!=null):''}),
   squash:(v,s)=>({o:`${prcOne(s.q)}${prcBox(s.d.map((d,j)=>[d,s.x===j?'gone':s.x!=null?s.ok?'y':'n':v.go&&j?'cur':'',j||null]).filter((z,j)=>v.ph!='result'||s.x!==j),v.go)}${v.ph=='result'?'':`<p class="prcp">${s.x!=null?`${prcM(+s.d.filter((_,j)=>j!=s.x).join(''))}…`:v.go?'Tap the number that doesn’t belong. It isn’t the first one.':'Which number doesn’t belong?'}</p>`}`}),
   safe:(v,s)=>{const an=v.st=='anim'&&v.ph=='play';return{o:`${prcOne(s.q)}<svg class="prcsafe${s.ok?' open':''}${an?' try':''}" viewBox="0 0 120 92"><rect x="4" y="4" width="112" height="80" rx="8" fill="#4b525d"/><rect x="14" y="84" width="16" height="7" fill="#33383f"/><rect x="90" y="84" width="16" height="7" fill="#33383f"/><rect x="12" y="12" width="96" height="64" rx="4" fill="#1d1f24"/><text x="60" y="56" text-anchor="middle" font-size="34">💰</text><g class="dr"><rect x="12" y="12" width="96" height="64" rx="4" fill="#7b8593" stroke="#2b2f36" stroke-width="2"/><g class="dl"><circle cx="60" cy="44" r="20" fill="#2b2f36" stroke="#ffd34d" stroke-width="3"/><path d="M60 28v14M46 44h6M68 44h6M60 54v6" stroke="#fff" stroke-width="3"/></g></g></svg>${prcBox([0,1,2].map(j=>v.ph=='result'?[String(s.q[2])[j],'y']:s.l[j]!=null?[s.d[s.l[j]],an?s.ok?'y':'n':'',s.l[j]]:['?',s.l.length==j?'cur':'']),v.go)}${v.ph=='result'?'':`<p class="prcp">${s.log.length&&!an?`Not $${s.log[0].join('')}. Last try!`:an?'&nbsp;':'What’s the price?'}</p>`}`,c:v.go?`<div class="prc2 prclg">${s.d.map((d,j)=>prcB(j,d,'gold',s.l.includes(j)||!s.l.length&&!d)).join('')}</div>`:''}}});
 /* a picture of each game on the TV: files next to the page on the web, tucked inside it on the Pi (build.py fills this in from src/img/tv) */
