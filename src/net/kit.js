@@ -151,6 +151,7 @@ function netCardsShow(P,sp){const first=!netCards.on;netCards.P=P;
     let lv=document.getElementById('ncLeave');if(!lv){lv=document.createElement('button');lv.id='ncLeave';lv.textContent='Leave table';lv.onclick=()=>{if(!confirm('Leave the table?'))return;const P_=netCards.P;netCardsHide();P_.seats().forEach(x=>P_.send({type:'leave',from:x.id}));P_.onLeave&&P_.onLeave()};document.querySelector('footer').appendChild(lv)}}
   const keep=S&&S.net&&S.phase==sp.phase&&S.handNo==sp.handNo?S.sel:[],same=S&&S.net&&S.mode==sp.mode&&S.handNo==sp.handNo?S:null;
   if(same&&sp.mine!=null)['amt','want','wantBid'].forEach(k=>{if(same[k]!=null&&sp[k]==null)sp[k]=same[k]});
+  if(same&&sp.mine&&same.mine&&sp.phase=='draw'&&same.phase=='draw'&&same.dk)sp.dk=same.dk; // 500 Rum: the discards you're thinking of taking
   const prev=!first&&S&&S.net&&S.mode==sp.mode?S:null;
   if(sp.callLeft)sp.callEnd=Date.now()+sp.callLeft;
   S=Object.assign(sp,{sel:sp.phase=='pass'||sp.phase=='bx'||(sp.mode=='hb'&&sp.phase=='play'&&sp.turn==0)||(sp.mine&&same&&same.mine)?keep.filter(id=>sp.hands[0].some(c=>c.id==id)):[]});won=false;

@@ -1308,6 +1308,9 @@ body.nettv>header,body.nettv>main,body.nettv>footer,body.nettv>#today{display:no
 .tkres h1{font:800 48px/1.1 "Barlow Condensed",sans-serif;margin:0 0 12px;color:#ffd75e}.tkres table{margin:0 auto;border-collapse:collapse;font-size:22px}.tkres td,.tkres th{padding:6px 14px}.tkres th{font-size:16px;opacity:.7}.tkres p{font-size:18px}.tkmoon{font-size:28px!important;color:#ffd75e}
 .pk-tri .phand{grid-template-columns:repeat(5,1fr);gap:6px}
 
+/* 500 Rum on the TV: every discard shows, oldest first */
+.ecpile.five{right:0;display:flex;align-items:flex-start;gap:20px}.ecpile.five>div:first-child{display:flex;flex-direction:column;align-items:center;gap:4px;width:84px;flex:none}.ecpile.five .ecrow{flex:1;min-width:0;gap:3px}.ecpile.five .ecrow .ec{flex:0 1 58px;min-width:0;height:92px;font-size:26px}
+.ecmelds.five{left:0;top:134px;gap:8px 14px}.ecmelds.five .ec{width:42px;height:60px;font-size:19px;margin-left:-14px}.ecmelds.five .ec:first-child{margin-left:0}.ecmelds.five .ec i{font-size:16px}
 /* Flush Rush */
 .ntv.frz,.frz.ntv{background:radial-gradient(circle at 40% 30%,#2b7fa8,#174a66 70%)}
 .frp{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -1785,7 +1788,7 @@ const LV={m1:{w:9,h:9,n:10},m2:{w:16,h:16,n:40},m3:{w:16,h:30,n:99}};
 const EARLIER=''; // FreeCell deals finished somewhere else before this app; the build fills it in for a private copy
 let D={set:{mode:'k1',hints:false,delay:5},saves:{},wins:{},done:'',at:0};
 let done=new Set(),slots=[],S,S0,hist=[],moves=0,secs=0,won=false,timer=null,fin=null,drag=null,L={},hintT=null,touched=false;
-const isFC=()=>S.mode=='fc',isSP=()=>S.mode[0]=='s',isK=()=>S.mode[0]=='k',isMS=()=>S.mode[0]=='m',isNG=()=>S.mode[0]=='n',isHH=()=>S.mode[0]=='h',isSPD=()=>S.mode=='hs',isOH=()=>S.mode=='ho',isBS=()=>S.mode=='hb',isRU=()=>S.mode=='hr'||S.mode=='hq',isCA=()=>S.mode=='hk'||S.mode=='hn',isSM=()=>S.mode=='hm'||S.mode=='hj',isPK=()=>S.mode[0]=='p',isDO=()=>S.mode[0]=='d',isWD=()=>S.mode[0]=='w',isWG=()=>S.mode[0]=='g',isSol=()=>isK()||isFC()||isSP();
+const isFC=()=>S.mode=='fc',isSP=()=>S.mode[0]=='s',isK=()=>S.mode[0]=='k',isMS=()=>S.mode[0]=='m',isNG=()=>S.mode[0]=='n',isHH=()=>S.mode[0]=='h',isSPD=()=>S.mode=='hs',isOH=()=>S.mode=='ho',isBS=()=>S.mode=='hb',isRU=()=>['hr','hq','h5','h6'].includes(S.mode),isCA=()=>S.mode=='hk'||S.mode=='hn',isSM=()=>S.mode=='hm'||S.mode=='hj',isPK=()=>S.mode[0]=='p',isDO=()=>S.mode[0]=='d',isWD=()=>S.mode[0]=='w',isWG=()=>S.mode[0]=='g',isSol=()=>isK()||isFC()||isSP();
 /* compact saved positions: one character per card, so the whole undo history fits in the save */
 const encC=c=>String.fromCharCode(256+((c.id*2+(c.up?1:0))*4+c.s)),decC=ch=>{const v=ch.charCodeAt(0)-256,id=v>>3;return{id,s:v&3,r:id%13+1,up:!!(v>>2&1)}};
 const encS=st=>JSON.stringify(st,(k,v)=>Array.isArray(v)&&(!v.length||(v[0]&&v[0].id!==undefined))?'~'+v.map(encC).join(''):v);
@@ -4159,7 +4162,7 @@ function hhDeal(st){
 }
 function hhLead(st){st.leader=st.turn=st.hands.findIndex(h=>h.some(c=>c.s==3&&c.r==2))}
 const HH_PERS={hh:['bold','steady','careful'],h4:['bold','steady','careful'],hs:['gambler','steady','careful'],ho:['optimist','realist','pessimist']};
-function hhNew(seed,mode){if(mode=='hb')return bsNew(seed);if(mode=='hr'||mode=='hq')return ruNew(seed,mode);if(mode=='hk'||mode=='hn')return caNew(seed,mode);if(mode=='hm'||mode=='hj')return smNew(seed,mode);const st={mode:mode||'hh',handNo:0,scores:[0,0,0,0],seed};pickPersonas(st,HH_PERS[st.mode]||HH_PERS.hh);if(mode=='hs'){st.ts=[0,0];st.bags=[0,0]}hhDeal(st);return st}
+function hhNew(seed,mode){if(mode=='hb')return bsNew(seed);if(mode=='hr'||mode=='hq'||mode=='h5'||mode=='h6')return ruNew(seed,mode);if(mode=='hk'||mode=='hn')return caNew(seed,mode);if(mode=='hm'||mode=='hj')return smNew(seed,mode);const st={mode:mode||'hh',handNo:0,scores:[0,0,0,0],seed};pickPersonas(st,HH_PERS[st.mode]||HH_PERS.hh);if(mode=='hs'){st.ts=[0,0];st.bags=[0,0]}hhDeal(st);return st}
 function hhLegal(p){
   const h=S.hands[p],t=S.trick;
   if(isOH()){if(!t.length)return h.slice();const f=h.filter(c=>c.s==t[0].c.s);return f.length?f:h.slice()}
@@ -4816,15 +4819,15 @@ addGame({
  ui:['Tap up to four cards to pick them, then tap Play.','When someone else plays, a red Bullshit! button appears with a shrinking timer bar. Tap it before the time runs out to call them out.','Hint picks cards for you, or during a call tells you how fishy the claim looks.','The computer players never peek. Each has a style: one rarely lies, one bluffs a lot, one calls often. Watch and figure out who is who.']})
 });
 /* ---------- Rummy: draw, make sets and runs, add to any meld on the table, discard; going out scores everyone else's leftover cards ---------- */
-const RU_T=100,RUR=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+const RU_T=100,ru5=(st=S)=>st.mode=='h5'||st.mode=='h6',ruT=()=>ru5()?500:RU_T,RUR=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 const ruVal=c=>c.r==1?1:c.r>10?10:c.r,ruNm=c=>RUR[c.r]+SU[c.s];
 const ruSeats=st=>st.n==2?[0,2]:[0,1,2,3];
-function ruNew(seed,mode){const st={mode,seed,n:mode=='hq'?4:2,handNo:0,scores:[0,0,0,0],hands:[[],[],[],[]],stock:[],disc:[],melds:[],turn:0,phase:'draw',sel:[],msg:'',took:null,trick:[],won:[[],[],[],[]],trickNo:0,hx:[]};ruDeal(st);return st}
+function ruNew(seed,mode){const st={mode,seed,n:mode=='hq'||mode=='h6'?4:2,handNo:0,scores:[0,0,0,0],hands:[[],[],[],[]],stock:[],disc:[],melds:[],turn:0,phase:'draw',sel:[],msg:'',took:null,trick:[],won:[[],[],[],[]],trickNo:0,hx:[]};ruDeal(st);return st}
 function ruDeal(st){
   const d=[];for(let s=0;s<4;s++)for(let r=1;r<=13;r++)d.push({id:s*13+r-1,s,r,up:false});shuffle(d,st.seed!=null?prng(st.seed+st.handNo*7919):undefined);
-  const seats=ruSeats(st),k=st.n==2?10:7;st.hands=[[],[],[],[]];
+  const seats=ruSeats(st),k=st.n==2?ru5(st)?13:10:7;st.hands=[[],[],[],[]];
   for(let j=0;j<k;j++)seats.forEach(p=>{const c=d.pop();c.up=p==0;st.hands[p].push(c)});
-  const t=d.pop();t.up=true;st.disc=[t];st.stock=d;st.melds=[];st.sel=[];st.took=null;st.phase='draw';st.msg='';st.trickNo=0;
+  const t=d.pop();t.up=true;st.disc=[t];st.stock=d;st.melds=[];st.sel=[];st.took=null;st.phase='draw';st.msg='';st.trickNo=0;st.re=0;st.must=st.dk=null;if(ru5(st)){st.down=[0,0,0,0];st.left=[0,0,0,0]}
   st.turn=seats[st.handNo%seats.length];hsort(st.hands[0]);
 }
 function ruIsSet(cs){return cs.length>=3&&cs.length<=4&&cs.every(c=>c.r==cs[0].r)&&new Set(cs.map(c=>c.s)).size==cs.length}
@@ -4840,29 +4843,53 @@ function ruCands(h){ // every set and run that can be made from these cards
     for(let a=1;a<=12;a++){const seg=[];for(let v=a;v<=14;v++){if(!m[v])break;seg.push(m[v]);if(seg.length>=3&&new Set(seg.map(c=>c.id)).size==seg.length)out.push(seg.slice())}}}
   return out}
 function ruBest(h){ // the melds that put down the most (and the most points)
-  const C=ruCands(h);let best={v:0,ms:[]};
-  (function go(i,used,ms,v){if(v>best.v)best={v,ms:ms.slice()};for(let k=i;k<C.length;k++){const m=C[k];if(m.some(c=>used.has(c.id)))continue;
+  const C=ruCands(h);let best={v:0,ms:[]},n=0; // a huge hand gets a good answer instead of the very best one
+  (function go(i,used,ms,v){if(++n>20000)return;if(v>best.v)best={v,ms:ms.slice()};for(let k=i;k<C.length;k++){const m=C[k];if(m.some(c=>used.has(c.id)))continue;
     m.forEach(c=>used.add(c.id));ms.push(m);go(k+1,used,ms,v+m.reduce((t,c)=>t+ruVal(c)+5,0));ms.pop();m.forEach(c=>used.delete(c.id))}})(0,new Set(),[],0);
   return best.ms}
 const ruFitsAny=c=>S.melds.some(m=>ruValid([...m.cs,c]));
 function ruKeep(c,h){ // how much a card is worth holding: partners for a set or a run
   let k=0;for(const x of h){if(x.id==c.id)continue;if(x.r==c.r)k+=6;else if(x.s==c.s){const d=Math.abs(x.r-c.r);if(d==1)k+=5;else if(d==2)k+=3}}return k}
-function ruPickDiscard(p){const h=S.hands[p],ok=h.filter(c=>h.length==1||!S.took||c.id!=S.took);
+function ruPickDiscard(p){if(ru5())return ru5Toss(p);const h=S.hands[p],ok=h.filter(c=>h.length==1||!S.took||c.id!=S.took);
+  // in a hand that drags on, two players can each sit on half of what the other needs forever: now and then, let go of something
+  if(S.trickNo>S.n*15&&Math.random()<.3)return ok[Math.floor(Math.random()*ok.length)];
   return ok.reduce((b,c)=>{const v=ruVal(c)-ruKeep(c,h)+(ruFitsAny(c)?-20:0);return !b||v>b.v?{c,v}:b},null).c}
-function ruWantsDisc(p){const t=S.disc[S.disc.length-1];if(!t)return false;
+function ruWantsDisc(p){if(ru5())return ru5Pick(p);const t=S.disc[S.disc.length-1];if(!t)return false;
   if(ruFitsAny(t))return true;return ruBest([...S.hands[p],t]).some(m=>m.includes(t))}
+/* ---------- 500 Rum: any discard can be taken, along with everything on top of it, if it's used right away. Cards put down count for you and cards left in your hand count against you.
+   S.must is the card that has to be used before anything else, S.down what everybody has put down this hand, and S.dk how many discards you're thinking of taking ---------- */
+const ruHv=c=>ru5()&&c.r==1?15:ruVal(c),ruN=n=>n<0?'−'+-n:String(n);
+const ru5Pts=(cs,all)=>cs.reduce((t,c)=>t+(c.r==1&&!(ruRun(all)&&all.some(x=>x.r==2))?15:ruVal(c)),0); // an ace is worth 1 only in A-2-3
+function ruWays(c,h){ // every way to put this card down: in a new meld (mi -1), or on one that's there, with others from the hand if that's what it takes
+  const w=ruCands(h).filter(m=>m.includes(c)).map(cs=>({cs,mi:-1,v:ru5Pts(cs,cs)}));
+  S.melds.forEach((m,mi)=>{const add=cs=>w.push({cs,mi,v:ru5Pts(cs,[...m.cs,...cs])});if(ruValid([...m.cs,c]))return add([c]);
+    if(ruRun(m.cs)&&m.cs[0].s==c.s)ruCands([...m.cs,...h.filter(x=>x.s==c.s)]).filter(r=>r.includes(c)&&m.cs.every(x=>r.includes(x))).forEach(r=>add(r.filter(x=>!m.cs.includes(x))))});
+  return w.sort((a,b)=>b.v-a.v)}
+const ru5Can=(p,k)=>k>0&&k<=S.disc.length&&(k==1||ruWays(S.disc[S.disc.length-k],[...S.hands[p],...S.disc.slice(-k)]).length>0);
+const ruMustOk=cs=>S.must==null||cs.some(c=>c.id==S.must);
+const ru5Risk=p=>{const n=Math.min(...ruSeats(S).filter(q=>q!=p).map(q=>S.hands[q].length));return S.stock.length<4||n<3?.95:n<5?.65:.35};
+function ru5Worth(p,h,c){ // what a hand is worth right now: what could be put down, less what would be left in it. c has to be used
+  const rest=(h,v)=>{let l=h;ruBest(h).forEach(m=>{v+=ru5Pts(m,m);l=l.filter(x=>!m.includes(x))});l=l.filter(x=>{if(!ruFitsAny(x))return true;v+=ruHv(x);return false});const r=ru5Risk(p);return v-l.reduce((t,x)=>t+ruHv(x)*r-Math.min(9,ruKeep(x,l))*.35*(1-r),0)+(l.length<2?25:0)};
+  if(!c)return rest(h,0);return Math.max(-999,...ruWays(c,h).slice(0,5).map(w=>rest(h.filter(x=>!w.cs.includes(x)),w.v)))}
+function ru5Pick(p){ // how many discards to take, or 0 for the pile
+  const h=S.hands[p],n=S.disc.length;let b=0,bv=ru5Worth(p,h)+3;for(let k=1;k<=n;k++){const t=S.disc.slice(-k);if(!ruWays(t[0],[...h,...t]).length)continue;const v=ru5Worth(p,[...h,...t],t[0]);if(v>bv){bv=v;b=k}}return b}
+function ru5Toss(p){ // the least useful card, but not one that goes with what's already lying there for somebody to pick up
+  const h=S.hands[p],ok=h.filter(c=>h.length==1||c.id!=S.took),r=ru5Risk(p),v=c=>ruHv(c)*(.4+r)-ruKeep(c,h)*(1.2-r)-(ruFitsAny(c)?20:0)-S.disc.filter(x=>x.r==c.r||x.s==c.s&&Math.abs(x.r-c.r)<3).length*2;
+  return ok.reduce((b,c)=>!b||v(c)>v(b)?c:b,null)}
 // ---- a turn ----
-function ruDraw(p,fromDisc){
-  if(S.net&&p==0)return netAct('ruDraw',[fromDisc]);
-  if(S.phase!='draw'||S.turn!=p)return;
-  if(!fromDisc&&!S.stock.length){if(S.disc.length<=1)return ruOut(-1);const top=S.disc.pop();S.stock=shuffle(S.disc.map(c=>(c.up=false,c)));S.disc=[top];toast('The discards were shuffled into a new pile')}
-  const c=fromDisc?S.disc.pop():S.stock.pop();c.up=p==0;S.hands[p].push(c);S.took=fromDisc?c.id:null;S.phase='play';S.sel=[];
-  S.msg=p?`${SEAT[p]} ${fromDisc?'took the '+ruNm(c):'drew from the pile'}`:'';
+function ruDraw(p,from){ // from: 0 or false for the pile, or how many discards (always 1, except in 500 Rum)
+  const k=+from||0,fromDisc=k>0;if(S.net&&p==0)return netAct('ruDraw',[k]);
+  if(S.phase!='draw'||S.turn!=p||k>S.disc.length||k>1&&!ru5()||ru5()&&k&&!ru5Can(p,k))return;
+  if(!fromDisc&&!S.stock.length&&ru5())return ruOut(-1); // no second pile in 500 Rum: whoever can't or won't take a discard ends the hand
+  if(!fromDisc&&!S.stock.length){if(S.disc.length<=1||S.re>1)return ruOut(-1);S.re=(S.re||0)+1;const top=S.disc.pop();S.stock=shuffle(S.disc.map(c=>(c.up=false,c)));S.disc=[top];toast('The discards were shuffled into a new pile')}
+  const got=fromDisc?S.disc.splice(-k):[S.stock.pop()],c=got[0];got.forEach(c=>{c.up=p==0;S.hands[p].push(c)});S.took=k==1?c.id:null;S.must=k>1?c.id:null;S.dk=null;S.phase='play';S.sel=[];
+  S.msg=p?`${SEAT[p]} ${k>1?`took ${k} discards to use the ${ruNm(c)}`:fromDisc?'took the '+ruNm(c):'drew from the pile'}`:'';
   if(p==0){hsort(S.hands[0]);touched=true;startTimer();S.fresh=c.id}
   render();save();ruKick();
 }
-function ruMeld(p,cs){if(S.net&&p==0)return netAct('ruMeld',[cs]);const ids=cs.map(c=>c.id);S.hands[p]=S.hands[p].filter(c=>!ids.includes(c.id));cs.forEach(c=>c.up=true);S.melds.push({cs:ruShow(cs),by:p});S.sel=[]}
-function ruLayOff(p,cs,mi){if(S.net&&p==0)return netAct('ruLayOff',[cs,mi]);const m=S.melds[mi],ids=cs.map(c=>c.id);S.hands[p]=S.hands[p].filter(c=>!ids.includes(c.id));cs.forEach(c=>c.up=true);m.cs=ruShow([...m.cs,...cs]);S.sel=[]}
+function ruMeld(p,cs){if(S.net&&p==0)return netAct('ruMeld',[cs]);const ids=cs.map(c=>c.id);S.hands[p]=S.hands[p].filter(c=>!ids.includes(c.id));cs.forEach(c=>c.up=true);S.melds.push({cs:ruShow(cs),by:p});ruPut(p,cs,cs)}
+function ruPut(p,cs,all){S.sel=[];S.must=null;if(ru5())S.down[p]+=ru5Pts(cs,all)}
+function ruLayOff(p,cs,mi){if(S.net&&p==0)return netAct('ruLayOff',[cs,mi]);const m=S.melds[mi],ids=cs.map(c=>c.id);S.hands[p]=S.hands[p].filter(c=>!ids.includes(c.id));cs.forEach(c=>c.up=true);m.cs=ruShow([...m.cs,...cs]);ruPut(p,cs,m.cs)}
 function ruDiscard(p,c){
   if(S.net&&p==0)return netAct('ruDiscard',[c]);
   const h=S.hands[p];h.splice(h.findIndex(x=>x.id==c.id),1);c.up=true;S.disc.push(c);S.sel=[];S.took=null;S.fresh=null;
@@ -4872,7 +4899,8 @@ function ruDiscard(p,c){
 }
 function ruAI(p){ // meld what it can, add to the table, then throw away its least useful card
   if(S.phase!='play'||S.turn!=p)return;
-  let made=0;for(const m of ruBest(S.hands[p])){ruMeld(p,m);made++}
+  let made=0;if(S.must!=null){const h=S.hands[p],ws=ruWays(h.find(c=>c.id==S.must),h).slice(0,5).map(w=>[w,w.v+ru5Worth(p,h.filter(x=>!w.cs.includes(x)))]).sort((a,b)=>b[1]-a[1]),w=ws[0][0];w.mi<0?ruMeld(p,w.cs):ruLayOff(p,w.cs,w.mi);made++}
+  for(const m of ruBest(S.hands[p])){ruMeld(p,m);made++}
   for(let again=true;again;){again=false;for(const c of S.hands[p].slice()){const mi=S.melds.findIndex(m=>ruValid([...m.cs,c]));if(mi>=0){ruLayOff(p,[c],mi);made++;again=true}}}
   if(made)S.msg=`${SEAT[p]} put down ${made==1?'a meld':made+' melds and cards'}`;
   if(!S.hands[p].length)return ruOut(p);
@@ -4885,46 +4913,56 @@ function ruKick(){
   if(S.phase=='draw')hhLater(()=>ruDraw(p,ruWantsDisc(p)),900);
   else if(S.phase=='play')hhLater(()=>ruAI(p),900);
 }
+function ruOut5(p){ // 500 Rum: everybody scores what they put down, less what they're still holding
+  const O=ruSeats(S);S.left=S.hands.map(h=>h.reduce((t,c)=>t+ruHv(c),0));O.forEach(q=>S.scores[q]+=S.down[q]-S.left[q]);S.hands.forEach(h=>h.forEach(c=>c.up=true));
+  S.last={p,pts:0};S.hx.push({w:p,pts:S.down[0]-S.left[0]});const m=Math.max(...O.map(q=>S.scores[q]));S.phase=m>=500&&O.filter(q=>S.scores[q]==m).length==1?'over':'done';
+  S.msg=p<0?'The pile ran out, so the hand is over.':p?`${SEAT[p]} went out.`:'You went out!'}
 function ruOut(p){if(S.net)return; // a hand is over: the one who went out scores everyone else's cards
+  if(ru5())ruOut5(p);else{
   const pts=p<0?0:ruSeats(S).filter(q=>q!=p).reduce((t,q)=>t+S.hands[q].reduce((a,c)=>a+ruVal(c),0),0);
   if(p>=0)S.scores[p]+=pts;S.hands.forEach(h=>h.forEach(c=>c.up=true));
   S.hx=S.hx||[];S.hx.push({w:p,pts});S.last={p,pts};S.phase=S.scores.some(v=>v>=RU_T)?'over':'done';
-  S.msg=p<0?'The cards ran out. Nobody scores this hand.':p?`${SEAT[p]} went out and scores ${pts}.`:`You went out and score ${pts}!`;
-  if(S.phase=='over'){const w=S.scores.indexOf(Math.max(...S.scores));S.winner=w;if(!netHL){won=true;stopTimer();D.played=D.played||{};D.played[S.mode]=(D.played[S.mode]||0)+1;if(w==0)D.wins[S.mode]=(D.wins[S.mode]||0)+1}}
+  S.msg=p<0?'The pile ran out. Nobody scores this hand.':p?`${SEAT[p]} went out and scores ${pts}.`:`You went out and score ${pts}!`}
+  if(S.phase=='over'){const w=ruSeats(S).reduce((a,q)=>S.scores[q]>S.scores[a]?q:a,0);S.winner=w;if(!netHL){won=true;stopTimer();D.played=D.played||{};D.played[S.mode]=(D.played[S.mode]||0)+1;if(w==0)D.wins[S.mode]=(D.wins[S.mode]||0)+1}}
   render();save();hhLater(ruShowEnd,1400);
 }
 function ruShowEnd(){if(netHL)return;
-  const seats=ruSeats(S),tab=`<p>${seats.map(q=>`${q?SEAT[q]:'You'} ${S.scores[q]}`).join(' · ')}</p>`;
+  const seats=ruSeats(S),tab=ru5()?`<table class="sc"><tr><th></th><th>Put down</th><th>Left</th><th>Hand</th><th>Total</th></tr>${seats.map(q=>`<tr${q?"":" class=me"}><td>${q?SEAT[q]:'You'}</td><td>${S.down[q]}</td><td>${ruN(-S.left[q])}</td><td>${ruN(S.down[q]-S.left[q])}</td><td><b>${ruN(S.scores[q])}</b></td></tr>`).join('')}</table>`:`<p>${seats.map(q=>`${q?SEAT[q]:'You'} ${S.scores[q]}`).join(' · ')}</p>`;
   if(S.phase=='over'){const w=S.winner;if(S.daily)return dailyFinish(w==0);
-    const show=()=>{$('wttl').textContent=w?SEAT[w]+' wins':'You win!';$('wtxt').innerHTML=`<p>${w?`${SEAT[w]} reached ${RU_T} first.`:`You reached ${RU_T} first.`}</p>${tab}<p>Games won: ${D.wins[S.mode]||0} of ${D.played[S.mode]}.</p>`;
+    const show=()=>{$('wttl').textContent=w?SEAT[w]+' wins':'You win!';$('wtxt').innerHTML=`<p>${w?`${SEAT[w]} reached ${ruT()} first.`:`You reached ${ruT()} first.`}</p>${tab}<p>Games won: ${D.wins[S.mode]||0} of ${D.played[S.mode]}.</p>`;
       $('bAgain').textContent='New game';$('bRetry').hidden=true;$('win').hidden=false};
     return w==0?celebrate('confetti',show):show()}
   if(S.phase!='done')return;
-  $('wttl').textContent=S.last.p==0?'You went out!':S.last.p<0?'No winner':`${SEAT[S.last.p]} went out`;
-  $('wtxt').innerHTML=`<p>${S.msg}</p>${tab}<p>First to ${RU_T} wins.</p>`;$('bAgain').textContent='Next hand';$('bRetry').hidden=true;$('win').hidden=false;
+  $('wttl').textContent=S.last.p==0?'You went out!':S.last.p<0?ru5()?'Hand over':'No winner':`${SEAT[S.last.p]} went out`;
+  $('wtxt').innerHTML=`${ru5()&&S.last.p>=0?'':`<p>${S.msg}</p>`}${tab}<p>First to ${ruT()} wins.</p>`;$('bAgain').textContent='Next hand';$('bRetry').hidden=true;$('win').hidden=false;
 }
 function ruNextHand(){if(S.net){$('win').hidden=true;return netCardsSend({type:'next'})}S.handNo++;ruDeal(S);$('win').hidden=true;paintFaces();render();save();ruKick()}
 // ---- your moves ----
 function ruTap(e){
   const ce=e.target.closest('.card');if(!ce||S.turn!=0||!['draw','play'].includes(S.phase))return;const id=+ce.dataset.id,top=S.disc[S.disc.length-1];
-  if(S.phase=='draw'){if(S.stock.some(c=>c.id==id))return ruDraw(0,false);if(top&&top.id==id)return ruDraw(0,true);return toast('Draw first: tap the pile or the top discard')}
+  if(S.phase=='draw'){if(S.stock.some(c=>c.id==id))return ruDraw(0,false);const di=S.disc.findIndex(c=>c.id==id);if(ru5()&&di>=0){const k=S.disc.length-di;S.dk=S.dk==k?null:k;return render()}
+    if(top&&top.id==id)return ruDraw(0,true);return toast(ru5()?'Draw first: tap the pile or any discard':'Draw first: tap the pile or the top discard')}
   if(S.hands[0].some(c=>c.id==id)){const i=S.sel.indexOf(id);if(i>=0)S.sel.splice(i,1);else S.sel.push(id);S.fresh=null;render();return}
   const sel=S.hands[0].filter(c=>S.sel.includes(c.id));
   const mi=S.melds.findIndex(m=>m.cs.some(c=>c.id==id));
   if(mi>=0){if(!sel.length)return toast('Pick cards from your hand first, then tap a meld to add them');
     if(!ruValid([...S.melds[mi].cs,...sel])){shake(sel.map(c=>c.id));return toast('Those don’t fit on that meld')}
+    if(!ruMustOk(sel))return ruMustSay();
     ruLayOff(0,sel,mi);if(!S.hands[0].length)return ruOut(0);render();save();return}
   if(top&&top.id==id){if(sel.length==1)return ruTryDiscard(sel[0]);return toast('Pick one card to throw away')}
 }
-function ruTryDiscard(c){if(S.took==c.id&&S.hands[0].length>1){shake([c.id]);return toast('You can’t throw back the card you just picked up')}ruDiscard(0,c)}
+const ruMustSay=()=>toast(`First use the ${ruNm(S.hands[0].find(c=>c.id==S.must))} you took`);
+function ruTryDiscard(c){if(S.must!=null)return ruMustSay();if(S.took==c.id&&S.hands[0].length>1){shake([c.id]);return toast('You can’t throw back the card you just picked up')}ruDiscard(0,c)}
 function ruMsgClick(b){const a=b.dataset.a,sel=S.hands[0].filter(c=>S.sel.includes(c.id));
-  if(a=='rustock')return ruDraw(0,false);if(a=='rudisc')return ruDraw(0,true);
-  if(a=='rumeld'&&ruValid(sel)){ruMeld(0,sel);if(!S.hands[0].length)return ruOut(0);render();save();return}
+  if(a=='rustock')return ruDraw(0,false);if(a=='rudisc')return ruDraw(0,true);if(a=='rudeep')return ruDraw(0,S.dk);
+  if(a=='rumeld'&&ruValid(sel)){if(!ruMustOk(sel))return ruMustSay();ruMeld(0,sel);if(!S.hands[0].length)return ruOut(0);render();save();return}
   if(a=='rutoss'&&sel.length==1)return ruTryDiscard(sel[0]);
   if(a=='runext'&&S.phase=='done')return ruNextHand();
 }
 function ruHint(){
   if(S.turn!=0||!['draw','play'].includes(S.phase))return toast('Wait for your turn');
+  if(S.phase=='draw'&&ru5()){const k=ru5Pick(0);S.dk=k||null;render();return toast(k>1?`Take the ${ruNm(S.disc[S.disc.length-k])} and the ${k-1} on top of it`:k?`Take the ${ruNm(S.disc[S.disc.length-1])}`:S.stock.length?'Draw from the pile':'Nothing there helps, so end the hand')}
+  if(S.must!=null){const w=ruWays(S.hands[0].find(c=>c.id==S.must),S.hands[0])[0];S.sel=w.cs.map(c=>c.id);render();return toast(w.mi<0?'You can meld these':'These fit on a meld: tap that meld')}
   if(S.phase=='draw')return toast(ruWantsDisc(0)?`Take the ${ruNm(S.disc[S.disc.length-1])}`:'Draw from the pile');
   const ms=ruBest(S.hands[0]);if(ms.length){S.sel=ms[0].map(c=>c.id);render();return toast('You can meld these')}
   const c=S.hands[0].find(c=>ruFitsAny(c));if(c){S.sel=[c.id];render();return toast(`The ${ruNm(c)} fits on a meld: tap that meld`)}
@@ -4933,37 +4971,47 @@ function ruHint(){
 function ruRender(){
   const {cw,ch,sp,BW,BH,ya,yb,cx,cy}=L,W=Math.min(BW,560),seats=ruSeats(S);
   const seat=[[cx-cw/2,BH+ch],[-cw*.72,cy-ch*.5],[cx-cw/2,-ch*.72],[BW-cw*.28,cy-ch*.5]];
-  L.logo.style.display='none';els.forEach(e=>e.classList.remove('dim','tr'));
+  L.logo.style.display='none';els.forEach(e=>e.classList.remove('dim','tr','mini','hint'));
   for(let p=1;p<4;p++)S.hands[p].forEach((c,i)=>put(c,seat[p][0],seat[p][1],1+i,S.phase=='done'||S.phase=='over'?'full':''));
   if(S.phase=='done'||S.phase=='over')for(const p of seats)if(p){const h=S.hands[p],o=Math.min(cw*.4,(W-40-cw)/Math.max(1,h.length-1));h.forEach((c,i)=>put(c,(p==1?cw*.2:p==3?BW-cw*1.2-(h.length-1)*o:cx-((h.length-1)*o+cw)/2)+i*o,p==2?ch*.32+30:cy-ch*.5,100+i,'side'))}
   const m=L.msg;m.hidden=false;m.classList.remove('bid');m.classList.add('ru');
   const h=S.hands[0],ok=S.phase=='play'&&S.turn==0,sel=h.filter(c=>S.sel.includes(c.id)),t=S.disc[S.disc.length-1];
-  if(S.turn==0&&S.phase=='draw')m.innerHTML=`<span>Your turn: draw a card</span><button data-a="rustock">From the pile</button>${t?`<button data-a="rudisc">Take the ${ruNm(t)}</button>`:''}`;
+  const F=ru5(),dk=F&&S.turn==0&&S.phase=='draw'&&S.dk<=S.disc.length&&S.dk||0,dc=dk&&S.disc[S.disc.length-dk],can5=dk&&ru5Can(0,dk),must=ok&&S.must!=null&&h.find(c=>c.id==S.must);
+  if(F&&S.turn==0&&S.phase=='draw')m.innerHTML=`<span>${!dk?S.stock.length?'Draw from the pile, or tap a discard to take it and all the cards on top of it':'The pile is empty. Take a discard, or end the hand':!can5?`You can’t use the ${ruNm(dc)} right away, so you can’t take it`:dk>1?`You’d have to use the ${ruNm(dc)} right away, and keep the other ${dk-1==1?'card':dk-1}`:'The top one is yours to keep, no strings attached'}</span><button data-a="rustock">${S.stock.length?'From the pile':'End the hand'}</button>${can5?`<button data-a="rudeep">Take ${dk>1?dk+' cards':'the '+ruNm(dc)}</button>`:''}`;
+  else if(must&&!(sel.length>=3&&ruValid(sel)&&sel.includes(must)))m.innerHTML=`<span>Use the ${ruNm(must)} first: put it in a meld, or add it to one on the table</span>`;
+  else if(S.turn==0&&S.phase=='draw')m.innerHTML=`<span>Your turn: draw a card</span><button data-a="rustock">From the pile</button>${t?`<button data-a="rudisc">Take the ${ruNm(t)}</button>`:''}`;
   else if(ok){const can=sel.length>=3&&ruValid(sel);
     m.innerHTML=`<span>${sel.length?can?'That’s a meld!':sel.length==1?'Throw it away, or tap a meld to add it':'Tap a meld to add these, or pick a set or run':'Meld sets and runs, then throw one card away'}</span>${can?'<button data-a="rumeld">Meld</button>':''}${sel.length==1?'<button data-a="rutoss">Discard</button>':''}`}
   else if(S.phase=='done'||S.phase=='over')m.innerHTML=`<span>${S.msg}</span>`;
   else m.innerHTML=`<span>${S.msg?S.msg+' · ':''}${SEAT[S.turn]} is playing…</span>`;
-  const mh=m.offsetHeight||44;m.style.top=(ya-8-mh/2)+'px';
+  const mh=m.offsetHeight||44;const yh=F&&h.length<8?yb:ya;m.style.top=(yh-8-mh/2)+'px'; // a short hand is one row, so everything can sit lower
   // the draw pile and the discards, just above the message and your hand
-  const py=ya-mh-18-ch;
-  S.stock.forEach((c,i)=>{c.up=false;put(c,cx-cw*1.2-Math.min(i,10)*.35,py-Math.min(i,10)*.35,10+i,'')});
-  S.disc.forEach((c,i)=>{c.up=true;const last=i==S.disc.length-1;put(c,cx+cw*.2,py,10+i,last?'full':'')});
+  const py=yh-mh-18-ch;
+  // in 500 Rum the discards are spread out in rows, oldest first, so any of them can be tapped
+  const nd=S.disc.length,fx=cx-W/2+8,f0=fx+cw+14,fe=cx+W/2-8-cw,fg=Math.max(17,cw*.36),lastN=Math.max(4,Math.floor((fe-f0)/fg)+1),rowN=Math.floor((fe-fx)/fg)+1,fr=F?1+Math.ceil(Math.max(0,nd-lastN)/rowN):1,fs=ch*.42; // the rows above the newest one run over the top of the pile
+  S.stock.forEach((c,i)=>{c.up=false;put(c,(F?fx:cx-cw*1.2)-Math.min(i,10)*.35,py-Math.min(i,10)*.35,(F?25:10)+i,'')});
+  if(F){const lay=(from,to,x,row)=>{const n=to-from,sx=Math.min(cw*.5,(fe-x)/Math.max(1,n-1));for(let i=from;i<to;i++){const c=S.disc[i],on=i>=nd-dk;c.up=true;put(c,x+(i-from)*sx,py-row*fs-(on?ch*.13:0),(row?1:70)+i,i==nd-1?'full':'side');if(on&&i==nd-dk)els[c.id].classList.add('hint')}};
+    const up=Math.max(0,nd-lastN);lay(up,nd,f0,0);for(let r=1,to=up;to>0;r++){const from=r==fr-1?0:to-rowN;lay(from,to,fx,r);to=from}}
+  else S.disc.forEach((c,i)=>{c.up=true;const last=i==S.disc.length-1;put(c,cx+cw*.2,py,10+i,last?'full':'')});
   // the melds on the table, packed into rows between the top seat and the piles
-  const top=S.n==4?ch*.28+62:ch*.3+44,side=S.n==4?cw*.36:cw*.12,AW=BW-2*side,bottom=py-12;
-  let ov=cw*.34,rs=ch*.58,rows;
-  const pack=()=>{rows=[[]];let x=0;S.melds.forEach((m,i)=>{const w=cw+(m.cs.length-1)*ov;if(x&&x+w>AW){rows.push([]);x=0}rows[rows.length-1].push(i);x+=w+cw*.16})};
-  pack();if(top+(rows.length-1)*rs+ch>bottom){ov=cw*.25;pack();rs=Math.max(ch*.36,Math.min(rs,(bottom-top-ch)/Math.max(1,rows.length-1)))}
-  rows.forEach((r,ri)=>{const tw=r.reduce((t,i)=>t+cw+(S.melds[i].cs.length-1)*ov,0)+(r.length-1)*cw*.16;let x=cx-tw/2;
-    r.forEach(i=>{const m=S.melds[i];m.cs.forEach((c,k)=>{c.up=true;put(c,x+k*ov,top+ri*rs,30+ri*20+k,k==m.cs.length-1?'':'side')});x+=cw+(m.cs.length-1)*ov+cw*.16})});
+  const top=S.n==4?ch*.28+62:ch*.3+44,side=S.n==4?cw*.36:cw*.12,AW=BW-2*side,bottom=py-12-(fr-1)*fs-(F?ch*.1:0);
+  let ov=cw*.34,rs=ch*.58,rows,z=1,mw=cw,mh2=ch;
+  const pack=()=>{rows=[[]];let x=0;S.melds.forEach((m,i)=>{const w=mw+(m.cs.length-1)*ov;if(x&&x+w>AW){rows.push([]);x=0}rows[rows.length-1].push(i);x+=w+mw*.16})};
+  pack();if(F&&top+(rows.length-1)*rs+ch>bottom){z=.62;mw=cw*z;mh2=ch*z;ov=mw*.42;rs=mh2*.62;pack();if(rows.length>1&&top+(rows.length-1)*rs+mh2>bottom)rs=Math.max(mh2*.4,(bottom-top-mh2)/(rows.length-1))} // 500 Rum fills the table: smaller melds when they need it
+  else if(top+(rows.length-1)*rs+ch>bottom){ov=cw*.25;pack();rs=Math.max(ch*.36,Math.min(rs,(bottom-top-ch)/Math.max(1,rows.length-1)))}
+  rows.forEach((r,ri)=>{const tw=r.reduce((t,i)=>t+mw+(S.melds[i].cs.length-1)*ov,0)+(r.length-1)*mw*.16;let x=cx-tw/2;
+    r.forEach(i=>{const m=S.melds[i];m.cs.forEach((c,k)=>{c.up=true;put(c,x+k*ov,top+ri*rs,30+ri*20+k,k==m.cs.length-1?'':'side');if(z<1){const e=els[c.id];e.classList.add('mini');e.style.transform+=` scale(${z})`}});x+=mw+(m.cs.length-1)*ov+mw*.16})});
   // your hand, in up to two rows
   const n=h.length,r1=n>7?Math.ceil(n/2):0;
   h.forEach((c,i)=>{const row2=i>=r1,k=row2?i-r1:i,cnt=row2?n-r1:r1,sx=Math.min(sp,(W-16-cw)/Math.max(1,cnt-1)),x=cx-((cnt-1)*sx+cw)/2+k*sx;
     c.up=true;put(c,x,(row2?yb:ya)-(S.sel.includes(c.id)?ch*.22:0),(row2?60:20)+k,sx<cw*.62?'side':'')});
+  if(must)els[must.id].classList.add('hint');
   if(S.fresh!=null&&els[S.fresh])els[S.fresh].classList.add('hint');
   // the seats
   L.lab.forEach((e,p)=>{if(!seats.includes(p)||p==0){e.hidden=true;return}e.hidden=false;const k=S.hands[p].length;
     if(S.n==4){e.className='seat two';e.style.cssText=p==1?`left:8px;top:${ch*.28+8}px;transform:none`:p==3?`right:8px;top:${ch*.28+8}px;transform:none`:`left:50%;transform:translateX(-50%);top:${ch*.28+8}px`} // all three across the top, clear of the melds
-    e.textContent=S.n==4?`${SEAT[p]}\n${k} card${k==1?'':'s'} · ${S.scores[p]} pts`:`${SEAT[p]} · ${k} card${k==1?'':'s'} · ${S.scores[p]} pts`;e.classList.toggle('on',['draw','play'].includes(S.phase)&&S.turn==p)});
+    if(F&&S.n==4)e.style.cssText+=';padding-left:7px;padding-right:7px;font-size:13px';
+    e.textContent=F&&S.n==4?`${SEAT[p]} ${ruN(S.scores[p])}\n${k} card${k==1?'':'s'}${S.down[p]?' · +'+S.down[p]:''}`:S.n==4?`${SEAT[p]}\n${k} card${k==1?'':'s'} · ${S.scores[p]} pts`:`${SEAT[p]} · ${k} card${k==1?'':'s'} · ${ruN(S.scores[p])}${F&&S.down[p]?' + '+S.down[p]+' down':' pts'}`;e.classList.toggle('on',['draw','play'].includes(S.phase)&&S.turn==p)});
 }
 addGame({
   id:'rummy',name:'Rummy',cat:'Against the computer',
@@ -4971,7 +5019,7 @@ addGame({
   base:'hearts',
   svg:'<svg viewBox="0 0 100 100"><g transform="rotate(-18 50 80)"><rect x="22" y="22" width="38" height="54" rx="5" fill="#fff" stroke="#16181d" stroke-width="2"/><text x="30" y="42" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="16" fill="#c8102e">7♥</text></g><rect x="31" y="20" width="38" height="54" rx="5" fill="#fff" stroke="#16181d" stroke-width="2"/><text x="38" y="40" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="16" fill="#c8102e">8♥</text><g transform="rotate(18 50 80)"><rect x="40" y="22" width="38" height="54" rx="5" fill="#fff" stroke="#16181d" stroke-width="2"/><text x="47" y="42" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="16" fill="#c8102e">9♥</text></g></svg>',
   render(){ruRender();},
-  head(B){$('ttl').textContent=NAMES[S.mode];$('stat').textContent=`Hand ${S.handNo+1} · You ${S.scores[0]} · to ${RU_T}`;},
+  head(B){$('ttl').textContent=ru5()?'500 Rum':NAMES[S.mode];$('stat').textContent=`Hand ${S.handNo+1} · You ${ruN(S.scores[0])}${ru5()&&S.down[0]&&['draw','play'].includes(S.phase)?' + '+S.down[0]:''} · to ${ruT()}`;},
   piles(a){S.hands.forEach((p,i)=>a.push({t:'hand',i,p}));a.push({t:'stock',p:S.stock},{t:'disc',p:S.disc});S.melds.forEach((m,i)=>a.push({t:'meld',i,p:m.cs}));return a},
   kick(){ruKick()},
   tap(e){clearHints();ruTap(e)},
@@ -4983,8 +5031,16 @@ addGame({
   pic({win,t}){return (S.hx||[]).map(x=>x.w==0?`🃏+${x.pts}`:'▫️').join(' ');},
   mini({win}){return `${win?'🏆':'😬'} ${S.scores[0]} pts`;},
   help:m=>({t:'Rummy',goal:`Get rid of your cards by putting them down in sets and runs. Going out scores the cards left in everyone else’s hands. First to ${RU_T} wins.`,
- rules:[m=='hq'?'Four players get 7 cards each.':'Two players get 10 cards each.','On your turn, draw one card: the top of the face-down pile, or the top card of the discards.','Then put down any melds you can: a set is 3 or 4 cards of the same rank; a run is 3 or more cards in a row in one suit. An ace can be low (A-2-3) or high (Q-K-A), but not both.','You can also add cards to any meld already on the table, yours or anyone else’s.','End your turn by throwing one card on the discards. You can’t throw back the card you just took from the discards.','The first player with no cards left goes out. They score the cards left in everyone else’s hand: aces 1, number cards their number, face cards 10.','If the pile runs out, the discards are shuffled into a new pile.'],
+ rules:[m=='hq'?'Four players get 7 cards each.':'Two players get 10 cards each.','On your turn, draw one card: the top of the face-down pile, or the top card of the discards.','Then put down any melds you can: a set is 3 or 4 cards of the same rank; a run is 3 or more cards in a row in one suit. An ace can be low (A-2-3) or high (Q-K-A), but not both.','You can also add cards to any meld already on the table, yours or anyone else’s.','End your turn by throwing one card on the discards. You can’t throw back the card you just took from the discards.','The first player with no cards left goes out. They score the cards left in everyone else’s hand: aces 1, number cards their number, face cards 10.','If the pile runs out, the discards are shuffled into a new pile. The third time it runs out, the hand is over and nobody scores.'],
  ui:['Tap the pile or the top discard (or the buttons) to draw.','Tap cards in your hand to pick them. When they make a set or run, tap Meld. To add to a meld on the table, pick the cards and tap that meld.','Pick one card and tap Discard (or tap the discard pile) to end your turn.','The card you just drew glows. Hint suggests what to do next.']})
+});
+addGame({
+  id:'rum500',name:'500 Rum',cat:'Against the computer',noDaily:true,base:'rummy',under:['rummy','Regular','500 Rum'],
+  modes:{h5:["500 Rum · 2 players","2 players"],h6:["500 Rum · 4 players","4 players"]},svg:'',
+  handEnd(){ruShowEnd()},
+  help:m=>({t:'500 Rum',goal:'Score by putting down sets and runs. Whatever is left in your hand counts against you. First to 500 wins.',
+ rules:[m=='h6'?'Four players get 7 cards each.':'Two players get 13 cards each.','On your turn, draw from the pile or take from the discards, which are spread out so you can see them all.','You can take any discard, not only the top one, but you have to take every card on top of it too. And you have to use the one you reached for right away, in a new meld or on one that’s already on the table. The rest go in your hand.','The top discard by itself has no such rule: take it whenever you like.','Then put down any melds you can: a set is 3 or 4 cards of the same rank; a run is 3 or more cards in a row in one suit. You can also add to any meld on the table, and the cards you add count for you.','End your turn by throwing one card on the discards.','The hand ends when somebody has no cards left, or when the pile is empty and the next player doesn’t take a discard.','Then everybody scores what they put down, less what they’re still holding. Number cards count their number, face cards 10, and aces 15, or 1 when they’re put down in A-2-3. Your score can go below zero.'],
+ ui:['Tap a discard to see what you’d be taking, then tap Take. Tap a different one to change your mind.','The number after the + is what somebody has put down so far this hand.','Tap cards in your hand to pick them. When they make a set or run, tap Meld. To add to a meld on the table, pick the cards and tap that meld.','Pick one card and tap Discard (or tap the discards) to end your turn.','Hint suggests what to do next.']})
 });
 /* ---------- Canasta: two decks and four jokers; meld cards of a rank, build canastas of seven, partners share melds ---------- */
 const CAN_ICON='<svg viewBox="0 0 100 100"><g transform="rotate(-20 50 72)"><rect x="22" y="10" width="26" height="40" rx="4" fill="#fff" stroke="#16181d" stroke-width="2.500"/><text x="27" y="30" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="20" fill="#16181d">7</text></g><g transform="rotate(20 50 72)"><rect x="52" y="10" width="26" height="40" rx="4" fill="#fff" stroke="#16181d" stroke-width="2.500"/><text x="57" y="30" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="20" fill="#c8102e">7</text></g><g transform="rotate(0 50 72)"><rect x="37" y="10" width="26" height="40" rx="4" fill="#fff" stroke="#16181d" stroke-width="2.500"/><text x="42" y="30" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="20" fill="#c8102e">7</text></g><path d="M14 54H86L77 90Q76 94 71 94H29Q24 94 23 90Z" fill="#d79a4e" stroke="#16181d" stroke-width="3"/><path d="M18 68H82" stroke="#8a5522" stroke-width="2"/><path d="M20 79H80" stroke="#8a5522" stroke-width="2"/><path d="M26 57v11" stroke="#8a5522" stroke-width="2"/><path d="M38 57v11" stroke="#8a5522" stroke-width="2"/><path d="M50 57v11" stroke="#8a5522" stroke-width="2"/><path d="M62 57v11" stroke="#8a5522" stroke-width="2"/><path d="M74 57v11" stroke="#8a5522" stroke-width="2"/><path d="M32 68v11" stroke="#8a5522" stroke-width="2"/><path d="M44 68v11" stroke="#8a5522" stroke-width="2"/><path d="M56 68v11" stroke="#8a5522" stroke-width="2"/><path d="M68 68v11" stroke="#8a5522" stroke-width="2"/><path d="M26 79v11" stroke="#8a5522" stroke-width="2"/><path d="M38 79v11" stroke="#8a5522" stroke-width="2"/><path d="M50 79v11" stroke="#8a5522" stroke-width="2"/><path d="M62 79v11" stroke="#8a5522" stroke-width="2"/><rect x="9" y="46" width="82" height="12" rx="6" fill="#b97830" stroke="#16181d" stroke-width="3"/><path d="M22 47l6 10M36 47l6 10M50 47l6 10M64 47l6 10M78 47l4 8" stroke="#8a5522" stroke-width="2.500"/></svg>'; // a canasta is a basket
@@ -5787,6 +5843,12 @@ function pkPart(cs){ // fewer than five cards (stud up-cards): pairs and high ca
   const cat=g[0][0]==4?7:g[0][0]==3?3:g[0][0]==2&&g[1]&&g[1][0]==2?2:g[0][0]==2?1:0;let k=cat;for(let i=0;i<5;i++)k=k*15+((g[i]&&g[i][1])||0);return k;
 }
 const pkCat=k=>PKN[Math.floor(k/759375)],pkCatA=k=>pkCat(k).toLowerCase().replace(/^(?!two|three|four)/,'a '); // “a straight”, but “two pair”
+/* a hand in words, ranks and all. When a hand it beat had the same pair (or whatever it was), it names the card that settled it; tied says it's shared by that many */
+const PKR=['','','two','three','four','five','six','seven','eight','nine','ten','jack','queen','king','ace'],pkRs=r=>PKR[r]+(r==6?'es':'s');
+function pkSay(k,beat=[],tied=1){const dg=k=>{const d=[];for(let i=0;i<5;i++){d.unshift(k%15);k=Math.floor(k/15)}return[k,d]},[c,d]=dg(k),an=r=>(r==8||r==14?'an ':'a ')+PKR[r];
+  const t=[()=>PKR[d[0]]+' high',()=>'a pair of '+pkRs(d[0]),()=>`two pair, ${pkRs(d[0])} and ${pkRs(d[1])}`,()=>'three '+pkRs(d[0]),()=>`${an(d[0])}-high straight`,()=>`${an(d[0])}-high flush`,()=>`a full house, ${pkRs(d[0])} over ${pkRs(d[1])}`,()=>'four '+pkRs(d[0]),()=>`${an(d[0])}-high straight flush`][c](),m=[1,1,2,1,5,1,5,1,5][c];
+  if(tied>1)return'the same hand: '+t;let at=-1;for(const b of beat){const [c2,e]=dg(b);if(c2==c){const i=d.findIndex((x,i)=>x!=e[i]);if(i>=m)at=Math.max(at,i)}}
+  return at<0?t:t+`, and ${an(d[at])} to break the tie`}
 const PKV={pt:{rounds:4,hole:2,mid:2},pd:{rounds:2,hole:5,mid:1},ps:{rounds:6,hole:2,mid:3}};
 const PKP={rock:{raise:2.1,call:1.25,bluff:.03},shark:{raise:1.6,call:1,bluff:.12},loose:{raise:1.9,call:.7,bluff:.08},maniac:{raise:1.3,call:.8,bluff:.3}};
 const pkSet=()=>Object.assign({ante:5,max:10,prog:true,snd:true},D.set.pk||{});
@@ -5899,18 +5961,21 @@ function pkKick(){
 }
 function pkShowdown(){S.show=true;S.hands.forEach((h,p)=>{if(S.in[p])h.forEach(c=>c.up=true)});pkEndHand()}
 function pkEndHand(){
-  const live=pkLive(S),val=[0,1,2,3].map(p=>S.in[p]?pkBest(S.hands[p].concat(S.board)):-1),got=[0,0,0,0];
+  const live=pkLive(S),val=[0,1,2,3].map(p=>S.in[p]?pkBest(S.hands[p].concat(S.board)):-1),got=[0,0,0,0],pots=[];
+  // a bet, or the part of one, that nobody could match goes straight back: it was never won or lost
+  const hi=Math.max(...S.tot),bk=S.tot.indexOf(hi),back=hi-Math.max(...S.tot.filter((_,q)=>q!=bk));S.tot[bk]-=back;S.stacks[bk]+=back;
   // side pots: each layer goes to the best hand among the players who paid into it
   const levels=[...new Set(S.tot.filter(x=>x>0))].sort((a,b)=>a-b);let prev=0;
   for(const lv of levels){let pot=0;for(let q=0;q<4;q++)pot+=Math.max(0,Math.min(S.tot[q],lv)-prev);
     const elig=live.filter(q=>S.tot[q]>=lv);const pool=elig.length?elig:live;const best=Math.max(...pool.map(q=>val[q])),ws=pool.filter(q=>val[q]==best);
     const each=Math.floor(pot/ws.length);ws.forEach(q=>got[q]+=each);let odd=pot-each*ws.length;let i=S.dealer;while(odd>0){i=(i+1)%4;if(ws.includes(i)){got[i]++;odd--}}
-    prev=lv}
+    const same=pots.find(x=>x.ws.join()==ws.join());if(same)same.pot+=pot;else pots.push({ws,pot,pool});prev=lv}
   got.forEach((g,q)=>S.stacks[q]+=g);
   S.win=got;S.phase='done';S.handNo++;stopTimer();
-  const ws=[0,1,2,3].filter(q=>got[q]>0),wn=ws.map(q=>q?SEAT[q]:'You');
-  S.msg=live.length==1?`${wn[0]} ${ws[0]?'takes':'take'} the pot (${money(got[ws[0]])}). Everyone else folded.`:
-    `${wn.join(' and ')} ${ws.length>1?'split':ws[0]?'wins':'win'} ${money(got.reduce((a,b)=>a+b,0))} with ${pkCatA(val[ws[0]])}.`;
+  const nm=q=>q?SEAT[q]:'You';
+  S.msg=live.length==1?`${nm(live[0])} ${live[0]?'takes':'take'} the pot (${money(got[live[0]])}). Everyone else folded.`:
+    pots.map(({ws,pot,pool},i)=>`${ws.map(nm).join(' and ')} ${ws.length>1?'split':ws[0]?'wins':'win'} ${pots.length>1?`the ${i?'side':'main'} pot (${money(pot)})`:money(pot)} with ${pkSay(val[ws[0]],pool.filter(q=>!ws.includes(q)).map(q=>val[q]),ws.length)}.`).join(' ')
+    +(back?` ${nm(bk)} ${bk?'gets':'get'} back ${money(back)} nobody could match.`:'');
   S.hx.push(S.stacks[0]-S.start[0]);
   const out=!netHL&&S.stacks[0]<=0,all=S.stacks.filter(x=>x>0).length==1,daily=S.daily&&S.handNo>=5;
   if(out||all||daily){S.phase='over';if(!netHL){won=true;D.played=D.played||{};D.played[S.mode]=(D.played[S.mode]||0)+1;const win=S.stacks[0]>=500;if(win)D.wins[S.mode]=(D.wins[S.mode]||0)+1}}
@@ -5956,7 +6021,7 @@ function pkRender(){
   L.potY=S.mode=='pt'?by-30:cy;
   if(!L.pot){L.pot=document.createElement('div');L.pot.className='pot';board.appendChild(L.pot);slots.push(L.pot)}
   L.pot.style.left=cx+'px';L.pot.style.top=L.potY+'px';L.pot.innerHTML=`<i></i><i></i><i></i> Pot ${money(pkPot(S))}`;L.pot.hidden=S.phase=='done'||S.phase=='over';
-  L.lab.forEach((e,p)=>{const st=S.stacks[p]<=0&&!S.in[p]&&S.start[p]<=0?'out':!S.in[p]?'folded':S.allin[p]?'all in':(S.say&&S.say[p])||'';
+  L.lab.forEach((e,p)=>{const st=S.stacks[p]<=0&&!S.in[p]&&S.start[p]<=0?'out':!S.in[p]?'folded':S.allin[p]&&S.phase!='done'&&S.phase!='over'?'all in':(S.say&&S.say[p])||'';
     e.textContent=`${p?SEAT[p]:'You'} · ${money(S.stacks[p])}${st?(p%2?'\n':' · ')+st:''}`;
     e.classList.toggle('on',(S.phase=='bet'||S.phase=='draw')&&S.turn==p);e.classList.toggle('pts',!!(S.win&&S.win[p]>0&&(S.phase=='done'||S.phase=='over')))});
   // your controls
@@ -5968,7 +6033,7 @@ function pkRender(){
       ${canRaise?`<div class="pkrow"><button data-a="pdn" class="sq">−</button><button data-a="praise">${toCall?'Raise':'Bet'} ${money(S.amt)} / ${capTxt(cap)}</button><button data-a="pup" class="sq">+</button></div>`:''}`}
   else if(S.phase=='draw'&&S.turn==0){const ace=S.hands[0].some(c=>c.r==1&&!S.sel.includes(c.id)),mx=ace?4:3;
     m.innerHTML=`<span>Tap up to ${mx} cards to throw away${ace?' (4 if you keep an Ace)':''}</span><button data-a="pdraw">${S.sel.length?`Draw ${S.sel.length}`:'Stand pat'}</button>`}
-  else if(S.phase=='done')m.innerHTML=`<span>${S.msg}</span><button data-a="pnext">Next hand</button>`;
+  else if(S.phase=='done')m.innerHTML=`<span${S.msg.length>90?' style="font-size:13.5px;line-height:1.2"':''}>${S.msg}</span><button data-a="pnext">Next hand</button>`;
   else if(S.phase=='over')m.innerHTML=`<span>${S.msg}</span>`;
   else m.innerHTML=`<span>${S.phase=='draw'?`${SEAT[S.turn]} is drawing…`:`${SEAT[S.turn]} is thinking…`}</span>`;
   // your own money stays in view: it sits just above your cards, and the controls stop above it
@@ -15331,6 +15396,7 @@ function netCardsShow(P,sp){const first=!netCards.on;netCards.P=P;
     let lv=document.getElementById('ncLeave');if(!lv){lv=document.createElement('button');lv.id='ncLeave';lv.textContent='Leave table';lv.onclick=()=>{if(!confirm('Leave the table?'))return;const P_=netCards.P;netCardsHide();P_.seats().forEach(x=>P_.send({type:'leave',from:x.id}));P_.onLeave&&P_.onLeave()};document.querySelector('footer').appendChild(lv)}}
   const keep=S&&S.net&&S.phase==sp.phase&&S.handNo==sp.handNo?S.sel:[],same=S&&S.net&&S.mode==sp.mode&&S.handNo==sp.handNo?S:null;
   if(same&&sp.mine!=null)['amt','want','wantBid'].forEach(k=>{if(same[k]!=null&&sp[k]==null)sp[k]=same[k]});
+  if(same&&sp.mine&&same.mine&&sp.phase=='draw'&&same.phase=='draw'&&same.dk)sp.dk=same.dk; // 500 Rum: the discards you're thinking of taking
   const prev=!first&&S&&S.net&&S.mode==sp.mode?S:null;
   if(sp.callLeft)sp.callEnd=Date.now()+sp.callLeft;
   S=Object.assign(sp,{sel:sp.phase=='pass'||sp.phase=='bx'||(sp.mode=='hb'&&sp.phase=='play'&&sp.turn==0)||(sp.mine&&same&&same.mine)?keep.filter(id=>sp.hands[0].some(c=>c.id==id)):[]});won=false;
@@ -18760,7 +18826,7 @@ function netEngTable(kind,G,ph){if(kind=='tri')return '<p class="skm">Playing on
   const XY={0:[640,560],1:[150,300],2:[640,96],3:[1130,300]};let h='';
   for(const q of O){const [x,y]=XY[q],n=st.hands[q].length,on=ph=='play'&&(kind=='sarge'&&st.phase=='give'?st.ex[0]&&st.ex[0].from==q:kind=='sarge'&&(st.phase=='trump'||st.phase=='discard')?st.dealer==q:st.turn==q);
     let info=`${n} card${n==1?'':'s'}`,tag='';
-    if(kind=='rummy')info+=` · ${st.scores[q]} pts`;
+    if(kind=='rummy')info+=ru5(st)?` · ${st.down[q]} down`:` · ${st.scores[q]} pts`;
     if(kind=='sarge'){info=`${st.tk[q]} of ${smTarget(st,q)} tricks · ${st.scores[q]>0?'+':''}${st.scores[q]}`;if(q==st.dealer)tag='dealer'}
     if(kind=='poker'){info=money(st.stacks[q])+(st.stacks[q]<=0&&!st.tot[q]?' · out':!st.in[q]?' · folded':st.allin[q]?' · all in':'');tag=(q==st.dealer?'dealer ':'')+(st.say&&st.say[q]||'')}
     if(C.info){info=C.info(st,q);tag=C.tag(st,q)}
@@ -18769,7 +18835,8 @@ function netEngTable(kind,G,ph){if(kind=='tri')return '<p class="skm">Playing on
     h+=`<div class="tks ecs${on?' on':''}" style="left:${x}px;top:${y}px"><b>${nm(q)}</b><span>${info}</span>${tag?`<em>${escHtml(tag)}</em>`:''}${cards}</div>`}
   // the middle of the table
   let mid='';const top=st.disc&&st.disc[st.disc.length-1];
-  if(kind=='rummy'){mid=`<div class="ecpile">${st.stock.length?'<span class="ec bk"></span>':''}<small>${st.stock.length} left</small>${top?card(top):''}<small>discard</small></div>`+
+  if(kind=='rummy'&&ru5(st)){mid=`<div class="ecpile five"><div>${st.stock.length?'<span class="ec bk"></span>':''}<small>${st.stock.length} left</small></div><div class="ecrow">${st.disc.map(c=>card(c)).join('')}</div></div><div class="ecmelds five">${st.melds.map(m=>`<div class="ecrow">${m.cs.map(c=>card(c)).join('')}</div>`).join('')}</div>`}
+  else if(kind=='rummy'){mid=`<div class="ecpile">${st.stock.length?'<span class="ec bk"></span>':''}<small>${st.stock.length} left</small>${top?card(top):''}<small>discard</small></div>`+
     `<div class="ecmelds">${st.melds.map(m=>`<div class="ecrow">${m.cs.map(c=>card(c)).join('')}</div>`).join('')}</div>`}
   if(kind=='canasta'){const TN=t=>O.filter(q=>caTeam(q,st)==t).map(nm).join(' & ');
     mid=`<div class="ecpile">${st.stock.length?'<span class="ec bk"></span>':''}<small>${st.stock.length} left</small>${top?card(top):''}<small>pile: ${st.disc.length}${st.frozen?' · frozen':''}</small></div>`+
@@ -18786,24 +18853,25 @@ function netEngTable(kind,G,ph){if(kind=='tri')return '<p class="skm">Playing on
     else if(kind=='sarge')t=`<table><tr><th></th><th>Took</th><th>Target</th><th>Hand</th><th>Total</th></tr>${O.map(q=>`<tr><td>${nm(q)}</td><td>${st.tk[q]}</td><td>${smTarget(st,q)}</td><td>${st.prev[q]>0?'+':''}${st.prev[q]}</td><td>${st.scores[q]}</td></tr>`).join('')}</table>`;
     else if(kind=='poker')t=`<table>${O.map(q=>`<tr><td>${nm(q)}</td><td>${money(st.stacks[q])}</td><td>${st.win&&st.win[q]?'+'+money(st.win[q]):''}</td></tr>`).join('')}</table>`;
     else if(C.result)t=C.result(st,TM);
+    else if(kind=='rummy'&&ru5(st))t=`<table><tr><th></th><th>Put down</th><th>Left</th><th>Total</th></tr>${O.map(q=>`<tr><td>${nm(q)}</td><td>${st.down[q]}</td><td>${ruN(-st.left[q])}</td><td>${ruN(st.scores[q])}</td></tr>`).join('')}</table>`;
     else t=`<table>${O.map(q=>`<tr><td>${nm(q)}</td><td>${st.scores[q]}</td></tr>`).join('')}</table>`;
     const w=ph=='over'?(kind=='poker'?O.reduce((a,q)=>st.stacks[q]>st.stacks[a]?q:a,O[0]):kind=='canasta'?null:st.winner):null;
     h+=`<div class="tkres ecres"><h1>${ph=='over'?'🏆 '+(kind=='canasta'?O.filter(q=>caTeam(q,st)==st.winner).map(nm).join(' & ')+' win!':C.partners?TM(st.winner)+' win!':nm(w)+' wins!'):kind=='poker'?'Hand over':`Hand ${st.handNo+1} over`}</h1>${ph=='over'?'':`<p>${C.say2?escHtml(C.say2(st,q=>G.names[q])):hum(st.msg)}</p>`}${t}<p class="nsmall">${ph=='over'?netAgain():kind=='poker'?'The next hand starts in a few seconds.':'Anyone can tap Next hand on their phone.'}</p></div>`}
   else{const sc=kind=='poker'?null:C.partners?[0,1].map(t=>[TM(t),String(st.ts[t]).replace('-','−')]):kind=='canasta'?[0,1].map(t=>[O.filter(q=>caTeam(q,st)==t).map(nm).join(' & '),st.scores[t]]):O.map(q=>[nm(q),kind=='sarge'?(st.scores[q]>0?'+':'')+st.scores[q]:st.scores[q]]);
-    if(sc)h+=`<div class="tksb">${sc.map(([n,v])=>`<div><b>${n}</b><em>${v}</em></div>`).join('')}<p>${C.goal?C.goal(st):kind=='rummy'?'First to 100':kind=='canasta'?'First to 5,000':st.mode=='hm'?'12 tricks in a hand wins':'First to +10'}</p></div>`}
+    if(sc)h+=`<div class="tksb">${sc.map(([n,v])=>`<div><b>${n}</b><em>${v}</em></div>`).join('')}<p>${C.goal?C.goal(st):kind=='rummy'?ru5(st)?'First to 500':'First to 100':kind=='canasta'?'First to 5,000':st.mode=='hm'?'12 tricks in a hand wins':'First to +10'}</p></div>`}
   return h}
 const NET_BOTS=['🤖 Chip','🤖 Beep','🤖 Sprocket','🤖 Gizmo','🤖 Bolt','🤖 Widget','🤖 Rusty'];
 const netIcon=g=>/^</.test(g.icon||'')?g.icon:`<span>${g.icon||'🎮'}</span>`;
 /* Rummy at a Game Night table: the rules are the single-player ones (src/games); this says who may do what, and how to turn the table for each phone */
-NET_ENG.rummy={title:'Rummy',vars:[['hr','2 players'],['hq','4 players']],make:m=>ruNew(null,m),seats:st=>ruSeats(st),kick:()=>ruKick(),
-    next:()=>{S.handNo++;ruDeal(S)},sort:hsort,arr:['hands','scores','won'],one:['turn','winner'],
+NET_ENG.rummy={title:'Rummy',vars:[['hr','2 players'],['hq','4 players'],['h5','500 Rum, 2 players'],['h6','500 Rum, 4 players']],make:m=>ruNew(null,m),seats:st=>ruSeats(st),kick:()=>ruKick(),
+    next:()=>{S.handNo++;ruDeal(S)},sort:hsort,arr:['hands','scores','won','down','left'],one:['turn','winner'],
     fix:(o,R)=>{(o.melds||[]).forEach(m=>m.by=R(m.by));if(o.last)o.last.p=R(o.last.p);(o.hx||[]).forEach(h=>h.w=R(h.w))},
-    acts:{ruDraw:(p,d)=>ruDraw(p,!!d),ruMeld:(p,cs)=>{if(S.turn==p&&S.phase=='play'&&ruValid(cs)){ruMeld(p,cs);if(!S.hands[p].length)ruOut(p)}},
-      ruLayOff:(p,cs,mi)=>{const m=S.melds[mi];if(S.turn==p&&S.phase=='play'&&m&&ruValid([...m.cs,...cs])){ruLayOff(p,cs,mi);if(!S.hands[p].length)ruOut(p)}},
-      ruDiscard:(p,c)=>{if(S.turn==p&&S.phase=='play'&&!(S.took==c.id&&S.hands[p].length>1))ruDiscard(p,c)}},
+    acts:{ruDraw:(p,d)=>ruDraw(p,Math.max(0,Math.floor(+d)||0)),ruMeld:(p,cs)=>{if(S.turn==p&&S.phase=='play'&&ruValid(cs)&&ruMustOk(cs)){ruMeld(p,cs);if(!S.hands[p].length)ruOut(p)}},
+      ruLayOff:(p,cs,mi)=>{const m=S.melds[mi];if(S.turn==p&&S.phase=='play'&&m&&ruValid([...m.cs,...cs])&&ruMustOk(cs)){ruLayOff(p,cs,mi);if(!S.hands[p].length)ruOut(p)}},
+      ruDiscard:(p,c)=>{if(S.turn==p&&S.phase=='play'&&S.must==null&&!(S.took==c.id&&S.hands[p].length>1))ruDiscard(p,c)}},
     mine:(st,p)=>st.turn==p&&['draw','play'].includes(st.phase),reveal:st=>st.phase=='done'||st.phase=='over',
-    blurb:'Draw, make sets and runs, lay off on anyone’s melds, then throw one away. Go out first to score everyone else’s cards. First to 100 wins.',
-    how:['Take the top card of the pile or the discard.','Put down sets (3 or 4 of a rank) and runs (3+ in a suit). Add cards to any meld on the table.','End your turn by throwing a card away. Get rid of every card to go out.','Going out scores the cards left in everyone else’s hands. First to 100 wins.']};
+    blurb:'Draw, make sets and runs, lay off on anyone’s melds, then throw one away. Go out first to score everyone else’s cards. First to 100 wins. Or play 500 Rum, where you can dig into the discards.',
+    how:['Take the top card of the pile or the discard.','Put down sets (3 or 4 of a rank) and runs (3+ in a suit). Add cards to any meld on the table.','End your turn by throwing a card away. Get rid of every card to go out.','Going out scores the cards left in everyone else’s hands. First to 100 wins.','500 Rum: take any discard along with everything on top of it, as long as you use that card right away. Cards you put down count for you, cards in your hand count against you, and the first to 500 wins.']};
 /* how it shows up in the Game Night list */
 addPartyGame({id:'rummy',name:NET_ENG.rummy.title,icon:'♦️',min:1,players:'2 or 4 players · computers fill empty seats',blurb:NET_ENG.rummy.blurb,how:NET_ENG.rummy.how,tv:()=>NetEngTV('rummy'),phone:()=>netUIPhone('rummy'),
     wall:'Cards & tiles',phonesOnly:true});

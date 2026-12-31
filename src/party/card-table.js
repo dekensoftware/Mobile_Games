@@ -77,7 +77,7 @@ function netEngTable(kind,G,ph){if(kind=='tri')return '<p class="skm">Playing on
   const XY={0:[640,560],1:[150,300],2:[640,96],3:[1130,300]};let h='';
   for(const q of O){const [x,y]=XY[q],n=st.hands[q].length,on=ph=='play'&&(kind=='sarge'&&st.phase=='give'?st.ex[0]&&st.ex[0].from==q:kind=='sarge'&&(st.phase=='trump'||st.phase=='discard')?st.dealer==q:st.turn==q);
     let info=`${n} card${n==1?'':'s'}`,tag='';
-    if(kind=='rummy')info+=` · ${st.scores[q]} pts`;
+    if(kind=='rummy')info+=ru5(st)?` · ${st.down[q]} down`:` · ${st.scores[q]} pts`;
     if(kind=='sarge'){info=`${st.tk[q]} of ${smTarget(st,q)} tricks · ${st.scores[q]>0?'+':''}${st.scores[q]}`;if(q==st.dealer)tag='dealer'}
     if(kind=='poker'){info=money(st.stacks[q])+(st.stacks[q]<=0&&!st.tot[q]?' · out':!st.in[q]?' · folded':st.allin[q]?' · all in':'');tag=(q==st.dealer?'dealer ':'')+(st.say&&st.say[q]||'')}
     if(C.info){info=C.info(st,q);tag=C.tag(st,q)}
@@ -86,7 +86,8 @@ function netEngTable(kind,G,ph){if(kind=='tri')return '<p class="skm">Playing on
     h+=`<div class="tks ecs${on?' on':''}" style="left:${x}px;top:${y}px"><b>${nm(q)}</b><span>${info}</span>${tag?`<em>${escHtml(tag)}</em>`:''}${cards}</div>`}
   // the middle of the table
   let mid='';const top=st.disc&&st.disc[st.disc.length-1];
-  if(kind=='rummy'){mid=`<div class="ecpile">${st.stock.length?'<span class="ec bk"></span>':''}<small>${st.stock.length} left</small>${top?card(top):''}<small>discard</small></div>`+
+  if(kind=='rummy'&&ru5(st)){mid=`<div class="ecpile five"><div>${st.stock.length?'<span class="ec bk"></span>':''}<small>${st.stock.length} left</small></div><div class="ecrow">${st.disc.map(c=>card(c)).join('')}</div></div><div class="ecmelds five">${st.melds.map(m=>`<div class="ecrow">${m.cs.map(c=>card(c)).join('')}</div>`).join('')}</div>`}
+  else if(kind=='rummy'){mid=`<div class="ecpile">${st.stock.length?'<span class="ec bk"></span>':''}<small>${st.stock.length} left</small>${top?card(top):''}<small>discard</small></div>`+
     `<div class="ecmelds">${st.melds.map(m=>`<div class="ecrow">${m.cs.map(c=>card(c)).join('')}</div>`).join('')}</div>`}
   if(kind=='canasta'){const TN=t=>O.filter(q=>caTeam(q,st)==t).map(nm).join(' & ');
     mid=`<div class="ecpile">${st.stock.length?'<span class="ec bk"></span>':''}<small>${st.stock.length} left</small>${top?card(top):''}<small>pile: ${st.disc.length}${st.frozen?' · frozen':''}</small></div>`+
@@ -103,11 +104,12 @@ function netEngTable(kind,G,ph){if(kind=='tri')return '<p class="skm">Playing on
     else if(kind=='sarge')t=`<table><tr><th></th><th>Took</th><th>Target</th><th>Hand</th><th>Total</th></tr>${O.map(q=>`<tr><td>${nm(q)}</td><td>${st.tk[q]}</td><td>${smTarget(st,q)}</td><td>${st.prev[q]>0?'+':''}${st.prev[q]}</td><td>${st.scores[q]}</td></tr>`).join('')}</table>`;
     else if(kind=='poker')t=`<table>${O.map(q=>`<tr><td>${nm(q)}</td><td>${money(st.stacks[q])}</td><td>${st.win&&st.win[q]?'+'+money(st.win[q]):''}</td></tr>`).join('')}</table>`;
     else if(C.result)t=C.result(st,TM);
+    else if(kind=='rummy'&&ru5(st))t=`<table><tr><th></th><th>Put down</th><th>Left</th><th>Total</th></tr>${O.map(q=>`<tr><td>${nm(q)}</td><td>${st.down[q]}</td><td>${ruN(-st.left[q])}</td><td>${ruN(st.scores[q])}</td></tr>`).join('')}</table>`;
     else t=`<table>${O.map(q=>`<tr><td>${nm(q)}</td><td>${st.scores[q]}</td></tr>`).join('')}</table>`;
     const w=ph=='over'?(kind=='poker'?O.reduce((a,q)=>st.stacks[q]>st.stacks[a]?q:a,O[0]):kind=='canasta'?null:st.winner):null;
     h+=`<div class="tkres ecres"><h1>${ph=='over'?'🏆 '+(kind=='canasta'?O.filter(q=>caTeam(q,st)==st.winner).map(nm).join(' & ')+' win!':C.partners?TM(st.winner)+' win!':nm(w)+' wins!'):kind=='poker'?'Hand over':`Hand ${st.handNo+1} over`}</h1>${ph=='over'?'':`<p>${C.say2?escHtml(C.say2(st,q=>G.names[q])):hum(st.msg)}</p>`}${t}<p class="nsmall">${ph=='over'?netAgain():kind=='poker'?'The next hand starts in a few seconds.':'Anyone can tap Next hand on their phone.'}</p></div>`}
   else{const sc=kind=='poker'?null:C.partners?[0,1].map(t=>[TM(t),String(st.ts[t]).replace('-','−')]):kind=='canasta'?[0,1].map(t=>[O.filter(q=>caTeam(q,st)==t).map(nm).join(' & '),st.scores[t]]):O.map(q=>[nm(q),kind=='sarge'?(st.scores[q]>0?'+':'')+st.scores[q]:st.scores[q]]);
-    if(sc)h+=`<div class="tksb">${sc.map(([n,v])=>`<div><b>${n}</b><em>${v}</em></div>`).join('')}<p>${C.goal?C.goal(st):kind=='rummy'?'First to 100':kind=='canasta'?'First to 5,000':st.mode=='hm'?'12 tricks in a hand wins':'First to +10'}</p></div>`}
+    if(sc)h+=`<div class="tksb">${sc.map(([n,v])=>`<div><b>${n}</b><em>${v}</em></div>`).join('')}<p>${C.goal?C.goal(st):kind=='rummy'?ru5(st)?'First to 500':'First to 100':kind=='canasta'?'First to 5,000':st.mode=='hm'?'12 tricks in a hand wins':'First to +10'}</p></div>`}
   return h}
 const NET_BOTS=['🤖 Chip','🤖 Beep','🤖 Sprocket','🤖 Gizmo','🤖 Bolt','🤖 Widget','🤖 Rusty'];
 const netIcon=g=>/^</.test(g.icon||'')?g.icon:`<span>${g.icon||'🎮'}</span>`;

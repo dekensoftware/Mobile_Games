@@ -18,6 +18,12 @@ function pkPart(cs){ // fewer than five cards (stud up-cards): pairs and high ca
   const cat=g[0][0]==4?7:g[0][0]==3?3:g[0][0]==2&&g[1]&&g[1][0]==2?2:g[0][0]==2?1:0;let k=cat;for(let i=0;i<5;i++)k=k*15+((g[i]&&g[i][1])||0);return k;
 }
 const pkCat=k=>PKN[Math.floor(k/759375)],pkCatA=k=>pkCat(k).toLowerCase().replace(/^(?!two|three|four)/,'a '); // “a straight”, but “two pair”
+/* a hand in words, ranks and all. When a hand it beat had the same pair (or whatever it was), it names the card that settled it; tied says it's shared by that many */
+const PKR=['','','two','three','four','five','six','seven','eight','nine','ten','jack','queen','king','ace'],pkRs=r=>PKR[r]+(r==6?'es':'s');
+function pkSay(k,beat=[],tied=1){const dg=k=>{const d=[];for(let i=0;i<5;i++){d.unshift(k%15);k=Math.floor(k/15)}return[k,d]},[c,d]=dg(k),an=r=>(r==8||r==14?'an ':'a ')+PKR[r];
+  const t=[()=>PKR[d[0]]+' high',()=>'a pair of '+pkRs(d[0]),()=>`two pair, ${pkRs(d[0])} and ${pkRs(d[1])}`,()=>'three '+pkRs(d[0]),()=>`${an(d[0])}-high straight`,()=>`${an(d[0])}-high flush`,()=>`a full house, ${pkRs(d[0])} over ${pkRs(d[1])}`,()=>'four '+pkRs(d[0]),()=>`${an(d[0])}-high straight flush`][c](),m=[1,1,2,1,5,1,5,1,5][c];
+  if(tied>1)return'the same hand: '+t;let at=-1;for(const b of beat){const [c2,e]=dg(b);if(c2==c){const i=d.findIndex((x,i)=>x!=e[i]);if(i>=m)at=Math.max(at,i)}}
+  return at<0?t:t+`, and ${an(d[at])} to break the tie`}
 const PKV={pt:{rounds:4,hole:2,mid:2},pd:{rounds:2,hole:5,mid:1},ps:{rounds:6,hole:2,mid:3}};
 const PKP={rock:{raise:2.1,call:1.25,bluff:.03},shark:{raise:1.6,call:1,bluff:.12},loose:{raise:1.9,call:.7,bluff:.08},maniac:{raise:1.3,call:.8,bluff:.3}};
 const pkSet=()=>Object.assign({ante:5,max:10,prog:true,snd:true},D.set.pk||{});
@@ -130,18 +136,21 @@ function pkKick(){
 }
 function pkShowdown(){S.show=true;S.hands.forEach((h,p)=>{if(S.in[p])h.forEach(c=>c.up=true)});pkEndHand()}
 function pkEndHand(){
-  const live=pkLive(S),val=[0,1,2,3].map(p=>S.in[p]?pkBest(S.hands[p].concat(S.board)):-1),got=[0,0,0,0];
+  const live=pkLive(S),val=[0,1,2,3].map(p=>S.in[p]?pkBest(S.hands[p].concat(S.board)):-1),got=[0,0,0,0],pots=[];
+  // a bet, or the part of one, that nobody could match goes straight back: it was never won or lost
+  const hi=Math.max(...S.tot),bk=S.tot.indexOf(hi),back=hi-Math.max(...S.tot.filter((_,q)=>q!=bk));S.tot[bk]-=back;S.stacks[bk]+=back;
   // side pots: each layer goes to the best hand among the players who paid into it
   const levels=[...new Set(S.tot.filter(x=>x>0))].sort((a,b)=>a-b);let prev=0;
   for(const lv of levels){let pot=0;for(let q=0;q<4;q++)pot+=Math.max(0,Math.min(S.tot[q],lv)-prev);
     const elig=live.filter(q=>S.tot[q]>=lv);const pool=elig.length?elig:live;const best=Math.max(...pool.map(q=>val[q])),ws=pool.filter(q=>val[q]==best);
     const each=Math.floor(pot/ws.length);ws.forEach(q=>got[q]+=each);let odd=pot-each*ws.length;let i=S.dealer;while(odd>0){i=(i+1)%4;if(ws.includes(i)){got[i]++;odd--}}
-    prev=lv}
+    const same=pots.find(x=>x.ws.join()==ws.join());if(same)same.pot+=pot;else pots.push({ws,pot,pool});prev=lv}
   got.forEach((g,q)=>S.stacks[q]+=g);
   S.win=got;S.phase='done';S.handNo++;stopTimer();
-  const ws=[0,1,2,3].filter(q=>got[q]>0),wn=ws.map(q=>q?SEAT[q]:'You');
-  S.msg=live.length==1?`${wn[0]} ${ws[0]?'takes':'take'} the pot (${money(got[ws[0]])}). Everyone else folded.`:
-    `${wn.join(' and ')} ${ws.length>1?'split':ws[0]?'wins':'win'} ${money(got.reduce((a,b)=>a+b,0))} with ${pkCatA(val[ws[0]])}.`;
+  const nm=q=>q?SEAT[q]:'You';
+  S.msg=live.length==1?`${nm(live[0])} ${live[0]?'takes':'take'} the pot (${money(got[live[0]])}). Everyone else folded.`:
+    pots.map(({ws,pot,pool},i)=>`${ws.map(nm).join(' and ')} ${ws.length>1?'split':ws[0]?'wins':'win'} ${pots.length>1?`the ${i?'side':'main'} pot (${money(pot)})`:money(pot)} with ${pkSay(val[ws[0]],pool.filter(q=>!ws.includes(q)).map(q=>val[q]),ws.length)}.`).join(' ')
+    +(back?` ${nm(bk)} ${bk?'gets':'get'} back ${money(back)} nobody could match.`:'');
   S.hx.push(S.stacks[0]-S.start[0]);
   const out=!netHL&&S.stacks[0]<=0,all=S.stacks.filter(x=>x>0).length==1,daily=S.daily&&S.handNo>=5;
   if(out||all||daily){S.phase='over';if(!netHL){won=true;D.played=D.played||{};D.played[S.mode]=(D.played[S.mode]||0)+1;const win=S.stacks[0]>=500;if(win)D.wins[S.mode]=(D.wins[S.mode]||0)+1}}
@@ -187,7 +196,7 @@ function pkRender(){
   L.potY=S.mode=='pt'?by-30:cy;
   if(!L.pot){L.pot=document.createElement('div');L.pot.className='pot';board.appendChild(L.pot);slots.push(L.pot)}
   L.pot.style.left=cx+'px';L.pot.style.top=L.potY+'px';L.pot.innerHTML=`<i></i><i></i><i></i> Pot ${money(pkPot(S))}`;L.pot.hidden=S.phase=='done'||S.phase=='over';
-  L.lab.forEach((e,p)=>{const st=S.stacks[p]<=0&&!S.in[p]&&S.start[p]<=0?'out':!S.in[p]?'folded':S.allin[p]?'all in':(S.say&&S.say[p])||'';
+  L.lab.forEach((e,p)=>{const st=S.stacks[p]<=0&&!S.in[p]&&S.start[p]<=0?'out':!S.in[p]?'folded':S.allin[p]&&S.phase!='done'&&S.phase!='over'?'all in':(S.say&&S.say[p])||'';
     e.textContent=`${p?SEAT[p]:'You'} · ${money(S.stacks[p])}${st?(p%2?'\n':' · ')+st:''}`;
     e.classList.toggle('on',(S.phase=='bet'||S.phase=='draw')&&S.turn==p);e.classList.toggle('pts',!!(S.win&&S.win[p]>0&&(S.phase=='done'||S.phase=='over')))});
   // your controls
@@ -199,7 +208,7 @@ function pkRender(){
       ${canRaise?`<div class="pkrow"><button data-a="pdn" class="sq">−</button><button data-a="praise">${toCall?'Raise':'Bet'} ${money(S.amt)} / ${capTxt(cap)}</button><button data-a="pup" class="sq">+</button></div>`:''}`}
   else if(S.phase=='draw'&&S.turn==0){const ace=S.hands[0].some(c=>c.r==1&&!S.sel.includes(c.id)),mx=ace?4:3;
     m.innerHTML=`<span>Tap up to ${mx} cards to throw away${ace?' (4 if you keep an Ace)':''}</span><button data-a="pdraw">${S.sel.length?`Draw ${S.sel.length}`:'Stand pat'}</button>`}
-  else if(S.phase=='done')m.innerHTML=`<span>${S.msg}</span><button data-a="pnext">Next hand</button>`;
+  else if(S.phase=='done')m.innerHTML=`<span${S.msg.length>90?' style="font-size:13.5px;line-height:1.2"':''}>${S.msg}</span><button data-a="pnext">Next hand</button>`;
   else if(S.phase=='over')m.innerHTML=`<span>${S.msg}</span>`;
   else m.innerHTML=`<span>${S.phase=='draw'?`${SEAT[S.turn]} is drawing…`:`${SEAT[S.turn]} is thinking…`}</span>`;
   // your own money stays in view: it sits just above your cards, and the controls stop above it

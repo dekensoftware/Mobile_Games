@@ -29,7 +29,7 @@ const LV={m1:{w:9,h:9,n:10},m2:{w:16,h:16,n:40},m3:{w:16,h:30,n:99}};
 const EARLIER='@@EARLIER@@'; // FreeCell deals finished somewhere else before this app; the build fills it in for a private copy
 let D={set:{mode:'k1',hints:false,delay:5},saves:{},wins:{},done:'',at:0};
 let done=new Set(),slots=[],S,S0,hist=[],moves=0,secs=0,won=false,timer=null,fin=null,drag=null,L={},hintT=null,touched=false;
-const isFC=()=>S.mode=='fc',isSP=()=>S.mode[0]=='s',isK=()=>S.mode[0]=='k',isMS=()=>S.mode[0]=='m',isNG=()=>S.mode[0]=='n',isHH=()=>S.mode[0]=='h',isSPD=()=>S.mode=='hs',isOH=()=>S.mode=='ho',isBS=()=>S.mode=='hb',isRU=()=>S.mode=='hr'||S.mode=='hq',isCA=()=>S.mode=='hk'||S.mode=='hn',isSM=()=>S.mode=='hm'||S.mode=='hj',isPK=()=>S.mode[0]=='p',isDO=()=>S.mode[0]=='d',isWD=()=>S.mode[0]=='w',isWG=()=>S.mode[0]=='g',isSol=()=>isK()||isFC()||isSP();
+const isFC=()=>S.mode=='fc',isSP=()=>S.mode[0]=='s',isK=()=>S.mode[0]=='k',isMS=()=>S.mode[0]=='m',isNG=()=>S.mode[0]=='n',isHH=()=>S.mode[0]=='h',isSPD=()=>S.mode=='hs',isOH=()=>S.mode=='ho',isBS=()=>S.mode=='hb',isRU=()=>['hr','hq','h5','h6'].includes(S.mode),isCA=()=>S.mode=='hk'||S.mode=='hn',isSM=()=>S.mode=='hm'||S.mode=='hj',isPK=()=>S.mode[0]=='p',isDO=()=>S.mode[0]=='d',isWD=()=>S.mode[0]=='w',isWG=()=>S.mode[0]=='g',isSol=()=>isK()||isFC()||isSP();
 /* compact saved positions: one character per card, so the whole undo history fits in the save */
 const encC=c=>String.fromCharCode(256+((c.id*2+(c.up?1:0))*4+c.s)),decC=ch=>{const v=ch.charCodeAt(0)-256,id=v>>3;return{id,s:v&3,r:id%13+1,up:!!(v>>2&1)}};
 const encS=st=>JSON.stringify(st,(k,v)=>Array.isArray(v)&&(!v.length||(v[0]&&v[0].id!==undefined))?'~'+v.map(encC).join(''):v);

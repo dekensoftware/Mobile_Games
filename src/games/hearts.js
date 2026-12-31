@@ -19,7 +19,7 @@ function hhDeal(st){
 }
 function hhLead(st){st.leader=st.turn=st.hands.findIndex(h=>h.some(c=>c.s==3&&c.r==2))}
 const HH_PERS={hh:['bold','steady','careful'],h4:['bold','steady','careful'],hs:['gambler','steady','careful'],ho:['optimist','realist','pessimist']};
-function hhNew(seed,mode){if(mode=='hb')return bsNew(seed);if(mode=='hr'||mode=='hq')return ruNew(seed,mode);if(mode=='hk'||mode=='hn')return caNew(seed,mode);if(mode=='hm'||mode=='hj')return smNew(seed,mode);const st={mode:mode||'hh',handNo:0,scores:[0,0,0,0],seed};pickPersonas(st,HH_PERS[st.mode]||HH_PERS.hh);if(mode=='hs'){st.ts=[0,0];st.bags=[0,0]}hhDeal(st);return st}
+function hhNew(seed,mode){if(mode=='hb')return bsNew(seed);if(mode=='hr'||mode=='hq'||mode=='h5'||mode=='h6')return ruNew(seed,mode);if(mode=='hk'||mode=='hn')return caNew(seed,mode);if(mode=='hm'||mode=='hj')return smNew(seed,mode);const st={mode:mode||'hh',handNo:0,scores:[0,0,0,0],seed};pickPersonas(st,HH_PERS[st.mode]||HH_PERS.hh);if(mode=='hs'){st.ts=[0,0];st.bags=[0,0]}hhDeal(st);return st}
 function hhLegal(p){
   const h=S.hands[p],t=S.trick;
   if(isOH()){if(!t.length)return h.slice();const f=h.filter(c=>c.s==t[0].c.s);return f.length?f:h.slice()}

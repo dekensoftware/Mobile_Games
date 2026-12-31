@@ -51,7 +51,7 @@ Needs Node and [Playwright](https://playwright.dev).
 
 ## Adding a game
 
-**Single player:** write `src/games/my-game.js`, end it with `addGame({...})`, and add its name to `ORDER` in `build.py`. The list of what a game can say about itself is at the top of `src/core/state.js`; `src/games/rummy.js` is a good one to copy. Saves are filed under the mode keys, so never rename one.
+**Single player:** write `src/games/my-game.js`, end it with `addGame({...})`, and add its name to `ORDER` in `build.py`. The list of what a game can say about itself is at the top of `src/core/state.js`; `src/games/rummy.js` is a good one to copy. (It also holds 500 Rum, a second game with its own modes that sits `under` Rummy in the list.) Saves are filed under the mode keys, so never rename one.
 
 **Embers** (the empire game) keeps its rules apart from its screen: `src/games/embers/rules.js` has every number that affects balance in `EM_DIALS`, `rivals.js` is how the computer governors think, and `node tests/embers.js x 100 '{"years":60}' e2` plays 100 games with changed numbers in a few seconds.
 
