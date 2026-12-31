@@ -1,0 +1,16 @@
+/* Go Figure! */
+#fg[hidden]{display:none}
+#fg{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:8px 8px;box-sizing:border-box;touch-action:manipulation;user-select:none;-webkit-user-select:none;overflow:auto}
+.fgt{display:flex;align-items:baseline;gap:12px;flex:none}.fgt small{font:600 24px/1 Barlow,sans-serif;opacity:.9}.fgt b{font:800 80px/.95 "Barlow Condensed",sans-serif;color:var(--gold)}
+.fge{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;max-width:560px;flex:none}.fge u{text-decoration:none;font:500 46px/1 "Barlow Condensed",sans-serif;opacity:.95;margin:0 -1px 6px;letter-spacing:-1px}#fg:not(.ltr) .fge u{display:none}
+#fg .fgs{flex:0 1 66px;min-width:0;margin:0;padding:0;height:66px;border-radius:12px;background:rgba(0,0,0,.22);color:#1f2a24;font:800 42px/1 "Barlow Condensed",sans-serif;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35);opacity:1}
+#fg .fgs.op{flex:0 1 42px;height:48px;color:#fff;font:700 34px/1 Barlow,sans-serif}#fg .fgs.on{background:#fff8e6;box-shadow:0 3px 0 #cdbf98}#fg .fgs.op.on{background:#e8792b;box-shadow:0 3px 0 #a04d12}#fg .fgs.cur{box-shadow:inset 0 0 0 3px var(--gold)}
+#fg.ltr .fge{gap:3px}#fg.ltr .fge u{font-size:42px;letter-spacing:-3px;margin:0 2px 5px 0}#fg.ltr .fgs{font-size:36px}#fg.ltr .fgs.op{font-size:30px;flex-basis:36px}@media(min-width:480px){#fg.ltr .fgs{font-size:42px}}
+.fgm{min-height:40px;display:flex;flex-wrap:wrap;gap:0 12px;align-items:center;justify-content:center;font:500 17px/1.3 Barlow,sans-serif;text-align:center;flex:none}.fgm b{font:700 30px/1.15 "Barlow Condensed",sans-serif}.fgm .ok{color:var(--gold);font-size:38px}
+.fgn,.fgo{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:min(400px,100%);flex:none}
+#fg .fgn button{min-width:0;margin:0;padding:0;height:82px;border-radius:16px;background:#fff8e6;color:#1f2a24;font:800 50px/1 "Barlow Condensed",sans-serif;box-shadow:0 4px 0 #cdbf98}#fg .fgn button:disabled{opacity:.18}
+#fg .fgo button{min-width:0;margin:0;padding:0;height:62px;border-radius:16px;background:#e8792b;color:#fff;font:700 42px/1 Barlow,sans-serif;box-shadow:0 4px 0 #a04d12}
+.fgl{display:flex;width:min(400px,100%);flex:none;margin-top:4px;background:rgba(0,0,0,.28);border-radius:14px;padding:4px;gap:4px;box-sizing:border-box}#fg .fgl button{flex:1;margin:0;padding:0 4px;min-height:44px;border-radius:11px;background:none;color:#fff;font:600 16px/1.1 Barlow,sans-serif;box-shadow:none;opacity:1}#fg .fgl .sel{background:var(--gold);color:#2a2206}
+#fg .fgc{flex:none;margin:0;min-height:44px;visibility:visible}#fg .fgc[hidden]{display:block;visibility:hidden}
+.done .fgn,.done .fgo{visibility:hidden}
+@media(max-height:660px){#fg{gap:9px}.fgt b{font-size:60px}#fg .fgn button{height:66px;font-size:44px}#fg .fgo button{height:52px}#fg .fgs{height:58px}}

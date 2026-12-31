@@ -8,7 +8,7 @@ which is how a game lends something to the rest of Game Night, and isHH() is a f
 import os, re
 
 OWN = {
-    'games/tripeaks': 'tp', 'games/minesweeper': 'ms', 'games/nonogram': 'ng', 'games/sudoku': 'sd', 'games/sayings-data': 'cg', 'games/cryptogram': 'cg', 'games/word-guess': 'wg',
+    'games/tripeaks': 'tp', 'games/minesweeper': 'ms', 'games/nonogram': 'ng', 'games/sudoku': 'sd', 'games/sayings-data': 'cg', 'games/cryptogram': 'cg', 'games/go-figure': 'fg', 'games/word-guess': 'wg',
     'games/flush-rush': 'fr', 'party/flush-rush': 'fr', 'games/word-wheel': 'ww', 'games/mahjong': 'mj', 'games/hearts': 'hh', 'games/spades': 'spade', 'games/oh-hell': 'oh',
     'games/bullshit': 'bs', 'games/rummy': 'ru', 'games/canasta': 'ca', 'games/sergeant-major': 'sm', 'party/sergeant-major': 'sm', 'games/trump-table': 'tb', 'games/euchre': 'eu',
     'games/pitch': 'pn', 'games/gin': 'gi', 'games/poker': 'pk', 'games/tripoli': 'tr', 'party/tripoli': 'tr', 'games/dominoes': 'dom', 'party/dominoes': 'dom', 'games/cat-tables': 'ct mao meow mf nm prc',
