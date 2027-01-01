@@ -532,7 +532,7 @@ body:has(#em:not([hidden])){background:#0a0e18}
 .sdp{width:var(--pw);display:flex;flex-direction:column;gap:6px;flex:none}.sdp button{padding:0;min-width:0}
 .sdt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.sdt button{min-height:40px;font-size:15px}.sdt button[aria-pressed=true]{background:var(--gold);color:#2a2206}
 .sdn{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}.sdn button{min-height:58px;font:700 27px/1 "Barlow Condensed",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}.sdn small{font:500 11px/1 Barlow,sans-serif;opacity:.75}
-.sdn button.out{opacity:.38}.sdn button.pen{font-size:20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}.sdn button.has{background:var(--gold);color:#2a2206}
+.sdn button.out{opacity:.38}.sdn button.pen{font-size:20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}.sdn button.has{background:var(--gold);color:#2a2206}.sdn button.lit{background:#bfe3c6;color:#16181d;opacity:1}
 #sd.wide{display:grid;grid-template-columns:auto auto;grid-template-rows:1fr auto auto 1fr;justify-content:center;column-gap:24px}#sd.wide .sdg{grid-row:1/5;grid-column:1;align-self:center}#sd.wide .sdm{grid-column:2;grid-row:2;width:var(--pw)}#sd.wide .sdp{grid-column:2;grid-row:3}#sd.wide .sdn{grid-template-columns:repeat(3,1fr);gap:8px}#sd.wide .sdn button{min-height:min(74px,13vh);font-size:34px}
 /* Cryptogram: --t is how wide a letter is, set when the screen is laid out */
 #cg[hidden]{display:none}
@@ -2964,41 +2964,41 @@ function sdMake(mode,num){const o=SDL[mode],R_=prng(num*7919+mode.charCodeAt(1)*
 function sdNext(mode){const g=D.saves[mode],n=g&&g.S&&g.S.num||0;for(let i=n+1;;i++)if(!ngDone[mode].has(i))return i}
 function sdNew(mode,num){num=num||sdNext(mode);const p=sdMake(mode,num);return{mode,num,given:p.given,sol:p.sol,cur:p.given,notes:new Array(81).fill(0),el:new Array(81).fill(0)}}
 /* ---- on the screen ---- */
-let sdSel=-1,sdPen=false,sdHintOn=null,sdCells=[],sdKey='';
+let sdSel=-1,sdLit=0,sdPen=false,sdHintOn=null,sdCells=[],sdKey='';
 const sdB=$('sd');
 function sdBuild(){
-  const key=S.mode+'#'+S.num+(S.daily||'');if(key!=sdKey){sdKey=key;sdSel=-1;sdHintOn=null;sdPen=false}
+  const key=S.mode+'#'+S.num+(S.daily||'');if(key!=sdKey){sdKey=key;sdSel=-1;sdLit=0;sdHintOn=null;sdPen=false}
   if(!sdCells.length){sdB.innerHTML=`<div class="sdm" id="sdm" role="status"></div><div class="sdg" id="sdg" aria-label="Sudoku"></div><div class="sdp" id="sdp"><div class="sdt"><button data-t="n">Notes</button><button data-t="e">Erase</button><button data-t="f">Fill notes</button></div><div class="sdn">${[1,2,3,4,5,6,7,8,9].map(d=>`<button data-d="${d}">${d}<small></small></button>`).join('')}</div></div>`;
     const g=$('sdg');for(let i=0;i<81;i++){const e=document.createElement('div');e.className='sdc'+(i%9%3==2&&i%9<8?' br':'')+((i/9|0)%3==2&&i<72?' bb':'');e.dataset.i=i;g.appendChild(e);sdCells.push(e)}}
   const W=sdB.clientWidth,H=sdB.clientHeight,wide=W>H*1.05;sdB.classList.toggle('wide',wide);
   const s=wide?Math.min(H-24,W*.62):Math.min(W-12,H-214,640),c=Math.floor((s-6)/9);sdB.style.setProperty('--c',c+'px');sdB.style.setProperty('--pw',(wide?Math.min(300,W-c*9-60):c*9+6)+'px')}
 function sdClash(cur){const b=new Set();for(const u of SDU){const at={};for(const i of u){const d=cur[i];if(d=='0')continue;if(at[d]!=null){b.add(i);b.add(at[d])}else at[d]=i}}return b}
 function sdRender(){
-  const cur=S.cur,bad=sdClash(cur),sd=sdSel>=0?cur[sdSel]:'0',h=sdHintOn,cutAt=h&&h.cut?new Map(h.cut):null;
+  const cur=S.cur,bad=sdClash(cur),sd=sdSel>=0?cur[sdSel]:String(sdLit),h=sdHintOn,cutAt=h&&h.cut?new Map(h.cut):null;
   sdCells.forEach((e,i)=>{const d=cur[i],n=S.notes[i],giv=S.given[i]!='0';
     e.classList.toggle('g',giv);e.classList.toggle('sel',i==sdSel);e.classList.toggle('pe',!h&&sdSel>=0&&i!=sdSel&&sdSee(i,sdSel));e.classList.toggle('sm',!h&&d!='0'&&d==sd&&i!=sdSel);e.classList.toggle('bad',bad.has(i));
     e.classList.toggle('hu',!!h&&h.units.some(u=>SDU[u].includes(i)));e.classList.toggle('hc',!!h&&h.cells.includes(i));e.classList.toggle('hp',!!h&&(h.put&&h.put[0]==i||h.pivot==i));e.classList.toggle('hw',!!h&&h.wrong==i);
     const key=d+'|'+n+'|'+(cutAt&&cutAt.has(i)?cutAt.get(i):0)+'|'+(sd!='0'?sd:'')+(h&&h.show?'|'+(h.show[i]||0):'');if(e.dataset.k==key)return;e.dataset.k=key;
     const m=d!='0'?0:h&&h.show&&(h.cells.includes(i)||cutAt&&cutAt.has(i))?h.show[i]:n; // while a hint is up, its squares show what could go in them
     e.innerHTML=d!='0'?`<b>${d}</b>`:m?`<div class="nt">${[1,2,3,4,5,6,7,8,9].map(x=>`<i class="${cutAt&&cutAt.has(i)&&cutAt.get(i)>>(x-1)&1?'no':''}${sd==x&&!h?' s':''}">${m>>(x-1)&1?x:''}</i>`).join('')}</div>`:''});
-  $('sdp').querySelectorAll('.sdn button').forEach(b=>{const d=b.dataset.d,k=9-[...cur].filter(x=>x==d).length;b.classList.toggle('out',k<=0);b.lastChild.textContent=k>0?k:'✓';b.classList.toggle('pen',sdPen);b.classList.toggle('has',sdPen&&sdSel>=0&&cur[sdSel]=='0'&&!!(S.notes[sdSel]>>(d-1)&1))});
+  $('sdp').querySelectorAll('.sdn button').forEach(b=>{const d=b.dataset.d,k=9-[...cur].filter(x=>x==d).length;b.classList.toggle('out',k<=0);b.lastChild.textContent=k>0?k:'✓';b.classList.toggle('pen',sdPen);b.classList.toggle('has',sdPen&&sdSel>=0&&cur[sdSel]=='0'&&!!(S.notes[sdSel]>>(d-1)&1));b.classList.toggle('lit',!h&&!won&&sdSel<0&&d==sdLit)});
   const nb=$('sdp').querySelector('[data-t=n]');nb.setAttribute('aria-pressed',sdPen);nb.textContent=sdPen?'Notes: on':'Notes: off';
-  $('sdm').innerHTML=h?`<span>${h.say}${h.cut?' <em>Tap Hint for the next step.</em>':''}</span>`:won?'':bad.size?'<span>The red numbers clash.</span>':sdSel<0?'<span>Tap a square, then a number.</span>':sdPen?'<span>Notes: jot down what could go in this square.</span>':''}
-function sdSetN(d){ // put a number in the selected square, or note it
-  if(won||S.gaveUp)return;const i=sdSel;sdHintOn=null;if(i<0)return toast('Tap a square first');if(S.given[i]!='0'){sdRender();return toast('That number came with the puzzle')}
+  $('sdm').innerHTML=h?`<span>${h.say}${h.cut?' <em>Tap Hint for the next step.</em>':''}</span>`:won?'':bad.size?'<span>The red numbers clash.</span>':sdSel<0?sdLit?`<span>Showing every ${sdLit}. Tap ${sdLit} again to stop.</span>`:'<span>Tap a square, then a number.</span>':sdPen?'<span>Notes: jot down what could go in this square.</span>':''}
+function sdSetN(d){ // put a number in the selected square, or note it. With no square selected, light up every one of that number
+  if(won||S.gaveUp)return;const i=sdSel,hid=sdHintOn;sdHintOn=null;if(i<0){sdLit=sdLit==d&&!hid?0:d;return sdRender()}if(S.given[i]!='0'){sdRender();return toast('That number came with the puzzle')}
   const b=1<<(d-1);if(sdPen){if(S.cur[i]!='0')return toast('Erase the number first');snap();S.notes[i]^=b}
   else{snap();const a=[...S.cur],on=a[i]==d;a[i]=on?'0':String(d);S.cur=a.join('');if(!on){S.notes[i]=0;SDP[i].forEach(p=>S.notes[p]&=~b)}}
   sdAfter()}
 function sdAfter(){moves++;render();if(S.cur==S.sol)return sdWin();save()}
 function sdErase(){const i=sdSel;sdHintOn=null;if(won||i<0||S.given[i]!='0'||S.cur[i]=='0'&&!S.notes[i])return sdRender();snap();if(S.cur[i]!='0'){const a=[...S.cur];a[i]='0';S.cur=a.join('')}else S.notes[i]=0;sdAfter()}
 function sdFill(){if(won)return;sdHintOn=null;const c=sdStart([...S.cur].map(Number),S.el).c;snap();S.notes=c.slice();sdAfter()}
-function sdWin(){won=true;stopTimer();sdSel=-1;sdHintOn=null;if(!S.daily)ngDone[S.mode].add(S.num);D.wins[S.mode]=(D.wins[S.mode]||0)+1;D.best=D.best||{};
+function sdWin(){won=true;stopTimer();sdSel=-1;sdLit=0;sdHintOn=null;if(!S.daily)ngDone[S.mode].add(S.num);D.wins[S.mode]=(D.wins[S.mode]||0)+1;D.best=D.best||{};
   const nb=!D.best[S.mode]||secs<D.best[S.mode];if(nb)D.best[S.mode]=secs;render();save();
   sdCells.forEach((e,i)=>{e.style.animation='none';void e.offsetWidth;e.style.animation=`rvl .38s ease-out ${((i/9|0)+i%9)*45}ms both`;setTimeout(()=>{e.style.animation=''},1400)});
   $('wttl').textContent='Solved!';$('wtxt').textContent=`Puzzle #${S.num} in ${fmt(secs)}. ${nb?'New best time!':'Best: '+fmt(D.best[S.mode])+'.'} ${NAMES[S.mode].split(' · ')[1]} puzzles solved: ${ngDone[S.mode].size}.`;
   $('bAgain').textContent='Next: puzzle #'+sdNext(S.mode);$('bRetry').hidden=true;celebrate('confetti',()=>S.daily?dailyFinish(true):$('win').hidden=false)}
 /* the hint: a wrong number first, then the simplest next step. If something has to be ruled out before any number can go in, it says that first and remembers it */
-function sdHint(){if(won)return;const w=[...S.cur].findIndex((d,i)=>d!='0'&&d!=S.sol[i]);
+function sdHint(){if(won)return;sdLit=0;const w=[...S.cur].findIndex((d,i)=>d!='0'&&d!=S.sol[i]);
   if(w>=0){sdSel=w;sdHintOn={wrong:w,cells:[],units:[],say:`This ${S.cur[w]} is wrong.`};return sdRender()}
   const v=[...S.cur].map(Number),st0=sdStart(v,S.el),st=sdStart(v,S.el),steps=[];
   for(let k=0;k<200;k++){const s=sdNextStep(st,4);if(!s)break;steps.push(s);sdDo(st,s);if(s.put)break}
@@ -3008,10 +3008,10 @@ function sdHint(){if(won)return;const w=[...S.cur].findIndex((d,i)=>d!='0'&&d!=S
   for(let k=need.length-1;k>=0;k--){const l=need.filter((_,j)=>j!=k);if(works(l))need=l}
   const s=need[0]||goal;sdHintOn=Object.assign({show:st0.c},s);if(s.put)sdSel=s.put[0];else{sdSel=-1;s.cut.forEach(([i,m])=>{S.el[i]|=m;S.notes[i]&=~m});save(false)}
   touched=true;sdRender()}
-sdB.addEventListener('pointerdown',e=>{const c=e.target.closest('.sdc');if(!c||won)return;const i=+c.dataset.i;sdHintOn=null;sdSel=sdSel==i?-1:i;touched=true;startTimer();sdRender()});
+sdB.addEventListener('pointerdown',e=>{const c=e.target.closest('.sdc');if(!c||won)return;const i=+c.dataset.i;sdHintOn=null;sdLit=0;sdSel=sdSel==i?-1:i;touched=true;startTimer();sdRender()});
 sdB.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||won)return;const t=b.dataset.t;if(t=='n'){sdPen=!sdPen;sdHintOn=null;return sdRender()}if(t=='e')return sdErase();if(t=='f')return sdFill();if(b.dataset.d)sdSetN(+b.dataset.d)});
 document.addEventListener('keydown',e=>{if(!S||S.mode[0]!='q'||won||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA/.test(document.activeElement&&document.activeElement.tagName)||[...document.querySelectorAll('.ov,.sheet')].some(x=>!x.hidden)||sdB.hidden)return;const k=e.key;
-  if(/^[1-9]$/.test(k))sdSetN(+k);else if(k=='Backspace'||k=='Delete'||k=='0')sdErase();else if(k=='n'||k=='N'){sdPen=!sdPen;sdRender()}else if(k.startsWith('Arrow')){sdHintOn=null;const i=sdSel<0?40:sdSel,r=i/9|0,c=i%9,m={ArrowUp:[8,0],ArrowDown:[1,0],ArrowLeft:[0,8],ArrowRight:[0,1]}[k];sdSel=sdSel<0?40:(r+m[0])%9*9+(c+m[1])%9;startTimer();sdRender()}else return;e.preventDefault()});
+  if(/^[1-9]$/.test(k))sdSetN(+k);else if(k=='Backspace'||k=='Delete'||k=='0')sdErase();else if(k=='n'||k=='N'){sdPen=!sdPen;sdRender()}else if(k.startsWith('Arrow')){sdHintOn=null;sdLit=0;const i=sdSel<0?40:sdSel,r=i/9|0,c=i%9,m={ArrowUp:[8,0],ArrowDown:[1,0],ArrowLeft:[0,8],ArrowRight:[0,1]}[k];sdSel=sdSel<0?40:(r+m[0])%9*9+(c+m[1])%9;startTimer();sdRender()}else return;e.preventDefault()});
 addGame({
   id:'sudoku',name:'Sudoku',cat:'Words and Puzzles',
   modes:{q1:['Sudoku · Easy','Easy'],q2:['Sudoku · Medium','Medium'],q3:['Sudoku · Hard','Hard'],q4:['Sudoku · Expert','Expert']},
@@ -3031,14 +3031,14 @@ addGame({
   giveScore(){let r=0,t=0;[...S.given].forEach((g,i)=>{if(g!='0')return;t++;if(S.cur[i]==S.sol[i])r++;else if(S.cur[i]!='0')r--});return Math.max(0,Math.round(500*r/Math.max(1,t)))},
   snap(){return S.cur},
   revealed(snap){return sdCells.filter((_,i)=>snap[i]!=S.cur[i])},
-  giveUp(){sdSel=-1;sdHintOn=null;S.cur=S.sol;S.gaveUp=true},
+  giveUp(){sdSel=-1;sdLit=0;sdHintOn=null;S.cur=S.sol;S.gaveUp=true},
   answerText(){return 'The finished puzzle is shown.'},
   points({win,t,par}){return par({q1:300,q2:480,q3:840,q4:1320}[S.mode])},
   line({nm,p,t}){return `${nm}${p} · solved in ${t}`},
   pic({win,t}){return `🔢 ${NAMES[S.mode].split(' · ')[1]} ${win?`solved in ⏱ ${t} ✓`:'gave up'}`},
   help:()=>({t:'Sudoku',goal:'Fill the grid so every row, every column and every 3×3 box has the numbers 1 to 9 once each.',
  rules:['The dark numbers come with the puzzle and can’t be changed.','Every puzzle has one answer, and you never have to guess.','Easy and Medium only need you to find the one place a number can go. Hard needs you to rule things out with pairs. Expert needs three-square patterns too.'],
- ui:['Tap a square, then a number. Tap the same number again to take it back.','The small number on each button is how many are left to place.','Turn Notes on to jot down what could go in a square. Notes clear themselves when you place a number that rules them out.','Fill notes writes every number that still fits into every empty square.','Numbers that clash turn red. Hint explains the next step you could take, and points out a wrong number first.','On a keyboard: arrow keys, 1 to 9, Backspace, and N for notes.']})
+ ui:['Tap a square, then a number. Tap the same number again to take it back.','With no square selected, tap a number to light up every one of it on the board. Tap it again to stop.','The small number on each button is how many are left to place.','Turn Notes on to jot down what could go in a square. Notes clear themselves when you place a number that rules them out.','Fill notes writes every number that still fits into every empty square.','Numbers that clash turn red. Hint explains the next step you could take, and points out a wrong number first.','On a keyboard: arrow keys, 1 to 9, Backspace, and N for notes.']})
 });
 /* ---------- The sayings for Cryptogram, one to a line: what it says|where it comes from. Only old or everyday ones ---------- */
 const CG_DATA=`Early to bed and early to rise makes a man healthy, wealthy, and wise.|Poor Richard’s Almanack
